@@ -96,7 +96,7 @@ The design choice that shapes everything: **there is one device type for every V
 │   ├── fixtures/                # Anonymized feature/installation dumps, one per installation type (+ PyViCare's)
 │   ├── helpers/                 # In-memory fake of homey-oauth2app, fixture devices, capability matrix
 │   └── *.test.js                # Web API, anonymizer, fixtures, locales and translations, icons, supported values page, dev twin and package tests
-├── docs/                        # Architecture, testing, troubleshooting and the user guides (Google Home, Flow examples, supported values)
+├── docs/                        # Architecture, testing, troubleshooting, the translation glossary and the user guides (Google Home, Flow examples, supported values)
 ├── types/                       # Type declarations for the type check (homey-oauth2app)
 ├── tsconfig.check.json          # npm run typecheck: tsc --noEmit on files with // @ts-check
 ├── .github/workflows/           # CI (lint, type check, tests with coverage, validate, package) and CodeQL

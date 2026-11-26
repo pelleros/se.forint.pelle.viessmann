@@ -81,20 +81,27 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 ### Vitocal 111-S
 
 - Room
-- Room temperature
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -111,13 +118,6 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
@@ -133,12 +133,17 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -153,11 +158,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - Heating circulation pump
-- Outside temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -168,19 +168,26 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitocal 200
 
 - Room
-- Room temperature
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -197,13 +204,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -212,6 +212,8 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-A (outdoor unit)
 
+- Primary supply temperature
+- Secondary supply temperature
 - Heating now
 - Operating state
 - Status
@@ -223,8 +225,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Primary supply temperature
-- Secondary supply temperature
 - Power consumption
 - Sort values
 
@@ -239,12 +239,18 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -261,12 +267,6 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -282,6 +282,12 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
@@ -299,12 +305,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - COP total
 - COP heating
 - COP hot water
@@ -323,12 +323,17 @@ Optional extra devices: 2 heating circuits.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -343,11 +348,6 @@ Optional extra devices: 2 heating circuits.
 - Compressor runtime
 - Compressor starts
 - Heating circulation pump
-- Outside temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -364,13 +364,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -387,13 +394,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
@@ -409,13 +409,19 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -433,12 +439,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - COP total
 - COP heating
 - COP hot water
@@ -457,13 +457,19 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -480,12 +486,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
@@ -501,13 +501,19 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -525,12 +531,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod runtime
 - Heating rod starts
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -549,19 +549,26 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitocal 222-S with Vitovent
 
 - Room
-- Room temperature
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -578,13 +585,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -600,13 +600,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -625,13 +632,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Power consumption
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
@@ -657,13 +657,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -681,13 +688,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod runtime
 - Heating rod starts
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Power consumption
 - Heat output
 - Electricity yesterday (Viessmann)
@@ -714,13 +714,20 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -739,13 +746,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating rod starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Power consumption
 - Heat output
 - Electricity yesterday (Viessmann)
@@ -772,13 +772,19 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -793,12 +799,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Compressor runtime
 - Compressor starts
 - Heating circulation pump
-- Outside temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -815,13 +815,19 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -839,12 +845,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod runtime
 - Heating rod starts
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
 - Power consumption
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
@@ -863,14 +863,15 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 262-A (T2H-R290)
 
-- Holiday program
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, Off
-- Hot water hysteresis
-- Hot water bottom temperature
+- Hot water temperature
 - Hot water middle temperature
+- Hot water bottom temperature
+- Primary supply temperature
+- Holiday program
+- Hot water hysteresis
 - Heating now
 - Operating state
 - Status
@@ -883,7 +884,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - Heating rod running
-- Primary supply temperature
 - Power consumption
 - Heat output
 - Electricity yesterday (Viessmann)
@@ -909,13 +909,21 @@ Optional extra devices: hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Primary return temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -933,14 +941,6 @@ Optional extra devices: hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Primary return temperature
-- Secondary supply temperature
 - COP total
 - COP heating
 - COP hot water
@@ -959,13 +959,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Primary supply temperature
+- Primary return temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -982,13 +989,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Primary supply temperature
-- Primary return temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
@@ -998,20 +998,28 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitocal 333-G with Vitovent 300-F
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Primary return temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -1028,14 +1036,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Primary return temperature
-- Secondary supply temperature
 - COP total
 - COP heating
 - COP hot water
@@ -1056,12 +1056,17 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water 2
 - Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Hot water hysteresis
 - Heating now
@@ -1086,11 +1091,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Secondary supply temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1108,6 +1108,11 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
@@ -1124,11 +1129,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Heating circulation pump
-- Outside temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Boiler temperature
 - Sort values
 
 Optional extra devices: 1 heating circuit.
@@ -1142,11 +1142,17 @@ Optional extra devices: 1 heating circuit.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Hot water (solar)
+- Solar collector temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Heating now
 - Operating state
@@ -1164,12 +1170,6 @@ Optional extra devices: 1 heating circuit.
 - Heating circulation pump
 - Hot water circulation pump
 - Solar pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
-- Boiler outlet temperature
-- Solar collector temperature
-- Hot water (solar)
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
@@ -1187,9 +1187,12 @@ Optional extra devices: 1 heating circuit, hot water.
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
 - Hot water
 - Hot water mode: Comfort, Eco, Off
+- Hot water temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1204,9 +1207,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Hot water circulation pump
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
@@ -1218,9 +1218,12 @@ Optional extra devices: 1 heating circuit, hot water.
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
 - Hot water
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1235,9 +1238,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Hot water circulation pump
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1246,10 +1246,12 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100-NA
 
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Outside temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1262,8 +1264,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Outside temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1283,9 +1283,12 @@ Optional extra devices: hot water.
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
 - Hot water
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1300,9 +1303,6 @@ Optional extra devices: hot water.
 - Burner runtime
 - Burner starts
 - Hot water circulation pump
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1312,7 +1312,6 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitodens 100-W (B1HC-26)
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
@@ -1320,6 +1319,10 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1331,9 +1334,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Outside temperature
-- Room Temperature ¹
-- Boiler outlet temperature
 - Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
@@ -1341,7 +1341,6 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitodens 111-W
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
@@ -1349,6 +1348,10 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
+- Room temperature
+- Room Temperature ¹
+- Heating circuit target temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
 - Status
@@ -1360,9 +1363,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Room Temperature ¹
-- Heating circuit target temperature
-- Boiler outlet temperature
 - Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
@@ -1370,19 +1370,23 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitodens 200 (2016)
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced normal, Forced reduced
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Heating now
 - Operating state
@@ -1399,10 +1403,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating supply temperature
-- Boiler temperature
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
@@ -1422,13 +1422,16 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Heating now
 - Operating state
 - Status
@@ -1443,9 +1446,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Heating circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1459,20 +1459,24 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitodens 200 (E3, second system)
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Heating now
 - Operating state
 - Status
@@ -1487,10 +1491,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Heating circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1510,11 +1510,14 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Heating now
 - Operating state
 - Status
@@ -1530,9 +1533,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1554,11 +1554,14 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Heating now
 - Operating state
@@ -1575,9 +1578,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
@@ -1597,10 +1597,13 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
 - Hot water charging
 - Heating now
 - Operating state
@@ -1617,9 +1620,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1635,13 +1635,17 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -1657,10 +1661,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1680,11 +1680,14 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Heating now
 - Operating state
 - Status
@@ -1700,9 +1703,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1724,10 +1724,13 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Heating curve shift
-- Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
+- Heating curve shift
+- Heating curve slope
 - Hot water charging
 - Heating now
 - Operating state
@@ -1744,9 +1747,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
@@ -1766,13 +1766,17 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Heating now
 - Operating state
 - Status
@@ -1788,10 +1792,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1813,11 +1813,15 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Heating now
 - Operating state
@@ -1834,10 +1838,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
-- Boiler outlet temperature
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
 - Sort values
@@ -1855,11 +1855,16 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water one time charge: Active, Inactive
+- Hot water (solar)
+- Solar collector temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
-- Hot water one time charge: Active, Inactive
 - Heating now
 - Operating state
 - Status
@@ -1875,11 +1880,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Solar pump
-- Outside temperature
-- Heating supply temperature
-- Boiler outlet temperature
-- Solar collector temperature
-- Hot water (solar)
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -1893,17 +1893,21 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitola Uniferral
 
 - Room
-- Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water
 - Hot water charging
 - Heating now
 - Operating state
@@ -1919,10 +1923,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Room Temperature ¹
-- Heating supply temperature
-- Boiler temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1938,11 +1938,14 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
+- Hot water
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water
 - Hot water charging
 - Heating now
 - Operating state
@@ -1959,9 +1962,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -1979,14 +1979,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
 - Hot water bottom temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Heating return temperature
+- Boiler outlet temperature
+- Fuel cell supply temperature
+- Fuel cell return temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Heating now
 - Operating state
 - Status
@@ -2004,14 +2011,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Fuel cell operation hours
 - Fuel cell production hours
 - Fuel cell starts
-- Fuel cell supply temperature
-- Fuel cell return temperature
 - Heating circulation pump
-- Outside temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Heating return temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -2033,15 +2033,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
 - Fuel cell mode: Standby, Maintenance, Heat controlled, Economical, Ecological
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
 - Hot water bottom temperature
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Boiler outlet temperature
+- Fuel cell supply temperature
+- Fuel cell return temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Heating now
 - Operating state
 - Status
@@ -2059,14 +2065,8 @@ Optional extra devices: 1 heating circuit, hot water.
 - Fuel cell operation hours
 - Fuel cell production hours
 - Fuel cell starts
-- Fuel cell supply temperature
-- Fuel cell return temperature
 - Heating circulation pump
 - Hot water circulation pump
-- Outside temperature
-- Heating supply temperature
-- Heating return temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -2110,13 +2110,15 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating thermostat ¹
 - Comfort
 - Reduced
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -2126,8 +2128,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
-- Heating circuit target temperature
-- Heating supply temperature
 - Power consumption
 - Heat output
 - Electricity yesterday (Viessmann)

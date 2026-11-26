@@ -473,15 +473,24 @@ describe('writes and the account\'s allowance', () => {
 });
 
 describe('capability order of new devices', () => {
-  test('groups the thermostat, mode and program, hot water, status, each component, pumps, temperatures and energy', async () => {
+  test('puts the controls first, then every temperature, then status, each component, pumps and energy', async () => {
     const { device } = await pairedDevice('vitodens_200_e3');
     const order = device.getCapabilities();
     const position = (id) => order.indexOf(id);
-    expect(order.slice(0, 3)).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
-    expect(position('thermostat_mode.heatingProgram')).toBeLessThan(position('measure_temperature.hotWater'));
-    expect(position('target_temperature.hotWater')).toBeLessThan(position('measure_heating_active'));
+    // The room's set point before the hot water's, so the thermostat shows it first
+    expect(order.slice(0, 2)).toEqual(['target_temperature', 'thermostat_mode']);
+    expect(position('thermostat_mode.heatingProgram')).toBeLessThan(position('target_temperature.hotWater'));
+    // Every temperature right after the controls, the room's first, together
+    const temperatures = order.filter((id) => id.startsWith('measure_temperature'));
+    expect(temperatures[0]).toBe('measure_temperature');
+    const first = position(temperatures[0]);
+    expect(order.slice(first, first + temperatures.length)).toEqual(temperatures);
+    expect(order.slice(0, first).every((id) => !id.startsWith('measure_'))).toBe(true);
+    expect(position('measure_temperature.hotWater')).toBeLessThan(position('measure_temperature.outside'));
+    // Then the rest in its order: holiday, hot water charging, status, the burner, pumps, energy
+    expect(position(temperatures[temperatures.length - 1])).toBeLessThan(position('measure_holiday_active'));
+    expect(position('measure_dhw_active.charging')).toBeLessThan(position('measure_heating_active'));
     expect(position('measure_frost_active.circuit0')).toBeLessThan(position('measure_burner_active'));
-    // Every value of the burner together, before the pumps, temperatures and energy
     const burner = order.filter((id) => id.startsWith('measure_burner_'));
     expect(burner).toEqual([
       'measure_burner_active', 'measure_burner_number.burnerModulation', 'measure_burner_number.burnerStartsToday',
@@ -490,8 +499,7 @@ describe('capability order of new devices', () => {
     ]);
     expect(order.slice(position(burner[0]), position(burner[0]) + burner.length)).toEqual(burner);
     expect(position('measure_burner_number.burnerStarts')).toBeLessThan(position('measure_pump_active.circuit0'));
-    expect(position('measure_pump_active.circuit0')).toBeLessThan(position('measure_temperature.outside'));
-    expect(position('measure_temperature.outside')).toBeLessThan(position('measure_gas_yesterday.total'));
+    expect(position('measure_pump_active.circuit0')).toBeLessThan(position('measure_gas_yesterday.total'));
     expect(order.slice(-2)).toEqual(['button.refreshFeatures', 'button.sortCapabilities']);
   });
 

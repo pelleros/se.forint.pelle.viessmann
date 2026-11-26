@@ -404,7 +404,8 @@ describe('writes', () => {
     const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: asOnTheTwin });
     await poller(setup).start();
     expect(device.getCapabilityOptions('target_temperature.hotWater2')).toMatchObject({
-      title: expect.objectContaining({ en: 'Hot water 2', sv: 'Varmvatten 2' }), min: 10, max: 60, preventInsights: true,
+      // No ViCare device shows it, so this device keeps its history
+      title: expect.objectContaining({ en: 'Hot water 2', sv: 'Varmvatten 2' }), min: 10, max: 60, preventInsights: false,
     });
     expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(55);
     expect(device.error).not.toHaveBeenCalledWith(expect.stringContaining('[options]'), expect.anything());
@@ -634,6 +635,56 @@ test('a hot water write that did not take is reported with its unit', async () =
   }
   expect(device.setWarning).toHaveBeenCalledWith(expect.stringMatching(/55 °C instead of 50 °C/));
   expect(device.getMonitor().writeProblem('thermostat_mode.unknown', 1, 2).options).toEqual({});
+});
+
+describe('history (Insights) kept once', () => {
+  const insights = (device) => Object.fromEntries(device.getCapabilities()
+    .filter((name) => name.startsWith('target_temperature') || name.startsWith('measure_temperature'))
+    .map((name) => [name, device.getCapabilityOptions(name).preventInsights === false]));
+
+  test('two circuits: the one the ViCare device follows logs there, the other one on its own device', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features);
+    const main = await addMainDevice(setup, 'pyvicare/Vitocal250A_TwoCircuits', client);
+    expect(main.getStoreValue('heatingCircuitId')).toBe('0');
+    const [circuitZero, circuitOne] = entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
+    const zero = await addExtraDevice(setup, 'circuit', circuitZero, client);
+    const one = await addExtraDevice(setup, 'circuit', circuitOne, client);
+    expect(insights(zero)).toEqual({ target_temperature: false });
+    expect(insights(one)).toEqual({ target_temperature: true });
+    expect([zero.getStoreValue('ownHistory'), one.getStoreValue('ownHistory')]).toEqual([undefined, true]);
+  });
+
+  test('without a ViCare device the extra devices keep their history; once they do, they keep it', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
+
+    // A ViCare device added later: logged twice rather than a history ended
+    await addMainDevice(setup, 'vitocal_222', client);
+    await device.onOAuth2Init();
+    expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
+  });
+
+  test('hot water with a ViCare device logs there only; nothing is decided while the ViCare driver is not ready', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    await addMainDevice(setup, 'vitocal_222', client);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(insights(device)).toEqual({ target_temperature: false, measure_temperature: false, 'target_temperature.hotWater2': false });
+
+    const early = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, {
+      prepare: (created) => {
+        // eslint-disable-next-line no-param-reassign
+        created.pollHost = () => {
+          throw new Error('Driver not initialized');
+        };
+      },
+    });
+    expect(early.getStoreValue('ownHistory')).toBeUndefined();
+    expect(early.getCapabilityOptions('target_temperature').preventInsights).toBe(true);
+  });
 });
 
 describe('health on the settings page', () => {

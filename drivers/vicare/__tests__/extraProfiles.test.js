@@ -8,9 +8,10 @@
 
 const {
   capabilitiesFor, optionsFor, pollPaths, responseFor, newPaths, valuesFor, writableCapability, shownFrom,
-  hotWaterModes, hotWaterModeFor, profileOf,
+  hotWaterModes, hotWaterModeFor, keepsOwnHistory, profileOf,
 } = require('../extraProfiles');
 const { readDeviceMetadata } = require('../deviceMetadata');
+const { PATHS } = require('../config');
 const { featureMapper } = require('../featureMapper');
 const { MODE_TITLES } = require('../config/modes');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
@@ -235,4 +236,25 @@ describe('room', () => {
 
 test('an unknown kind is refused', () => {
   expect(() => profileOf('boiler', {})).toThrow('Unknown kind');
+});
+
+describe('history kept once', () => {
+  test('a circuit or hot water keeps its own history where no ViCare device shows it; rooms always do', () => {
+    expect(keepsOwnHistory('circuit', '1', [{ heatingCircuitId: '0' }])).toBe(true);
+    expect(keepsOwnHistory('circuit', '0', [{ heatingCircuitId: '0' }])).toBe(false);
+    expect(keepsOwnHistory('circuit', '0', [])).toBe(true);
+    expect(keepsOwnHistory('hotWater', '0', [{ heatingCircuitId: '1' }])).toBe(false);
+    expect(keepsOwnHistory('hotWater', '0', [])).toBe(true);
+    expect(keepsOwnHistory('room', undefined, [{ heatingCircuitId: '0' }])).toBe(true);
+  });
+
+  test('the circuit\'s set point and room temperature log Insights exactly where decided', () => {
+    const context = { ...metadata('pyvicare/Vitocal250A_TwoCircuits'), features: [PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE] };
+    const logs = (ownHistory) => {
+      const options = optionsFor('circuit', { ...context, ownHistory });
+      return [options.target_temperature.preventInsights, options.measure_temperature.preventInsights];
+    };
+    expect(logs(true)).toEqual([false, false]);
+    expect(logs(false)).toEqual([true, true]);
+  });
 });

@@ -59,6 +59,8 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  * @property {Record<string, any>} [commandMetadata]
  * @property {{ id: string }[]} [operatingModes] the heating circuit's operating modes
  * @property {string} [language]
+ * @property {boolean} [ownHistory] the device keeps the history (Insights) of its temperatures
+ *   itself: no ViCare device shows them (keepsOwnHistory)
  */
 
 /**
@@ -89,10 +91,30 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  */
 
 const TEMPERATURE = { units: '°C', decimals: 1 };
-// Values the ViCare device shows too: their history stays there, so no second graph of them
-const NO_SECOND_HISTORY = { preventInsights: true };
 // Values only an extra device shows (rooms): their history is here
 const OWN_HISTORY = { preventInsights: false };
+
+/**
+ * Insights of a temperature a circuit or hot water device shows: the history is kept once, on the
+ * ViCare device where it shows the value too, else on this device (keepsOwnHistory).
+ * @param {ExtraContext} context
+ */
+const history = (context) => ({ preventInsights: !context.ownHistory });
+
+/**
+ * Whether an extra device keeps the history of its temperatures itself: when no ViCare device of
+ * the same Viessmann device shows them, as there is none, or (for a heating circuit) it follows
+ * another circuit. Rooms always do: no other device shows them. Pure.
+ * @param {ExtraKind} kind
+ * @param {string | undefined} heatingCircuitId the extra device's circuit
+ * @param {{ heatingCircuitId?: unknown }[]} mains the ViCare devices of the same Viessmann device
+ * @returns {boolean}
+ */
+function keepsOwnHistory(kind, heatingCircuitId, mains) {
+  if (kind === 'room') return true;
+  if (kind === 'hotWater') return mains.length === 0;
+  return !mains.some((main) => String(main.heatingCircuitId) === String(heatingCircuitId));
+}
 
 const TITLES = {
   roomTemperature: {
@@ -209,14 +231,14 @@ const CONFIGURED = {
       source: 'target_temperature',
       paths: [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_TARGET_E3],
       writable: true,
-      options: (context) => ({ ...sourceOptions('target_temperature', context), ...NO_SECOND_HISTORY }),
+      options: (context) => ({ ...sourceOptions('target_temperature', context), ...history(context) }),
     },
     {
       // Only a real room sensor: Homey uses it as the temperature of the device's zone
       name: 'measure_temperature',
       source: 'measure_temperature',
       paths: [PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE],
-      options: () => ({ title: TITLES.roomTemperature, ...TEMPERATURE, ...NO_SECOND_HISTORY }),
+      options: (context) => ({ title: TITLES.roomTemperature, ...TEMPERATURE, ...history(context) }),
     },
     {
       name: 'thermostat_mode',
@@ -261,14 +283,14 @@ const CONFIGURED = {
       paths: [PATHS.HOT_WATER_TARGET],
       writable: true,
       options: (context) => ({
-        title: TITLES.hotWaterTarget, units: '°C', ...limitsOf('target_temperature.hotWater', context), ...NO_SECOND_HISTORY,
+        title: TITLES.hotWaterTarget, units: '°C', ...limitsOf('target_temperature.hotWater', context), ...history(context),
       }),
     },
     {
       name: 'measure_temperature',
       source: 'measure_temperature.hotWater',
       paths: [PATHS.HOT_WATER_TEMP],
-      options: () => ({ title: TITLES.hotWaterTemperature, ...TEMPERATURE, ...NO_SECOND_HISTORY }),
+      options: (context) => ({ title: TITLES.hotWaterTemperature, ...TEMPERATURE, ...history(context) }),
     },
     {
       name: 'thermostat_mode',
@@ -301,7 +323,7 @@ const CONFIGURED = {
         title: featureMapper.configuredOptions('target_temperature.hotWater2').title,
         units: '°C',
         ...limitsOf('target_temperature.hotWater2', context),
-        ...NO_SECOND_HISTORY,
+        ...history(context),
       }),
     },
     {
@@ -527,5 +549,6 @@ module.exports = {
   shownFrom,
   hotWaterModes,
   hotWaterModeFor,
+  keepsOwnHistory,
   HOT_WATER_OFF,
 };

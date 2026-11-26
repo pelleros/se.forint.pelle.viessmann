@@ -534,13 +534,13 @@
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-circuit-<part>",
       "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "thermostat_mode.heating", "thermostat_mode.heatingProgram"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory"]
     },
     "hot-water": {
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-hotwater",
       "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "target_temperature.hotWater2", "dhw_one_time_charge"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "version", "lastHotWaterMode"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "version", "lastHotWaterMode", "ownHistory"]
     },
     "room": {
       "class": "sensor",

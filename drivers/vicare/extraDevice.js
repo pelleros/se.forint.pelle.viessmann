@@ -108,6 +108,9 @@ class ExtraDevice extends OAuth2Device {
   /** @type {Set<string>} capabilities whose options were set again after Homey refused a value */
   _optionsRetried = new Set();
 
+  /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
+  _ownHistory = false;
+
   /** @returns {import('./extraProfiles').ExtraKind} */
   get kind() {
     return /** @type {any} */ (this.constructor).KIND;
@@ -129,6 +132,7 @@ class ExtraDevice extends OAuth2Device {
     this._readings = new Map();
     this._listeners = [];
 
+    this._ownHistory = await this.decideOwnHistory();
     // Every start sets the options again, as the ViCare device does: a capability added while the
     // app ran may not have taken them
     await this.setUpCapabilities({ always: true });
@@ -157,7 +161,38 @@ class ExtraDevice extends OAuth2Device {
       commandMetadata: this._commands,
       operatingModes: this._operatingModes,
       language: this.homeyLanguage(),
+      ownHistory: this._ownHistory === true,
     };
+  }
+
+  /*
+    Whether the device keeps the history of its temperatures (extraProfiles.keepsOwnHistory):
+    decided on every start from the ViCare devices of the same Viessmann device, and kept once it
+    does (store key ownHistory): logging a value twice is better than ending a history, which
+    turning Insights off again might. While the ViCare driver is not ready, nothing is decided
+    (no history of its own this start).
+  */
+  async decideOwnHistory() {
+    if (this.getStoreValue('ownHistory') === true) return true;
+    let mains;
+    try {
+      const key = this.getPollingKey();
+      mains = this.pollHost().getDevices().filter((device) => pollingKey({
+        installationId: device.getStoreValue('installationId'),
+        gatewaySerial: device.getStoreValue('gatewaySerial'),
+        deviceId: device.getStoreValue('deviceId'),
+      }) === key);
+    } catch (error) {
+      this.log('Insights: the ViCare devices are not known yet, deciding on the next start');
+      return false;
+    }
+    const own = profiles.keepsOwnHistory(this.kind, this._heatingCircuitId, mains.map((device) => ({
+      heatingCircuitId: device.getStoreValue('heatingCircuitId'),
+    })));
+    this.log(own ? 'Insights: keeps the history of its temperatures (no ViCare device shows them)'
+      : 'Insights: the ViCare device keeps the history of its temperatures');
+    if (own) await this.setStoreValue('ownHistory', true);
+    return own;
   }
 
   homeyLanguage() {

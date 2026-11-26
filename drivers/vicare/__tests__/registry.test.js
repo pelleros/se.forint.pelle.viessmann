@@ -258,7 +258,8 @@ describe('device settings registry', () => {
 describe('extra device drivers registry', () => {
   const kinds = Object.entries(EXTRA_DRIVERS);
   // Store keys the device writes itself, after pairing
-  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode'] };
+  // Written after pairing: the hot water mode before off, whether the device keeps its own history
+  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory'] };
   // A fixture with each kind: two heating circuits and hot water, rooms
   const FIXTURES = { circuit: 'pyvicare/Vitocal250A_TwoCircuits', hotWater: 'pyvicare/Vitocal250A_TwoCircuits', room: 'pyvicare/RoomControl' };
   const pairedStore = (kind) => {

@@ -46,5 +46,5 @@
   "uiComponent": "sensor",
   "uiQuickAction": false,
   "uiState": true,
-  "icon": "/assets/burner.svg"
+  "icon": "/assets/heating.svg"
 }

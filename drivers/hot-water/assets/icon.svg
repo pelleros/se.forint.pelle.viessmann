@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
-  <path fill="none" stroke="#000" stroke-width="40" stroke-linejoin="round" d="M480 100C400 240 240 420 240 580a240 240 0 0 0 480 0C720 420 560 240 480 100Z"/>
-  <path fill="none" stroke="#000" stroke-width="40" stroke-linecap="round" d="M360 600a120 120 0 0 0 120 120"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="440" cy="180" rx="220" ry="70"/>
+  <path d="M220 180v600a220 70 0 0 0 440 0V180"/>
+  <path d="M660 560h140M660 700h140"/>
+  <path d="M440 340s-110 130-110 210a110 110 0 0 0 220 0c0-80-110-210-110-210Z"/>
+  <path d="M390 560a50 50 0 0 0 50 50"/>
 </svg>

@@ -68,5 +68,5 @@
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
-  "icon": "/assets/info.svg"
+  "icon": "/assets/state.svg"
 }

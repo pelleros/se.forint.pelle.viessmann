@@ -127,6 +127,10 @@ The module functions take the device as their first argument and call its method
 
 All are committed. `capabilityMatrix.test.js` and `extraDevicesMatrix.test.js` fail when a matrix is out of date. `driver.flow.compose.json` is edited by hand (it was generated until 2.0.0).
 
+## Icons
+
+Black drawings on a square canvas with a transparent background and no colours, so that Homey can tint them. Capability icons (`assets/*.svg`, named in `.homeycompose/capabilities/*.json`) are line drawings that read on small tiles; new ones are drawn on a 960 × 960 canvas with a round-ended stroke of 53, the weight of `cop.svg`. Driver icons (`drivers/*/assets/icon.svg`) use Homey's 960 × 960 canvas and show the device from the front right with a stroke of 24, like the ViCare device's icon; each driver has its own. `test/icons.test.js` checks the canvas and the colours, and that every capability icon exists and every icon in `assets/` is used.
+
 ## Commands and packaging
 
 `npm install`/`npm ci` only install dependencies (use `--ignore-scripts`). Anything that talks to a Homey goes through `npm run homey:run`, `homey:install`, `homey:validate` or `homey:publish`. The Homey CLI packages the app folder minus the patterns in `.homeyignore` (`documentation/`, `test/`, `docs/`, `scripts/`, `__mocks__/`, `__tests__/`, `*.md`, `package-lock.json`, …) and its own defaults (dotfiles, `node_modules`, `*.compose.json`, `*.ts`, `tsconfig.json`, `env.json`), then adds the production dependencies. CI runs `homey app build` and `scripts/checkPackage.js`, which prints the package size and fails if tests, fixtures or API dumps, documentation, scripts, Markdown files, the lockfile or the dev twin's fixture mode (`fixtureMode/`, `app.store.js`, or any file with its marker) end up in the package; when you add such files somewhere new, add them to `.homeyignore`.

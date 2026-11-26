@@ -139,7 +139,7 @@ const FEATURES = {
         },
       },
     }, {
-      // An experiment (deviceMonitor.js, capabilitySort.js): the order of a newly added device
+      // The order of a newly added device (capabilitySort.js, run by deviceMonitor.js)
       capabilityName: 'button.sortCapabilities',
       propertyPath: 'entries.value',
       computed: 'action',
@@ -154,18 +154,18 @@ const FEATURES = {
           pl: 'Sortuj wartości',
         },
         desc: {
-          en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again. '
-            + 'Experimental: the Insights history and Flows of the values it moves may be affected.',
-          de: 'Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und wieder hinzugefügt wird. '
-            + 'Experimentell: Insights-Verlauf und Flows der verschobenen Werte können betroffen sein.',
-          nl: 'Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en opnieuw toe te voegen. '
-            + 'Experimenteel: de Insights-geschiedenis en Flows van de verplaatste waarden kunnen worden beïnvloed.',
-          fr: 'Range les valeurs dans l\'ordre d\'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée. '
-            + 'Expérimental : l\'historique Insights et les Flows des valeurs déplacées peuvent être affectés.',
-          sv: 'Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen. '
-            + 'Experimentell: Insights-historik och flöden för de flyttade värdena kan påverkas.',
-          pl: 'Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie. '
-            + 'Eksperymentalne: historia Insights i Flow przeniesionych wartości mogą zostać naruszone.',
+          en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
+            + 'with its settings and last value. Insights history and Flows are kept.',
+          de: 'Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und mit seinen Einstellungen '
+            + 'und seinem letzten Wert wieder hinzugefügt wird. Insights-Verlauf und Flows bleiben erhalten.',
+          nl: 'Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en met haar '
+            + 'instellingen en laatste waarde opnieuw toe te voegen. De Insights-geschiedenis en Flows blijven behouden.',
+          fr: 'Range les valeurs dans l\'ordre d\'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée '
+            + 'avec ses réglages et sa dernière valeur. L\'historique Insights et les Flows sont conservés.',
+          sv: 'Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen med sina '
+            + 'inställningar och sitt senaste värde. Insights-historik och flöden finns kvar.',
+          pl: 'Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie '
+            + 'ze swoimi ustawieniami i ostatnią wartością. Historia Insights i Flow zostają zachowane.',
         },
       },
     }],

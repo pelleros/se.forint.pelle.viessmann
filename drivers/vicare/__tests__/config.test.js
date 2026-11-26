@@ -929,8 +929,8 @@ describe('Config funktioner', () => {
               maintenanceAction: true,
               title: { en: 'Sort values' },
               desc: {
-                en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again. '
-                  + 'Experimental: the Insights history and Flows of the values it moves may be affected.',
+                en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
+                  + 'with its settings and last value. Insights history and Flows are kept.',
               },
             },
           },

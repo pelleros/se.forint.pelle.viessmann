@@ -22,11 +22,11 @@
 
 'use strict';
 
-// The maintenance action "Sort values", an experiment: gives a device the capability order a
-// newly added device gets (config/order.js). Homey shows capabilities in the order they were
-// added, so each capability from the first one out of place on is removed and added again, one at
-// a time with a short pause, with its options and last value. What this does to Insights history
-// and Flows is what the experiment tests; deviceMonitor.js runs it in the background.
+// The maintenance action "Sort values": gives a device the capability order a newly added device
+// gets (config/order.js). Homey shows capabilities in the order they were added, so each
+// capability from the first one out of place on is removed and added again, one at a time with a
+// short pause, with its options and last value. Insights history and Flows stay (tested on a dev
+// twin); deviceMonitor.js runs it in the background.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityRank } = require('./derivedCapabilities');

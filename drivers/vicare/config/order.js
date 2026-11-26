@@ -23,9 +23,8 @@
 'use strict';
 
 // Two orders, for newly paired devices. Existing devices keep the order they have: Homey shows
-// capabilities in the order they were added, so changing it would mean removing them and adding
-// them again. What that does to a capability's Insights history and to the Flows that use it has
-// not been tested here, so the app does not do it.
+// capabilities in the order they were added. The maintenance action "Sort values"
+// (capabilitySort.js) gives an existing device this order when the user asks for it.
 //
 // PATHS: the order of the feature paths in PATHS, which is also the order of the poll filter and
 // the order in which values are read. These are the paths of 1.0.16, in their order then. A path
@@ -78,8 +77,9 @@ const PATHS = Object.freeze([
 ]);
 
 const CAPABILITIES = Object.freeze([
-  // 1. Controls: the heating thermostat (its set point first, so Homey's thermostat and the web
-  //    app show it first), operating mode and program, the program set points, hot water
+  // 1. Controls: the heating thermostat's set point first, operating mode and program, the
+  //    program set points, hot water (which set point Homey's apps preselect is up to them: see
+  //    docs/ARCHITECTURE.md)
   'target_temperature',
   'thermostat_mode',
   'thermostat_mode.heating',

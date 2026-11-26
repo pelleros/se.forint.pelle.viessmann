@@ -267,7 +267,8 @@ A good report makes the difference between a quick fix and a lot of guessing.
    the forum.
 3. **Where to ask:** the
    [Homey Community Forum topic](https://community.homey.app/t/app-pro-viessmann-vicare-app-for-homey-pro/118749)
-   or [GitHub issues](https://github.com/pelleros/se.forint.pelle.viessmann/issues).
+   or [GitHub](https://github.com/pelleros/se.forint.pelle.viessmann/issues/new/choose), with the form for a
+   bug report, a feature request or a model that is missing values.
 
 Want to fix something yourself? See [CONTRIBUTING.md](../CONTRIBUTING.md) for the ground rules and
 [ARCHITECTURE.md](ARCHITECTURE.md) for how the app works.

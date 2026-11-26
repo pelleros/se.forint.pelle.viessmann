@@ -53,3 +53,17 @@ test('every text is a non-empty string', () => {
     expect({ language, empty }).toEqual({ language, empty: [] });
   }
 });
+
+// The settings page and the pairing views name their texts by key (data-i18n="…", Homey.__("…")
+// and their own helpers): every quoted "settings.…" or "pair.…" is such a key
+test('every text the settings page and the pairing views use exists', () => {
+  const views = [path.join(__dirname, '../settings/index.html'),
+    ...fs.readdirSync(path.join(__dirname, '../drivers')).flatMap((driver) => {
+      const dir = path.join(__dirname, '../drivers', driver, 'pair');
+      return fs.existsSync(dir) ? fs.readdirSync(dir).filter((file) => file.endsWith('.html')).map((file) => path.join(dir, file)) : [];
+    })];
+  const keys = views.flatMap((file) => [...fs.readFileSync(file, 'utf8')
+    .matchAll(/"((?:settings|pair)\.[a-z_.]+)"/g)].map((match) => match[1]));
+  expect(keys.length).toBeGreaterThan(40);
+  expect([...new Set(keys)].filter((key) => !(key in english))).toEqual([]);
+});

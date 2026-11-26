@@ -1,0 +1,76 @@
+name: My model is missing values
+description: Your heating system shows something in the ViCare app that the Homey app doesn't, or your model can't be added.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! To add your values, the developer needs to see what Viessmann reports for your heating system. The app collects it for you, anonymized:
+
+        1. Open the app's settings page in Homey and choose **Prepare report** under *Report for the developer*. While adding a device, the same report is offered right after the Viessmann login, also when no device can be added.
+        2. Send it **privately**: in the Homey app, open More › Apps › Viessmann ViCare and choose *Send diagnostic report* (the report is included), or copy it and send it in a private message on the [Homey Community forum](https://community.homey.app/t/118749).
+
+        **Please don't paste the report here.** Issues are public, and even an anonymized report describes your installation.
+
+        See also the list of [supported values per model](https://github.com/pelleros/se.forint.pelle.viessmann/blob/main/docs/SUPPORTED-VALUES.md).
+  - type: input
+    id: model
+    attributes:
+      label: Viessmann model
+      description: As shown in the ViCare app, for example Vitocal 262-A or Vitodens 100-W.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of heating system
+      options:
+        - Heat pump
+        - Hybrid (heat pump and boiler)
+        - Gas boiler
+        - Oil boiler
+        - Biomass boiler
+        - Fuel cell
+        - ViCare Smart Climate (rooms)
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Which Homey device is it about?
+      options:
+        - ViCare
+        - Heating circuit (thermostat)
+        - Hot water (thermostat)
+        - Smart Climate room
+        - My device can't be added
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: Which values are missing?
+      description: As they are called in the ViCare app, and what you would use them for.
+    validations:
+      required: true
+  - type: dropdown
+    id: report
+    attributes:
+      label: How did you send the report?
+      options:
+        - Diagnostic report from Homey (More › Apps › Viessmann ViCare › Send diagnostic report)
+        - Private message on the Homey Community forum
+        - I couldn't prepare the report (please say why below)
+    validations:
+      required: true
+  - type: input
+    id: report-time
+    attributes:
+      label: When did you send it?
+      description: Date and time, so the developer can find your report.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Homey app › More › Apps › Viessmann ViCare.

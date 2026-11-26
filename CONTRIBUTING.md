@@ -18,6 +18,8 @@ How the app is built is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md
 
 ## Reporting a bug
 
+Open an issue with the form that fits: *Bug report*, *Feature request* or *My model is missing values*. The forms ask for what helps most.
+
 - What you expected and what happened, with your Homey version, app version and Viessmann model.
 - If you can, send a diagnostic report from Homey (the app's page > *Send diagnostic report*) with a short message, and mention it in the issue.
 - The report for the developer from the app settings (*Troubleshooting* > *Prepare report*) helps a lot. The app anonymizes it automatically (serial numbers, IDs and the address become placeholders such as `anonymized-serial-1`), but please still send it privately, for example as a private message on the Homey Community forum, rather than paste it into a public issue.

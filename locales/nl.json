@@ -64,6 +64,12 @@
       "prepare": "Rapport maken",
       "copy": "Naar klembord kopiëren",
       "how_to_send": "Het rapport is klaar. Om het te versturen open je de Viessmann ViCare-app in de Homey-app (Meer > Apps), kies je Diagnoserapport verzenden en vermeld je in het bericht dat het om ontbrekende waarden gaat (de __lines__ regels van de samenvatting zitten erin), of kopieer je het en stuur je het privé naar de ontwikkelaar, bijvoorbeeld als privébericht op het Homey Community-forum."
+    },
+    "feedback": {
+      "title": "Ideeën en ontbrekende waarden",
+      "text": "Heb je een idee voor de app, of mist je model waarden die de ViCare-app wel toont? Stel het voor op GitHub of in het topic van de app op het Homey Community-forum. Stuur het rapport hierboven privé; plak het niet in een openbaar issue.",
+      "issues": "Functie voorstellen of ontbrekende waarden melden",
+      "forum": "Het topic van de app op het Homey Community-forum"
     }
   },
   "pair": {

@@ -83,7 +83,7 @@ The design choice that shapes everything: **there is one device type for every V
 │   ├── rateLimiter.js           # Sliding-window limit (writes from Flow cards)
 │   └── anonymize.js             # Anonymizes API dumps: troubleshooting data and test fixtures
 ├── locales/*.json               # Runtime and settings page strings
-├── settings/index.html          # Client ID, status (API calls, last update), troubleshooting and report
+├── settings/index.html          # Client ID, status (API calls, last update), troubleshooting, report, and links for ideas and missing values
 ├── scripts/
 │   ├── devTwin.js               # Builds/installs the dev twin, also in fixture mode (docs/TESTING.md)
 │   ├── fixtureTwin/             # The fixture twin's OAuth client (copied into the twin, never packaged)
@@ -309,7 +309,7 @@ Homey also generates threshold triggers for number capabilities (e.g. "Hot water
 
 ## Settings page and Web API
 
-`settings/index.html` saves the Client ID, says who needs the optional extra devices and what they cost in API calls, shows the status (`GET /health`: per Viessmann login the API calls used today and planned per day; per device its interval, last successful update and last error, kept in memory by `deviceMonitor.js`, error messages masked like in the log; the devices are the ViCare devices and the extra devices that make calls of their own, `driver.sharedPollDevices()`: rooms, and heating circuits or hot water without a ViCare device), and offers the report for the developer (`POST /report`, see *Report for the developer*) as its troubleshooting tool, through `api.js`. The Web API is for the settings page only.
+`settings/index.html` saves the Client ID, says who needs the optional extra devices and what they cost in API calls, shows the status (`GET /health`: per Viessmann login the API calls used today and planned per day; per device its interval, last successful update and last error, kept in memory by `deviceMonitor.js`, error messages masked like in the log; the devices are the ViCare devices and the extra devices that make calls of their own, `driver.sharedPollDevices()`: rooms, and heating circuits or hot water without a ViCare device), and offers the report for the developer (`POST /report`, see *Report for the developer*) as its troubleshooting tool, through `api.js`. Its last section links to the GitHub issue forms (`.github/ISSUE_TEMPLATE/`: bug report, feature request, "My model is missing values", which asks users to send the report privately) and to the forum topic; links open in the system browser (`Homey.openURL`). The Web API is for the settings page only.
 
 Users share the report, so it is anonymized with `lib/anonymize.js` (`TROUBLESHOOTING_STYLE`): serials, installation, gateway and device ids (also inside `uri`), material numbers and zigbee ids become placeholders such as `anonymized-installation-1` and `anonymized-serial-1`; the address, descriptions, building contact fields, the service partner and user-defined circuit names become `anonymized`. Generic device ids (`0`, `gateway`, `TCU`, `HEMS`, `RoomControl-1`), feature names, values, units, timestamps, commands and constraints are kept. One `Anonymizer` per app instance numbers the placeholders in order of first appearance, so the same real value gets the same placeholder in the installations and every device's features, and in later reports, until the app restarts. The test fixtures use the same rules with `FIXTURE_STYLE` (realistic fake values, normalized timestamps).
 

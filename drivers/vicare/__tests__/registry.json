@@ -80,6 +80,7 @@
     "measure_gas_yesterday.hotWater",
     "alarm_problem",
     "button.refreshFeatures",
+    "button.sortCapabilities",
     "target_temperature",
     "measure_temperature",
     "thermostat_mode",

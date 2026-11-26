@@ -921,6 +921,19 @@ describe('Config funktioner', () => {
               },
             },
           },
+          {
+            capabilityName: 'button.sortCapabilities',
+            propertyPath: 'entries.value',
+            computed: 'action',
+            capabilityOptions: {
+              maintenanceAction: true,
+              title: { en: 'Sort values' },
+              desc: {
+                en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again. '
+                  + 'Experimental: the Insights history and Flows of the values it moves may be affected.',
+              },
+            },
+          },
         ],
       },
       'fuelCell.errors.raw': {

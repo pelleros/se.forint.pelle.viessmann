@@ -148,7 +148,10 @@
     "refresh_done": "__device__: Viessmann-funktionerna har lästs in igen. Det finns inga nya värden.",
     "refresh_done_new": "__device__: Viessmann-funktionerna har lästs in igen. Nya värden: __count__.",
     "refresh_failed": "__device__: Viessmann-funktionerna kunde inte läsas in igen. __reason__",
-    "refresh_retry": "Försök igen om några minuter."
+    "refresh_retry": "Försök igen om några minuter.",
+    "sort_done": "__device__: värdena har sorterats. Flyttade: __count__.",
+    "sort_unchanged": "__device__: värdena stod redan i rätt ordning.",
+    "sort_failed": "__device__: sorteringen av värdena avbröts. Ett värde som saknas kommer tillbaka när appen startar om."
   },
   "flow": {
     "value_unknown": "Inget aktuellt värde från Viessmann än. Försök igen efter nästa uppdatering.",

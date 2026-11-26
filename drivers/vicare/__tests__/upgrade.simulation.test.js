@@ -420,6 +420,7 @@ describe('upgrade from 1.0.14: Vitocal 222 paired with only the main buffer sens
   const NEW_FROM_STORED_FEATURES = [
     'alarm_problem',
     'button.refreshFeatures',
+    'button.sortCapabilities',
     'measure_compressor_number.compressorRuntimePerStartYesterday',
     'measure_compressor_number.compressorStartsLastHour',
     'measure_compressor_number.compressorStartsToday',

@@ -492,7 +492,7 @@ describe('capability order of new devices', () => {
     expect(position('measure_burner_number.burnerStarts')).toBeLessThan(position('measure_pump_active.circuit0'));
     expect(position('measure_pump_active.circuit0')).toBeLessThan(position('measure_temperature.outside'));
     expect(position('measure_temperature.outside')).toBeLessThan(position('measure_gas_yesterday.total'));
-    expect(order[order.length - 1]).toBe('button.refreshFeatures');
+    expect(order.slice(-2)).toEqual(['button.refreshFeatures', 'button.sortCapabilities']);
   });
 
   test('a heat pump\'s compressor values are together', async () => {

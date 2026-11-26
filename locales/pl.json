@@ -148,7 +148,10 @@
     "refresh_done": "__device__: funkcje Viessmann zostały odczytane ponownie. Brak nowych wartości.",
     "refresh_done_new": "__device__: funkcje Viessmann zostały odczytane ponownie. Nowe wartości: __count__.",
     "refresh_failed": "__device__: nie udało się ponownie odczytać funkcji Viessmann. __reason__",
-    "refresh_retry": "Spróbuj ponownie za kilka minut."
+    "refresh_retry": "Spróbuj ponownie za kilka minut.",
+    "sort_done": "__device__: wartości zostały posortowane. Przeniesione: __count__.",
+    "sort_unchanged": "__device__: wartości były już we właściwej kolejności.",
+    "sort_failed": "__device__: sortowanie wartości zostało przerwane. Brakująca wartość wróci po ponownym uruchomieniu aplikacji."
   },
   "flow": {
     "value_unknown": "Brak jeszcze aktualnej wartości z Viessmann. Spróbuj ponownie po następnej aktualizacji.",

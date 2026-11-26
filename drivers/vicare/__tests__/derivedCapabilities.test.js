@@ -76,7 +76,7 @@ describe('in the mapper and the config', () => {
     expect(featureMapper.isProduced('thermostat_mode.heatingProgram', [PATHS.HEATING_CIRCUIT_0_PROGRAM], () => true)).toBe(false);
     // Without the heat pump role only what every device gets (alwaysAdd) is added
     expect(featureMapper.capabilitiesFor([PATHS.COMPRESSOR], []).map(({ capability }) => capability.capabilityName))
-      .toEqual(['alarm_problem', 'button.refreshFeatures']);
+      .toEqual(['alarm_problem', 'button.refreshFeatures', 'button.sortCapabilities']);
   });
 
   test('know their options, configuration and writability', () => {
@@ -92,7 +92,7 @@ describe('in the mapper and the config', () => {
     const plain = new FeatureMapper({ FEATURES: config.FEATURES, PATHS: config.PATHS });
     expect(plain.DERIVED).toEqual([]);
     expect(plain.capabilitiesFor([PATHS.HOT_WATER_TEMP], []).map(({ capability }) => capability.capabilityName))
-      .toEqual(['measure_temperature.hotWater', 'alarm_problem', 'button.refreshFeatures']);
+      .toEqual(['measure_temperature.hotWater', 'alarm_problem', 'button.refreshFeatures', 'button.sortCapabilities']);
   });
 
   test('the config refuses a derived capability with the name of another capability', () => {

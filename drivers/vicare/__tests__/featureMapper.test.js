@@ -120,9 +120,9 @@ describe('FeatureMapper', () => {
 
     // alarm_problem and the maintenance action are on every device (alwaysAdd)
     expect(names(['type:heatpump'])).toEqual(['measure_temperature.hotWater', ...status, 'alarm_problem',
-      'measure_compressor_active', 'measure_burner_active', 'button.refreshFeatures']);
+      'measure_compressor_active', 'measure_burner_active', 'button.refreshFeatures', 'button.sortCapabilities']);
     expect(names([])).toEqual(['measure_temperature.hotWater', ...status, 'alarm_problem', 'measure_burner_active',
-      'button.refreshFeatures']);
+      'button.refreshFeatures', 'button.sortCapabilities']);
   });
 
   test('alwaysAdd capabilities are produced without their feature, computed ones are not read', () => {

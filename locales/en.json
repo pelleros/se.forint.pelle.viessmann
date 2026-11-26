@@ -148,7 +148,10 @@
       "refresh_done": "__device__: the Viessmann features have been read again. There are no new values.",
       "refresh_done_new": "__device__: the Viessmann features have been read again. New values: __count__.",
       "refresh_failed": "__device__: the Viessmann features could not be read again. __reason__",
-      "refresh_retry": "Try again in a few minutes."
+      "refresh_retry": "Try again in a few minutes.",
+      "sort_done": "__device__: the values have been sorted. Moved: __count__.",
+      "sort_unchanged": "__device__: the values were already in order.",
+      "sort_failed": "__device__: sorting the values stopped. A value that is missing comes back when the app restarts."
     },
     "flow": {
       "value_unknown": "No current value from Viessmann yet. Try again after the next update.",

@@ -43,6 +43,8 @@ class FakeOAuth2Device {
     this.removeCapability = jest.fn(async (id) => {
       this.__values.delete(id);
       this.__options.delete(id);
+      // As if Homey dropped the capability's listener with it (the worst case)
+      this.__listeners.delete(id);
     });
     this.setCapabilityOptions = jest.fn(async (id, options) => {
       this.__options.set(id, options);

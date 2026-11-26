@@ -148,7 +148,10 @@
     "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
     "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",
     "refresh_failed": "__device__: de Viessmann-functies konden niet opnieuw worden ingelezen. __reason__",
-    "refresh_retry": "Probeer het over een paar minuten opnieuw."
+    "refresh_retry": "Probeer het over een paar minuten opnieuw.",
+    "sort_done": "__device__: de waarden zijn gesorteerd. Verplaatst: __count__.",
+    "sort_unchanged": "__device__: de waarden stonden al op volgorde.",
+    "sort_failed": "__device__: het sorteren van de waarden is gestopt. Een ontbrekende waarde komt terug wanneer de app opnieuw start."
   },
   "flow": {
     "value_unknown": "Nog geen actuele waarde van Viessmann. Probeer het opnieuw na de volgende update.",

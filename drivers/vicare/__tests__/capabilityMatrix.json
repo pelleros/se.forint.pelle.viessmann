@@ -9,6 +9,7 @@
   "configuredOptions": {
     "alarm_problem": {"title":{"en":"Problem","de":"Problem","nl":"Probleem","fr":"Problème","sv":"Problem","pl":"Problem"},"preventInsights":false,"preventTag":false},
     "button.refreshFeatures": {"maintenanceAction":true,"title":{"en":"Refresh Viessmann features","de":"Viessmann-Funktionen neu einlesen","nl":"Viessmann-functies opnieuw inlezen","fr":"Relire les fonctions Viessmann","sv":"Läs in Viessmann-funktioner igen","pl":"Odśwież funkcje Viessmann"},"desc":{"en":"Reads the datapoints of your heating system from Viessmann again and adds values it reports now. Nothing is removed. Uses a few API calls.","de":"Liest die Datenpunkte deiner Heizung erneut von Viessmann und ergänzt Werte, die sie jetzt meldet. Es wird nichts entfernt. Verbraucht einige API-Aufrufe.","nl":"Leest de datapunten van je verwarming opnieuw bij Viessmann in en voegt waarden toe die ze nu meldt. Er wordt niets verwijderd. Gebruikt enkele API-aanroepen.","fr":"Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu'il signale maintenant. Rien n'est supprimé. Utilise quelques appels API.","sv":"Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.","pl":"Ponownie odczytuje z Viessmann punkty danych twojej instalacji grzewczej i dodaje wartości, które teraz raportuje. Nic nie jest usuwane. Zużywa kilka wywołań API."}},
+    "button.sortCapabilities": {"maintenanceAction":true,"title":{"en":"Sort values","de":"Werte sortieren","nl":"Waarden sorteren","fr":"Trier les valeurs","sv":"Sortera värden","pl":"Sortuj wartości"},"desc":{"en":"Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again. Experimental: the Insights history and Flows of the values it moves may be affected.","de":"Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und wieder hinzugefügt wird. Experimentell: Insights-Verlauf und Flows der verschobenen Werte können betroffen sein.","nl":"Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en opnieuw toe te voegen. Experimenteel: de Insights-geschiedenis en Flows van de verplaatste waarden kunnen worden beïnvloed.","fr":"Range les valeurs dans l'ordre d'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée. Expérimental : l'historique Insights et les Flows des valeurs déplacées peuvent être affectés.","sv":"Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen. Experimentell: Insights-historik och flöden för de flyttade värdena kan påverkas.","pl":"Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie. Eksperymentalne: historia Insights i Flow przeniesionych wartości mogą zostać naruszone."}},
     "measure_burner_active": {"title":{"en":"Burner running","de":"Brenner läuft","nl":"Brander brandt","fr":"Brûleur en marche","sv":"Brännare igång","pl":"Palnik pracuje"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Burner started","de":"Brenner gestartet","nl":"Brander gestart","fr":"Brûleur démarré","sv":"Brännaren startade","pl":"Palnik uruchomiony"},"insightsTitleFalse":{"en":"Burner stopped","de":"Brenner gestoppt","nl":"Brander gestopt","fr":"Brûleur arrêté","sv":"Brännaren stannade","pl":"Palnik zatrzymany"}},
     "measure_burner_number.burnerHours": {"title":{"en":"Burner runtime","de":"Brenner Laufzeit","nl":"Looptijd brander","fr":"Durée de marche brûleur","sv":"Brännare drifttid","pl":"Godziny pracy palnika"},"units":"h","preventInsights":false,"preventTag":true},
     "measure_burner_number.burnerModulation": {"title":{"en":"Burner modulation","de":"Brennermodulation","nl":"Modulatie brander","fr":"Modulation brûleur","sv":"Brännarmodulering","pl":"Modulacja palnika"},"units":"%","preventInsights":false,"preventTag":true},
@@ -139,7 +140,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -241,7 +243,8 @@
         "measure_cop_number.total",
         "measure_cop_number.heating",
         "measure_cop_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -341,7 +344,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -448,7 +452,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -549,7 +554,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -659,7 +665,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -756,7 +763,8 @@
         "measure_temperature.buffer",
         "measure_temperature.return",
         "measure_temperature.boiler_main",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"max":37},
@@ -811,7 +819,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -829,7 +838,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -885,7 +895,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -950,7 +961,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -968,7 +980,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -1023,7 +1036,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
@@ -1124,7 +1138,8 @@
         "measure_electricity_yesterday.total",
         "measure_electricity_yesterday.heating",
         "measure_electricity_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":24},
@@ -1223,7 +1238,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
@@ -1301,7 +1317,8 @@
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
         "measure_power",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -1363,7 +1380,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -1463,7 +1481,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -1562,7 +1581,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -1657,7 +1677,8 @@
         "measure_cop_number.total",
         "measure_cop_number.heating",
         "measure_cop_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -1743,7 +1764,8 @@
         "measure_electricity_yesterday.total",
         "measure_electricity_yesterday.heating",
         "measure_electricity_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -1841,7 +1863,8 @@
         "measure_temperature.return",
         "measure_temperature.supply",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
@@ -1951,7 +1974,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2066,7 +2090,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2184,7 +2209,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2300,7 +2326,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2406,7 +2433,8 @@
         "measure_electricity_yesterday.total",
         "measure_electricity_yesterday.heating",
         "measure_electricity_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2516,7 +2544,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -2613,7 +2642,8 @@
         "measure_spf_number.total",
         "measure_spf_number.heating",
         "measure_spf_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.hotWater": {"values":[{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2695,7 +2725,8 @@
         "measure_cop_number.total",
         "measure_cop_number.heating",
         "measure_cop_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -2801,7 +2832,8 @@
         "measure_cop_number.total",
         "measure_cop_number.heating",
         "measure_cop_number.dhw",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -2901,7 +2933,8 @@
         "measure_temperature.supply",
         "measure_temperature.primaryReturn",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -3007,7 +3040,8 @@
         "measure_temperature.circuit0_supply",
         "measure_temperature.return",
         "measure_temperature.secondarySupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
@@ -3071,7 +3105,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -3089,7 +3124,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -3107,7 +3143,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -3125,7 +3162,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -3143,7 +3181,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -3185,7 +3224,8 @@
         "measure_temperature.circuit0",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boilerCommonSupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":20,"max":82},
@@ -3257,7 +3297,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -3320,7 +3361,8 @@
         "measure_temperature.circuit0",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boilerCommonSupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":2,"max":80},
@@ -3393,7 +3435,8 @@
         "measure_temperature.outside",
         "measure_temperature.circuit0_room",
         "measure_temperature.boilerCommonSupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":8,"step":0.5},
@@ -3462,7 +3505,8 @@
         "measure_temperature.circuit0_room",
         "measure_temperature.circuit0",
         "measure_temperature.boilerCommonSupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":8,"step":0.5},
@@ -3542,7 +3586,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -3640,7 +3685,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -3737,7 +3783,8 @@
         "measure_temperature.outside",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boiler_main",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -3838,7 +3885,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -3937,7 +3985,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4034,7 +4083,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4134,7 +4184,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4236,7 +4287,8 @@
         "measure_temperature.boilerCommonSupply",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4339,7 +4391,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4422,7 +4475,8 @@
         "measure_temperature.circuit0",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boilerCommonSupply",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":20,"max":82},
@@ -4503,7 +4557,8 @@
         "measure_temperature.circuit0_room",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boiler_main",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4597,7 +4652,8 @@
         "measure_temperature.outside",
         "measure_temperature.circuit0_supply",
         "measure_temperature.boiler_main",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4662,7 +4718,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4680,7 +4737,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4743,7 +4801,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {
         "target_temperature": {"min":3,"max":37},
@@ -4809,7 +4868,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4827,7 +4887,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4845,7 +4906,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4863,7 +4925,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [
@@ -4881,7 +4944,8 @@
       "circuit": "0",
       "capabilities": [
         "alarm_problem",
-        "button.refreshFeatures"
+        "button.refreshFeatures",
+        "button.sortCapabilities"
       ],
       "options": {},
       "flowCards": [

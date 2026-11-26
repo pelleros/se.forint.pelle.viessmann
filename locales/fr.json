@@ -148,7 +148,10 @@
     "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
     "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",
     "refresh_failed": "__device__ : les fonctions Viessmann n'ont pas pu être relues. __reason__",
-    "refresh_retry": "Réessayez dans quelques minutes."
+    "refresh_retry": "Réessayez dans quelques minutes.",
+    "sort_done": "__device__ : les valeurs ont été triées. Déplacées : __count__.",
+    "sort_unchanged": "__device__ : les valeurs étaient déjà dans l'ordre.",
+    "sort_failed": "__device__ : le tri des valeurs s'est arrêté. Une valeur manquante revient au redémarrage de l'application."
   },
   "flow": {
     "value_unknown": "Pas encore de valeur actuelle de Viessmann. Réessayez après la prochaine mise à jour.",

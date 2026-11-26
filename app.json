@@ -59,10 +59,11 @@
         "id": "circuit-operating-mode-changed",
         "title": {
           "en": "Operating mode changed",
-          "de": "Betriebsart geändert",
-          "nl": "Bedrijfsmodus gewijzigd",
-          "fr": "Mode de fonctionnement modifié",
-          "sv": "Driftläget ändrades"
+          "de": "Betriebsart hat sich geändert",
+          "nl": "Bedrijfsmodus is gewijzigd",
+          "fr": "Le mode de fonctionnement a changé",
+          "sv": "Driftläget ändrades",
+          "pl": "Tryb pracy zmienił się"
         },
         "args": [
           {
@@ -80,7 +81,8 @@
               "de": "Betriebsart",
               "nl": "Bedrijfsmodus",
               "fr": "Mode de fonctionnement",
-              "sv": "Driftläge"
+              "sv": "Driftläge",
+              "pl": "Tryb pracy"
             },
             "example": {
               "en": "forcedNormal"
@@ -92,7 +94,8 @@
           "de": "Die Betriebsart wird als Kennung angegeben, zum Beispiel heating, standby, forcedNormal oder forcedReduced.",
           "nl": "De modus wordt als code gegeven, bijvoorbeeld heating, standby, forcedNormal of forcedReduced.",
           "fr": "Le mode est donné par son identifiant, par exemple heating, standby, forcedNormal ou forcedReduced.",
-          "sv": "Läget anges med sitt id, till exempel heating, standby, forcedNormal eller forcedReduced."
+          "sv": "Läget anges med sitt id, till exempel heating, standby, forcedNormal eller forcedReduced.",
+          "pl": "Tryb jest podawany jako identyfikator, na przykład heating, standby, forcedNormal lub forcedReduced."
         }
       },
       {
@@ -102,7 +105,8 @@
           "de": "Programm geändert",
           "nl": "Programma gewijzigd",
           "fr": "Programme modifié",
-          "sv": "Programmet ändrades"
+          "sv": "Programmet ändrades",
+          "pl": "Program zmienił się"
         },
         "args": [
           {
@@ -120,7 +124,8 @@
               "de": "Programm",
               "nl": "Programma",
               "fr": "Programme",
-              "sv": "Program"
+              "sv": "Program",
+              "pl": "Program"
             },
             "example": {
               "en": "comfort"
@@ -132,7 +137,8 @@
           "de": "Das Programm ist normal, reduced, comfort oder eco.",
           "nl": "Het programma is normal, reduced, comfort of eco.",
           "fr": "Le programme est normal, reduced, comfort ou eco.",
-          "sv": "Programmet är normal, reduced, comfort eller eco."
+          "sv": "Programmet är normal, reduced, comfort eller eco.",
+          "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco."
         }
       },
       {
@@ -924,18 +930,20 @@
       {
         "id": "circuit-operating-mode-is",
         "title": {
-          "en": "Operating mode !{{is|is not}} [[mode]]",
-          "de": "Betriebsart !{{ist|ist nicht}} [[mode]]",
-          "nl": "Bedrijfsmodus !{{is|is niet}} [[mode]]",
-          "fr": "Le mode de fonctionnement !{{est|n'est pas}} [[mode]]",
-          "sv": "Driftläget !{{är|är inte}} [[mode]]"
+          "en": "Operating mode !{{is|is not}} …",
+          "de": "Betriebsart !{{ist|ist nicht}} …",
+          "nl": "Bedrijfsmodus !{{is|is niet}} …",
+          "fr": "Le mode de fonctionnement !{{est|n'est pas}} …",
+          "sv": "Driftläget !{{är|är inte}} …",
+          "pl": "Tryb pracy !{{to|to nie}} …"
         },
         "titleFormatted": {
           "en": "Operating mode !{{is|is not}} [[mode]]",
           "de": "Betriebsart !{{ist|ist nicht}} [[mode]]",
           "nl": "Bedrijfsmodus !{{is|is niet}} [[mode]]",
           "fr": "Le mode de fonctionnement !{{est|n'est pas}} [[mode]]",
-          "sv": "Driftläget !{{är|är inte}} [[mode]]"
+          "sv": "Driftläget !{{är|är inte}} [[mode]]",
+          "pl": "Tryb pracy !{{to|to nie}} [[mode]]"
         },
         "args": [
           {
@@ -951,14 +959,16 @@
               "de": "Betriebsart",
               "nl": "Modus",
               "fr": "Mode",
-              "sv": "Läge"
+              "sv": "Läge",
+              "pl": "Tryb"
             },
             "placeholder": {
               "en": "Choose a mode",
               "de": "Betriebsart wählen",
               "nl": "Kies een modus",
               "fr": "Choisir un mode",
-              "sv": "Välj ett läge"
+              "sv": "Välj ett läge",
+              "pl": "Wybierz tryb"
             }
           }
         ],
@@ -967,24 +977,27 @@
           "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
           "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
           "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
-          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal."
+          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+          "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
         }
       },
       {
         "id": "circuit-program-is",
         "title": {
-          "en": "Program !{{is|is not}} [[program]]",
-          "de": "Programm !{{ist|ist nicht}} [[program]]",
-          "nl": "Programma !{{is|is niet}} [[program]]",
-          "fr": "Le programme !{{est|n'est pas}} [[program]]",
-          "sv": "Programmet !{{är|är inte}} [[program]]"
+          "en": "Program !{{is|is not}} …",
+          "de": "Programm !{{ist|ist nicht}} …",
+          "nl": "Programma !{{is|is niet}} …",
+          "fr": "Le programme !{{est|n'est pas}} …",
+          "sv": "Programmet !{{är|är inte}} …",
+          "pl": "Program !{{to|to nie}} …"
         },
         "titleFormatted": {
           "en": "Program !{{is|is not}} [[program]]",
           "de": "Programm !{{ist|ist nicht}} [[program]]",
           "nl": "Programma !{{is|is niet}} [[program]]",
           "fr": "Le programme !{{est|n'est pas}} [[program]]",
-          "sv": "Programmet !{{är|är inte}} [[program]]"
+          "sv": "Programmet !{{är|är inte}} [[program]]",
+          "pl": "Program !{{to|to nie}} [[program]]"
         },
         "args": [
           {
@@ -1000,14 +1013,16 @@
               "de": "Programm",
               "nl": "Programma",
               "fr": "Programme",
-              "sv": "Program"
+              "sv": "Program",
+              "pl": "Program"
             },
             "placeholder": {
               "en": "Choose a program",
               "de": "Programm wählen",
               "nl": "Kies een programma",
               "fr": "Choisir un programme",
-              "sv": "Välj ett program"
+              "sv": "Välj ett program",
+              "pl": "Wybierz program"
             }
           }
         ],
@@ -1016,7 +1031,8 @@
           "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
           "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
           "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
-          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal."
+          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+          "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
         }
       },
       {
@@ -1780,18 +1796,20 @@
       {
         "id": "set-circuit-operating-mode",
         "title": {
-          "en": "Change operating mode to [[mode]]",
-          "de": "Betriebsart ändern auf [[mode]]",
-          "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
-          "fr": "Changer le mode de fonctionnement en [[mode]]",
-          "sv": "Byt driftläge till [[mode]]"
+          "en": "Change operating mode",
+          "de": "Betriebsart ändern",
+          "nl": "Bedrijfsmodus wijzigen",
+          "fr": "Changer le mode de fonctionnement",
+          "sv": "Byt driftläge",
+          "pl": "Zmień tryb pracy"
         },
         "titleFormatted": {
           "en": "Change operating mode to [[mode]]",
           "de": "Betriebsart ändern auf [[mode]]",
           "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
           "fr": "Changer le mode de fonctionnement en [[mode]]",
-          "sv": "Byt driftläge till [[mode]]"
+          "sv": "Byt driftläge till [[mode]]",
+          "pl": "Zmień tryb pracy: [[mode]]"
         },
         "args": [
           {
@@ -1807,14 +1825,16 @@
               "de": "Betriebsart",
               "nl": "Modus",
               "fr": "Mode",
-              "sv": "Läge"
+              "sv": "Läge",
+              "pl": "Tryb"
             },
             "placeholder": {
               "en": "Choose a mode",
               "de": "Betriebsart wählen",
               "nl": "Kies een modus",
               "fr": "Choisir un mode",
-              "sv": "Välj ett läge"
+              "sv": "Välj ett läge",
+              "pl": "Wybierz tryb"
             }
           }
         ],
@@ -1823,24 +1843,27 @@
           "de": "Bietet nur die Betriebsarten dieses Heizkreises an, auch erzwungen normal und erzwungen reduziert, wenn er sie hat.",
           "nl": "Biedt alleen de modi van dit verwarmingscircuit, ook geforceerd normaal en geforceerd verlaagd als het die heeft.",
           "fr": "Propose uniquement les modes de ce circuit de chauffage, y compris normal forcé et réduit forcé s'il les a.",
-          "sv": "Visar bara de lägen värmekretsen har, även tvingad normal och tvingad sänkt om den har dem."
+          "sv": "Visar bara de lägen värmekretsen har, även tvingad normal och tvingad sänkt om den har dem.",
+          "pl": "Pokazuje tylko tryby, które ma ten obieg grzewczy, także wymuszony normalny i wymuszony zredukowany, jeśli je ma."
         }
       },
       {
         "id": "set-circuit-program",
         "title": {
-          "en": "Set program to [[program]]",
-          "de": "Programm auf [[program]] setzen",
-          "nl": "Programma instellen op [[program]]",
-          "fr": "Régler le programme sur [[program]]",
-          "sv": "Ställ in program på [[program]]"
+          "en": "Set program",
+          "de": "Programm setzen",
+          "nl": "Programma instellen",
+          "fr": "Régler le programme",
+          "sv": "Ställ in program",
+          "pl": "Ustaw program"
         },
         "titleFormatted": {
           "en": "Set program to [[program]]",
           "de": "Programm auf [[program]] setzen",
           "nl": "Programma instellen op [[program]]",
           "fr": "Régler le programme sur [[program]]",
-          "sv": "Ställ in program på [[program]]"
+          "sv": "Ställ in program på [[program]]",
+          "pl": "Ustaw program: [[program]]"
         },
         "args": [
           {
@@ -1856,14 +1879,16 @@
               "de": "Programm",
               "nl": "Programma",
               "fr": "Programme",
-              "sv": "Program"
+              "sv": "Program",
+              "pl": "Program"
             },
             "placeholder": {
               "en": "Choose a program",
               "de": "Programm wählen",
               "nl": "Kies een programma",
               "fr": "Choisir un programme",
-              "sv": "Välj ett program"
+              "sv": "Välj ett program",
+              "pl": "Wybierz program"
             }
           }
         ],
@@ -1872,7 +1897,8 @@
           "de": "Bietet nur die Programme dieses Heizkreises an. Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm des Heizkreises, die Auswahl beendet daher Komfort oder Eco.",
           "nl": "Biedt alleen de programma's van dit verwarmingscircuit. Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma van het circuit, dus een van beide kiezen beëindigt comfort of eco.",
           "fr": "Propose uniquement les programmes de ce circuit de chauffage. Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire du circuit : en choisir un arrête confort ou éco.",
-          "sv": "Visar bara de program värmekretsen har. Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer kretsens tidsprogram, så att välja något av dem avslutar komfort eller eko."
+          "sv": "Visar bara de program värmekretsen har. Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer kretsens tidsprogram, så att välja något av dem avslutar komfort eller eko.",
+          "pl": "Pokazuje tylko programy, które ma ten obieg grzewczy. Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego obiegu, więc wybranie jednego z nich kończy program komfortowy lub eko."
         }
       },
       {

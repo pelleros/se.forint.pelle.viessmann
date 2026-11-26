@@ -143,7 +143,11 @@
       "fault_notification": "__device__: the heating system reports fault __code__.",
       "frozen": "Viessmann has sent no new values since __time__. Restarting the internet module of the heating system usually helps: unplug the Vitoconnect for a minute, or switch the heating system off and on again if the module is built in.",
       "write_not_applied": "The heating system did not take the change: __capability__ is __actual__ instead of __wanted__.",
-      "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes."
+      "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes.",
+      "refresh_done": "__device__: the Viessmann features have been read again. There are no new values.",
+      "refresh_done_new": "__device__: the Viessmann features have been read again. New values: __count__.",
+      "refresh_failed": "__device__: the Viessmann features could not be read again. __reason__",
+      "refresh_retry": "Try again in a few minutes."
     },
     "flow": {
       "value_unknown": "No current value from Viessmann yet. Try again after the next update.",

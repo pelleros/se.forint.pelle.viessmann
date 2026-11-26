@@ -143,7 +143,11 @@
     "fault_notification": "__device__: de verwarming meldt storing __code__.",
     "frozen": "Viessmann heeft sinds __time__ geen nieuwe waarden gestuurd. Meestal helpt het om de internetmodule van de verwarming opnieuw te starten: haal de stekker van de Vitoconnect een minuut uit het stopcontact, of zet de verwarming uit en weer aan als de module ingebouwd is.",
     "write_not_applied": "De verwarming heeft de wijziging niet overgenomen: __capability__ is __actual__ in plaats van __wanted__.",
-    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw."
+    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw.",
+    "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
+    "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",
+    "refresh_failed": "__device__: de Viessmann-functies konden niet opnieuw worden ingelezen. __reason__",
+    "refresh_retry": "Probeer het over een paar minuten opnieuw."
   },
   "flow": {
     "value_unknown": "Nog geen actuele waarde van Viessmann. Probeer het opnieuw na de volgende update.",

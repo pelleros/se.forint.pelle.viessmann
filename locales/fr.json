@@ -143,7 +143,11 @@
     "fault_notification": "__device__ : le chauffage signale le défaut __code__.",
     "frozen": "Viessmann n'a envoyé aucune nouvelle valeur depuis __time__. Redémarrer le module internet du chauffage aide généralement : débranchez la Vitoconnect pendant une minute, ou éteignez et rallumez le chauffage si le module est intégré.",
     "write_not_applied": "Le chauffage n'a pas pris en compte la modification : __capability__ vaut __actual__ au lieu de __wanted__.",
-    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes."
+    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
+    "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
+    "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",
+    "refresh_failed": "__device__ : les fonctions Viessmann n'ont pas pu être relues. __reason__",
+    "refresh_retry": "Réessayez dans quelques minutes."
   },
   "flow": {
     "value_unknown": "Pas encore de valeur actuelle de Viessmann. Réessayez après la prochaine mise à jour.",

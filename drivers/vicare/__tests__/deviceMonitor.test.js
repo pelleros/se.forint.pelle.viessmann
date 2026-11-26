@@ -226,17 +226,79 @@ test('the health shows the last update and the last error', async () => {
   expect(device.getMonitor().health).toEqual({ lastUpdateAt: NOW, lastError: { message: 'Viessmann HTTP 502: Bad gateway', at: NOW } });
 });
 
-test('the maintenance action reads the features once, adds new ones and is rate limited', async () => {
-  const { device } = await createDevice([PATHS.HOT_WATER_TEMP]);
-  await device.__listeners.get('button.refreshFeatures')(true);
-  expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
-  expect(device.getStoreValue('features')).toEqual([PATHS.HOT_WATER_TEMP, PATHS.OUTSIDE_TEMP]);
-  expect(device.getCapabilityValue('measure_temperature.outside')).toBe(3);
-  expect(device.driver._pausePolling).toHaveBeenCalled();
-  expect(device.driver._resumePolling).toHaveBeenCalled();
+describe('the maintenance action', () => {
+  const press = (device) => device.__listeners.get('button.refreshFeatures')(true);
+  const notifications = (device) => device.homey.notifications.createNotification.mock.calls.map(([{ excerpt }]) => excerpt);
 
-  await expect(device.__listeners.get('button.refreshFeatures')(true)).rejects.toThrow('Try again in 10 minutes');
-  jest.setSystemTime(NOW + REFRESH_INTERVAL);
-  await device.__listeners.get('button.refreshFeatures')(true);
-  expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(2);
+  test('reads the features once, adds new ones, says so and is rate limited', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP]);
+    await expect(press(device)).resolves.toBe(true);
+    await device.getMonitor().refreshing;
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(device.getStoreValue('features')).toEqual([PATHS.HOT_WATER_TEMP, PATHS.OUTSIDE_TEMP]);
+    expect(device.getCapabilityValue('measure_temperature.outside')).toBe(3);
+    expect(device.driver._pausePolling).toHaveBeenCalled();
+    expect(device.driver._resumePolling).toHaveBeenCalled();
+    expect(notifications(device)).toEqual(['Heat pump: the Viessmann features have been read again. New values: 1.']);
+
+    await expect(press(device)).rejects.toThrow('The Viessmann features were read a moment ago. Try again in 10 minutes.');
+    jest.setSystemTime(NOW + REFRESH_INTERVAL);
+    await press(device);
+    await device.getMonitor().refreshing;
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(2);
+    expect(notifications(device)[1]).toBe('Heat pump: the Viessmann features have been read again. There are no new values.');
+  });
+
+  test('answers before the read is done, and a second press starts no second read', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP]);
+    let answer;
+    device.oAuth2Client.getFeatures.mockImplementationOnce(() => new Promise((resolve) => {
+      answer = resolve;
+    }));
+    await expect(press(device)).resolves.toBe(true);
+    expect(device.getMonitor().refreshing).not.toBeNull();
+    await expect(press(device)).resolves.toBe(true);
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(notifications(device)).toEqual([]);
+    answer({ data: [temperature(45)] });
+    await device.getMonitor().refreshing;
+    expect(device.getMonitor().refreshing).toBeNull();
+    expect(notifications(device)).toHaveLength(1);
+  });
+
+  test('a read that failed says why and can be tried again right away', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP]);
+    device.error = jest.fn();
+    const offline = Object.assign(new Error('Viessmann HTTP 400: DEVICE_COMMUNICATION_ERROR'), { status: 400, apiReason: 'GATEWAY_OFFLINE' });
+    device.oAuth2Client.getFeatures.mockRejectedValueOnce(offline).mockRejectedValueOnce(new Error('socket hang up'));
+    await expect(press(device)).resolves.toBe(true);
+    await device.getMonitor().refreshing;
+    expect(notifications(device)).toEqual([
+      'Heat pump: the Viessmann features could not be read again. The Viessmann gateway is offline. Check that it has power and an internet connection.',
+    ]);
+    expect(device.error).toHaveBeenCalledWith('Could not refresh the features:', offline);
+
+    await press(device);
+    await device.getMonitor().refreshing;
+    expect(notifications(device)[1]).toBe('Heat pump: the Viessmann features could not be read again. Try again in a few minutes.');
+    expect(device.driver._pausePolling).not.toHaveBeenCalled();
+
+    await press(device);
+    await device.getMonitor().refreshing;
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(3);
+    expect(device.getCapabilityValue('measure_temperature.outside')).toBe(3);
+  });
+
+  test('a refresh that could not be applied resumes polling, says so and can be tried again', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP]);
+    device.error = jest.fn();
+    jest.spyOn(device, 'applyCircuitMetadata').mockRejectedValueOnce(new Error('setCapabilityOptions failed'));
+    await press(device);
+    await device.getMonitor().refreshing;
+    expect(device.driver._resumePolling).toHaveBeenCalled();
+    expect(notifications(device)).toEqual(['Heat pump: the Viessmann features could not be read again. Try again in a few minutes.']);
+    await press(device);
+    await device.getMonitor().refreshing;
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(2);
+  });
 });

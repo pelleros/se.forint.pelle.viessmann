@@ -143,7 +143,11 @@
     "fault_notification": "__device__: instalacja grzewcza zgłasza usterkę __code__.",
     "frozen": "Viessmann nie przesłał nowych wartości od __time__. Zwykle pomaga ponowne uruchomienie modułu internetowego instalacji grzewczej: odłącz Vitoconnect od zasilania na minutę albo wyłącz i włącz instalację grzewczą, jeśli moduł jest wbudowany.",
     "write_not_applied": "Instalacja grzewcza nie przyjęła zmiany: __capability__ wynosi __actual__ zamiast __wanted__.",
-    "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. Spróbuj ponownie za __minutes__ min."
+    "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. Spróbuj ponownie za __minutes__ min.",
+    "refresh_done": "__device__: funkcje Viessmann zostały odczytane ponownie. Brak nowych wartości.",
+    "refresh_done_new": "__device__: funkcje Viessmann zostały odczytane ponownie. Nowe wartości: __count__.",
+    "refresh_failed": "__device__: nie udało się ponownie odczytać funkcji Viessmann. __reason__",
+    "refresh_retry": "Spróbuj ponownie za kilka minut."
   },
   "flow": {
     "value_unknown": "Brak jeszcze aktualnej wartości z Viessmann. Spróbuj ponownie po następnej aktualizacji.",

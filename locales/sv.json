@@ -143,7 +143,11 @@
     "fault_notification": "__device__: värmesystemet rapporterar felet __code__.",
     "frozen": "Viessmann har inte skickat några nya värden sedan __time__. Det brukar hjälpa att starta om värmesystemets internetmodul: dra ur Vitoconnect en minut, eller stäng av och slå på värmesystemet om modulen är inbyggd.",
     "write_not_applied": "Värmesystemet tog inte emot ändringen: __capability__ är __actual__ i stället för __wanted__.",
-    "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. Försök igen om __minutes__ minuter."
+    "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. Försök igen om __minutes__ minuter.",
+    "refresh_done": "__device__: Viessmann-funktionerna har lästs in igen. Det finns inga nya värden.",
+    "refresh_done_new": "__device__: Viessmann-funktionerna har lästs in igen. Nya värden: __count__.",
+    "refresh_failed": "__device__: Viessmann-funktionerna kunde inte läsas in igen. __reason__",
+    "refresh_retry": "Försök igen om några minuter."
   },
   "flow": {
     "value_unknown": "Inget aktuellt värde från Viessmann än. Försök igen efter nästa uppdatering.",

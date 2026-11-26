@@ -45,7 +45,7 @@
       },
       "extra_devices": {
         "title": "Optional extra devices",
-        "text": "Besides ViCare, \"Add device\" offers Heating circuit (thermostat), Hot water (thermostat) and Smart Climate room. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice), hot water for Google Home or voice, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
+        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit, ViCare – hot water and ViCare – Smart Climate room. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice), hot water for Google Home or voice, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
       },
       "health": {
         "title": "Status",
@@ -107,6 +107,7 @@
       },
       "extra": {
         "next": "Next",
+        "addon": "This is an optional add-on to the ViCare device. To add your heat pump or boiler, also a heat pump for hot water only, choose ViCare.",
         "circuit_name": "Heating circuit __circuit__",
         "circuit_name_model": "__model__ heating circuit __circuit__",
         "hot_water_name": "Hot water",

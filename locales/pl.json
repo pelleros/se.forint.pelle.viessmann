@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Opcjonalne dodatkowe urządzenia",
-      "text": "Oprócz ViCare w menu „Nowe urządzenie” są też Obieg grzewczy (termostat), Ciepła woda użytkowa (termostat) i Pomieszczenie Smart Climate. Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, Google Home, sterowanie głosem), ciepła woda użytkowa dla Google Home lub sterowania głosem albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda użytkowa korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
+      "text": "Oprócz ViCare w menu „Nowe urządzenie” są też ViCare – obieg grzewczy, ViCare – ciepła woda użytkowa i ViCare – pomieszczenie Smart Climate. Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, Google Home, sterowanie głosem), ciepła woda użytkowa dla Google Home lub sterowania głosem albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda użytkowa korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
     },
     "health": {
       "title": "Stan",
@@ -107,6 +107,7 @@
     },
     "extra": {
       "next": "Dalej",
+      "addon": "To opcjonalny dodatek do urządzenia ViCare. Dla pompy ciepła lub kotła, także pompy ciepła tylko do cwu, wybierz ViCare.",
       "circuit_name": "Obieg grzewczy __circuit__",
       "circuit_name_model": "__model__ obieg grzewczy __circuit__",
       "hot_water_name": "Ciepła woda użytkowa",

@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Optionele extra apparaten",
-      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" Verwarmingscircuit (thermostaat), Warm water (thermostaat) en Smart Climate-kamer. Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, Google Home, spraak), warm water voor Google Home of spraak, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
+      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit, ViCare – warm water en ViCare – Smart Climate-kamer. Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, Google Home, spraak), warm water voor Google Home of spraak, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
     },
     "health": {
       "title": "Status",
@@ -103,6 +103,7 @@
     },
     "extra": {
       "next": "Volgende",
+      "addon": "Dit is een optionele aanvulling op het ViCare-apparaat. Kies ViCare voor je warmtepomp of ketel, ook voor een warmtepomp alleen voor warm water.",
       "circuit_name": "Verwarmingscircuit __circuit__",
       "circuit_name_model": "__model__ verwarmingscircuit __circuit__",
       "hot_water_name": "Warm water",

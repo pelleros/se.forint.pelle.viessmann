@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Optionale Zusatzgeräte",
-      "text": "Neben ViCare bietet „Gerät hinzufügen“ Heizkreis (Thermostat), Warmwasser (Thermostat) und Smart Climate Raum. Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Google Home, Sprache), Warmwasser für Google Home oder Sprache, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen."
+      "text": "Neben ViCare bietet „Gerät hinzufügen“ ViCare – Heizkreis, ViCare – Warmwasser und ViCare – Smart Climate Raum. Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Google Home, Sprache), Warmwasser für Google Home oder Sprache, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen."
     },
     "health": {
       "title": "Status",
@@ -103,6 +103,7 @@
     },
     "extra": {
       "next": "Weiter",
+      "addon": "Dies ist eine optionale Ergänzung zum ViCare-Gerät. Für deine Wärmepumpe oder deinen Kessel, auch eine reine Warmwasser-Wärmepumpe, wähle ViCare.",
       "circuit_name": "Heizkreis __circuit__",
       "circuit_name_model": "__model__ Heizkreis __circuit__",
       "hot_water_name": "Warmwasser",

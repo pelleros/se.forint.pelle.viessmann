@@ -1,12 +1,12 @@
 {
   "id": "room",
   "name": {
-    "en": "Smart Climate room",
-    "de": "Smart Climate Raum",
-    "nl": "Smart Climate-kamer",
-    "fr": "Pièce Smart Climate",
-    "sv": "Smart Climate-rum",
-    "pl": "Pomieszczenie Smart Climate"
+    "en": "ViCare – Smart Climate room",
+    "de": "ViCare – Smart Climate Raum",
+    "nl": "ViCare – Smart Climate-kamer",
+    "fr": "ViCare – pièce Smart Climate",
+    "sv": "ViCare – Smart Climate-rum",
+    "pl": "ViCare – pomieszczenie Smart Climate"
   },
   "class": "sensor",
   "capabilities": [],

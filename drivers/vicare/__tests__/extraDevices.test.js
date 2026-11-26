@@ -566,10 +566,12 @@ describe('pairing', () => {
     expect([...handlers.keys()]).toEqual(expect.arrayContaining(['extra_intro', 'get_client_id', 'save_client_id']));
     const intro = await handlers.get('extra_intro')();
     expect(intro.title).toBe('Hot water as a thermostat');
-    expect(intro.paragraphs[0]).toContain('Google Home');
-    expect(intro.paragraphs[1]).toContain('no extra API calls');
-    expect(setup.extra.room.introTexts().paragraphs[1]).toContain('every 15 minutes');
-    expect(setup.extra.circuit.introTexts().paragraphs[0]).toContain('another zone');
+    // First that it is an add-on, and that the heat pump or boiler itself is added as ViCare
+    expect(intro.paragraphs[0]).toBe('This is an optional add-on to the ViCare device. To add your heat pump or boiler, also a heat pump for hot water only, choose ViCare.');
+    expect(intro.paragraphs[1]).toContain('Google Home');
+    expect(intro.paragraphs[2]).toContain('no extra API calls');
+    expect(setup.extra.room.introTexts().paragraphs[2]).toContain('every 15 minutes');
+    expect(setup.extra.circuit.introTexts().paragraphs[1]).toContain('another zone');
   });
 
   test('a failing pairing is logged and rethrown', async () => {

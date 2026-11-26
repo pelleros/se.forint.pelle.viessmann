@@ -3269,12 +3269,12 @@
     {
       "id": "heating-circuit",
       "name": {
-        "en": "Heating circuit (thermostat)",
-        "de": "Heizkreis (Thermostat)",
-        "nl": "Verwarmingscircuit (thermostaat)",
-        "fr": "Circuit de chauffage (thermostat)",
-        "sv": "Värmekrets (termostat)",
-        "pl": "Obieg grzewczy (termostat)"
+        "en": "ViCare – heating circuit",
+        "de": "ViCare – Heizkreis",
+        "nl": "ViCare – verwarmingscircuit",
+        "fr": "ViCare – circuit de chauffage",
+        "sv": "ViCare – värmekrets",
+        "pl": "ViCare – obieg grzewczy"
       },
       "class": "thermostat",
       "capabilities": [],
@@ -3329,12 +3329,12 @@
     {
       "id": "hot-water",
       "name": {
-        "en": "Hot water (thermostat)",
-        "de": "Warmwasser (Thermostat)",
-        "nl": "Warm water (thermostaat)",
-        "fr": "Eau chaude (thermostat)",
-        "sv": "Varmvatten (termostat)",
-        "pl": "Ciepła woda użytkowa (termostat)"
+        "en": "ViCare – hot water",
+        "de": "ViCare – Warmwasser",
+        "nl": "ViCare – warm water",
+        "fr": "ViCare – eau chaude",
+        "sv": "ViCare – varmvatten",
+        "pl": "ViCare – ciepła woda użytkowa"
       },
       "class": "thermostat",
       "capabilities": [],
@@ -3389,12 +3389,12 @@
     {
       "id": "room",
       "name": {
-        "en": "Smart Climate room",
-        "de": "Smart Climate Raum",
-        "nl": "Smart Climate-kamer",
-        "fr": "Pièce Smart Climate",
-        "sv": "Smart Climate-rum",
-        "pl": "Pomieszczenie Smart Climate"
+        "en": "ViCare – Smart Climate room",
+        "de": "ViCare – Smart Climate Raum",
+        "nl": "ViCare – Smart Climate-kamer",
+        "fr": "ViCare – pièce Smart Climate",
+        "sv": "ViCare – Smart Climate-rum",
+        "pl": "ViCare – pomieszczenie Smart Climate"
       },
       "class": "sensor",
       "capabilities": [],

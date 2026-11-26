@@ -16,13 +16,13 @@ operating modes, boosts) stays in Homey, where your Flows can use it.
 | | Homey's Google integration | Matter Bridge app |
 | --- | --- | --- |
 | What it is | The Homey action in the Google Home app ("Works with Google") | Athom's *Matter Bridge* app on your Homey, version **0.9.2 or later** |
-| Which Viessmann devices | The optional *Heating circuit (thermostat)* and *Hot water (thermostat)* devices | The *ViCare* device itself, and the optional devices |
+| Which Viessmann devices | The optional *ViCare – heating circuit* and *ViCare – hot water* devices | The *ViCare* device itself, and the optional devices |
 | What you need | A Google account linked to Homey | A Google Home device that works as a Matter hub, for example a Google Home Speaker or a Nest Hub |
 
 **Homey's Google integration** shows thermostats only. Your *ViCare* device is a heating system with
 many values, not a thermostat, so add the optional devices for what you want in Google Home: in
-Homey, choose *Add device* › *Viessmann ViCare* › *Heating circuit (thermostat)* for each heating
-circuit, and *Hot water (thermostat)* for hot water. They use the login and the updates of your
+Homey, choose *Add device* › *Viessmann ViCare* › *ViCare – heating circuit* for each heating
+circuit, and *ViCare – hot water* for hot water. They use the login and the updates of your
 ViCare device, so they cost no extra API calls.
 
 **The Matter Bridge** shares the *ViCare* device itself as a thermostat: its room set point, heat
@@ -40,7 +40,7 @@ Home says that the bridge is an uncertified device; that is expected, so continu
    Matter Bridge › Restart), or remove the device from the bridge and share it again.
 3. **Clear names.** Give every device a name that says what it is, such as "Heating ground floor" or
    "Hot water". Google uses the names you give in Homey.
-4. **A zone of its own for hot water.** Put the *Hot water (thermostat)* device in a zone of its own,
+4. **A zone of its own for hot water.** Put the *ViCare – hot water* device in a zone of its own,
    for example "Utility room". Then "set the heating to 21 degrees" doesn't change your hot water,
    and the hot water temperature doesn't count as a room temperature.
 
@@ -48,7 +48,7 @@ Home says that the bridge is an uncertified device; that is expected, so continu
 
 - "Set the heating to 21 degrees." The set point stays within the limits of your heating system.
 - "Turn off the heating." Heating stops; hot water stays on where your system supports that.
-- "Set the hot water to 50 degrees." (with the *Hot water (thermostat)* device)
+- "Set the hot water to 50 degrees." (with the *ViCare – hot water* device)
 - "What's the temperature in the living room?" Google answers with the room temperature where your
   system has a room sensor.
 

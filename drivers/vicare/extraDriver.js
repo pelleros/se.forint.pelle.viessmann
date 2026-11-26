@@ -92,7 +92,8 @@ class ExtraDriver extends OAuth2Driver {
     const key = `pair.extra.${this.kind}`;
     return {
       title: this.t(`${key}.title`),
-      paragraphs: [this.t(`${key}.who`), this.t(`${key}.shared`)],
+      // First that it is an add-on: the heat pump or boiler itself is added as ViCare
+      paragraphs: [this.t('pair.extra.addon'), this.t(`${key}.who`), this.t(`${key}.shared`)],
       next: this.t('pair.extra.next'),
     };
   }

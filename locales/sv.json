@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Valfria extra enheter",
-      "text": "Utöver ViCare finns under \"Lägg till enhet\" också Värmekrets (termostat), Varmvatten (termostat) och Smart Climate-rum. Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, Google Home, röst), varmvatten för Google Home eller röst, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans."
+      "text": "Utöver ViCare finns under \"Lägg till enhet\" också ViCare – värmekrets, ViCare – varmvatten och ViCare – Smart Climate-rum. Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, Google Home, röst), varmvatten för Google Home eller röst, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans."
     },
     "health": {
       "title": "Status",
@@ -103,6 +103,7 @@
     },
     "extra": {
       "next": "Nästa",
+      "addon": "Det här är ett valfritt tillägg till ViCare-enheten. För din värmepump eller panna, även en värmepump för bara varmvatten, väljer du ViCare.",
       "circuit_name": "Värmekrets __circuit__",
       "circuit_name_model": "__model__ värmekrets __circuit__",
       "hot_water_name": "Varmvatten",

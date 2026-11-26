@@ -38,9 +38,9 @@ body:
       multiple: true
       options:
         - ViCare
-        - Heating circuit (thermostat)
-        - Hot water (thermostat)
-        - Smart Climate room
+        - ViCare – heating circuit
+        - ViCare – hot water
+        - ViCare – Smart Climate room
         - Adding a device or logging in
         - The app's settings page
     validations:

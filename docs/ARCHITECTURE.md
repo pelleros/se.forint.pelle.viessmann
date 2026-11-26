@@ -87,14 +87,16 @@ The design choice that shapes everything: **there is one device type for every V
 ├── scripts/
 │   ├── devTwin.js               # Builds/installs the dev twin, also in fixture mode (docs/TESTING.md)
 │   ├── fixtureTwin/             # The fixture twin's OAuth client (copied into the twin, never packaged)
-│   ├── updateCapabilityMatrix.js # npm run matrix: regenerates the capability matrices
+│   ├── updateCapabilityMatrix.js # npm run matrix: regenerates the capability matrices (and the supported values page)
+│   ├── supportedValues.js       # npm run values: docs/SUPPORTED-VALUES.md from the capability matrices
 │   ├── anonymizeDump.js         # Turns a raw API dump into an anonymized fixture (CLI for lib/anonymize.js)
 │   ├── checkPackage.js          # Fails if development files or fixture mode end up in the built app package (CI)
 │   └── generateFixtures.js      # Regenerates test/fixtures/ from local dumps (maintainer); keeps fixtures whose dump is gone
 ├── test/
 │   ├── fixtures/                # Anonymized feature/installation dumps, one per installation type (+ PyViCare's)
 │   ├── helpers/                 # In-memory fake of homey-oauth2app, fixture devices, capability matrix
-│   └── *.test.js                # Web API, anonymizer, fixtures, locales and translations, dev twin and package tests
+│   └── *.test.js                # Web API, anonymizer, fixtures, locales and translations, icons, supported values page, dev twin and package tests
+├── docs/                        # Architecture, testing, troubleshooting and the user guides (Google Home, Flow examples, supported values)
 ├── types/                       # Type declarations for the type check (homey-oauth2app)
 ├── tsconfig.check.json          # npm run typecheck: tsc --noEmit on files with // @ts-check
 ├── .github/workflows/           # CI (lint, type check, tests with coverage, validate, package) and CodeQL
@@ -124,8 +126,9 @@ The module functions take the device as their first argument and call its method
 | `app.json` | Homey CLI (`homey app validate/run/install/publish`) | `.homeycompose/**`, `drivers/*/driver*.compose.json` |
 | `drivers/vicare/__tests__/capabilityMatrix.json` | `npm run matrix` | the code and every fixture in `test/fixtures/` |
 | `drivers/vicare/__tests__/extraDevicesMatrix.json` | `npm run matrix` | the same, for the extra devices |
+| `docs/SUPPORTED-VALUES.md` | `npm run values` (also run by `npm run matrix`) | the two capability matrices, with the titles users see |
 
-All are committed. `capabilityMatrix.test.js` and `extraDevicesMatrix.test.js` fail when a matrix is out of date. `driver.flow.compose.json` is edited by hand (it was generated until 2.0.0).
+All are committed. `capabilityMatrix.test.js` and `extraDevicesMatrix.test.js` fail when a matrix is out of date, `test/supportedValues.test.js` when the page is. `driver.flow.compose.json` is edited by hand (it was generated until 2.0.0).
 
 ## Icons
 

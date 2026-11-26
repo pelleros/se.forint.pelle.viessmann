@@ -1,0 +1,108 @@
+# Flow examples
+
+Ready-made ideas for your Viessmann heating in Homey. Each example names the cards to use; the
+Viessmann cards are on your *ViCare* device and appear only when your heating system has what
+they need (see [Supported values per model](SUPPORTED-VALUES.md)).
+
+<!-- Screenshots of the Flows go here after the 2.0.0 test. -->
+
+- [Hot water in the cheapest hours](#hot-water-in-the-cheapest-hours)
+- [Use your solar surplus](#use-your-solar-surplus)
+- [Away mode with the program picker](#away-mode-with-the-program-picker)
+- [Another pump that follows the circulation pump](#another-pump-that-follows-the-circulation-pump)
+- [A notification when the heating system reports a fault](#a-notification-when-the-heating-system-reports-a-fault)
+- [Good to know](#good-to-know)
+
+## Hot water in the cheapest hours
+
+Heat the hot water when electricity is cheap, and let the heating system's own schedule do the
+rest.
+
+| | Card |
+| --- | --- |
+| **When** | A price card of Homey Energy's dynamic prices, for example *the current price is one of the 3 cheapest hours today*, or the same kind of card from your energy supplier's app |
+| **Then** | *ViCare* › **Raise hot water temperature for a while**: 55 °C for 60 minutes |
+
+The card sets the hot water set point to 55 °C and puts the previous set point back after 60
+minutes, also when Homey restarts in between. If you change the set point yourself in the
+meantime, your change stays.
+
+Prefer a single charge over a higher set point? Use **Heat hot water now for a while** instead: it
+starts a one-time hot water charge, which ends by itself when the cylinder is hot.
+
+## Use your solar surplus
+
+Store surplus solar power as heat instead of selling it cheaply.
+
+| | Card |
+| --- | --- |
+| **When** | Your energy meter app's card for the power to the grid, for example *power is below −1500 W* (you export more than 1.5 kW) |
+| **And** | *ViCare* › **Hot water temperature is below** 55 °C |
+| **Then** | *ViCare* › **Raise hot water temperature for a while**: 60 °C for 60 minutes |
+| **Then** | *ViCare* › **Change heating curve shift for a while**: +2 for 60 minutes |
+
+A new boost extends the running one, so the Flow may run again while the sun keeps shining. Each
+of these cards runs at most 12 times an hour; if your meter reports every few seconds, add a
+condition that lets the Flow run only once in a while, for example Homey's *Logic* card with a
+yes/no variable that a second Flow resets after 15 minutes.
+
+When the surplus is gone, **End temporary changes and restore the previous settings** puts
+everything back right away.
+
+## Away mode with the program picker
+
+| | Card |
+| --- | --- |
+| **When** | *Presence* › The last person left home |
+| **Then** | *ViCare* › **Set program to** Eco |
+
+| | Card |
+| --- | --- |
+| **When** | *Presence* › The first person came home |
+| **Then** | *ViCare* › **Set program to** Normal |
+
+Eco lowers the room temperature until you come back; choosing Normal ends eco and returns to the
+heating system's time program. For a longer trip, use **Start holiday program from … to …** with
+the dates of your trip, and **End holiday program** if you come back earlier.
+
+## Another pump that follows the circulation pump
+
+Run a second pump, for example the pump of a floor heating circuit on a smart plug, whenever your
+heating system runs its heating circulation pump.
+
+| | Card |
+| --- | --- |
+| **When** | *ViCare* › **Heating circulation pump started** |
+| **Then** | Your smart plug › Turn on |
+
+| | Card |
+| --- | --- |
+| **When** | *ViCare* › **Heating circulation pump stopped** |
+| **Then** | Your smart plug › Turn off |
+
+The cards run when an update from Viessmann shows the change, so up to a few minutes after the
+pump started or stopped. As a safety net, add a Flow that runs every 15 minutes and switches the
+plug to match **Heating circulation pump is running**. The same cards exist for the hot water
+circulation pump.
+
+## A notification when the heating system reports a fault
+
+| | Card |
+| --- | --- |
+| **When** | *ViCare* › **The heating system reported a fault** |
+| **Then** | *Notifications* › Send a push notification: "Heating fault [Fault code]" |
+
+The card runs once for each new fault code; the manual of your heating system explains the code.
+The *ViCare* device also shows the fault as a problem alarm until it is gone.
+
+## Good to know
+
+- Changes from Flows reach your heating system within seconds; the values in Homey follow the app's
+  regular updates, every few minutes.
+- Cards that change settings refuse to run more often than the heating system and your Viessmann
+  account allow, and say so in the Flow's log; nothing is changed then.
+- Power users find two more cards for Advanced Flow: **Read a Viessmann value as a number** (or as
+  text) and **Run a Viessmann command**, for any value or command your device offers.
+- The optional *Heating circuit (thermostat)* and *Hot water (thermostat)* devices work with
+  Homey's own thermostat cards, so a Flow can set them like any other thermostat. See
+  [Google Home and voice](GOOGLE-HOME.md).

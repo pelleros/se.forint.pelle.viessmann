@@ -5,7 +5,8 @@
     "de": "Smart Climate Raum",
     "nl": "Smart Climate-kamer",
     "fr": "Pièce Smart Climate",
-    "sv": "Smart Climate-rum"
+    "sv": "Smart Climate-rum",
+    "pl": "Pomieszczenie Smart Climate"
   },
   "class": "sensor",
   "capabilities": [],

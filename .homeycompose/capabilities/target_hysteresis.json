@@ -5,9 +5,17 @@
     "de": "Hysterese",
     "nl": "Hysterese",
     "fr": "Hystérésis",
-    "sv": "Hysteres"
+    "sv": "Hysteres",
+    "pl": "Histereza"
   },
-  "units": { "en": "K" },
+  "units": {
+    "en": "K",
+    "de": "K",
+    "nl": "K",
+    "fr": "K",
+    "sv": "K",
+    "pl": "K"
+  },
   "decimals": 1,
   "min": 0,
   "max": 20,

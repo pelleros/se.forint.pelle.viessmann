@@ -62,10 +62,10 @@ const CAPABILITY_TEMPLATES = Object.freeze({
 // already have the capability, because capabilitySetup.js reapplies them on every start.
 const YES_NO = {
   titleTrue: {
-    en: 'Yes', de: 'Ja', nl: 'Ja', fr: 'Oui', sv: 'Ja',
+    en: 'Yes', de: 'Ja', nl: 'Ja', fr: 'Oui', sv: 'Ja', pl: 'Tak',
   },
   titleFalse: {
-    en: 'No', de: 'Nein', nl: 'Nee', fr: 'Non', sv: 'Nej',
+    en: 'No', de: 'Nein', nl: 'Nee', fr: 'Non', sv: 'Nej', pl: 'Nie',
   },
 };
 
@@ -73,19 +73,19 @@ const RUNNING_STATE_TEXTS = {
   compressor: {
     ...YES_NO,
     insightsTitleTrue: {
-      en: 'Compressor started', de: 'Verdichter gestartet', nl: 'Compressor gestart', fr: 'Compresseur démarré', sv: 'Kompressorn startade',
+      en: 'Compressor started', de: 'Verdichter gestartet', nl: 'Compressor gestart', fr: 'Compresseur démarré', sv: 'Kompressorn startade', pl: 'Sprężarka uruchomiona',
     },
     insightsTitleFalse: {
-      en: 'Compressor stopped', de: 'Verdichter gestoppt', nl: 'Compressor gestopt', fr: 'Compresseur arrêté', sv: 'Kompressorn stannade',
+      en: 'Compressor stopped', de: 'Verdichter gestoppt', nl: 'Compressor gestopt', fr: 'Compresseur arrêté', sv: 'Kompressorn stannade', pl: 'Sprężarka zatrzymana',
     },
   },
   burner: {
     ...YES_NO,
     insightsTitleTrue: {
-      en: 'Burner started', de: 'Brenner gestartet', nl: 'Brander gestart', fr: 'Brûleur démarré', sv: 'Brännaren startade',
+      en: 'Burner started', de: 'Brenner gestartet', nl: 'Brander gestart', fr: 'Brûleur démarré', sv: 'Brännaren startade', pl: 'Palnik uruchomiony',
     },
     insightsTitleFalse: {
-      en: 'Burner stopped', de: 'Brenner gestoppt', nl: 'Brander gestopt', fr: 'Brûleur arrêté', sv: 'Brännaren stannade',
+      en: 'Burner stopped', de: 'Brenner gestoppt', nl: 'Brander gestopt', fr: 'Brûleur arrêté', sv: 'Brännaren stannade', pl: 'Palnik zatrzymany',
     },
   },
   heatingRod: {
@@ -96,6 +96,7 @@ const RUNNING_STATE_TEXTS = {
       nl: 'Elektrisch element gestart',
       fr: 'Résistance électrique démarrée',
       sv: 'Elpatronen startade',
+      pl: 'Grzałka elektryczna uruchomiona',
     },
     insightsTitleFalse: {
       en: 'Heating rod stopped',
@@ -103,6 +104,7 @@ const RUNNING_STATE_TEXTS = {
       nl: 'Elektrisch element gestopt',
       fr: 'Résistance électrique arrêtée',
       sv: 'Elpatronen stannade',
+      pl: 'Grzałka elektryczna zatrzymana',
     },
   },
 };
@@ -114,15 +116,22 @@ const HOURS_COUNTER = {
 };
 const STARTS_COUNTER = {
   units: {
-    en: 'starts', de: 'Starts', nl: 'starts', fr: 'démarrages', sv: 'starter',
+    en: 'starts', de: 'Starts', nl: 'starts', fr: 'démarrages', sv: 'starter', pl: 'uruch.',
   },
   decimals: 0,
 };
 
 /**
+ * A title in every app language, or an English-only one given as a string.
+ * @param {string | Translated} title
+ * @returns {Translated}
+ */
+const translated = (title) => (typeof title === 'string' ? { en: title } : title);
+
+/**
  * A temperature sensor: `measure_temperature.<name>`.
  * @param {string} name
- * @param {string} title
+ * @param {string | Translated} title
  * @param {Record<string, any>} [options] capability options; `propertyPath` overrides `value.value`
  * @returns {CapabilityConfig}
  */
@@ -130,7 +139,7 @@ const createTemperatureCapability = (name, title, options = {}) => ({
   capabilityName: `measure_temperature.${name}`,
   propertyPath: options.propertyPath || 'value.value',
   capabilityOptions: {
-    title: { en: title },
+    title: translated(title),
     ...CAPABILITY_TEMPLATES.temperature,
     ...options,
   },
@@ -139,7 +148,7 @@ const createTemperatureCapability = (name, title, options = {}) => ({
 /**
  * A modulation or load in percent: `measure_<name>_number.<name>Modulation`.
  * @param {string} name
- * @param {string} title
+ * @param {string | Translated} title
  * @param {Record<string, any>} [options]
  * @returns {CapabilityConfig}
  */
@@ -147,7 +156,7 @@ const createModulationCapability = (name, title, options = {}) => ({
   capabilityName: `measure_${name}_number.${name}Modulation`,
   propertyPath: 'value.value',
   capabilityOptions: {
-    title: { en: title },
+    title: translated(title),
     units: '%',
     ...CAPABILITY_TEMPLATES.modulation,
     ...options,
@@ -157,7 +166,7 @@ const createModulationCapability = (name, title, options = {}) => ({
 /**
  * A running state: `measure_<name>_active`.
  * @param {string} name
- * @param {string} title
+ * @param {string | Translated} title
  * @param {Record<string, any>} [options]
  * @returns {CapabilityConfig}
  */
@@ -165,7 +174,7 @@ const createActiveCapability = (name, title, options = {}) => ({
   capabilityName: `measure_${name}_active`,
   propertyPath: 'active.value',
   capabilityOptions: {
-    title: { en: title },
+    title: translated(title),
     ...CAPABILITY_TEMPLATES.activeState,
     ...options,
   },
@@ -174,14 +183,14 @@ const createActiveCapability = (name, title, options = {}) => ({
 /**
  * A coefficient of performance (no unit): `measure_cop_number.<name>`.
  * @param {string} name
- * @param {string} title
+ * @param {string | Translated} title
  * @returns {CapabilityConfig}
  */
 const createCopCapability = (name, title) => ({
   capabilityName: `measure_cop_number.${name}`,
   propertyPath: 'value.value',
   capabilityOptions: {
-    title: { en: title },
+    title: translated(title),
     decimals: 1,
     preventInsights: false,
     preventTag: false,
@@ -191,15 +200,15 @@ const createCopCapability = (name, title) => ({
 /**
  * The hours and starts counters of a compressor or burner.
  * @param {string} prefix
- * @param {string} unitName
+ * @param {{ runtime: Translated, starts: Translated }} titles
  * @returns {CapabilityConfig[]}
  */
-const createStatisticsCapabilities = (prefix, unitName) => ([
+const createStatisticsCapabilities = (prefix, titles) => ([
   {
     capabilityName: `measure_${prefix}_number.${prefix}Hours`,
     propertyPath: 'hours.value',
     capabilityOptions: {
-      title: { en: `${unitName} runtime` },
+      title: titles.runtime,
       ...HOURS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,
     },
@@ -208,7 +217,7 @@ const createStatisticsCapabilities = (prefix, unitName) => ([
     capabilityName: `measure_${prefix}_number.${prefix}Starts`,
     propertyPath: 'starts.value',
     capabilityOptions: {
-      title: { en: `${unitName} starts` },
+      title: titles.starts,
       ...STARTS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,
     },
@@ -219,7 +228,7 @@ const createStatisticsCapabilities = (prefix, unitName) => ([
  * A writable set point: `target_temperature.<name>`. Without `command`, it is written with
  * `setTargetTemperature(temperature)`.
  * @param {string} name
- * @param {string} title
+ * @param {string | Translated} title
  * @param {{ propertyPath?: string, command?: import('./types').CommandConfig, min?: number,
  *   max?: number, step?: number, capabilityOptions?: Record<string, any> }} [options]
  * @returns {CapabilityConfig}
@@ -234,7 +243,7 @@ const createThermostatCapability = (name, title, options = {}) => ({
     },
   },
   capabilityOptions: {
-    title: { en: title },
+    title: translated(title),
     ...CAPABILITY_TEMPLATES.thermostat,
     min: options.min || 10,
     max: options.max || 60,
@@ -252,7 +261,14 @@ const createFuelCellStatisticsCapabilities = () => ([
     capabilityName: 'measure_fuelcell_number.operationHours',
     propertyPath: 'operationHours.value',
     capabilityOptions: {
-      title: { en: 'Fuel cell operation hours' },
+      title: {
+        en: 'Fuel cell operation hours',
+        de: 'Brennstoffzelle Betriebsstunden',
+        nl: 'Bedrijfsuren brandstofcel',
+        fr: 'Heures de fonctionnement pile à combustible',
+        sv: 'Bränslecell drifttimmar',
+        pl: 'Godziny pracy ogniwa paliwowego',
+      },
       ...HOURS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,
     },
@@ -261,7 +277,14 @@ const createFuelCellStatisticsCapabilities = () => ([
     capabilityName: 'measure_fuelcell_number.productionHours',
     propertyPath: 'productionHours.value',
     capabilityOptions: {
-      title: { en: 'Fuel cell production hours' },
+      title: {
+        en: 'Fuel cell production hours',
+        de: 'Brennstoffzelle Erzeugungsstunden',
+        nl: 'Productie-uren brandstofcel',
+        fr: 'Heures de production pile à combustible',
+        sv: 'Bränslecell produktionstimmar',
+        pl: 'Godziny produkcji ogniwa paliwowego',
+      },
       ...HOURS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,
     },
@@ -270,7 +293,14 @@ const createFuelCellStatisticsCapabilities = () => ([
     capabilityName: 'measure_fuelcell_number.productionStarts',
     propertyPath: 'productionStarts.value',
     capabilityOptions: {
-      title: { en: 'Fuel cell starts' },
+      title: {
+        en: 'Fuel cell starts',
+        de: 'Brennstoffzelle Starts',
+        nl: 'Starts brandstofcel',
+        fr: 'Démarrages pile à combustible',
+        sv: 'Bränslecell starter',
+        pl: 'Uruchomienia ogniwa paliwowego',
+      },
       ...STARTS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,
     },

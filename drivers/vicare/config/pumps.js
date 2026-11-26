@@ -32,10 +32,10 @@
 
 const YES_NO = {
   titleTrue: {
-    en: 'Yes', de: 'Ja', nl: 'Ja', fr: 'Oui', sv: 'Ja',
+    en: 'Yes', de: 'Ja', nl: 'Ja', fr: 'Oui', sv: 'Ja', pl: 'Tak',
   },
   titleFalse: {
-    en: 'No', de: 'Nein', nl: 'Nee', fr: 'Non', sv: 'Nej',
+    en: 'No', de: 'Nein', nl: 'Nee', fr: 'Non', sv: 'Nej', pl: 'Nie',
   },
 };
 
@@ -82,6 +82,7 @@ const FEATURES = {
         nl: 'Circulatiepomp verwarming',
         fr: 'Circulateur chauffage',
         sv: 'Cirkulationspump värme',
+        pl: 'Pompa obiegu grzewczego',
       },
       insightsTitleTrue: {
         en: 'Heating circulation pump started',
@@ -89,6 +90,7 @@ const FEATURES = {
         nl: 'Circulatiepomp verwarming gestart',
         fr: 'Circulateur chauffage démarré',
         sv: 'Cirkulationspump värme startade',
+        pl: 'Pompa obiegu grzewczego uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Heating circulation pump stopped',
@@ -96,6 +98,7 @@ const FEATURES = {
         nl: 'Circulatiepomp verwarming gestopt',
         fr: 'Circulateur chauffage arrêté',
         sv: 'Cirkulationspump värme stannade',
+        pl: 'Pompa obiegu grzewczego zatrzymana',
       },
     })],
   },
@@ -107,6 +110,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water',
         fr: 'Pompe de bouclage eau chaude',
         sv: 'Cirkulationspump varmvatten',
+        pl: 'Pompa cyrkulacyjna ciepłej wody',
       },
       insightsTitleTrue: {
         en: 'Hot water circulation pump started',
@@ -114,6 +118,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water gestart',
         fr: 'Pompe de bouclage eau chaude démarrée',
         sv: 'Cirkulationspump varmvatten startade',
+        pl: 'Pompa cyrkulacyjna ciepłej wody uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Hot water circulation pump stopped',
@@ -121,6 +126,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water gestopt',
         fr: 'Pompe de bouclage eau chaude arrêtée',
         sv: 'Cirkulationspump varmvatten stannade',
+        pl: 'Pompa cyrkulacyjna ciepłej wody zatrzymana',
       },
     })],
   },
@@ -133,6 +139,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp',
         fr: 'Pompe de charge eau chaude',
         sv: 'Laddpump varmvatten',
+        pl: 'Pompa ładująca zasobnik',
       },
       insightsTitleTrue: {
         en: 'Hot water loading pump started',
@@ -140,6 +147,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp gestart',
         fr: 'Pompe de charge eau chaude démarrée',
         sv: 'Laddpump varmvatten startade',
+        pl: 'Pompa ładująca zasobnik uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Hot water loading pump stopped',
@@ -147,6 +155,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp gestopt',
         fr: 'Pompe de charge eau chaude arrêtée',
         sv: 'Laddpump varmvatten stannade',
+        pl: 'Pompa ładująca zasobnik zatrzymana',
       },
       preventTag: true,
     })],
@@ -160,6 +169,7 @@ const FEATURES = {
         nl: 'Secundaire pomp verwarming',
         fr: 'Pompe secondaire chauffage',
         sv: 'Sekundärpump värme',
+        pl: 'Pompa wtórna obiegu grzewczego',
       },
       insightsTitleTrue: {
         en: 'Secondary heating pump started',
@@ -167,6 +177,7 @@ const FEATURES = {
         nl: 'Secundaire pomp verwarming gestart',
         fr: 'Pompe secondaire chauffage démarrée',
         sv: 'Sekundärpump värme startade',
+        pl: 'Pompa wtórna obiegu grzewczego uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Secondary heating pump stopped',
@@ -174,6 +185,7 @@ const FEATURES = {
         nl: 'Secundaire pomp verwarming gestopt',
         fr: 'Pompe secondaire chauffage arrêtée',
         sv: 'Sekundärpump värme stannade',
+        pl: 'Pompa wtórna obiegu grzewczego zatrzymana',
       },
       preventTag: true,
     })],

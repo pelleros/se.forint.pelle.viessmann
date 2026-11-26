@@ -50,7 +50,7 @@ const ECO_PROGRAM = 'heating.circuits.0.operating.programs.eco';
  * @param {string} name
  * @param {Record<string, string>} title
  */
-const programTarget = (name, title) => createThermostatCapability(name, title.en, {
+const programTarget = (name, title) => createThermostatCapability(name, title, {
   propertyPath: 'temperature.value',
   command: {
     name: 'setTemperature',
@@ -60,14 +60,13 @@ const programTarget = (name, title) => createThermostatCapability(name, title.en
   },
   min: 10,
   max: 30,
-  capabilityOptions: { title },
 });
 
 const REDUCED_TARGET = programTarget('heatingReduced', {
-  en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur',
+  en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur', pl: 'Temperatura obniżona',
 });
 const COMFORT_TARGET = programTarget('heatingComfort', {
-  en: 'Comfort temperature', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur',
+  en: 'Comfort temperature', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur', pl: 'Temperatura komfortowa',
 });
 
 // The programs the picker offers, each with the feature paths that stand for it on a device
@@ -76,7 +75,7 @@ const PROGRAMS = [
   {
     id: 'normal',
     title: {
-      en: 'Normal', de: 'Normal', nl: 'Normaal', fr: 'Normal', sv: 'Normal',
+      en: 'Normal', de: 'Normal', nl: 'Normaal', fr: 'Normal', sv: 'Normal', pl: 'Normalny',
     },
     paths: [THERMOSTAT_PATHS.HEATING_CIRCUIT_0_TARGET, THERMOSTAT_PATHS.HEATING_CIRCUIT_0_TARGET_E3],
     active: ['normal', 'normalHeating'],
@@ -84,7 +83,7 @@ const PROGRAMS = [
   {
     id: 'reduced',
     title: {
-      en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt',
+      en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Obniżony',
     },
     paths: [PATHS.HEATING_CIRCUIT_0_REDUCED, PATHS.HEATING_CIRCUIT_0_REDUCED_E3],
     active: ['reduced', 'reducedHeating'],
@@ -92,7 +91,7 @@ const PROGRAMS = [
   {
     id: 'comfort',
     title: {
-      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort',
+      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfort',
     },
     paths: [PATHS.HEATING_CIRCUIT_0_COMFORT, PATHS.HEATING_CIRCUIT_0_COMFORT_E3],
     active: ['comfort', 'comfortHeating'],
@@ -100,7 +99,7 @@ const PROGRAMS = [
   {
     id: 'eco',
     title: {
-      en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko',
+      en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
     },
     paths: [ECO_PROGRAM],
     active: ['eco'],
@@ -188,13 +187,13 @@ const FEATURES = {
       propertyPath: 'active.value',
       capabilityOptions: {
         title: {
-          en: 'Holiday program', de: 'Urlaubsprogramm', nl: 'Vakantieprogramma', fr: 'Programme vacances', sv: 'Semesterprogram',
+          en: 'Holiday program', de: 'Urlaubsprogramm', nl: 'Vakantieprogramma', fr: 'Programme vacances', sv: 'Semesterprogram', pl: 'Program urlopowy',
         },
         titleTrue: {
-          en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Actif', sv: 'Aktivt',
+          en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Actif', sv: 'Aktivt', pl: 'Aktywny',
         },
         titleFalse: {
-          en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av',
+          en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
         },
         insightsTitleTrue: {
           en: 'Holiday program started',
@@ -202,6 +201,7 @@ const FEATURES = {
           nl: 'Vakantieprogramma gestart',
           fr: 'Programme vacances démarré',
           sv: 'Semesterprogrammet startade',
+          pl: 'Program urlopowy rozpoczęty',
         },
         insightsTitleFalse: {
           en: 'Holiday program ended',
@@ -209,6 +209,7 @@ const FEATURES = {
           nl: 'Vakantieprogramma beëindigd',
           fr: 'Programme vacances terminé',
           sv: 'Semesterprogrammet slutade',
+          pl: 'Program urlopowy zakończony',
         },
         preventInsights: false,
         preventTag: false,
@@ -229,19 +230,19 @@ const FEATURES = {
       enumParameter: 'mode',
       capabilityOptions: {
         title: {
-          en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge',
+          en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge', pl: 'Tryb ciepłej wody',
         },
         values: [
           {
             id: 'eco',
             title: {
-              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko',
+              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
             },
           },
           {
             id: 'efficient',
             title: {
-              en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv',
+              en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv', pl: 'Wydajny',
             },
           },
           {
@@ -252,24 +253,25 @@ const FEATURES = {
               nl: 'Efficiënt, min. comfort',
               fr: 'Efficace, confort min.',
               sv: 'Effektiv, min. komfort',
+              pl: 'Wydajny, min. komfort',
             },
           },
           {
             id: 'balanced',
             title: {
-              en: 'Balanced', de: 'Ausgewogen', nl: 'Gebalanceerd', fr: 'Équilibré', sv: 'Balanserad',
+              en: 'Balanced', de: 'Ausgewogen', nl: 'Gebalanceerd', fr: 'Équilibré', sv: 'Balanserad', pl: 'Zrównoważony',
             },
           },
           {
             id: 'comfort',
             title: {
-              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort',
+              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfort',
             },
           },
           {
             id: 'off',
             title: {
-              en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av',
+              en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
             },
           },
         ],
@@ -289,7 +291,7 @@ const FEATURES = {
       },
       capabilityOptions: {
         title: {
-          en: 'Hot water hysteresis', de: 'Warmwasser-Hysterese', nl: 'Warmwaterhysterese', fr: 'Hystérésis eau chaude', sv: 'Varmvattenhysteres',
+          en: 'Hot water hysteresis', de: 'Warmwasser-Hysterese', nl: 'Warmwaterhysterese', fr: 'Hystérésis eau chaude', sv: 'Varmvattenhysteres', pl: 'Histereza ciepłej wody',
         },
         units: 'K',
         decimals: 1,
@@ -316,7 +318,7 @@ const DERIVED = [
     },
     capabilityOptions: {
       title: {
-        en: 'Program', de: 'Programm', nl: 'Programma', fr: 'Programme', sv: 'Program',
+        en: 'Program', de: 'Programm', nl: 'Programma', fr: 'Programme', sv: 'Program', pl: 'Program',
       },
       values: PROGRAMS.map(asValue),
       preventInsights: true,

@@ -1,10 +1,15 @@
 {
   "type": "string",
   "title": {
-    "en": "Fuel cell phase"
+    "en": "Fuel cell phase",
+    "de": "Brennstoffzelle Phase",
+    "nl": "Fase brandstofcel",
+    "fr": "Phase pile à combustible",
+    "sv": "Bränslecell fas",
+    "pl": "Faza ogniwa paliwowego"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "icon": "/assets/fuelcell.svg"
-} 
+}

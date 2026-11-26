@@ -16,6 +16,7 @@ const { FEATURES } = require('../config');
 const { GROUPS, isGroupSetting, enabledGroups } = require('../optionalGroups');
 const { featureMapper } = require('../featureMapper');
 const driverCompose = require('../driver.compose.json');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8'));
@@ -66,7 +67,7 @@ describe('the groups and their settings', () => {
       expect(setting).toEqual(expect.objectContaining({ type: 'checkbox', value: group.enabledByDefault }));
       // The hint says plainly that turning it off removes the values with their history
       expect(setting.hint.en).toMatch(/removes .* history/);
-      expect(Object.keys(setting.hint).sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+      expect(Object.keys(setting.hint).sort()).toEqual(APP_LANGUAGES);
     }
   });
 

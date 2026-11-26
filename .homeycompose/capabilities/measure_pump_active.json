@@ -5,26 +5,43 @@
     "de": "Pumpe läuft",
     "nl": "Pomp draait",
     "fr": "Pompe en marche",
-    "sv": "Pump igång"
+    "sv": "Pump igång",
+    "pl": "Pompa pracuje"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Yes", "de": "Ja", "nl": "Ja", "fr": "Oui", "sv": "Ja" },
-  "titleFalse": { "en": "No", "de": "Nein", "nl": "Nee", "fr": "Non", "sv": "Nej" },
+  "titleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "titleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
   "insightsTitleTrue": {
     "en": "Pump started",
     "de": "Pumpe gestartet",
     "nl": "Pomp gestart",
     "fr": "Pompe démarrée",
-    "sv": "Pumpen startade"
+    "sv": "Pumpen startade",
+    "pl": "Pompa uruchomiona"
   },
   "insightsTitleFalse": {
     "en": "Pump stopped",
     "de": "Pumpe gestoppt",
     "nl": "Pomp gestopt",
     "fr": "Pompe arrêtée",
-    "sv": "Pumpen stannade"
+    "sv": "Pumpen stannade",
+    "pl": "Pompa zatrzymana"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

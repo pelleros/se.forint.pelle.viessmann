@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, '../locales');
-const REQUIRED_LANGUAGES = ['en', 'de', 'nl', 'fr', 'sv'];
+const { APP_LANGUAGES } = require('./helpers/languages');
 
 const locales = Object.fromEntries(fs.readdirSync(LOCALES_DIR)
   .filter((file) => file.endsWith('.json'))
@@ -25,8 +25,8 @@ function flatten(object, prefix = '') {
 const placeholders = (text) => [...String(text).matchAll(/__(\w+)__/g)].map((match) => match[1]).sort();
 const english = Object.fromEntries(flatten(locales.en));
 
-test('every app language has a locale file', () => {
-  expect(Object.keys(locales).sort()).toEqual(expect.arrayContaining(REQUIRED_LANGUAGES));
+test('there is a locale file for every app language, and only for them', () => {
+  expect(Object.keys(locales).sort()).toEqual(APP_LANGUAGES);
 });
 
 describe.each(Object.keys(locales).filter((language) => language !== 'en'))('%s', (language) => {

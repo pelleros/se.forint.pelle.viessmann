@@ -50,41 +50,41 @@ const NOT_HEATING_PHASES = ['cooling', 'pause', 'off', ...DEFROST_PHASES];
 
 const STATES = {
   heating: {
-    en: 'Heating', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värmer',
+    en: 'Heating', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värmer', pl: 'Grzanie',
   },
   hotWater: {
-    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten',
+    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Ciepła woda',
   },
   defrost: {
-    en: 'Defrost', de: 'Abtauen', nl: 'Ontdooien', fr: 'Dégivrage', sv: 'Avfrostning',
+    en: 'Defrost', de: 'Abtauen', nl: 'Ontdooien', fr: 'Dégivrage', sv: 'Avfrostning', pl: 'Odszranianie',
   },
   cooling: {
-    en: 'Cooling', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyler',
+    en: 'Cooling', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyler', pl: 'Chłodzenie',
   },
   standby: {
-    en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby',
+    en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby', pl: 'Czuwanie',
   },
 };
 
 // Words of the status text
 const STATUS_WORDS = {
   compressor: {
-    en: 'compressor', de: 'Verdichter', nl: 'compressor', fr: 'compresseur', sv: 'kompressor',
+    en: 'compressor', de: 'Verdichter', nl: 'compressor', fr: 'compresseur', sv: 'kompressor', pl: 'sprężarka',
   },
   burner: {
-    en: 'burner', de: 'Brenner', nl: 'brander', fr: 'brûleur', sv: 'brännare',
+    en: 'burner', de: 'Brenner', nl: 'brander', fr: 'brûleur', sv: 'brännare', pl: 'palnik',
   },
   fuelCell: {
-    en: 'fuel cell', de: 'Brennstoffzelle', nl: 'brandstofcel', fr: 'pile à combustible', sv: 'bränslecell',
+    en: 'fuel cell', de: 'Brennstoffzelle', nl: 'brandstofcel', fr: 'pile à combustible', sv: 'bränslecell', pl: 'ogniwo paliwowe',
   },
   heatingRod: {
-    en: 'heating rod', de: 'Heizstab', nl: 'elektrisch element', fr: 'résistance électrique', sv: 'elpatron',
+    en: 'heating rod', de: 'Heizstab', nl: 'elektrisch element', fr: 'résistance électrique', sv: 'elpatron', pl: 'grzałka',
   },
   hotWater: {
-    en: 'hot water', de: 'Warmwasser', nl: 'warm water', fr: 'eau chaude', sv: 'varmvatten',
+    en: 'hot water', de: 'Warmwasser', nl: 'warm water', fr: 'eau chaude', sv: 'varmvatten', pl: 'ciepła woda',
   },
   holiday: {
-    en: 'holiday', de: 'Urlaub', nl: 'vakantie', fr: 'vacances', sv: 'semester',
+    en: 'holiday', de: 'Urlaub', nl: 'vakantie', fr: 'vacances', sv: 'semester', pl: 'urlop',
   },
 };
 
@@ -202,14 +202,14 @@ const DERIVED = [
     derive: heatingNow,
     capabilityOptions: {
       title: {
-        en: 'Heating now', de: 'Heizt gerade', nl: 'Verwarmt nu', fr: 'Chauffe en ce moment', sv: 'Värmer nu',
+        en: 'Heating now', de: 'Heizt gerade', nl: 'Verwarmt nu', fr: 'Chauffe en ce moment', sv: 'Värmer nu', pl: 'Teraz grzeje',
       },
       ...YES_NO,
       insightsTitleTrue: {
-        en: 'Heating started', de: 'Heizen gestartet', nl: 'Verwarmen gestart', fr: 'Chauffage démarré', sv: 'Uppvärmningen startade',
+        en: 'Heating started', de: 'Heizen gestartet', nl: 'Verwarmen gestart', fr: 'Chauffage démarré', sv: 'Uppvärmningen startade', pl: 'Grzanie rozpoczęte',
       },
       insightsTitleFalse: {
-        en: 'Heating stopped', de: 'Heizen gestoppt', nl: 'Verwarmen gestopt', fr: 'Chauffage arrêté', sv: 'Uppvärmningen stannade',
+        en: 'Heating stopped', de: 'Heizen gestoppt', nl: 'Verwarmen gestopt', fr: 'Chauffage arrêté', sv: 'Uppvärmningen stannade', pl: 'Grzanie zakończone',
       },
       preventInsights: false,
       preventTag: false,
@@ -221,7 +221,7 @@ const DERIVED = [
     derive: operatingState,
     capabilityOptions: {
       title: {
-        en: 'Operating state', de: 'Betriebszustand', nl: 'Bedrijfstoestand', fr: 'État de fonctionnement', sv: 'Driftstatus',
+        en: 'Operating state', de: 'Betriebszustand', nl: 'Bedrijfstoestand', fr: 'État de fonctionnement', sv: 'Driftstatus', pl: 'Stan pracy',
       },
       preventInsights: true,
     },
@@ -232,7 +232,7 @@ const DERIVED = [
     derive: statusText,
     capabilityOptions: {
       title: {
-        en: 'Status', de: 'Status', nl: 'Status', fr: 'État', sv: 'Status',
+        en: 'Status', de: 'Status', nl: 'Status', fr: 'État', sv: 'Status', pl: 'Status',
       },
       preventInsights: true,
     },

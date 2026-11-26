@@ -46,6 +46,7 @@ const FEATURES = {
           nl: 'Boiler laden',
           fr: 'Charge eau chaude',
           sv: 'Varmvattenladdning',
+          pl: 'Ładowanie ciepłej wody',
         },
         preventInsights: false,
         preventTag: false,
@@ -56,6 +57,7 @@ const FEATURES = {
           nl: 'Boiler laden gestart',
           fr: 'Charge eau chaude démarrée',
           sv: 'Varmvattenladdning startade',
+          pl: 'Ładowanie ciepłej wody rozpoczęte',
         },
         insightsTitleFalse: {
           en: 'Hot water charging stopped',
@@ -63,6 +65,7 @@ const FEATURES = {
           nl: 'Boiler laden gestopt',
           fr: 'Charge eau chaude arrêtée',
           sv: 'Varmvattenladdning stannade',
+          pl: 'Ładowanie ciepłej wody zakończone',
         },
       },
     }],

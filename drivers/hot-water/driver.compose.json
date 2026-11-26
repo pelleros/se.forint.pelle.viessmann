@@ -5,7 +5,8 @@
     "de": "Warmwasser (Thermostat)",
     "nl": "Warm water (thermostaat)",
     "fr": "Eau chaude (thermostat)",
-    "sv": "Varmvatten (termostat)"
+    "sv": "Varmvatten (termostat)",
+    "pl": "Ciepła woda (termostat)"
   },
   "class": "thermostat",
   "capabilities": [],

@@ -7,15 +7,12 @@
 // languages only, its formatted title uses its arguments, and its $filter offers it only on
 // devices that have the capability the card works on (see flowCards.js).
 
-const fs = require('fs');
-const path = require('path');
 const flowCompose = require('../driver.flow.compose.json');
 const { FEATURES, DERIVED } = require('../config');
 const { FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS } = require('../flowCards');
 
-const LANGUAGES = fs.readdirSync(path.join(__dirname, '../../../locales'))
-  .filter((file) => file.endsWith('.json'))
-  .map((file) => path.basename(file, '.json'));
+const { APP_LANGUAGES: LANGUAGES } = require('../../../test/helpers/languages');
+
 const RUNTIME = { conditions: FLOW_CONDITIONS, actions: FLOW_ACTIONS, triggers: FLOW_TRIGGERS };
 const producedCapabilities = new Set([...Object.values(FEATURES)
   .flatMap((feature) => feature.capabilities.map((capability) => capability.capabilityName)),
@@ -85,13 +82,11 @@ describe.each(cards)('%s', (name, group, card) => {
     for (const capability of capabilities) expect(producedCapabilities.has(capability)).toBe(true);
   });
 
-  test('new cards have their texts in every app language', () => {
-    const mapping = Object.values(RUNTIME[group]).find((runtime) => runtime.id === card.id);
-    // The cards of 1.0.16 and before are translated later; every card with a kind is new
-    if (!mapping?.kind) return;
+  test('every text is in every app language', () => {
     for (const [where, text] of texts(card)) {
-      if (where.endsWith('example') || where.endsWith('placeholder')) continue;
-      expect({ where, languages: Object.keys(text).sort() }).toEqual({ where, languages: [...LANGUAGES].sort() });
+      // Token examples and most placeholders are sample values (ids, numbers, codes)
+      if (where.endsWith('example') || (where.endsWith('placeholder') && Object.keys(text).length === 1)) continue;
+      expect({ where, languages: Object.keys(text).sort() }).toEqual({ where, languages: LANGUAGES });
     }
   });
 

@@ -12,6 +12,7 @@ const Driver = require('../driver');
 const { PATHS, getCapability } = require('../config');
 const { detectHeatingCircuit } = require('../heatingCircuit');
 const { MODE_TITLES } = require('../config/modes');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 function response(circuitIds) {
   return {
@@ -297,7 +298,6 @@ describe('heatingCircuit device setting', () => {
   // eslint-disable-next-line global-require
   const { settings } = require('../driver.compose.json');
   const setting = settings.find((item) => item.id === 'heatingCircuit');
-  const LANGUAGES = ['en', 'de', 'nl', 'fr', 'sv'];
 
   test('is a dropdown with automatic as default and circuits 0 to 3, shown as circuits 1 to 4', () => {
     expect(setting.type).toBe('dropdown');
@@ -309,8 +309,8 @@ describe('heatingCircuit device setting', () => {
 
   test('label, hint and every value are translated into all app languages', () => {
     for (const text of [setting.label, setting.hint, ...setting.values.map((value) => value.label)]) {
-      expect(Object.keys(text).sort()).toEqual([...LANGUAGES].sort());
-      LANGUAGES.forEach((language) => expect(text[language].trim()).not.toBe(''));
+      expect(Object.keys(text).sort()).toEqual(APP_LANGUAGES);
+      APP_LANGUAGES.forEach((language) => expect(text[language].trim()).not.toBe(''));
     }
   });
 

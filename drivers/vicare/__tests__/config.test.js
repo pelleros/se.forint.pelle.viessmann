@@ -6,6 +6,17 @@ const fs = require('fs');
 const path = require('path');
 const config = require('../config');
 const registry = require('./registry.json');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
+
+// Every translated text ({ en, de, ... }) reduced to its English text
+const isTranslated = (value) => value && typeof value === 'object' && !Array.isArray(value)
+  && typeof value.en === 'string' && Object.keys(value).every((key) => /^[a-z]{2}$/.test(key));
+function englishOnly(value) {
+  if (Array.isArray(value)) return value.map(englishOnly);
+  if (isTranslated(value)) return { en: value.en };
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, englishOnly(child)]));
+  return value;
+}
 
 describe('Config funktioner', () => {
   // Testa varje feature och dess capabilities
@@ -1137,8 +1148,9 @@ describe('Config funktioner', () => {
               expect(actualCapability.valueMapping).toEqual(expectedCapability.valueMapping);
             }
 
-            // Testa capabilityOptions
-            expect(actualCapability.capabilityOptions).toEqual(expectedCapability.capabilityOptions);
+            // Testa capabilityOptions. Texts are compared in English; every language is checked by
+            // the translation tests (test/translations.test.js) and the capability matrix
+            expect(englishOnly(actualCapability.capabilityOptions)).toEqual(englishOnly(expectedCapability.capabilityOptions));
           });
         });
       });
@@ -1187,7 +1199,7 @@ describe('Running state texts', () => {
   const definition = (base) => JSON.parse(fs.readFileSync(path.join(CAPABILITIES_DIR, `${base}.json`), 'utf8'));
 
   test('the app languages and the running capabilities are found', () => {
-    expect(LANGUAGES.sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+    expect(LANGUAGES.sort()).toEqual(APP_LANGUAGES);
     expect(runningBases.sort()).toEqual([
       'measure_burner_active', 'measure_compressor_active', 'measure_dhw_active', 'measure_frost_active',
       'measure_fuelcell_active', 'measure_heating_active', 'measure_heatingrod_active', 'measure_holiday_active',

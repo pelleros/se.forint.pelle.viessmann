@@ -5,7 +5,8 @@
     "de": "Heizkreis (Thermostat)",
     "nl": "Verwarmingscircuit (thermostaat)",
     "fr": "Circuit de chauffage (thermostat)",
-    "sv": "Värmekrets (termostat)"
+    "sv": "Värmekrets (termostat)",
+    "pl": "Obieg grzewczy (termostat)"
   },
   "class": "thermostat",
   "capabilities": [],

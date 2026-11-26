@@ -5,26 +5,43 @@
     "de": "Heizstab in Betrieb",
     "nl": "Elektrisch element actief",
     "fr": "Résistance électrique en marche",
-    "sv": "Elpatron igång"
+    "sv": "Elpatron igång",
+    "pl": "Grzałka elektryczna pracuje"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Yes", "de": "Ja", "nl": "Ja", "fr": "Oui", "sv": "Ja" },
-  "titleFalse": { "en": "No", "de": "Nein", "nl": "Nee", "fr": "Non", "sv": "Nej" },
+  "titleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "titleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
   "insightsTitleTrue": {
     "en": "Heating rod started",
     "de": "Heizstab gestartet",
     "nl": "Elektrisch element gestart",
     "fr": "Résistance électrique démarrée",
-    "sv": "Elpatronen startade"
+    "sv": "Elpatronen startade",
+    "pl": "Grzałka elektryczna uruchomiona"
   },
   "insightsTitleFalse": {
     "en": "Heating rod stopped",
     "de": "Heizstab gestoppt",
     "nl": "Elektrisch element gestopt",
     "fr": "Résistance électrique arrêtée",
-    "sv": "Elpatronen stannade"
+    "sv": "Elpatronen stannade",
+    "pl": "Grzałka elektryczna zatrzymana"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

@@ -16,6 +16,7 @@ const ViessmannDevice = require('../device');
 const { getCapabilityOptions } = require('../config');
 const { loadPyViCareFixtures, identityOf } = require('../../../test/helpers/pyvicareFixtures');
 const { pairedStore1014, capabilitiesFor1014, respond } = require('../../../test/helpers/upgradeFrom1014');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -146,7 +147,7 @@ describe.each(Object.entries(SCENARIOS))('a device paired on 1.0.14 from PyViCar
       const options = device.getCapabilityOptions(id);
       expect(options.insightsTitleTrue.en).toMatch(/ started$/);
       expect(options.insightsTitleFalse.en).toMatch(/ stopped$/);
-      expect(Object.keys(options.insightsTitleTrue).sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+      expect(Object.keys(options.insightsTitleTrue).sort()).toEqual(APP_LANGUAGES);
       expect(options.titleTrue.de).toBe('Ja');
     }
     for (const id of capabilities.filter((capability) => COUNTERS.includes(capability))) {

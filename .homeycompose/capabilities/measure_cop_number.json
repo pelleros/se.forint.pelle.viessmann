@@ -1,10 +1,17 @@
 {
-    "type": "number",
-    "title": { "en": "COP" },
-    "getable": true,
-    "setable": false,
-    "insights": true,
-    "uiComponent": "sensor",
-    "decimals": 1,
-    "icon": "/assets/cop.svg"
+  "type": "number",
+  "title": {
+    "en": "COP",
+    "de": "COP",
+    "nl": "COP",
+    "fr": "COP",
+    "sv": "COP",
+    "pl": "COP"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "decimals": 1,
+  "icon": "/assets/cop.svg"
 }

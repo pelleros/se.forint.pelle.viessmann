@@ -81,7 +81,7 @@ const powerCapability = (title) => ({
   computed: 'power',
   capabilityOptions: {
     title: {
-      en: title, de: 'Leistungsaufnahme', nl: 'Opgenomen vermogen', fr: 'Puissance consommée', sv: 'Effektförbrukning',
+      en: title, de: 'Leistungsaufnahme', nl: 'Opgenomen vermogen', fr: 'Puissance consommée', sv: 'Effektförbrukning', pl: 'Pobór mocy',
     },
     units: 'W',
     decimals: 0,
@@ -100,7 +100,7 @@ const HEAT_OUTPUT = {
   computed: 'power',
   capabilityOptions: {
     title: {
-      en: 'Heat output', de: 'Wärmeleistung', nl: 'Warmteafgifte', fr: 'Puissance thermique', sv: 'Värmeeffekt',
+      en: 'Heat output', de: 'Wärmeleistung', nl: 'Warmteafgifte', fr: 'Puissance thermique', sv: 'Värmeeffekt', pl: 'Moc grzewcza',
     },
     units: 'W',
     decimals: 0,
@@ -139,6 +139,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensrendement (SCOP)',
       fr: 'Rendement saisonnier (SCOP)',
       sv: 'Säsongsverkningsgrad (SCOP)',
+      pl: 'Sezonowa efektywność (SCOP)',
     },
     heating: {
       en: 'Seasonal efficiency heating (SCOP)',
@@ -146,6 +147,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensrendement verwarming (SCOP)',
       fr: 'Rendement saisonnier chauffage (SCOP)',
       sv: 'Säsongsverkningsgrad värme (SCOP)',
+      pl: 'Sezonowa efektywność ogrzewania (SCOP)',
     },
     dhw: {
       en: 'Seasonal efficiency hot water (SCOP)',
@@ -153,6 +155,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensrendement warm water (SCOP)',
       fr: 'Rendement saisonnier eau chaude (SCOP)',
       sv: 'Säsongsverkningsgrad varmvatten (SCOP)',
+      pl: 'Sezonowa efektywność ciepłej wody (SCOP)',
     },
   },
   spf: {
@@ -162,6 +165,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensprestatiefactor (SPF)',
       fr: 'Facteur de performance saisonnier (SPF)',
       sv: 'Årsvärmefaktor (SPF)',
+      pl: 'Sezonowy współczynnik wydajności (SPF)',
     },
     heating: {
       en: 'Seasonal performance factor heating (SPF)',
@@ -169,6 +173,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensprestatiefactor verwarming (SPF)',
       fr: 'Facteur de performance saisonnier chauffage (SPF)',
       sv: 'Årsvärmefaktor värme (SPF)',
+      pl: 'Sezonowy współczynnik wydajności ogrzewania (SPF)',
     },
     dhw: {
       en: 'Seasonal performance factor hot water (SPF)',
@@ -176,6 +181,7 @@ const SEASONAL_TITLES = {
       nl: 'Seizoensprestatiefactor warm water (SPF)',
       fr: 'Facteur de performance saisonnier eau chaude (SPF)',
       sv: 'Årsvärmefaktor varmvatten (SPF)',
+      pl: 'Sezonowy współczynnik wydajności ciepłej wody (SPF)',
     },
   },
 };
@@ -192,6 +198,7 @@ const HEATING_ROD_STATISTICS = [
         nl: 'Looptijd elektrisch element',
         fr: 'Durée de marche résistance électrique',
         sv: 'Elpatron drifttid',
+        pl: 'Czas pracy grzałki elektrycznej',
       },
       ...HOURS_COUNTER,
       ...COUNTER,
@@ -207,6 +214,7 @@ const HEATING_ROD_STATISTICS = [
         nl: 'Starts elektrisch element',
         fr: 'Démarrages résistance électrique',
         sv: 'Elpatron starter',
+        pl: 'Uruchomienia grzałki elektrycznej',
       },
       ...STARTS_COUNTER,
       ...COUNTER,
@@ -238,10 +246,20 @@ const yesterdayCapability = (capabilityName, title, units) => ({
 const DAILY_TITLES = {
   compressor: {
     startsToday: {
-      en: 'Compressor starts today', de: 'Verdichterstarts heute', nl: 'Compressorstarts vandaag', fr: 'Démarrages du compresseur aujourd\'hui', sv: 'Kompressorstarter i dag',
+      en: 'Compressor starts today',
+      de: 'Verdichterstarts heute',
+      nl: 'Compressorstarts vandaag',
+      fr: 'Démarrages du compresseur aujourd\'hui',
+      sv: 'Kompressorstarter i dag',
+      pl: 'Uruchomienia sprężarki dziś',
     },
     startsYesterday: {
-      en: 'Compressor starts yesterday', de: 'Verdichterstarts gestern', nl: 'Compressorstarts gisteren', fr: 'Démarrages du compresseur hier', sv: 'Kompressorstarter i går',
+      en: 'Compressor starts yesterday',
+      de: 'Verdichterstarts gestern',
+      nl: 'Compressorstarts gisteren',
+      fr: 'Démarrages du compresseur hier',
+      sv: 'Kompressorstarter i går',
+      pl: 'Uruchomienia sprężarki wczoraj',
     },
     startsLastHour: {
       en: 'Compressor starts in the last hour',
@@ -249,6 +267,7 @@ const DAILY_TITLES = {
       nl: 'Compressorstarts in het afgelopen uur',
       fr: 'Démarrages du compresseur dans la dernière heure',
       sv: 'Kompressorstarter senaste timmen',
+      pl: 'Uruchomienia sprężarki w ostatniej godzinie',
     },
     runtimePerStartYesterday: {
       en: 'Compressor run time per start yesterday',
@@ -256,14 +275,25 @@ const DAILY_TITLES = {
       nl: 'Compressorlooptijd per start gisteren',
       fr: 'Durée de marche du compresseur par démarrage hier',
       sv: 'Kompressorns gångtid per start i går',
+      pl: 'Czas pracy sprężarki na uruchomienie wczoraj',
     },
   },
   burner: {
     startsToday: {
-      en: 'Burner starts today', de: 'Brennerstarts heute', nl: 'Branderstarts vandaag', fr: 'Démarrages du brûleur aujourd\'hui', sv: 'Brännarstarter i dag',
+      en: 'Burner starts today',
+      de: 'Brennerstarts heute',
+      nl: 'Branderstarts vandaag',
+      fr: 'Démarrages du brûleur aujourd\'hui',
+      sv: 'Brännarstarter i dag',
+      pl: 'Uruchomienia palnika dziś',
     },
     startsYesterday: {
-      en: 'Burner starts yesterday', de: 'Brennerstarts gestern', nl: 'Branderstarts gisteren', fr: 'Démarrages du brûleur hier', sv: 'Brännarstarter i går',
+      en: 'Burner starts yesterday',
+      de: 'Brennerstarts gestern',
+      nl: 'Branderstarts gisteren',
+      fr: 'Démarrages du brûleur hier',
+      sv: 'Brännarstarter i går',
+      pl: 'Uruchomienia palnika wczoraj',
     },
     startsLastHour: {
       en: 'Burner starts in the last hour',
@@ -271,6 +301,7 @@ const DAILY_TITLES = {
       nl: 'Branderstarts in het afgelopen uur',
       fr: 'Démarrages du brûleur dans la dernière heure',
       sv: 'Brännarstarter senaste timmen',
+      pl: 'Uruchomienia palnika w ostatniej godzinie',
     },
     runtimePerStartYesterday: {
       en: 'Burner run time per start yesterday',
@@ -278,6 +309,7 @@ const DAILY_TITLES = {
       nl: 'Branderlooptijd per start gisteren',
       fr: 'Durée de marche du brûleur par démarrage hier',
       sv: 'Brännarens gångtid per start i går',
+      pl: 'Czas pracy palnika na uruchomienie wczoraj',
     },
   },
 };
@@ -319,18 +351,31 @@ const FEATURES = {
   [PATHS.COMPRESSOR_STATS]: {
     requireRole: 'type:heatpump',
     capabilities: [
-      ...createStatisticsCapabilities('compressor', 'Compressor'),
+      ...createStatisticsCapabilities('compressor', {
+        runtime: {
+          en: 'Compressor runtime', de: 'Verdichter Laufzeit', nl: 'Looptijd compressor', fr: 'Durée de marche compresseur', sv: 'Kompressor drifttid', pl: 'Czas pracy sprężarki',
+        },
+        starts: {
+          en: 'Compressor starts', de: 'Verdichter Starts', nl: 'Starts compressor', fr: 'Démarrages compresseur', sv: 'Kompressor starter', pl: 'Uruchomienia sprężarki',
+        },
+      }),
       ...createDailyStatisticsCapabilities('compressor'),
     ],
   },
   [PATHS.COP_TOTAL]: {
-    capabilities: [createCopCapability('total', 'COP total')],
+    capabilities: [createCopCapability('total', {
+      en: 'COP total', de: 'COP gesamt', nl: 'COP totaal', fr: 'COP total', sv: 'COP totalt', pl: 'COP całkowity',
+    })],
   },
   [PATHS.COP_HEATING]: {
-    capabilities: [createCopCapability('heating', 'COP heating')],
+    capabilities: [createCopCapability('heating', {
+      en: 'COP heating', de: 'COP Heizen', nl: 'COP verwarming', fr: 'COP chauffage', sv: 'COP värme', pl: 'COP ogrzewanie',
+    })],
   },
   [PATHS.COP_DHW]: {
-    capabilities: [createCopCapability('dhw', 'COP hot water')],
+    capabilities: [createCopCapability('dhw', {
+      en: 'COP hot water', de: 'COP Warmwasser', nl: 'COP warm water', fr: 'COP eau chaude', sv: 'COP varmvatten', pl: 'COP ciepła woda',
+    })],
   },
   [PATHS.HEAT_OUTPUT]: {
     capabilities: [HEAT_OUTPUT],
@@ -358,7 +403,14 @@ const FEATURES = {
   },
   [PATHS.BURNER_STATS]: {
     capabilities: [
-      ...createStatisticsCapabilities('burner', 'Burner'),
+      ...createStatisticsCapabilities('burner', {
+        runtime: {
+          en: 'Burner runtime', de: 'Brenner Laufzeit', nl: 'Looptijd brander', fr: 'Durée de marche brûleur', sv: 'Brännare drifttid', pl: 'Czas pracy palnika',
+        },
+        starts: {
+          en: 'Burner starts', de: 'Brenner Starts', nl: 'Starts brander', fr: 'Démarrages brûleur', sv: 'Brännare starter', pl: 'Uruchomienia palnika',
+        },
+      }),
       ...createDailyStatisticsCapabilities('burner'),
     ],
   },
@@ -376,7 +428,12 @@ const FEATURES = {
   },
   [PATHS.ELECTRICITY_TOTAL]: {
     capabilities: [yesterdayCapability('measure_electricity_yesterday.total', {
-      en: 'Electricity yesterday (Viessmann)', de: 'Strom gestern (Viessmann)', nl: 'Stroom gisteren (Viessmann)', fr: 'Électricité hier (Viessmann)', sv: 'El i går (Viessmann)',
+      en: 'Electricity yesterday (Viessmann)',
+      de: 'Strom gestern (Viessmann)',
+      nl: 'Stroom gisteren (Viessmann)',
+      fr: 'Électricité hier (Viessmann)',
+      sv: 'El i går (Viessmann)',
+      pl: 'Prąd wczoraj (Viessmann)',
     }, 'kWh')],
   },
   [PATHS.ELECTRICITY_HEATING]: {
@@ -386,6 +443,7 @@ const FEATURES = {
       nl: 'Stroom gisteren, verwarming (Viessmann)',
       fr: 'Électricité hier, chauffage (Viessmann)',
       sv: 'El i går, värme (Viessmann)',
+      pl: 'Prąd wczoraj, ogrzewanie (Viessmann)',
     }, 'kWh')],
   },
   [PATHS.ELECTRICITY_DHW]: {
@@ -395,11 +453,17 @@ const FEATURES = {
       nl: 'Stroom gisteren, warm water (Viessmann)',
       fr: 'Électricité hier, eau chaude (Viessmann)',
       sv: 'El i går, varmvatten (Viessmann)',
+      pl: 'Prąd wczoraj, ciepła woda (Viessmann)',
     }, 'kWh')],
   },
   [PATHS.GAS_TOTAL]: {
     capabilities: [yesterdayCapability('measure_gas_yesterday.total', {
-      en: 'Gas yesterday (Viessmann)', de: 'Gas gestern (Viessmann)', nl: 'Gas gisteren (Viessmann)', fr: 'Gaz hier (Viessmann)', sv: 'Gas i går (Viessmann)',
+      en: 'Gas yesterday (Viessmann)',
+      de: 'Gas gestern (Viessmann)',
+      nl: 'Gas gisteren (Viessmann)',
+      fr: 'Gaz hier (Viessmann)',
+      sv: 'Gas i går (Viessmann)',
+      pl: 'Gaz wczoraj (Viessmann)',
     }, 'm³')],
   },
   [PATHS.GAS_HEATING]: {
@@ -409,6 +473,7 @@ const FEATURES = {
       nl: 'Gas gisteren, verwarming (Viessmann)',
       fr: 'Gaz hier, chauffage (Viessmann)',
       sv: 'Gas i går, värme (Viessmann)',
+      pl: 'Gaz wczoraj, ogrzewanie (Viessmann)',
     }, 'm³')],
   },
   [PATHS.GAS_DHW]: {
@@ -418,6 +483,7 @@ const FEATURES = {
       nl: 'Gas gisteren, warm water (Viessmann)',
       fr: 'Gaz hier, eau chaude (Viessmann)',
       sv: 'Gas i går, varmvatten (Viessmann)',
+      pl: 'Gaz wczoraj, ciepła woda (Viessmann)',
     }, 'm³')],
   },
 };

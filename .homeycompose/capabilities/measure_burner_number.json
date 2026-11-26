@@ -1,11 +1,25 @@
 {
-    "type": "number",
-    "title": { "en": "Compressor runtime" },
-    "units": { "en": "hours" },
-    "getable": true,
-    "setable": false,
-    "insights": true, 
-    "uiComponent": "sensor",
-    "step": 1,
-    "icon": "/assets/burner.svg"
+  "type": "number",
+  "title": {
+    "en": "Burner runtime",
+    "de": "Brenner Laufzeit",
+    "nl": "Looptijd brander",
+    "fr": "Durée de marche brûleur",
+    "sv": "Brännare drifttid",
+    "pl": "Czas pracy palnika"
+  },
+  "units": {
+    "en": "hours",
+    "de": "Stunden",
+    "nl": "uur",
+    "fr": "heures",
+    "sv": "timmar",
+    "pl": "godz."
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "step": 1,
+  "icon": "/assets/burner.svg"
 }

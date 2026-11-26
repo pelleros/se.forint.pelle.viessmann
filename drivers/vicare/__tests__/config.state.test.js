@@ -9,13 +9,14 @@ const {
   heatingNow, operatingState, statusText, formatNumber, HOT_WATER_CHARGING, STATES,
 } = require('../config/state');
 const { featureReader: reader } = require('../../../test/helpers/featureReader');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 const compressor = (active, phase) => ({ [PATHS.COMPRESSOR]: { active: { value: active }, phase: { value: phase } } });
 const charging = (active) => ({ [HOT_WATER_CHARGING]: { active: { value: active } } });
 const readings = (values) => ({ readings: new Map(Object.entries(values).map(([name, value]) => [name, { value }])) });
 
 test('every state has a title in every app language', () => {
-  for (const title of Object.values(STATES)) expect(Object.keys(title).sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+  for (const title of Object.values(STATES)) expect(Object.keys(title).sort()).toEqual(APP_LANGUAGES);
 });
 
 test('heating now follows a running compressor outside defrost and cooling, the burner and a generating fuel cell', () => {

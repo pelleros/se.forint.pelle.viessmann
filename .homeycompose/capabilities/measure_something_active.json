@@ -1,12 +1,33 @@
 {
-    "type": "boolean",
-    "title": { "en": "Something is active" },
-    "getable": true,
-    "setable": false,
-    "insights": true, 
-    "insightsTitleTrue": { "en": "Yes" },
-    "insightsTitleFalse": { "en": "No" },
-    "uiComponent": "sensor",
-    "uiQuickAction": false,
-    "icon": "/assets/compressor.svg"
-  }
+  "type": "boolean",
+  "title": {
+    "en": "Something is active",
+    "de": "Etwas ist aktiv",
+    "nl": "Iets is actief",
+    "fr": "Quelque chose est actif",
+    "sv": "Något är aktivt",
+    "pl": "Coś jest aktywne"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "insightsTitleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
+  "uiComponent": "sensor",
+  "uiQuickAction": false,
+  "icon": "/assets/compressor.svg"
+}

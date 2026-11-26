@@ -1,11 +1,25 @@
 {
-    "type": "number",
-    "title": { "en": "Fuel cell runtime" },
-    "units": { "en": "hours" },
-    "getable": true,
-    "setable": false,
-    "insights": true, 
-    "uiComponent": "sensor",
-    "step": 1,
-    "icon": "/assets/fuelcell.svg"
+  "type": "number",
+  "title": {
+    "en": "Fuel cell runtime",
+    "de": "Brennstoffzelle Laufzeit",
+    "nl": "Looptijd brandstofcel",
+    "fr": "Durée de marche pile à combustible",
+    "sv": "Bränslecell drifttid",
+    "pl": "Czas pracy ogniwa paliwowego"
+  },
+  "units": {
+    "en": "hours",
+    "de": "Stunden",
+    "nl": "uur",
+    "fr": "heures",
+    "sv": "timmar",
+    "pl": "godz."
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "step": 1,
+  "icon": "/assets/fuelcell.svg"
 }

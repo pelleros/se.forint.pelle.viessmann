@@ -47,36 +47,42 @@ const PATHS = {
 // The problem alarm: faults the heating system reports, values that stopped updating, and writes
 // the heating system did not take. Shown with the warning that says what is wrong.
 const PROBLEM_TITLE = {
-  en: 'Problem', de: 'Problem', nl: 'Probleem', fr: 'Problème', sv: 'Problem',
+  en: 'Problem', de: 'Problem', nl: 'Probleem', fr: 'Problème', sv: 'Problem', pl: 'Problem',
 };
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {
   [PATHS.COMPRESSOR]: {
     requireRole: 'type:heatpump',
-    capabilities: [createActiveCapability('compressor', 'Compressor running', RUNNING_STATE_TEXTS.compressor)],
+    capabilities: [createActiveCapability('compressor', {
+      en: 'Compressor running', de: 'Verdichter läuft', nl: 'Compressor draait', fr: 'Compresseur en marche', sv: 'Kompressor igång', pl: 'Sprężarka pracuje',
+    }, RUNNING_STATE_TEXTS.compressor)],
   },
   [PATHS.BURNER]: {
-    capabilities: [createActiveCapability('burner', 'Burner running', RUNNING_STATE_TEXTS.burner)],
+    capabilities: [createActiveCapability('burner', {
+      en: 'Burner running', de: 'Brenner läuft', nl: 'Brander brandt', fr: 'Brûleur en marche', sv: 'Brännare igång', pl: 'Palnik pracuje',
+    }, RUNNING_STATE_TEXTS.burner)],
   },
   [PATHS.HEATING_ROD]: {
-    capabilities: [createActiveCapability('heatingrod', 'Heating rod running', {
-      ...RUNNING_STATE_TEXTS.heatingRod,
-      title: {
-        en: 'Heating rod running',
-        de: 'Heizstab in Betrieb',
-        nl: 'Elektrisch element actief',
-        fr: 'Résistance électrique en marche',
-        sv: 'Elpatron igång',
-      },
-    })],
+    capabilities: [createActiveCapability('heatingrod', {
+      en: 'Heating rod running',
+      de: 'Heizstab in Betrieb',
+      nl: 'Elektrisch element actief',
+      fr: 'Résistance électrique en marche',
+      sv: 'Elpatron igång',
+      pl: 'Grzałka elektryczna pracuje',
+    }, RUNNING_STATE_TEXTS.heatingRod)],
   },
   [PATHS.COMPRESSOR_POWER]: {
     requireRole: 'type:heatpump',
-    capabilities: [createModulationCapability('compressor', 'Compressor load')],
+    capabilities: [createModulationCapability('compressor', {
+      en: 'Compressor load', de: 'Verdichter Auslastung', nl: 'Belasting compressor', fr: 'Charge compresseur', sv: 'Kompressorlast', pl: 'Obciążenie sprężarki',
+    })],
   },
   [PATHS.BURNER_MODULATION]: {
-    capabilities: [createModulationCapability('burner', 'Burner modulation')],
+    capabilities: [createModulationCapability('burner', {
+      en: 'Burner modulation', de: 'Brennermodulation', nl: 'Modulatie brander', fr: 'Modulation brûleur', sv: 'Brännarmodulering', pl: 'Modulacja palnika',
+    })],
   },
   [PATHS.FUEL_CELL_PHASE]: {
     capabilities: [{
@@ -84,7 +90,7 @@ const FEATURES = {
       propertyPath: 'value.value',
       capabilityOptions: {
         title: {
-          en: 'Fuel cell phase',
+          en: 'Fuel cell phase', de: 'Brennstoffzelle Phase', nl: 'Fase brandstofcel', fr: 'Phase pile à combustible', sv: 'Bränslecell fas', pl: 'Faza ogniwa paliwowego',
         },
       },
     }],
@@ -121,6 +127,7 @@ const FEATURES = {
           nl: 'Viessmann-functies opnieuw inlezen',
           fr: 'Relire les fonctions Viessmann',
           sv: 'Läs in Viessmann-funktioner igen',
+          pl: 'Odśwież funkcje Viessmann',
         },
         desc: {
           en: 'Reads the datapoints of your heating system from Viessmann again and adds values it reports now. Nothing is removed. Uses a few API calls.',
@@ -128,6 +135,7 @@ const FEATURES = {
           nl: 'Leest de datapunten van je verwarming opnieuw bij Viessmann in en voegt waarden toe die ze nu meldt. Er wordt niets verwijderd. Gebruikt enkele API-aanroepen.',
           fr: 'Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu\'il signale maintenant. Rien n\'est supprimé. Utilise quelques appels API.',
           sv: 'Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.',
+          pl: 'Ponownie odczytuje z Viessmann punkty danych twojej instalacji grzewczej i dodaje wartości, które teraz raportuje. Nic nie jest usuwane. Zużywa kilka wywołań API.',
         },
       },
     }],

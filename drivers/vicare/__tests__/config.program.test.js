@@ -10,13 +10,14 @@ const {
   PROGRAMS, ECO_PROGRAM, programsFor, programPath,
 } = require('../config/program');
 const { featureReader } = require('../../../test/helpers/featureReader');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 const picker = DERIVED.find((derived) => derived.capabilityName === 'thermostat_mode.heatingProgram');
 const ALL = [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_REDUCED, PATHS.HEATING_CIRCUIT_0_COMFORT, ECO_PROGRAM];
 const switchTo = (value, current, features = ALL) => picker.write(value, { features, currentValue: () => current });
 
 test('every program has a title in every app language', () => {
-  for (const program of PROGRAMS) expect(Object.keys(program.title).sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+  for (const program of PROGRAMS) expect(Object.keys(program.title).sort()).toEqual(APP_LANGUAGES);
 });
 
 test('the picker shows the active program, newer program names as the same program, others as none', () => {

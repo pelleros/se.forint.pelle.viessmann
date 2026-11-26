@@ -30,31 +30,36 @@
 // saved Flows and the Viessmann API use
 const MODE_TITLES = {
   dhw: {
-    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten',
+    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Ciepła woda',
   },
   dhwAndHeating: {
-    en: 'Hot water and heating', de: 'Warmwasser und Heizung', nl: 'Warm water en verwarming', fr: 'Eau chaude et chauffage', sv: 'Varmvatten och värme',
+    en: 'Hot water and heating',
+    de: 'Warmwasser und Heizung',
+    nl: 'Warm water en verwarming',
+    fr: 'Eau chaude et chauffage',
+    sv: 'Varmvatten och värme',
+    pl: 'Ciepła woda i ogrzewanie',
   },
   heating: {
-    en: 'Heating', de: 'Heizung', nl: 'Verwarming', fr: 'Chauffage', sv: 'Värme',
+    en: 'Heating', de: 'Heizung', nl: 'Verwarming', fr: 'Chauffage', sv: 'Värme', pl: 'Ogrzewanie',
   },
   standby: {
-    en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby',
+    en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby', pl: 'Czuwanie',
   },
   forcedNormal: {
-    en: 'Forced normal', de: 'Erzwungen normal', nl: 'Geforceerd normaal', fr: 'Normal forcé', sv: 'Tvingad normal',
+    en: 'Forced normal', de: 'Erzwungen normal', nl: 'Geforceerd normaal', fr: 'Normal forcé', sv: 'Tvingad normal', pl: 'Wymuszony normalny',
   },
   forcedReduced: {
-    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Geforceerd verlaagd', fr: 'Réduit forcé', sv: 'Tvingad sänkt',
+    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Geforceerd verlaagd', fr: 'Réduit forcé', sv: 'Tvingad sänkt', pl: 'Wymuszony obniżony',
   },
   normalStandby: {
-    en: 'Normal standby', de: 'Normal-Standby', nl: 'Normaal stand-by', fr: 'Veille normale', sv: 'Normal standby',
+    en: 'Normal standby', de: 'Normal-Standby', nl: 'Normaal stand-by', fr: 'Veille normale', sv: 'Normal standby', pl: 'Normalne czuwanie',
   },
   cooling: {
-    en: 'Cooling', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyla',
+    en: 'Cooling', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyla', pl: 'Chłodzenie',
   },
   heatingCooling: {
-    en: 'Heating and cooling', de: 'Heizen und Kühlen', nl: 'Verwarmen en koelen', fr: 'Chauffage et refroidissement', sv: 'Värme och kyla',
+    en: 'Heating and cooling', de: 'Heizen und Kühlen', nl: 'Verwarmen en koelen', fr: 'Chauffage et refroidissement', sv: 'Värme och kyla', pl: 'Ogrzewanie i chłodzenie',
   },
   dhwAndHeatingCooling: {
     en: 'Hot water, heating and cooling',
@@ -62,6 +67,7 @@ const MODE_TITLES = {
     nl: 'Warm water, verwarmen en koelen',
     fr: 'Eau chaude, chauffage et refroidissement',
     sv: 'Varmvatten, värme och kyla',
+    pl: 'Ciepła woda, ogrzewanie i chłodzenie',
   },
 };
 
@@ -74,7 +80,7 @@ const STANDARD_MODES = [
   {
     id: 'heat',
     title: {
-      en: 'Heat', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värme',
+      en: 'Heat', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värme', pl: 'Grzanie',
     },
     read: ['heating', 'dhwAndHeating', 'forcedNormal', 'forcedReduced'],
     write: ['dhwAndHeating', 'heating'],
@@ -82,7 +88,7 @@ const STANDARD_MODES = [
   {
     id: 'cool',
     title: {
-      en: 'Cool', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyla',
+      en: 'Cool', de: 'Kühlen', nl: 'Koelen', fr: 'Refroidissement', sv: 'Kyla', pl: 'Chłodzenie',
     },
     read: ['cooling'],
     write: ['cooling'],
@@ -90,7 +96,7 @@ const STANDARD_MODES = [
   {
     id: 'auto',
     title: {
-      en: 'Auto', de: 'Automatisch', nl: 'Automatisch', fr: 'Automatique', sv: 'Auto',
+      en: 'Auto', de: 'Automatisch', nl: 'Automatisch', fr: 'Automatique', sv: 'Auto', pl: 'Auto',
     },
     read: ['heatingCooling', 'dhwAndHeatingCooling'],
     write: ['dhwAndHeatingCooling', 'heatingCooling'],
@@ -98,7 +104,7 @@ const STANDARD_MODES = [
   {
     id: 'off',
     title: {
-      en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av',
+      en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
     },
     read: ['dhw', 'standby', 'normalStandby'],
     write: ['dhw', 'standby'],

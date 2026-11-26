@@ -5,9 +5,17 @@
     "de": "Heizstab Laufzeit",
     "nl": "Looptijd elektrisch element",
     "fr": "Durée de marche résistance électrique",
-    "sv": "Elpatron drifttid"
+    "sv": "Elpatron drifttid",
+    "pl": "Czas pracy grzałki elektrycznej"
   },
-  "units": { "en": "h" },
+  "units": {
+    "en": "h",
+    "de": "h",
+    "nl": "h",
+    "fr": "h",
+    "sv": "h",
+    "pl": "h"
+  },
   "getable": true,
   "setable": false,
   "insights": true,

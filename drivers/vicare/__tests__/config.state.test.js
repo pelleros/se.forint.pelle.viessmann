@@ -55,6 +55,18 @@ test('the status text is built from reported values only, in Homey\'s language',
   expect(statusText(reader({}), {})).toBeUndefined();
 });
 
+test('the status text is hidden from the device view, but kept as a value for Flow tags', () => {
+  // eslint-disable-next-line global-require
+  const definition = require('../../../.homeycompose/capabilities/measure_status_text.json');
+  expect(definition).toEqual(expect.objectContaining({ uiComponent: null, getable: true, setable: false }));
+  // eslint-disable-next-line global-require
+  const { getCapabilityOptions } = require('../config');
+  const options = getCapabilityOptions('measure_status_text');
+  // The per-device options must not show it again or take its tag away
+  expect(options).not.toHaveProperty('uiComponent');
+  expect(options.preventTag).not.toBe(true);
+});
+
 test('numbers have at most one decimal, with a decimal comma where the language uses one', () => {
   expect([formatNumber(20, 'sv'), formatNumber(20.04, 'en'), formatNumber(20.25, 'de'), formatNumber(7.5, undefined)])
     .toEqual(['20', '20', '20,3', '7.5']);

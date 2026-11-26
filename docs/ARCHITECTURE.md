@@ -155,7 +155,7 @@ The place to change when adding or removing a Viessmann datapoint. `require('./c
 | `hotWater.js` | Hot water charging |
 | `solar.js` | Solar thermal collectors (collector and hot water temperature, solar pump) |
 | `program.js` | Heating programs: the program picker, the reduced and comfort set points, the holiday program; hot water mode and hysteresis |
-| `state.js` | What the device is doing now: heating now, the operating state, the status text |
+| `state.js` | What the device is doing now: heating now, the operating state, the status text (hidden from the device view by `uiComponent: null` in its capability definition, like the heating curve's read-back values; a value for Flow tags and for assistants reading the device, e.g. through Homey MCP) |
 | `modes.js` | Titles of the operating modes and their mapping to Homey's standard thermostat mode (no `PATHS`; used by `thermostat.js` and `capabilitySetup.js`) |
 | `templates.js` | Shared option templates and the factories below |
 | `order.js` | The order of `PATHS` and the capability order of new devices |

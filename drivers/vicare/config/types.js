@@ -32,6 +32,9 @@
  * @property {string} [computed] the device computes the value itself from the feature (see
  *   computedValues.js and deviceMonitor.js), e.g. a unit conversion or a counter difference;
  *   `readValues` leaves such capabilities out
+ * @property {string} [mirroredBy] a capability that shows the same value (a standard capability
+ *   of 2.0.0): on a device that has it, this one is hidden from the device view
+ *   (`uiComponent: null`) and stays for Flows, tags and Insights
  */
 
 /**
@@ -60,6 +63,7 @@
  * @property {string[]} [features]
  * @property {{ id: string }[]} [operatingModes]
  * @property {Record<string, any>} [commandMetadata] the commands per feature path, as last read
+ * @property {string[]} [capabilities] the capabilities the device has
  * @property {Map<string, any>} [readings]
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value

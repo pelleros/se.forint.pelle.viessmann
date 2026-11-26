@@ -96,7 +96,7 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
@@ -180,7 +180,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
@@ -552,7 +552,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
@@ -993,7 +993,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Buffer cylinder temperature
 - Heating return temperature
@@ -1288,7 +1288,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Boiler outlet temperature
 
 Optional extra devices: 1 heating circuit, hot water.
@@ -1315,7 +1315,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Room Temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Boiler outlet temperature
 
@@ -1354,7 +1354,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating supply temperature
 - Boiler temperature
 - Electricity yesterday (Viessmann)
@@ -1440,7 +1440,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating supply temperature
 - Boiler outlet temperature
 - Electricity yesterday (Viessmann)
@@ -1862,7 +1862,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - Outside temperature
-- Room Temperature
+- Room Temperature ¹
 - Heating supply temperature
 - Boiler temperature
 

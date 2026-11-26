@@ -66,9 +66,14 @@ const FEATURES = {
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE]: {
-    capabilities: [createTemperatureCapability('circuit0_room', {
-      en: 'Room Temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
-    })],
+    capabilities: [{
+      ...createTemperatureCapability('circuit0_room', {
+        en: 'Room Temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
+      }),
+      // Homey's standard room temperature (thermostat.js) shows the same sensor; this one keeps
+      // the history (Insights) and the tag
+      mirroredBy: 'measure_temperature',
+    }],
   },
   [PATHS.HEATING_CIRCUIT_0_FROST_PROTECTION]: {
     capabilities: [createOnOffCapability('measure_frost_active.circuit0', {

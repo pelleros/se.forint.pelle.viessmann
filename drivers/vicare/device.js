@@ -167,6 +167,7 @@ module.exports = class ViessmannDevice extends OAuth2Device {
       features: Array.isArray(this._features) ? this._features : [],
       operatingModes: Array.isArray(this._operatingModes) ? this._operatingModes : [],
       commandMetadata: this._commands,
+      capabilities: this.getCapabilities(),
       language: this.homeyLanguage(),
       currentValue: (capabilityName) => (this.hasCapability(capabilityName) ? this.getCapabilityValue(capabilityName) : undefined),
     };

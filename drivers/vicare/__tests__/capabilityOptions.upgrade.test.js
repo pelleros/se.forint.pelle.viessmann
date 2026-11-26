@@ -182,3 +182,19 @@ test('a device paired with the longer titles gets the short ones on its next sta
   for (const id of had) expect(device.getCapabilityOptions(id).title).toEqual(getCapabilityOptions(id).title);
   expect(device.getCapabilityOptions('target_temperature.hotWater').title.sv).toBe('Varmvatten');
 });
+
+test('a device paired with the circuit\'s room temperature shows it once after its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitocal200.json');
+  const device = deviceFrom1014(dump);
+  const ROOM = 'measure_temperature.circuit0_room';
+  expect(device.hasCapability(ROOM)).toBe(true);
+  expect(device.hasCapability('measure_temperature')).toBe(false);
+
+  await device.onOAuth2Init();
+
+  // The standard room temperature is added and shows the sensor; the circuit's keeps its history
+  expect(device.hasCapability('measure_temperature')).toBe(true);
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  expect(device.getCapabilityOptions(ROOM)).toMatchObject({ uiComponent: null, preventInsights: false, preventTag: false });
+  expect(device.getCapabilityOptions('measure_temperature')).not.toHaveProperty('uiComponent');
+});

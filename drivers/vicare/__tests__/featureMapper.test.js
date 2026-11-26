@@ -262,6 +262,19 @@ describe('FeatureMapper', () => {
   });
 });
 
+describe('a value shown twice', () => {
+  const ROOM = 'measure_temperature.circuit0_room';
+  const options = (capabilities) => featureMapper.optionsFor(ROOM, config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, undefined, { capabilities });
+
+  test('the circuit\'s room temperature is hidden from the device view where the standard one shows it', () => {
+    expect(options(['measure_temperature', ROOM])).toMatchObject({ uiComponent: null, preventInsights: false, preventTag: false });
+    // Without the standard room temperature it is shown as before
+    expect(options([ROOM]).uiComponent).toBe('sensor');
+    // Without the device's capabilities nothing is decided
+    expect(featureMapper.optionsFor(ROOM, config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, undefined, {})).not.toHaveProperty('uiComponent');
+  });
+});
+
 describe('mergeOperatingModes', () => {
   const mode = (id) => ({ id, title: { en: id } });
 

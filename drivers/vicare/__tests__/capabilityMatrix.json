@@ -350,6 +350,7 @@
         "target_temperature.heating": {"min":3,"max":37},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
+        "measure_temperature.circuit0_room": {"uiComponent":null},
         "measure_gas_yesterday.total": {"units":"kWh"},
         "measure_gas_yesterday.heating": {"units":"kWh"},
         "measure_gas_yesterday.hotWater": {"units":"kWh"}
@@ -557,7 +558,8 @@
         "target_temperature.heating": {"min":3,"max":37},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/burner-is-running",
@@ -1026,7 +1028,8 @@
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -1225,7 +1228,8 @@
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -1842,7 +1846,8 @@
       "options": {
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2800,7 +2805,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -3396,7 +3402,8 @@
         "target_temperature.heating": {"min":8,"step":0.5},
         "target_temperature.heatingComfort": {"min":8,"step":0.5},
         "target_temperature.heatingReduced": {"min":8,"step":0.5},
-        "target_temperature.hotWater": {"min":30,"max":67}
+        "target_temperature.hotWater": {"min":30,"max":67},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/burner-is-running",
@@ -3464,7 +3471,8 @@
         "target_temperature.heating": {"min":8,"step":0.5},
         "target_temperature.heatingComfort": {"min":8,"step":0.5},
         "target_temperature.heatingReduced": {"min":8,"step":0.5},
-        "target_temperature.hotWater": {"min":30}
+        "target_temperature.hotWater": {"min":30},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/burner-is-running",
@@ -4503,7 +4511,8 @@
         "thermostat_mode.heatingProgram": {"setable":false},
         "target_temperature.heating": {"min":3,"max":37},
         "target_temperature.heatingComfort": {"min":4,"max":37},
-        "target_temperature.heatingReduced": {"min":3,"max":37}
+        "target_temperature.heatingReduced": {"min":3,"max":37},
+        "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
         "condition/burner-is-running",

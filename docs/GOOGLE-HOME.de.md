@@ -16,13 +16,13 @@ können.
 | | Homeys Google-Integration | App Matter Bridge |
 | --- | --- | --- |
 | Was es ist | Die Homey-Aktion in der Google Home App („Works with Google“) | Die App *Matter Bridge* von Athom auf deinem Homey, Version **0.9.2 oder neuer** |
-| Welche Viessmann-Geräte | Die optionalen Geräte *Heizkreis (Thermostat)* und *Warmwasser (Thermostat)* | Das Gerät *ViCare* selbst und die optionalen Geräte |
+| Welche Viessmann-Geräte | Die optionalen Geräte *ViCare – Heizkreis (Zusatz)* und *ViCare – Warmwasser (Zusatz)* | Das Gerät *ViCare* selbst und die optionalen Geräte |
 | Was du brauchst | Ein mit Homey verknüpftes Google-Konto | Ein Google-Home-Gerät, das als Matter-Hub arbeitet, zum Beispiel einen Google Home Speaker oder einen Nest Hub |
 
 **Homeys Google-Integration** zeigt nur Thermostate. Dein Gerät *ViCare* ist eine Heizung mit
 vielen Werten, kein Thermostat. Füge deshalb die optionalen Geräte für das hinzu, was du in Google
-Home haben möchtest: in Homey *Gerät hinzufügen* › *Viessmann ViCare* › *Heizkreis (Thermostat)*
-für jeden Heizkreis und *Warmwasser (Thermostat)* für das Warmwasser. Sie nutzen die Anmeldung und
+Home haben möchtest: in Homey *Gerät hinzufügen* › *Viessmann ViCare* › *ViCare – Heizkreis (Zusatz)*
+für jeden Heizkreis und *ViCare – Warmwasser (Zusatz)* für das Warmwasser. Sie nutzen die Anmeldung und
 die Aktualisierungen deines ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe.
 
 **Die Matter Bridge** gibt das Gerät *ViCare* selbst als Thermostat frei: Raum-Solltemperatur,
@@ -41,7 +41,7 @@ normal, fahre einfach fort.
    Matter Bridge › Neu starten) oder entferne das Gerät aus der Bridge und gib es erneut frei.
 3. **Eindeutige Namen.** Gib jedem Gerät einen Namen, der sagt, was es ist, etwa „Heizung
    Erdgeschoss“ oder „Warmwasser“. Google verwendet die Namen aus Homey.
-4. **Eine eigene Zone für das Warmwasser.** Lege das Gerät *Warmwasser (Thermostat)* in eine eigene
+4. **Eine eigene Zone für das Warmwasser.** Lege das Gerät *ViCare – Warmwasser (Zusatz)* in eine eigene
    Zone, zum Beispiel „Hauswirtschaftsraum“. Dann ändert „stelle die Heizung auf 21 Grad“ nicht dein
    Warmwasser, und die Warmwassertemperatur zählt nicht als Raumtemperatur.
 
@@ -49,7 +49,7 @@ normal, fahre einfach fort.
 
 - „Stelle die Heizung auf 21 Grad.“ Der Sollwert bleibt innerhalb der Grenzen deiner Heizung.
 - „Schalte die Heizung aus.“ Das Heizen stoppt; das Warmwasser bleibt an, wo deine Anlage das kann.
-- „Stelle das Warmwasser auf 50 Grad.“ (mit dem Gerät *Warmwasser (Thermostat)*)
+- „Stelle das Warmwasser auf 50 Grad.“ (mit dem Gerät *ViCare – Warmwasser (Zusatz)*)
 - „Wie warm ist es im Wohnzimmer?“ Google nennt die Raumtemperatur, wenn deine Anlage einen
   Raumfühler hat.
 

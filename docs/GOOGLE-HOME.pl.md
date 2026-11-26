@@ -15,13 +15,12 @@ urządzenia, tymczasowe podniesienia) zostaje w Homey, gdzie mogą z tego korzys
 | | Integracja Google w Homey | Aplikacja Matter Bridge |
 | --- | --- | --- |
 | Co to jest | Akcja Homey w aplikacji Google Home („Works with Google”) | Aplikacja *Matter Bridge* od Athom na twoim Homey, wersja **0.9.2 lub nowsza** |
-| Które urządzenia Viessmann | Opcjonalne urządzenia *Obieg grzewczy (termostat)* i *Ciepła woda użytkowa (termostat)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
+| Które urządzenia Viessmann | Opcjonalne urządzenia *ViCare – obieg grzewczy (dodatek)* i *ViCare – ciepła woda użytkowa (dodatek)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
 | Czego potrzebujesz | Konta Google połączonego z Homey | Urządzenia Google Home działającego jako hub Matter, na przykład Google Home Speaker lub Nest Hub |
 
 **Integracja Google w Homey** pokazuje tylko termostaty. Twoje urządzenie *ViCare* to instalacja
 grzewcza z wieloma wartościami, a nie termostat. Dlatego dodaj urządzenia opcjonalne dla tego, co
-chcesz mieć w Google Home: w Homey wybierz *Nowe urządzenie* › *Viessmann ViCare* › *Obieg grzewczy
-(termostat)* dla każdego obiegu grzewczego oraz *Ciepła woda użytkowa (termostat)* dla ciepłej wody
+chcesz mieć w Google Home: w Homey wybierz *Nowe urządzenie* › *Viessmann ViCare* › *ViCare – obieg grzewczy (dodatek)* dla każdego obiegu grzewczego oraz *ViCare – ciepła woda użytkowa (dodatek)* dla ciepłej wody
 użytkowej.
 Korzystają z logowania i aktualizacji twojego urządzenia ViCare i nie zużywają dodatkowych wywołań
 API.
@@ -43,8 +42,7 @@ urządzeniem; to normalne, po prostu kontynuuj.
    mostka i udostępnij je jeszcze raz.
 3. **Jasne nazwy.** Nadaj każdemu urządzeniu nazwę, która mówi, czym jest, na przykład „Ogrzewanie
    parter” albo „Ciepła woda”. Google używa nazw z Homey.
-4. **Osobna strefa dla ciepłej wody użytkowej.** Umieść urządzenie *Ciepła woda użytkowa
-   (termostat)* w osobnej strefie, na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie
+4. **Osobna strefa dla ciepłej wody użytkowej.** Umieść urządzenie *ViCare – ciepła woda użytkowa (dodatek)* w osobnej strefie, na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie
    na 21 stopni” nie zmieni ciepłej wody użytkowej, a jej temperatura nie będzie liczona jako
    temperatura pomieszczenia.
 
@@ -53,7 +51,7 @@ urządzeniem; to normalne, po prostu kontynuuj.
 - „Ustaw ogrzewanie na 21 stopni.” Wymagana temperatura pozostaje w granicach twojej instalacji.
 - „Wyłącz ogrzewanie.” Grzanie się zatrzymuje; ciepła woda użytkowa pozostaje włączona, jeśli twoja
   instalacja na to pozwala.
-- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *Ciepła woda użytkowa (termostat)* nazwanym
+- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *ViCare – ciepła woda użytkowa (dodatek)* nazwanym
   „Ciepła woda”)
 - „Jaka jest temperatura w salonie?” Google poda temperaturę pomieszczenia, jeśli twoja instalacja
   ma czujnik pokojowy.

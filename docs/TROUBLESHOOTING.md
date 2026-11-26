@@ -46,19 +46,20 @@ choose Repair so it logs in with the new Client ID.
 Besides *ViCare* (your heating system with everything it reports), "Add device" offers three
 optional devices. You don't need them unless one of these fits:
 
-- **Heating circuit (thermostat):** add it for each heating circuit you want as a thermostat of its
-  own, for example in another zone, in Homey's Climate view, or to control with Google Home or by
-  voice. It has the circuit's set point, heat/off (cool and auto only where the circuit can cool)
+- **ViCare – heating circuit (add-on):** add it for each heating circuit you want as a thermostat of
+  its own, for example in another zone, in Homey's Climate view, or to control with voice assistants
+  such as Google Home or Amazon Alexa. It has the circuit's set point, heat/off (cool and auto only where the circuit can cool)
   and the room temperature where the circuit has a room sensor. It also has the circuit's own
   operating mode (every mode the circuit offers, such as forced normal and forced reduced) and its
   program (normal, reduced, comfort, eco, as far as the circuit has them), with Flow cards to set
   them, check them and react when they change. With two or more circuits, add one for each to set
   them separately.
-- **Hot water (thermostat):** add it if you want to control hot water with Google Home or by voice:
+- **ViCare – hot water (add-on):** add it if you want to control hot water with voice assistants such
+  as Google Home or Amazon Alexa:
   it appears as a thermostat with the hot water set point and temperature, and heat/off where your
   system can switch hot water off. Give it a zone of its own and a clear name, so that a command for
   all thermostats doesn't change it and its temperature doesn't count as a room temperature.
-- **Smart Climate room:** the rooms of ViCare Smart Climate, read-only: temperature, humidity and
+- **ViCare – Smart Climate room (add-on):** the rooms of ViCare Smart Climate, read-only: temperature, humidity and
   set point (Viessmann's free API cannot change rooms).
 
 They use the Viessmann login the app already has, so there is no second login. Heating circuits
@@ -232,10 +233,10 @@ device itself). The problems people run into most:
 - **The ViCare device is missing in Google Home, or new values don't show:** use the Matter Bridge
   app, version 0.9.2 or later, and restart it after every update of this app (Homey app › More ›
   Apps › Matter Bridge › Restart). Homey's Google integration shows thermostats only: for it, add
-  *Heating circuit (thermostat)* or *Hot water (thermostat)* (see
+  *ViCare – heating circuit (add-on)* or *ViCare – hot water (add-on)* (see
   [Optional extra devices](#optional-extra-devices)).
 - **A command for all thermostats changed the hot water, or a room temperature looks too high:**
-  put the *Hot water (thermostat)* device in a zone of its own and give it a clear name.
+  put the *ViCare – hot water (add-on)* device in a zone of its own and give it a clear name.
 - **Google shows the set point instead of the room temperature:** your heating circuit has no room
   sensor, so there is no room temperature to show.
 

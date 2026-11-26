@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Opcjonalne dodatkowe urządzenia",
-      "text": "Oprócz ViCare w menu „Nowe urządzenie” są też ViCare – obieg grzewczy, ViCare – ciepła woda użytkowa i ViCare – pomieszczenie Smart Climate. Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, Google Home, sterowanie głosem), ciepła woda użytkowa dla Google Home lub sterowania głosem albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda użytkowa korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
+      "text": "Oprócz ViCare w menu „Nowe urządzenie” są też ViCare – obieg grzewczy (dodatek), ViCare – ciepła woda użytkowa (dodatek) i ViCare – pomieszczenie Smart Climate (dodatek). Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, asystenci głosowi, tacy jak Google Home czy Amazon Alexa), ciepła woda użytkowa dla asystentów głosowych albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda użytkowa korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
     },
     "health": {
       "title": "Stan",
@@ -115,13 +115,13 @@
       "room_name": "Pomieszczenie __room__",
       "circuit": {
         "title": "Obieg grzewczy jako termostat",
-        "who": "Dodaj to dla każdego obiegu grzewczego, który ma być osobnym termostatem: w innej strefie, w widoku Klimat w Homey albo do sterowania przez Google Home lub głosem. W innym przypadku nie jest to potrzebne: urządzenie ViCare już pokazuje ogrzewanie i nim steruje.",
+        "who": "Dodaj to dla każdego obiegu grzewczego, który ma być osobnym termostatem: w innej strefie, w widoku Klimat w Homey albo do sterowania asystentami głosowymi, takimi jak Google Home czy Amazon Alexa. W innym przypadku nie jest to potrzebne: urządzenie ViCare już pokazuje ogrzewanie i nim steruje.",
         "shared": "Korzysta z logowania Viessmann i aktualizacji urządzenia ViCare: bez drugiego logowania i bez dodatkowych wywołań API. Działa też bez urządzenia ViCare.",
         "none": "To konto Viessmann nie ma obiegu grzewczego, który aplikacja może dodać jako termostat."
       },
       "hotWater": {
         "title": "Ciepła woda użytkowa jako termostat",
-        "who": "Dodaj to, jeśli chcesz sterować ciepłą wodą użytkową przez Google Home lub głosem albo widzieć ją w widoku Klimat w Homey: pojawia się jako termostat z wymaganą temperaturą i temperaturą ciepłej wody użytkowej. Daj mu osobną strefę i jasną nazwę, aby polecenie dla wszystkich termostatów go nie zmieniało, a jego temperatura nie liczyła się jako temperatura pomieszczenia.",
+        "who": "Dodaj to, jeśli chcesz sterować ciepłą wodą użytkową asystentami głosowymi, takimi jak Google Home czy Amazon Alexa, albo widzieć ją w widoku Klimat w Homey: pojawia się jako termostat z wymaganą temperaturą i temperaturą ciepłej wody użytkowej. Daj mu osobną strefę i jasną nazwę, aby polecenie dla wszystkich termostatów go nie zmieniało, a jego temperatura nie liczyła się jako temperatura pomieszczenia.",
         "shared": "Korzysta z logowania Viessmann i aktualizacji urządzenia ViCare: bez drugiego logowania i bez dodatkowych wywołań API. Działa też bez urządzenia ViCare.",
         "none": "To konto Viessmann nie ma ciepłej wody użytkowej z wymaganą temperaturą, którą aplikacja może dodać."
       },

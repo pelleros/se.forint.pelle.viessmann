@@ -16,14 +16,13 @@ l'utiliser.
 | | Intégration Google de Homey | App Matter Bridge |
 | --- | --- | --- |
 | Ce que c'est | L'action Homey dans l'app Google Home (« Works with Google ») | L'app *Matter Bridge* d'Athom sur votre Homey, version **0.9.2 ou ultérieure** |
-| Quels appareils Viessmann | Les appareils optionnels *Circuit de chauffage (thermostat)* et *Eau chaude (thermostat)* | L'appareil *ViCare* lui-même et les appareils optionnels |
+| Quels appareils Viessmann | Les appareils optionnels *ViCare – circuit de chauffage (complément)* et *ViCare – eau chaude (complément)* | L'appareil *ViCare* lui-même et les appareils optionnels |
 | Ce qu'il vous faut | Un compte Google relié à Homey | Un appareil Google Home qui sert de hub Matter, par exemple un Google Home Speaker ou un Nest Hub |
 
 **L'intégration Google de Homey** n'affiche que des thermostats. Votre appareil *ViCare* est un
 système de chauffage avec de nombreuses valeurs, pas un thermostat. Ajoutez donc les appareils
 optionnels pour ce que vous voulez dans Google Home : dans Homey, choisissez *Ajouter un appareil* ›
-*Viessmann ViCare* › *Circuit de chauffage (thermostat)* pour chaque circuit de chauffage, et *Eau
-chaude (thermostat)* pour l'eau chaude. Ils utilisent la connexion et les mises à jour de votre
+*Viessmann ViCare* › *ViCare – circuit de chauffage (complément)* pour chaque circuit de chauffage, et *ViCare – eau chaude (complément)* pour l'eau chaude. Ils utilisent la connexion et les mises à jour de votre
 appareil ViCare et ne coûtent aucun appel API supplémentaire.
 
 **Le Matter Bridge** partage l'appareil *ViCare* lui-même comme thermostat : la consigne de
@@ -43,7 +42,7 @@ appareil non certifié ; c'est normal, continuez.
    partagez-le à nouveau.
 3. **Des noms clairs.** Donnez à chaque appareil un nom qui dit ce qu'il est, comme « Chauffage
    rez-de-chaussée » ou « Eau chaude ». Google utilise les noms définis dans Homey.
-4. **Une zone à part pour l'eau chaude.** Placez l'appareil *Eau chaude (thermostat)* dans une zone
+4. **Une zone à part pour l'eau chaude.** Placez l'appareil *ViCare – eau chaude (complément)* dans une zone
    à part, par exemple « Buanderie ». Ainsi, « règle le chauffage sur 21 degrés » ne modifie pas
    votre eau chaude, et la température de l'eau chaude ne compte pas comme température ambiante.
 
@@ -52,7 +51,7 @@ appareil non certifié ; c'est normal, continuez.
 - « Règle le chauffage sur 21 degrés. » La consigne reste dans les limites de votre chauffage.
 - « Éteins le chauffage. » Le chauffage s'arrête ; l'eau chaude reste en marche si votre
   installation le permet.
-- « Règle l'eau chaude sur 50 degrés. » (avec l'appareil *Eau chaude (thermostat)*)
+- « Règle l'eau chaude sur 50 degrés. » (avec l'appareil *ViCare – eau chaude (complément)*)
 - « Quelle est la température dans le salon ? » Google donne la température ambiante si votre
   installation a une sonde d'ambiance.
 

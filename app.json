@@ -3269,12 +3269,12 @@
     {
       "id": "heating-circuit",
       "name": {
-        "en": "ViCare – heating circuit",
-        "de": "ViCare – Heizkreis",
-        "nl": "ViCare – verwarmingscircuit",
-        "fr": "ViCare – circuit de chauffage",
-        "sv": "ViCare – värmekrets",
-        "pl": "ViCare – obieg grzewczy"
+        "en": "ViCare – heating circuit (add-on)",
+        "de": "ViCare – Heizkreis (Zusatz)",
+        "nl": "ViCare – verwarmingscircuit (aanvulling)",
+        "fr": "ViCare – circuit de chauffage (complément)",
+        "sv": "ViCare – värmekrets (tillägg)",
+        "pl": "ViCare – obieg grzewczy (dodatek)"
       },
       "class": "thermostat",
       "capabilities": [],
@@ -3329,12 +3329,12 @@
     {
       "id": "hot-water",
       "name": {
-        "en": "ViCare – hot water",
-        "de": "ViCare – Warmwasser",
-        "nl": "ViCare – warm water",
-        "fr": "ViCare – eau chaude",
-        "sv": "ViCare – varmvatten",
-        "pl": "ViCare – ciepła woda użytkowa"
+        "en": "ViCare – hot water (add-on)",
+        "de": "ViCare – Warmwasser (Zusatz)",
+        "nl": "ViCare – warm water (aanvulling)",
+        "fr": "ViCare – eau chaude (complément)",
+        "sv": "ViCare – varmvatten (tillägg)",
+        "pl": "ViCare – ciepła woda użytkowa (dodatek)"
       },
       "class": "thermostat",
       "capabilities": [],
@@ -3389,12 +3389,12 @@
     {
       "id": "room",
       "name": {
-        "en": "ViCare – Smart Climate room",
-        "de": "ViCare – Smart Climate Raum",
-        "nl": "ViCare – Smart Climate-kamer",
-        "fr": "ViCare – pièce Smart Climate",
-        "sv": "ViCare – Smart Climate-rum",
-        "pl": "ViCare – pomieszczenie Smart Climate"
+        "en": "ViCare – Smart Climate room (add-on)",
+        "de": "ViCare – Smart Climate Raum (Zusatz)",
+        "nl": "ViCare – Smart Climate-kamer (aanvulling)",
+        "fr": "ViCare – pièce Smart Climate (complément)",
+        "sv": "ViCare – Smart Climate-rum (tillägg)",
+        "pl": "ViCare – pomieszczenie Smart Climate (dodatek)"
       },
       "class": "sensor",
       "capabilities": [],

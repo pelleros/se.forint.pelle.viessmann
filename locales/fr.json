@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Appareils supplémentaires facultatifs",
-      "text": "En plus de ViCare, « Ajouter un appareil » propose ViCare – circuit de chauffage, ViCare – eau chaude et ViCare – pièce Smart Climate. Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, Google Home, voix), l'eau chaude pour Google Home ou la voix, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble."
+      "text": "En plus de ViCare, « Ajouter un appareil » propose ViCare – circuit de chauffage (complément), ViCare – eau chaude (complément) et ViCare – pièce Smart Climate (complément). Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, assistants vocaux comme Google Home ou Amazon Alexa), l'eau chaude pour les assistants vocaux, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble."
     },
     "health": {
       "title": "État",
@@ -111,13 +111,13 @@
       "room_name": "Pièce __room__",
       "circuit": {
         "title": "Circuit de chauffage comme thermostat",
-        "who": "Ajoutez-le pour chaque circuit de chauffage que vous voulez comme thermostat à part : dans une autre zone, dans la vue Climat de Homey, ou pour le piloter avec Google Home ou à la voix. Sinon, vous n'en avez pas besoin : l'appareil ViCare affiche et pilote déjà le chauffage.",
+        "who": "Ajoutez-le pour chaque circuit de chauffage que vous voulez comme thermostat à part : dans une autre zone, dans la vue Climat de Homey, ou pour le piloter avec des assistants vocaux comme Google Home ou Amazon Alexa. Sinon, vous n'en avez pas besoin : l'appareil ViCare affiche et pilote déjà le chauffage.",
         "shared": "Il utilise la connexion Viessmann et les mises à jour de l'appareil ViCare : pas de seconde connexion ni d'appels API en plus. Il fonctionne aussi sans l'appareil ViCare.",
         "none": "Ce compte Viessmann n'a aucun circuit de chauffage que l'app peut ajouter comme thermostat."
       },
       "hotWater": {
         "title": "Eau chaude comme thermostat",
-        "who": "Ajoutez-le si vous voulez piloter l'eau chaude avec Google Home ou à la voix, ou la voir dans la vue Climat de Homey : elle apparaît comme un thermostat avec la consigne et la température de l'eau chaude. Donnez-lui une zone à part et un nom clair, pour qu'une commande pour tous les thermostats ne la modifie pas et que sa température ne compte pas comme température ambiante.",
+        "who": "Ajoutez-le si vous voulez piloter l'eau chaude avec des assistants vocaux comme Google Home ou Amazon Alexa, ou la voir dans la vue Climat de Homey : elle apparaît comme un thermostat avec la consigne et la température de l'eau chaude. Donnez-lui une zone à part et un nom clair, pour qu'une commande pour tous les thermostats ne la modifie pas et que sa température ne compte pas comme température ambiante.",
         "shared": "Il utilise la connexion Viessmann et les mises à jour de l'appareil ViCare : pas de seconde connexion ni d'appels API en plus. Il fonctionne aussi sans l'appareil ViCare.",
         "none": "Ce compte Viessmann n'a pas d'eau chaude avec une consigne que l'app peut ajouter."
       },

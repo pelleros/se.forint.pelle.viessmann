@@ -38,9 +38,9 @@ body:
       multiple: true
       options:
         - ViCare
-        - ViCare – heating circuit
-        - ViCare – hot water
-        - ViCare – Smart Climate room
+        - ViCare – heating circuit (add-on)
+        - ViCare – hot water (add-on)
+        - ViCare – Smart Climate room (add-on)
         - Adding a device or logging in
         - The app's settings page
     validations:

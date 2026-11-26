@@ -1,12 +1,12 @@
 {
   "id": "hot-water",
   "name": {
-    "en": "ViCare – hot water",
-    "de": "ViCare – Warmwasser",
-    "nl": "ViCare – warm water",
-    "fr": "ViCare – eau chaude",
-    "sv": "ViCare – varmvatten",
-    "pl": "ViCare – ciepła woda użytkowa"
+    "en": "ViCare – hot water (add-on)",
+    "de": "ViCare – Warmwasser (Zusatz)",
+    "nl": "ViCare – warm water (aanvulling)",
+    "fr": "ViCare – eau chaude (complément)",
+    "sv": "ViCare – varmvatten (tillägg)",
+    "pl": "ViCare – ciepła woda użytkowa (dodatek)"
   },
   "class": "thermostat",
   "capabilities": [],

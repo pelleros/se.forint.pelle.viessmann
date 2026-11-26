@@ -45,7 +45,7 @@
       },
       "extra_devices": {
         "title": "Optional extra devices",
-        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit, ViCare – hot water and ViCare – Smart Climate room. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice), hot water for Google Home or voice, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
+        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
       },
       "health": {
         "title": "Status",
@@ -115,13 +115,13 @@
         "room_name": "Room __room__",
         "circuit": {
           "title": "Heating circuit as a thermostat",
-          "who": "Add this for each heating circuit you want as a thermostat of its own: in another zone, in Homey's Climate view, or to control with Google Home or by voice. You don't need it otherwise: the ViCare device already shows and controls the heating.",
+          "who": "Add this for each heating circuit you want as a thermostat of its own: in another zone, in Homey's Climate view, or to control with voice assistants such as Google Home or Amazon Alexa. You don't need it otherwise: the ViCare device already shows and controls the heating.",
           "shared": "It uses the Viessmann login and the updates of the ViCare device: no second login and no extra API calls. It also works without the ViCare device.",
           "none": "This Viessmann account has no heating circuit the app can add as a thermostat."
         },
         "hotWater": {
           "title": "Hot water as a thermostat",
-          "who": "Add this if you want to control hot water with Google Home or by voice, or see it in Homey's Climate view: it appears as a thermostat with the hot water set point and temperature. Give it a zone of its own and a clear name, so that a command for all thermostats does not change it and its temperature does not count as a room temperature.",
+          "who": "Add this if you want to control hot water with voice assistants such as Google Home or Amazon Alexa, or see it in Homey's Climate view: it appears as a thermostat with the hot water set point and temperature. Give it a zone of its own and a clear name, so that a command for all thermostats does not change it and its temperature does not count as a room temperature.",
           "shared": "It uses the Viessmann login and the updates of the ViCare device: no second login and no extra API calls. It also works without the ViCare device.",
           "none": "This Viessmann account has no hot water with a set point the app can add."
         },

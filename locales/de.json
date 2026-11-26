@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Optionale Zusatzgeräte",
-      "text": "Neben ViCare bietet „Gerät hinzufügen“ ViCare – Heizkreis, ViCare – Warmwasser und ViCare – Smart Climate Raum. Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Google Home, Sprache), Warmwasser für Google Home oder Sprache, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen."
+      "text": "Neben ViCare bietet „Gerät hinzufügen“ ViCare – Heizkreis (Zusatz), ViCare – Warmwasser (Zusatz) und ViCare – Smart Climate Raum (Zusatz). Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Sprachassistenten wie Google Home oder Amazon Alexa), Warmwasser für Sprachassistenten, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen."
     },
     "health": {
       "title": "Status",
@@ -111,13 +111,13 @@
       "room_name": "Raum __room__",
       "circuit": {
         "title": "Heizkreis als Thermostat",
-        "who": "Füge dies für jeden Heizkreis hinzu, den du als eigenes Thermostat möchtest: in einer anderen Zone, in der Klimaansicht von Homey oder zur Steuerung mit Google Home oder per Sprache. Sonst brauchst du es nicht: Das ViCare-Gerät zeigt und steuert die Heizung bereits.",
+        "who": "Füge dies für jeden Heizkreis hinzu, den du als eigenes Thermostat möchtest: in einer anderen Zone, in der Klimaansicht von Homey oder zur Steuerung mit Sprachassistenten wie Google Home oder Amazon Alexa. Sonst brauchst du es nicht: Das ViCare-Gerät zeigt und steuert die Heizung bereits.",
         "shared": "Es nutzt die Viessmann-Anmeldung und die Aktualisierungen des ViCare-Geräts: keine zweite Anmeldung und keine zusätzlichen API-Aufrufe. Es funktioniert auch ohne das ViCare-Gerät.",
         "none": "Dieses Viessmann-Konto hat keinen Heizkreis, den die App als Thermostat hinzufügen kann."
       },
       "hotWater": {
         "title": "Warmwasser als Thermostat",
-        "who": "Füge dies hinzu, wenn du das Warmwasser mit Google Home oder per Sprache steuern oder in der Klimaansicht von Homey sehen möchtest: Es erscheint als Thermostat mit Warmwasser-Solltemperatur und -Temperatur. Gib ihm eine eigene Zone und einen eindeutigen Namen, damit ein Befehl für alle Thermostate es nicht ändert und seine Temperatur nicht als Raumtemperatur zählt.",
+        "who": "Füge dies hinzu, wenn du das Warmwasser mit Sprachassistenten wie Google Home oder Amazon Alexa steuern oder in der Klimaansicht von Homey sehen möchtest: Es erscheint als Thermostat mit Warmwasser-Solltemperatur und -Temperatur. Gib ihm eine eigene Zone und einen eindeutigen Namen, damit ein Befehl für alle Thermostate es nicht ändert und seine Temperatur nicht als Raumtemperatur zählt.",
         "shared": "Es nutzt die Viessmann-Anmeldung und die Aktualisierungen des ViCare-Geräts: keine zweite Anmeldung und keine zusätzlichen API-Aufrufe. Es funktioniert auch ohne das ViCare-Gerät.",
         "none": "Dieses Viessmann-Konto hat kein Warmwasser mit Solltemperatur, das die App hinzufügen kann."
       },

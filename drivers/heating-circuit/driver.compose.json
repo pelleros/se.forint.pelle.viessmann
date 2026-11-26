@@ -1,12 +1,12 @@
 {
   "id": "heating-circuit",
   "name": {
-    "en": "ViCare – heating circuit",
-    "de": "ViCare – Heizkreis",
-    "nl": "ViCare – verwarmingscircuit",
-    "fr": "ViCare – circuit de chauffage",
-    "sv": "ViCare – värmekrets",
-    "pl": "ViCare – obieg grzewczy"
+    "en": "ViCare – heating circuit (add-on)",
+    "de": "ViCare – Heizkreis (Zusatz)",
+    "nl": "ViCare – verwarmingscircuit (aanvulling)",
+    "fr": "ViCare – circuit de chauffage (complément)",
+    "sv": "ViCare – värmekrets (tillägg)",
+    "pl": "ViCare – obieg grzewczy (dodatek)"
   },
   "class": "thermostat",
   "capabilities": [],

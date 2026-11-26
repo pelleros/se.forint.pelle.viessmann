@@ -103,6 +103,6 @@ The *ViCare* device also shows the fault as a problem alarm until it is gone.
   account allow, and say so in the Flow's log; nothing is changed then.
 - Power users find two more cards for Advanced Flow: **Read a Viessmann value as a number** (or as
   text) and **Run a Viessmann command**, for any value or command your device offers.
-- The optional *Heating circuit (thermostat)* and *Hot water (thermostat)* devices work with
+- The optional *ViCare – heating circuit (add-on)* and *ViCare – hot water (add-on)* devices work with
   Homey's own thermostat cards, so a Flow can set them like any other thermostat. See
   [Google Home and voice](GOOGLE-HOME.md).

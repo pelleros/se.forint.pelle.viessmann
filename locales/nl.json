@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Optionele extra apparaten",
-      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit, ViCare – warm water en ViCare – Smart Climate-kamer. Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, Google Home, spraak), warm water voor Google Home of spraak, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
+      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit (aanvulling), ViCare – warm water (aanvulling) en ViCare – Smart Climate-kamer (aanvulling). Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, spraakassistenten zoals Google Home of Amazon Alexa), warm water voor spraakassistenten, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
     },
     "health": {
       "title": "Status",
@@ -111,13 +111,13 @@
       "room_name": "Kamer __room__",
       "circuit": {
         "title": "Verwarmingscircuit als thermostaat",
-        "who": "Voeg dit toe voor elk verwarmingscircuit dat je als eigen thermostaat wilt: in een andere zone, in het klimaatoverzicht van Homey of om met Google Home of met spraak te bedienen. Anders heb je het niet nodig: het ViCare-apparaat toont en bedient de verwarming al.",
+        "who": "Voeg dit toe voor elk verwarmingscircuit dat je als eigen thermostaat wilt: in een andere zone, in het klimaatoverzicht van Homey of om te bedienen met spraakassistenten zoals Google Home of Amazon Alexa. Anders heb je het niet nodig: het ViCare-apparaat toont en bedient de verwarming al.",
         "shared": "Het gebruikt de Viessmann-aanmelding en de updates van het ViCare-apparaat: geen tweede aanmelding en geen extra API-aanroepen. Het werkt ook zonder het ViCare-apparaat.",
         "none": "Dit Viessmann-account heeft geen verwarmingscircuit dat de app als thermostaat kan toevoegen."
       },
       "hotWater": {
         "title": "Warm water als thermostaat",
-        "who": "Voeg dit toe als je warm water met Google Home of met spraak wilt bedienen, of in het klimaatoverzicht van Homey wilt zien: het verschijnt als thermostaat met de gewenste en de gemeten warmwatertemperatuur. Geef het een eigen zone en een duidelijke naam, zodat een opdracht voor alle thermostaten het niet verandert en de temperatuur niet als kamertemperatuur telt.",
+        "who": "Voeg dit toe als je warm water met spraakassistenten zoals Google Home of Amazon Alexa wilt bedienen, of in het klimaatoverzicht van Homey wilt zien: het verschijnt als thermostaat met de gewenste en de gemeten warmwatertemperatuur. Geef het een eigen zone en een duidelijke naam, zodat een opdracht voor alle thermostaten het niet verandert en de temperatuur niet als kamertemperatuur telt.",
         "shared": "Het gebruikt de Viessmann-aanmelding en de updates van het ViCare-apparaat: geen tweede aanmelding en geen extra API-aanroepen. Het werkt ook zonder het ViCare-apparaat.",
         "none": "Dit Viessmann-account heeft geen warm water met een gewenste temperatuur dat de app kan toevoegen."
       },

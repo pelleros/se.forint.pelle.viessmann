@@ -15,13 +15,13 @@ tillfälliga höjningar) finns kvar i Homey, där dina Flows kan använda det.
 | | Homeys Google-integration | Appen Matter Bridge |
 | --- | --- | --- |
 | Vad det är | Homey-åtgärden i Google Home-appen (”Works with Google”) | Athoms app *Matter Bridge* på din Homey, version **0.9.2 eller senare** |
-| Vilka Viessmann-enheter | De valfria enheterna *ViCare – värmekrets* och *ViCare – varmvatten* | Enheten *ViCare* själv och de valfria enheterna |
+| Vilka Viessmann-enheter | De valfria enheterna *ViCare – värmekrets (tillägg)* och *ViCare – varmvatten (tillägg)* | Enheten *ViCare* själv och de valfria enheterna |
 | Vad du behöver | Ett Google-konto som är kopplat till Homey | En Google Home-enhet som fungerar som Matter-hubb, till exempel en Google Home Speaker eller en Nest Hub |
 
 **Homeys Google-integration** visar bara termostater. Din enhet *ViCare* är ett värmesystem med
 många värden, inte en termostat. Lägg därför till de valfria enheterna för det du vill ha i Google
-Home: välj i Homey *Lägg till enhet* › *Viessmann ViCare* › *ViCare – värmekrets* för varje
-värmekrets och *ViCare – varmvatten* för varmvattnet. De använder inloggningen och
+Home: välj i Homey *Lägg till enhet* › *Viessmann ViCare* › *ViCare – värmekrets (tillägg)* för varje
+värmekrets och *ViCare – varmvatten (tillägg)* för varmvattnet. De använder inloggningen och
 uppdateringarna från din ViCare-enhet och kostar inga extra API-anrop.
 
 **Matter Bridge** delar enheten *ViCare* själv som termostat: önskad rumstemperatur, värme eller av,
@@ -39,7 +39,7 @@ att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
    Mer › Appar › Matter Bridge › Starta om), eller ta bort enheten från bryggan och dela den igen.
 3. **Tydliga namn.** Ge varje enhet ett namn som säger vad den är, som ”Värme bottenvåning” eller
    ”Varmvatten”. Google använder namnen från Homey.
-4. **En egen zon för varmvattnet.** Lägg enheten *ViCare – varmvatten* i en egen zon, till
+4. **En egen zon för varmvattnet.** Lägg enheten *ViCare – varmvatten (tillägg)* i en egen zon, till
    exempel ”Tvättstuga”. Då ändrar ”ställ värmen på 21 grader” inte ditt varmvatten, och
    varmvattentemperaturen räknas inte som rumstemperatur.
 
@@ -47,7 +47,7 @@ att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
 
 - ”Ställ värmen på 21 grader.” Börvärdet håller sig inom värmesystemets gränser.
 - ”Stäng av värmen.” Uppvärmningen stannar; varmvattnet är kvar på där anläggningen klarar det.
-- ”Ställ varmvattnet på 50 grader.” (med enheten *ViCare – varmvatten*)
+- ”Ställ varmvattnet på 50 grader.” (med enheten *ViCare – varmvatten (tillägg)*)
 - ”Hur varmt är det i vardagsrummet?” Google svarar med rumstemperaturen om din anläggning har en
   rumsgivare.
 

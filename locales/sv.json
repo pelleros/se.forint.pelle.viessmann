@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Valfria extra enheter",
-      "text": "Utöver ViCare finns under \"Lägg till enhet\" också ViCare – värmekrets, ViCare – varmvatten och ViCare – Smart Climate-rum. Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, Google Home, röst), varmvatten för Google Home eller röst, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans."
+      "text": "Utöver ViCare finns under \"Lägg till enhet\" också ViCare – värmekrets (tillägg), ViCare – varmvatten (tillägg) och ViCare – Smart Climate-rum (tillägg). Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, röstassistenter som Google Home eller Amazon Alexa), varmvatten för röstassistenter, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans."
     },
     "health": {
       "title": "Status",
@@ -111,13 +111,13 @@
       "room_name": "Rum __room__",
       "circuit": {
         "title": "Värmekrets som termostat",
-        "who": "Lägg till den här för varje värmekrets du vill ha som en egen termostat: i en annan zon, i Homeys klimatvy eller för att styra med Google Home eller med rösten. Annars behöver du den inte: ViCare-enheten visar och styr redan värmen.",
+        "who": "Lägg till den här för varje värmekrets du vill ha som en egen termostat: i en annan zon, i Homeys klimatvy eller för att styra med röstassistenter som Google Home eller Amazon Alexa. Annars behöver du den inte: ViCare-enheten visar och styr redan värmen.",
         "shared": "Den använder ViCare-enhetens Viessmann-inloggning och uppdateringar: ingen andra inloggning och inga extra API-anrop. Den fungerar också utan ViCare-enheten.",
         "none": "Det här Viessmann-kontot har ingen värmekrets som appen kan lägga till som termostat."
       },
       "hotWater": {
         "title": "Varmvatten som termostat",
-        "who": "Lägg till den här om du vill styra varmvattnet med Google Home eller med rösten, eller se det i Homeys klimatvy: det visas som en termostat med varmvattnets börvärde och temperatur. Ge den en egen zon och ett tydligt namn, så att ett kommando till alla termostater inte ändrar den och dess temperatur inte räknas som rumstemperatur.",
+        "who": "Lägg till den här om du vill styra varmvattnet med röstassistenter som Google Home eller Amazon Alexa, eller se det i Homeys klimatvy: det visas som en termostat med varmvattnets börvärde och temperatur. Ge den en egen zon och ett tydligt namn, så att ett kommando till alla termostater inte ändrar den och dess temperatur inte räknas som rumstemperatur.",
         "shared": "Den använder ViCare-enhetens Viessmann-inloggning och uppdateringar: ingen andra inloggning och inga extra API-anrop. Den fungerar också utan ViCare-enheten.",
         "none": "Det här Viessmann-kontot har inget varmvatten med börvärde som appen kan lägga till."
       },

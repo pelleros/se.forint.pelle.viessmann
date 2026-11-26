@@ -16,13 +16,13 @@ gebruiken.
 | | Homey's Google-integratie | App Matter Bridge |
 | --- | --- | --- |
 | Wat het is | De Homey-actie in de Google Home-app („Works with Google”) | De app *Matter Bridge* van Athom op je Homey, versie **0.9.2 of nieuwer** |
-| Welke Viessmann-apparaten | De optionele apparaten *Verwarmingscircuit (thermostaat)* en *Warm water (thermostaat)* | Het apparaat *ViCare* zelf en de optionele apparaten |
+| Welke Viessmann-apparaten | De optionele apparaten *ViCare – verwarmingscircuit (aanvulling)* en *ViCare – warm water (aanvulling)* | Het apparaat *ViCare* zelf en de optionele apparaten |
 | Wat je nodig hebt | Een Google-account dat aan Homey gekoppeld is | Een Google Home-apparaat dat als Matter-hub werkt, bijvoorbeeld een Google Home Speaker of een Nest Hub |
 
 **Homey's Google-integratie** toont alleen thermostaten. Je apparaat *ViCare* is een
 verwarmingssysteem met veel waarden, geen thermostaat. Voeg daarom de optionele apparaten toe voor
 wat je in Google Home wilt hebben: kies in Homey *Apparaat toevoegen* › *Viessmann ViCare* ›
-*Verwarmingscircuit (thermostaat)* voor elk verwarmingscircuit en *Warm water (thermostaat)* voor
+*ViCare – verwarmingscircuit (aanvulling)* voor elk verwarmingscircuit en *ViCare – warm water (aanvulling)* voor
 het warm water. Ze gebruiken de aanmelding en de updates van je ViCare-apparaat en kosten geen extra
 API-aanroepen.
 
@@ -42,7 +42,7 @@ is; dat is normaal, ga gewoon verder.
    Apps › Matter Bridge › Herstarten), of verwijder het apparaat uit de bridge en deel het opnieuw.
 3. **Duidelijke namen.** Geef elk apparaat een naam die zegt wat het is, zoals „Verwarming
    benedenverdieping” of „Warm water”. Google gebruikt de namen uit Homey.
-4. **Een eigen zone voor het warm water.** Zet het apparaat *Warm water (thermostaat)* in een eigen
+4. **Een eigen zone voor het warm water.** Zet het apparaat *ViCare – warm water (aanvulling)* in een eigen
    zone, bijvoorbeeld „Bijkeuken”. Dan verandert „zet de verwarming op 21 graden” je warm water niet,
    en telt de warmwatertemperatuur niet als kamertemperatuur.
 
@@ -52,7 +52,7 @@ is; dat is normaal, ga gewoon verder.
   verwarming.
 - „Zet de verwarming uit.” Het verwarmen stopt; het warm water blijft aan waar je installatie dat
   ondersteunt.
-- „Zet het warm water op 50 graden.” (met het apparaat *Warm water (thermostaat)*)
+- „Zet het warm water op 50 graden.” (met het apparaat *ViCare – warm water (aanvulling)*)
 - „Hoe warm is het in de woonkamer?” Google noemt de kamertemperatuur als je installatie een
   kamervoeler heeft.
 

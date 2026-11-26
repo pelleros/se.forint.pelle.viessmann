@@ -6,7 +6,7 @@
     "nl": "Vorstbeveiliging",
     "fr": "Protection antigel",
     "sv": "Frostskydd",
-    "pl": "Ochrona przed zamarzaniem"
+    "pl": "Zabezpieczenie przed zamrożeniem"
   },
   "getable": true,
   "setable": false,
@@ -17,7 +17,7 @@
     "nl": "Aan",
     "fr": "Activée",
     "sv": "På",
-    "pl": "Wł."
+    "pl": "Wł"
   },
   "titleFalse": {
     "en": "Off",
@@ -25,7 +25,7 @@
     "nl": "Uit",
     "fr": "Désactivée",
     "sv": "Av",
-    "pl": "Wył."
+    "pl": "Wył"
   },
   "insightsTitleTrue": {
     "en": "Frost protection on",
@@ -33,7 +33,7 @@
     "nl": "Vorstbeveiliging aan",
     "fr": "Protection antigel activée",
     "sv": "Frostskydd på",
-    "pl": "Ochrona przed zamarzaniem włączona"
+    "pl": "Zabezpieczenie przed zamrożeniem włączone"
   },
   "insightsTitleFalse": {
     "en": "Frost protection off",
@@ -41,7 +41,7 @@
     "nl": "Vorstbeveiliging uit",
     "fr": "Protection antigel désactivée",
     "sv": "Frostskydd av",
-    "pl": "Ochrona przed zamarzaniem wyłączona"
+    "pl": "Zabezpieczenie przed zamrożeniem wyłączone"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

@@ -6,7 +6,7 @@
     "nl": "Warm water opwarmen",
     "fr": "Chauffe de l'eau chaude",
     "sv": "Varmvattenberedning",
-    "pl": "Podgrzewanie ciepłej wody"
+    "pl": "Podgrzew cwu"
   },
   "getable": true,
   "setable": false,
@@ -33,7 +33,7 @@
     "nl": "Warm water opwarmen gestart",
     "fr": "Chauffe de l'eau chaude démarrée",
     "sv": "Varmvattenberedning startade",
-    "pl": "Podgrzewanie ciepłej wody rozpoczęte"
+    "pl": "Podgrzew cwu rozpoczęty"
   },
   "insightsTitleFalse": {
     "en": "Hot water heating stopped",
@@ -41,7 +41,7 @@
     "nl": "Warm water opwarmen gestopt",
     "fr": "Chauffe de l'eau chaude arrêtée",
     "sv": "Varmvattenberedning stannade",
-    "pl": "Podgrzewanie ciepłej wody zakończone"
+    "pl": "Podgrzew cwu zakończony"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

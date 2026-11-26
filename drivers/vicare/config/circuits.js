@@ -48,7 +48,7 @@ const FEATURES = {
       nl: 'Gewenste temperatuur verwarmingscircuit',
       fr: 'Consigne du circuit de chauffage',
       sv: 'Värmekretsens börvärde',
-      pl: 'Temperatura zadana obiegu grzewczego',
+      pl: 'Wymagana temperatura obiegu grzewczego',
     }, {
       preventTag: true,
     })],
@@ -78,13 +78,13 @@ const FEATURES = {
         nl: 'Vorstbeveiliging',
         fr: 'Protection antigel',
         sv: 'Frostskydd',
-        pl: 'Ochrona przed zamarzaniem',
+        pl: 'Zabezpieczenie przed zamrożeniem',
       },
       titleTrue: {
-        en: 'On', de: 'An', nl: 'Aan', fr: 'Activée', sv: 'På', pl: 'Wł.',
+        en: 'On', de: 'An', nl: 'Aan', fr: 'Activée', sv: 'På', pl: 'Wł',
       },
       titleFalse: {
-        en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Désactivée', sv: 'Av', pl: 'Wył.',
+        en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Désactivée', sv: 'Av', pl: 'Wył',
       },
       insightsTitleTrue: {
         en: 'Frost protection on',
@@ -92,7 +92,7 @@ const FEATURES = {
         nl: 'Vorstbeveiliging aan',
         fr: 'Protection antigel activée',
         sv: 'Frostskydd på',
-        pl: 'Ochrona przed zamarzaniem włączona',
+        pl: 'Zabezpieczenie przed zamrożeniem włączone',
       },
       insightsTitleFalse: {
         en: 'Frost protection off',
@@ -100,7 +100,7 @@ const FEATURES = {
         nl: 'Vorstbeveiliging uit',
         fr: 'Protection antigel désactivée',
         sv: 'Frostskydd av',
-        pl: 'Ochrona przed zamarzaniem wyłączona',
+        pl: 'Zabezpieczenie przed zamrożeniem wyłączone',
       },
     })],
   },
@@ -115,7 +115,7 @@ const FEATURES = {
           nl: 'Stooklijn verschuiving',
           fr: 'Courbe de chauffe décalage',
           sv: 'Värmekurva förskjutning',
-          pl: 'Przesunięcie krzywej grzewczej',
+          pl: 'Poziom krzywej grzewczej',
         },
         decimals: 0,
         preventInsights: false,

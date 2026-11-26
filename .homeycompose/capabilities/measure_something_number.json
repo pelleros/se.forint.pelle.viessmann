@@ -6,7 +6,7 @@
     "nl": "Looptijd compressor",
     "fr": "Durée de marche compresseur",
     "sv": "Kompressor drifttid",
-    "pl": "Czas pracy sprężarki"
+    "pl": "Godziny pracy sprężarki"
   },
   "units": {
     "en": "hours",

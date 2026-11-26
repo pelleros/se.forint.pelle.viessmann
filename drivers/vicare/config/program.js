@@ -63,7 +63,7 @@ const programTarget = (name, title) => createThermostatCapability(name, title, {
 });
 
 const REDUCED_TARGET = programTarget('heatingReduced', {
-  en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur', pl: 'Temperatura obniżona',
+  en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur', pl: 'Temperatura zredukowana',
 });
 const COMFORT_TARGET = programTarget('heatingComfort', {
   en: 'Comfort temperature', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur', pl: 'Temperatura komfortowa',
@@ -83,7 +83,7 @@ const PROGRAMS = [
   {
     id: 'reduced',
     title: {
-      en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Obniżony',
+      en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Zredukowany',
     },
     paths: [PATHS.HEATING_CIRCUIT_0_REDUCED, PATHS.HEATING_CIRCUIT_0_REDUCED_E3],
     active: ['reduced', 'reducedHeating'],
@@ -91,7 +91,7 @@ const PROGRAMS = [
   {
     id: 'comfort',
     title: {
-      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfort',
+      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
     },
     paths: [PATHS.HEATING_CIRCUIT_0_COMFORT, PATHS.HEATING_CIRCUIT_0_COMFORT_E3],
     active: ['comfort', 'comfortHeating'],
@@ -187,13 +187,13 @@ const FEATURES = {
       propertyPath: 'active.value',
       capabilityOptions: {
         title: {
-          en: 'Holiday program', de: 'Urlaubsprogramm', nl: 'Vakantieprogramma', fr: 'Programme vacances', sv: 'Semesterprogram', pl: 'Program urlopowy',
+          en: 'Holiday program', de: 'Urlaubsprogramm', nl: 'Vakantieprogramma', fr: 'Programme vacances', sv: 'Semesterprogram', pl: 'Program wakacyjny',
         },
         titleTrue: {
           en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Actif', sv: 'Aktivt', pl: 'Aktywny',
         },
         titleFalse: {
-          en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
+          en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył',
         },
         insightsTitleTrue: {
           en: 'Holiday program started',
@@ -201,7 +201,7 @@ const FEATURES = {
           nl: 'Vakantieprogramma gestart',
           fr: 'Programme vacances démarré',
           sv: 'Semesterprogrammet startade',
-          pl: 'Program urlopowy rozpoczęty',
+          pl: 'Program wakacyjny rozpoczęty',
         },
         insightsTitleFalse: {
           en: 'Holiday program ended',
@@ -209,7 +209,7 @@ const FEATURES = {
           nl: 'Vakantieprogramma beëindigd',
           fr: 'Programme vacances terminé',
           sv: 'Semesterprogrammet slutade',
-          pl: 'Program urlopowy zakończony',
+          pl: 'Program wakacyjny zakończony',
         },
         preventInsights: false,
         preventTag: false,
@@ -230,7 +230,7 @@ const FEATURES = {
       enumParameter: 'mode',
       capabilityOptions: {
         title: {
-          en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge', pl: 'Tryb ciepłej wody',
+          en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge', pl: 'Tryb cwu',
         },
         values: [
           {
@@ -265,13 +265,13 @@ const FEATURES = {
           {
             id: 'comfort',
             title: {
-              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfort',
+              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
             },
           },
           {
             id: 'off',
             title: {
-              en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
+              en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył',
             },
           },
         ],
@@ -291,7 +291,7 @@ const FEATURES = {
       },
       capabilityOptions: {
         title: {
-          en: 'Hot water hysteresis', de: 'Warmwasser-Hysterese', nl: 'Warmwaterhysterese', fr: 'Hystérésis eau chaude', sv: 'Varmvattenhysteres', pl: 'Histereza ciepłej wody',
+          en: 'Hot water hysteresis', de: 'Warmwasser-Hysterese', nl: 'Warmwaterhysterese', fr: 'Hystérésis eau chaude', sv: 'Varmvattenhysteres', pl: 'Histereza cwu',
         },
         units: 'K',
         decimals: 1,

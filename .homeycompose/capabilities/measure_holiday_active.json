@@ -6,7 +6,7 @@
     "nl": "Vakantieprogramma",
     "fr": "Programme vacances",
     "sv": "Semesterprogram",
-    "pl": "Program urlopowy"
+    "pl": "Program wakacyjny"
   },
   "getable": true,
   "setable": false,
@@ -25,7 +25,7 @@
     "nl": "Uit",
     "fr": "Arrêt",
     "sv": "Av",
-    "pl": "Wył."
+    "pl": "Wył"
   },
   "insightsTitleTrue": {
     "en": "Holiday program started",
@@ -33,7 +33,7 @@
     "nl": "Vakantieprogramma gestart",
     "fr": "Programme vacances démarré",
     "sv": "Semesterprogrammet startade",
-    "pl": "Program urlopowy rozpoczęty"
+    "pl": "Program wakacyjny rozpoczęty"
   },
   "insightsTitleFalse": {
     "en": "Holiday program ended",
@@ -41,7 +41,7 @@
     "nl": "Vakantieprogramma beëindigd",
     "fr": "Programme vacances terminé",
     "sv": "Semesterprogrammet slutade",
-    "pl": "Program urlopowy zakończony"
+    "pl": "Program wakacyjny zakończony"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

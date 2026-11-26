@@ -110,7 +110,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water',
         fr: 'Pompe de bouclage eau chaude',
         sv: 'Cirkulationspump varmvatten',
-        pl: 'Pompa cyrkulacyjna ciepłej wody',
+        pl: 'Pompa cyrkulacyjna cwu',
       },
       insightsTitleTrue: {
         en: 'Hot water circulation pump started',
@@ -118,7 +118,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water gestart',
         fr: 'Pompe de bouclage eau chaude démarrée',
         sv: 'Cirkulationspump varmvatten startade',
-        pl: 'Pompa cyrkulacyjna ciepłej wody uruchomiona',
+        pl: 'Pompa cyrkulacyjna cwu uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Hot water circulation pump stopped',
@@ -126,7 +126,7 @@ const FEATURES = {
         nl: 'Circulatiepomp warm water gestopt',
         fr: 'Pompe de bouclage eau chaude arrêtée',
         sv: 'Cirkulationspump varmvatten stannade',
-        pl: 'Pompa cyrkulacyjna ciepłej wody zatrzymana',
+        pl: 'Pompa cyrkulacyjna cwu zatrzymana',
       },
     })],
   },
@@ -139,7 +139,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp',
         fr: 'Pompe de charge eau chaude',
         sv: 'Laddpump varmvatten',
-        pl: 'Pompa ładująca zasobnik',
+        pl: 'Pompa ładująca podgrzewacz cwu',
       },
       insightsTitleTrue: {
         en: 'Hot water loading pump started',
@@ -147,7 +147,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp gestart',
         fr: 'Pompe de charge eau chaude démarrée',
         sv: 'Laddpump varmvatten startade',
-        pl: 'Pompa ładująca zasobnik uruchomiona',
+        pl: 'Pompa ładująca podgrzewacz cwu uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Hot water loading pump stopped',
@@ -155,7 +155,7 @@ const FEATURES = {
         nl: 'Boilerlaadpomp gestopt',
         fr: 'Pompe de charge eau chaude arrêtée',
         sv: 'Laddpump varmvatten stannade',
-        pl: 'Pompa ładująca zasobnik zatrzymana',
+        pl: 'Pompa ładująca podgrzewacz cwu zatrzymana',
       },
       preventTag: true,
     })],

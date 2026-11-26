@@ -6,7 +6,7 @@
     "nl": "Looptijd brandstofcel",
     "fr": "Durée de marche pile à combustible",
     "sv": "Bränslecell drifttid",
-    "pl": "Czas pracy ogniwa paliwowego"
+    "pl": "Godziny pracy ogniwa paliwowego"
   },
   "units": {
     "en": "hours",

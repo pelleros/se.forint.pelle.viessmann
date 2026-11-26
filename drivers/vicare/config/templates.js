@@ -299,7 +299,7 @@ const createFuelCellStatisticsCapabilities = () => ([
         nl: 'Starts brandstofcel',
         fr: 'Démarrages pile à combustible',
         sv: 'Bränslecell starter',
-        pl: 'Uruchomienia ogniwa paliwowego',
+        pl: 'Starty ogniwa paliwowego',
       },
       ...STARTS_COUNTER,
       ...CAPABILITY_TEMPLATES.counter,

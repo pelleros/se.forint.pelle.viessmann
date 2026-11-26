@@ -53,7 +53,7 @@ const STATES = {
     en: 'Heating', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värmer', pl: 'Grzanie',
   },
   hotWater: {
-    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Ciepła woda',
+    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Podgrzew cwu',
   },
   defrost: {
     en: 'Defrost', de: 'Abtauen', nl: 'Ontdooien', fr: 'Dégivrage', sv: 'Avfrostning', pl: 'Odszranianie',
@@ -81,10 +81,10 @@ const STATUS_WORDS = {
     en: 'heating rod', de: 'Heizstab', nl: 'elektrisch element', fr: 'résistance électrique', sv: 'elpatron', pl: 'grzałka',
   },
   hotWater: {
-    en: 'hot water', de: 'Warmwasser', nl: 'warm water', fr: 'eau chaude', sv: 'varmvatten', pl: 'ciepła woda',
+    en: 'hot water', de: 'Warmwasser', nl: 'warm water', fr: 'eau chaude', sv: 'varmvatten', pl: 'cwu',
   },
   holiday: {
-    en: 'holiday', de: 'Urlaub', nl: 'vakantie', fr: 'vacances', sv: 'semester', pl: 'urlop',
+    en: 'holiday', de: 'Urlaub', nl: 'vakantie', fr: 'vacances', sv: 'semester', pl: 'wakacje',
   },
 };
 

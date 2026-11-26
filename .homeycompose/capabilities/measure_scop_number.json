@@ -6,7 +6,7 @@
     "nl": "Seizoensrendement (SCOP)",
     "fr": "Rendement saisonnier (SCOP)",
     "sv": "Säsongsverkningsgrad (SCOP)",
-    "pl": "Sezonowa efektywność (SCOP)"
+    "pl": "SCOP"
   },
   "getable": true,
   "setable": false,

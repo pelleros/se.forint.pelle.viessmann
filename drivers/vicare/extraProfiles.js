@@ -97,13 +97,13 @@ const TITLES = {
     nl: 'Gewenste warmwatertemperatuur',
     fr: 'Consigne eau chaude',
     sv: 'Börvärde varmvatten',
-    pl: 'Temperatura zadana ciepłej wody',
+    pl: 'Wymagana temperatura cwu',
   },
   hotWaterTemperature: {
-    en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura ciepłej wody',
+    en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',
   },
   hotWaterMode: {
-    en: 'Hot water on/off', de: 'Warmwasser an/aus', nl: 'Warm water aan/uit', fr: 'Eau chaude marche/arrêt', sv: 'Varmvatten på/av', pl: 'Ciepła woda wł./wył.',
+    en: 'Hot water on/off', de: 'Warmwasser an/aus', nl: 'Warm water aan/uit', fr: 'Eau chaude marche/arrêt', sv: 'Varmvatten på/av', pl: 'Cwu wł/wył',
   },
   thermostatMode: {
     en: 'Thermostat mode', de: 'Thermostatmodus', nl: 'Thermostaatmodus', fr: 'Mode du thermostat', sv: 'Termostatläge', pl: 'Tryb termostatu',
@@ -112,7 +112,7 @@ const TITLES = {
     en: 'Humidity', de: 'Luftfeuchtigkeit', nl: 'Luchtvochtigheid', fr: 'Humidité', sv: 'Luftfuktighet', pl: 'Wilgotność',
   },
   roomSetPoint: {
-    en: 'Set point', de: 'Sollwert', nl: 'Ingestelde temperatuur', fr: 'Consigne', sv: 'Börvärde', pl: 'Temperatura zadana',
+    en: 'Set point', de: 'Sollwert', nl: 'Ingestelde temperatuur', fr: 'Consigne', sv: 'Börvärde', pl: 'Temperatura wymagana',
   },
 };
 

@@ -54,7 +54,7 @@ const FEATURES = {
       nl: 'Warmwatertemperatuur (zon)',
       fr: 'Température eau chaude (solaire)',
       sv: 'Varmvattentemperatur (sol)',
-      pl: 'Temperatura ciepłej wody (solarna)',
+      pl: 'Temperatura cwu (solarna)',
     }, {
       preventTag: true,
     })],

@@ -30,7 +30,7 @@
 // saved Flows and the Viessmann API use
 const MODE_TITLES = {
   dhw: {
-    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Ciepła woda',
+    en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Tylko cwu',
   },
   dhwAndHeating: {
     en: 'Hot water and heating',
@@ -38,7 +38,7 @@ const MODE_TITLES = {
     nl: 'Warm water en verwarming',
     fr: 'Eau chaude et chauffage',
     sv: 'Varmvatten och värme',
-    pl: 'Ciepła woda i ogrzewanie',
+    pl: 'Ogrzewanie i cwu',
   },
   heating: {
     en: 'Heating', de: 'Heizung', nl: 'Verwarming', fr: 'Chauffage', sv: 'Värme', pl: 'Ogrzewanie',
@@ -50,7 +50,7 @@ const MODE_TITLES = {
     en: 'Forced normal', de: 'Erzwungen normal', nl: 'Geforceerd normaal', fr: 'Normal forcé', sv: 'Tvingad normal', pl: 'Wymuszony normalny',
   },
   forcedReduced: {
-    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Geforceerd verlaagd', fr: 'Réduit forcé', sv: 'Tvingad sänkt', pl: 'Wymuszony obniżony',
+    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Geforceerd verlaagd', fr: 'Réduit forcé', sv: 'Tvingad sänkt', pl: 'Wymuszony zredukowany',
   },
   normalStandby: {
     en: 'Normal standby', de: 'Normal-Standby', nl: 'Normaal stand-by', fr: 'Veille normale', sv: 'Normal standby', pl: 'Normalne czuwanie',
@@ -67,7 +67,7 @@ const MODE_TITLES = {
     nl: 'Warm water, verwarmen en koelen',
     fr: 'Eau chaude, chauffage et refroidissement',
     sv: 'Varmvatten, värme och kyla',
-    pl: 'Ciepła woda, ogrzewanie i chłodzenie',
+    pl: 'Ogrzewanie, chłodzenie i cwu',
   },
 };
 
@@ -80,7 +80,7 @@ const STANDARD_MODES = [
   {
     id: 'heat',
     title: {
-      en: 'Heat', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värme', pl: 'Grzanie',
+      en: 'Heat', de: 'Heizen', nl: 'Verwarmen', fr: 'Chauffage', sv: 'Värme', pl: 'Ogrzewanie',
     },
     read: ['heating', 'dhwAndHeating', 'forcedNormal', 'forcedReduced'],
     write: ['dhwAndHeating', 'heating'],
@@ -96,7 +96,7 @@ const STANDARD_MODES = [
   {
     id: 'auto',
     title: {
-      en: 'Auto', de: 'Automatisch', nl: 'Automatisch', fr: 'Automatique', sv: 'Auto', pl: 'Auto',
+      en: 'Auto', de: 'Automatisch', nl: 'Automatisch', fr: 'Automatique', sv: 'Auto', pl: 'Automatyczny',
     },
     read: ['heatingCooling', 'dhwAndHeatingCooling'],
     write: ['dhwAndHeatingCooling', 'heatingCooling'],
@@ -104,7 +104,7 @@ const STANDARD_MODES = [
   {
     id: 'off',
     title: {
-      en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył.',
+      en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Arrêt', sv: 'Av', pl: 'Wył',
     },
     read: ['dhw', 'standby', 'normalStandby'],
     write: ['dhw', 'standby'],

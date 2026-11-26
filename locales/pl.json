@@ -45,13 +45,13 @@
     },
     "extra_devices": {
       "title": "Opcjonalne dodatkowe urządzenia",
-      "text": "Oprócz ViCare w „Dodaj urządzenie” są też Obieg grzewczy (termostat), Ciepła woda (termostat) i Pomieszczenie Smart Climate. Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, Google Home, sterowanie głosem), ciepła woda dla Google Home lub sterowania głosem albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
+      "text": "Oprócz ViCare w menu „Nowe urządzenie” są też Obieg grzewczy (termostat), Ciepła woda użytkowa (termostat) i Pomieszczenie Smart Climate. Dodaj je tylko wtedy, gdy ich potrzebujesz: obieg grzewczy jako osobny termostat (inna strefa, Google Home, sterowanie głosem), ciepła woda użytkowa dla Google Home lub sterowania głosem albo twoje pomieszczenia ViCare Smart Climate (tylko odczyt). Obiegi grzewcze i ciepła woda użytkowa korzystają z aktualizacji urządzenia ViCare i nie zużywają dodatkowych wywołań API; pomieszczenia są odczytywane co 15 minut, około 96 wywołań dziennie dla wszystkich pomieszczeń razem."
     },
     "health": {
       "title": "Stan",
       "description": "Wywołania API, które aplikacja wykorzystała dziś na każde konto Viessmann, oraz ostatnia aktualizacja każdego urządzenia. Viessmann pozwala na około 1450 wywołań dziennie na konto, wspólnie z innymi aplikacjami korzystającymi z tego samego konta, i zaczyna liczyć od nowa o północy UTC.",
       "refresh": "Odśwież",
-      "account": "Konto Viessmann __account__: dziś __used__ wywołań API z około __limit__ (liczenie zaczyna się od nowa o __time__), zaplanowanych około __planned__ dziennie na aktualizacje.",
+      "account": "Konto Viessmann __account__: wywołania API dziś: __used__ z około __limit__ (liczenie zaczyna się od nowa o __time__); zaplanowane na aktualizacje: około __planned__ dziennie.",
       "device": "__name__ (konto __account__): aktualizacja co __minutes__ min.",
       "last_update": "Ostatnia aktualizacja: __time__",
       "no_update": "Brak udanej aktualizacji od uruchomienia aplikacji.",
@@ -63,7 +63,7 @@
       "description": "Nie możesz znaleźć swojego urządzenia albo brakuje wartości? Ta funkcja zbiera w jednym kroku i anonimizuje to, co Viessmann raportuje dla twojej instalacji i jej urządzeń. Zużywa kilka wywołań API. Nic nie zostanie wysłane, dopóki nie wyślesz go samodzielnie.",
       "prepare": "Przygotuj raport",
       "copy": "Kopiuj do schowka",
-      "how_to_send": "Raport jest gotowy. Aby go wysłać, otwórz aplikację Viessmann ViCare w aplikacji Homey (Więcej > Aplikacje), wybierz Wyślij raport diagnostyczny i napisz w wiadomości, że chodzi o brakujące wartości (zawiera on __lines__ wierszy podsumowania raportu), albo skopiuj raport i wyślij go deweloperowi prywatnie, na przykład jako prywatną wiadomość na forum Homey Community."
+      "how_to_send": "Raport jest gotowy. Aby go wysłać, otwórz aplikację Viessmann ViCare w aplikacji Homey (Więcej > Aplikacje), utwórz i wyślij raport diagnostyczny, a w wiadomości napisz, że chodzi o brakujące wartości (raport diagnostyczny zawiera podsumowanie, liczba wierszy: __lines__). Możesz też skopiować raport i wysłać go deweloperowi prywatnie, na przykład jako prywatną wiadomość na forum Homey Community."
     },
     "feedback": {
       "title": "Pomysły i brakujące wartości",
@@ -108,7 +108,7 @@
     "extra": {
       "next": "Dalej",
       "circuit_name": "__model__ obieg grzewczy __circuit__",
-      "hot_water_name": "__model__ ciepła woda",
+      "hot_water_name": "__model__ ciepła woda użytkowa",
       "room_name": "Pomieszczenie Smart Climate __room__",
       "circuit": {
         "title": "Obieg grzewczy jako termostat",
@@ -117,14 +117,14 @@
         "none": "To konto Viessmann nie ma obiegu grzewczego, który aplikacja może dodać jako termostat."
       },
       "hotWater": {
-        "title": "Ciepła woda jako termostat",
-        "who": "Dodaj to, jeśli chcesz sterować ciepłą wodą przez Google Home lub głosem albo widzieć ją w widoku Klimat w Homey: pojawia się jako termostat z temperaturą zadaną i temperaturą ciepłej wody. Daj mu osobną strefę i jasną nazwę, aby polecenie dla wszystkich termostatów go nie zmieniało, a jego temperatura nie liczyła się jako temperatura pomieszczenia.",
+        "title": "Ciepła woda użytkowa jako termostat",
+        "who": "Dodaj to, jeśli chcesz sterować ciepłą wodą użytkową przez Google Home lub głosem albo widzieć ją w widoku Klimat w Homey: pojawia się jako termostat z wymaganą temperaturą i temperaturą ciepłej wody użytkowej. Daj mu osobną strefę i jasną nazwę, aby polecenie dla wszystkich termostatów go nie zmieniało, a jego temperatura nie liczyła się jako temperatura pomieszczenia.",
         "shared": "Korzysta z logowania Viessmann i aktualizacji urządzenia ViCare: bez drugiego logowania i bez dodatkowych wywołań API. Działa też bez urządzenia ViCare.",
-        "none": "To konto Viessmann nie ma ciepłej wody z temperaturą zadaną, którą aplikacja może dodać."
+        "none": "To konto Viessmann nie ma ciepłej wody użytkowej z wymaganą temperaturą, którą aplikacja może dodać."
       },
       "room": {
         "title": "Pomieszczenia ViCare Smart Climate",
-        "who": "Dodaj to dla każdego pomieszczenia ViCare Smart Climate, które chcesz widzieć w Homey: jego temperaturę, wilgotność i temperaturę zadaną, tylko do odczytu (bezpłatne API Viessmann nie pozwala zmieniać pomieszczeń).",
+        "who": "Dodaj to dla każdego pomieszczenia ViCare Smart Climate, które chcesz widzieć w Homey: jego temperaturę, wilgotność i wymaganą temperaturę, tylko do odczytu (bezpłatne API Viessmann nie pozwala zmieniać pomieszczeń).",
         "shared": "Korzysta z logowania Viessmann aplikacji. W Viessmann pomieszczenia są osobnym urządzeniem: są odczytywane co 15 minut, około 96 wywołań API dziennie dla wszystkich pomieszczeń razem.",
         "none": "To konto Viessmann nie ma pomieszczenia ViCare Smart Climate z temperaturą."
       }
@@ -154,12 +154,12 @@
     "no_command_metadata": "Polecenia urządzenia nie są jeszcze znane. Spróbuj ponownie po następnej aktualizacji.",
     "choose_from_list": "Wybierz pozycję z listy.",
     "mode_not_supported": "Ten obieg grzewczy nie obsługuje trybu pracy „__mode__”.",
-    "write_quota_reserved": "Konto Viessmann ma dziś już tylko __left__ wywołań API, a regularne aktualizacje jego urządzeń potrzebują ich do wyzerowania dziennego licznika (__time__). Spróbuj ponownie później albo wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia.",
+    "write_quota_reserved": "Na koncie Viessmann zostało na dziś wywołań API: __left__, a regularne aktualizacje jego urządzeń potrzebują ich do wyzerowania dziennego licznika (__time__). Spróbuj ponownie później albo wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia.",
     "write_burst": "Za dużo zmian na tym koncie Viessmann w krótkim czasie (najwyżej __limit__ na 10 minut dla wszystkich jego urządzeń). Spróbuj ponownie za __minutes__ min.",
-    "program_follows_schedule": "Normalny i obniżony działają według programu czasowego urządzenia i nie można ich wybrać bezpośrednio. Wybranie jednego z nich kończy komfort lub eko, jeśli któryś z nich jest włączony.",
+    "program_follows_schedule": "Normalny i zredukowany działają według programu czasowego urządzenia i nie można ich wybrać bezpośrednio. Wybranie jednego z nich kończy program komfortowy lub eko, jeśli któryś z nich jest włączony.",
     "program_not_available": "To urządzenie nie ma tego programu.",
     "mode_not_available": "To urządzenie nie ma trybu pracy do tego.",
-    "holiday_invalid_date": "Wpisz daty urlopu w formacie DD-MM-RRRR.",
-    "holiday_end_before_start": "Program urlopowy musi się kończyć po swoim rozpoczęciu."
+    "holiday_invalid_date": "Wpisz daty programu wakacyjnego w formacie DD-MM-RRRR.",
+    "holiday_end_before_start": "Program wakacyjny musi się kończyć po swoim rozpoczęciu."
   }
 }

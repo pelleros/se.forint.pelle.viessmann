@@ -6,7 +6,7 @@
     "nl": "Looptijd brander",
     "fr": "Durée de marche brûleur",
     "sv": "Brännare drifttid",
-    "pl": "Czas pracy palnika"
+    "pl": "Godziny pracy palnika"
   },
   "units": {
     "en": "hours",

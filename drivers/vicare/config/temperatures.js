@@ -59,7 +59,7 @@ const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
   nl: 'Warmwatertemperatuur midden',
   fr: 'Température eau chaude au milieu',
   sv: 'Varmvattentemperatur mitten',
-  pl: 'Temperatura ciepłej wody pośrodku',
+  pl: 'Temperatura cwu pośrodku',
 }, {
   preventTag: true,
 });
@@ -68,7 +68,7 @@ const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
 const FEATURES = {
   [PATHS.HOT_WATER_TEMP]: {
     capabilities: [createTemperatureCapability('hotWater', {
-      en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura ciepłej wody',
+      en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',
     })],
   },
   [PATHS.OUTSIDE_TEMP]: {
@@ -194,7 +194,7 @@ const FEATURES = {
       nl: 'Warmwatertemperatuur onder',
       fr: 'Température eau chaude en bas',
       sv: 'Varmvattentemperatur nedre',
-      pl: 'Temperatura ciepłej wody na dole',
+      pl: 'Temperatura cwu na dole',
     }, {
       preventTag: true,
     })],
@@ -215,7 +215,7 @@ const FEATURES = {
       nl: 'Warmwatertemperatuur boven',
       fr: 'Température eau chaude en haut',
       sv: 'Varmvattentemperatur övre',
-      pl: 'Temperatura ciepłej wody na górze',
+      pl: 'Temperatura cwu na górze',
     }, {
       preventTag: true,
     })],

@@ -5,7 +5,7 @@
 [English](GOOGLE-HOME.md) · [Deutsch](GOOGLE-HOME.de.md) · [Nederlands](GOOGLE-HOME.nl.md) · [Français](GOOGLE-HOME.fr.md) · [Svenska](GOOGLE-HOME.sv.md) · **Polski**
 
 Steruj ogrzewaniem Viessmann przez Google Home i głosem: ustawiaj temperaturę, włączaj i wyłączaj
-ogrzewanie lub ciepłą wodę i pytaj, jak jest ciepło. Wszystko inne (programy, własne tryby pracy
+ogrzewanie lub ciepłą wodę użytkową i pytaj, jak jest ciepło. Wszystko inne (programy, własne tryby pracy
 urządzenia, tymczasowe podniesienia) zostaje w Homey, gdzie mogą z tego korzystać twoje Flow.
 
 <!-- Screenshots of the devices in Google Home go here after the 2.0.0 test. -->
@@ -15,17 +15,18 @@ urządzenia, tymczasowe podniesienia) zostaje w Homey, gdzie mogą z tego korzys
 | | Integracja Google w Homey | Aplikacja Matter Bridge |
 | --- | --- | --- |
 | Co to jest | Akcja Homey w aplikacji Google Home („Works with Google”) | Aplikacja *Matter Bridge* od Athom na twoim Homey, wersja **0.9.2 lub nowsza** |
-| Które urządzenia Viessmann | Opcjonalne urządzenia *Obieg grzewczy (termostat)* i *Ciepła woda (termostat)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
+| Które urządzenia Viessmann | Opcjonalne urządzenia *Obieg grzewczy (termostat)* i *Ciepła woda użytkowa (termostat)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
 | Czego potrzebujesz | Konta Google połączonego z Homey | Urządzenia Google Home działającego jako hub Matter, na przykład Google Home Speaker lub Nest Hub |
 
 **Integracja Google w Homey** pokazuje tylko termostaty. Twoje urządzenie *ViCare* to instalacja
 grzewcza z wieloma wartościami, a nie termostat. Dlatego dodaj urządzenia opcjonalne dla tego, co
-chcesz mieć w Google Home: w Homey wybierz *Dodaj urządzenie* › *Viessmann ViCare* › *Obieg grzewczy
-(termostat)* dla każdego obiegu grzewczego oraz *Ciepła woda (termostat)* dla ciepłej wody.
+chcesz mieć w Google Home: w Homey wybierz *Nowe urządzenie* › *Viessmann ViCare* › *Obieg grzewczy
+(termostat)* dla każdego obiegu grzewczego oraz *Ciepła woda użytkowa (termostat)* dla ciepłej wody
+użytkowej.
 Korzystają z logowania i aktualizacji twojego urządzenia ViCare i nie zużywają dodatkowych wywołań
 API.
 
-**Matter Bridge** udostępnia samo urządzenie *ViCare* jako termostat: zadaną temperaturę
+**Matter Bridge** udostępnia samo urządzenie *ViCare* jako termostat: wymaganą temperaturę
 pomieszczenia, grzanie lub wyłączenie oraz temperaturę pomieszczenia, jeśli twoja instalacja ma
 czujnik pokojowy. Zainstaluj *Matter Bridge* z Homey App Store, wybierz urządzenia do udostępnienia
 i dodaj mostek w aplikacji Google Home. Google Home poinformuje, że mostek jest niecertyfikowanym
@@ -42,22 +43,24 @@ urządzeniem; to normalne, po prostu kontynuuj.
    mostka i udostępnij je jeszcze raz.
 3. **Jasne nazwy.** Nadaj każdemu urządzeniu nazwę, która mówi, czym jest, na przykład „Ogrzewanie
    parter” albo „Ciepła woda”. Google używa nazw z Homey.
-4. **Osobna strefa dla ciepłej wody.** Umieść urządzenie *Ciepła woda (termostat)* w osobnej strefie,
-   na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie na 21 stopni” nie zmieni ciepłej
-   wody, a temperatura ciepłej wody nie będzie liczona jako temperatura pomieszczenia.
+4. **Osobna strefa dla ciepłej wody użytkowej.** Umieść urządzenie *Ciepła woda użytkowa
+   (termostat)* w osobnej strefie, na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie
+   na 21 stopni” nie zmieni ciepłej wody użytkowej, a jej temperatura nie będzie liczona jako
+   temperatura pomieszczenia.
 
 ## Co możesz powiedzieć
 
-- „Ustaw ogrzewanie na 21 stopni.” Temperatura zadana pozostaje w granicach twojej instalacji.
-- „Wyłącz ogrzewanie.” Grzanie się zatrzymuje; ciepła woda pozostaje włączona, jeśli twoja instalacja
-  na to pozwala.
-- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *Ciepła woda (termostat)*)
+- „Ustaw ogrzewanie na 21 stopni.” Wymagana temperatura pozostaje w granicach twojej instalacji.
+- „Wyłącz ogrzewanie.” Grzanie się zatrzymuje; ciepła woda użytkowa pozostaje włączona, jeśli twoja
+  instalacja na to pozwala.
+- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *Ciepła woda użytkowa (termostat)* nazwanym
+  „Ciepła woda”)
 - „Jaka jest temperatura w salonie?” Google poda temperaturę pomieszczenia, jeśli twoja instalacja
   ma czujnik pokojowy.
 
 ## Dobrze wiedzieć
 
-- Programy (komfort, eko, obniżony), program urlopowy i własne tryby pracy urządzenia są w Homey: w
+- Programy (komfortowy, eko, zredukowany), program wakacyjny i własne tryby pracy urządzenia są w Homey: w
   urządzeniu *ViCare* lub w jego kartach Flow, na przykład we Flow uruchamianym przez rutynę Google
   Home.
 - Pomieszczenia Smart Climate są tylko do odczytu i przeznaczone dla Homey (Insights, Flow).

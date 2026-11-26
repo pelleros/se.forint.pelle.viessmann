@@ -126,7 +126,7 @@
         "nl": "Warm water (thermostaat)",
         "fr": "Eau chaude (thermostat)",
         "sv": "Varmvatten (termostat)",
-        "pl": "Ciepła woda (termostat)"
+        "pl": "Ciepła woda użytkowa (termostat)"
       },
       "class": "thermostat",
       "capabilities": [],
@@ -538,7 +538,7 @@
                     "nl": "Uit",
                     "fr": "Désactivé",
                     "sv": "Av",
-                    "pl": "Wył."
+                    "pl": "Wył"
                   }
                 },
                 {
@@ -728,7 +728,7 @@
           "nl": "Circulatiepomp warm water gestart",
           "fr": "La pompe de bouclage eau chaude a démarré",
           "sv": "Cirkulationspump varmvatten startade",
-          "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiła się"
+          "pl": "Pompa cyrkulacyjna cwu uruchomiła się"
         },
         "titleFormatted": {
           "en": "Hot water circulation pump started",
@@ -736,7 +736,7 @@
           "nl": "Circulatiepomp warm water gestart",
           "fr": "La pompe de bouclage eau chaude a démarré",
           "sv": "Cirkulationspump varmvatten startade",
-          "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiła się"
+          "pl": "Pompa cyrkulacyjna cwu uruchomiła się"
         },
         "args": [
           {
@@ -762,7 +762,7 @@
           "nl": "Circulatiepomp warm water gestopt",
           "fr": "La pompe de bouclage eau chaude s'est arrêtée",
           "sv": "Cirkulationspump varmvatten stannade",
-          "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymała się"
+          "pl": "Pompa cyrkulacyjna cwu zatrzymała się"
         },
         "titleFormatted": {
           "en": "Hot water circulation pump stopped",
@@ -770,7 +770,7 @@
           "nl": "Circulatiepomp warm water gestopt",
           "fr": "La pompe de bouclage eau chaude s'est arrêtée",
           "sv": "Cirkulationspump varmvatten stannade",
-          "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymała się"
+          "pl": "Pompa cyrkulacyjna cwu zatrzymała się"
         },
         "args": [
           {
@@ -898,7 +898,7 @@
           "nl": "Warmwatertemperatuur is veranderd",
           "fr": "La température de l'eau chaude a changé",
           "sv": "Varmvattentemperaturen ändrades",
-          "pl": "Temperatura ciepłej wody zmieniła się"
+          "pl": "Temperatura cwu zmieniła się"
         },
         "titleFormatted": {
           "en": "Hot water temperature changed",
@@ -906,7 +906,7 @@
           "nl": "Warmwatertemperatuur is veranderd",
           "fr": "La température de l'eau chaude a changé",
           "sv": "Varmvattentemperaturen ändrades",
-          "pl": "Temperatura ciepłej wody zmieniła się"
+          "pl": "Temperatura cwu zmieniła się"
         },
         "args": [
           {
@@ -1294,7 +1294,7 @@
           "nl": "De compressor of de brander is begonnen met verwarmen, ook voor warm water.",
           "fr": "Le compresseur ou le brûleur a commencé à chauffer, aussi pour l'eau chaude.",
           "sv": "Kompressorn eller brännaren började värma, även för varmvatten.",
-          "pl": "Sprężarka lub palnik zaczęły grzać, także ciepłą wodę."
+          "pl": "Sprężarka lub palnik zaczęły grzać, także cwu."
         }
       },
       {
@@ -1513,7 +1513,7 @@
           "nl": "Circulatiepomp warm water !{{draait|draait niet}}",
           "fr": "La pompe de bouclage eau chaude !{{est|n'est pas}} en marche",
           "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång",
-          "pl": "Pompa cyrkulacyjna ciepłej wody !{{pracuje|nie pracuje}}"
+          "pl": "Pompa cyrkulacyjna cwu !{{pracuje|nie pracuje}}"
         },
         "titleFormatted": {
           "en": "Hot water circulation pump !{{is|is not}} running",
@@ -1521,7 +1521,7 @@
           "nl": "Circulatiepomp warm water !{{draait|draait niet}}",
           "fr": "La pompe de bouclage eau chaude !{{est|n'est pas}} en marche",
           "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång",
-          "pl": "Pompa cyrkulacyjna ciepłej wody !{{pracuje|nie pracuje}}"
+          "pl": "Pompa cyrkulacyjna cwu !{{pracuje|nie pracuje}}"
         },
         "args": [
           {
@@ -1717,7 +1717,7 @@
           "nl": "Warmwatertemperatuur !{{is|is niet}} boven/onder",
           "fr": "La température de l'eau chaude !{{est|n'est pas}} au-dessus/en dessous",
           "sv": "Varmvattentemperaturen !{{är|är inte}} över/under",
-          "pl": "Temperatura ciepłej wody !{{jest|nie jest}} powyżej/poniżej"
+          "pl": "Temperatura cwu !{{jest|nie jest}} powyżej/poniżej"
         },
         "titleFormatted": {
           "en": "Hot water temperature !{{is|is not}} [[comparison]] [[temperature]] °C",
@@ -1725,7 +1725,7 @@
           "nl": "Warmwatertemperatuur !{{is|is niet}} [[comparison]] [[temperature]] °C",
           "fr": "La température de l'eau chaude !{{est|n'est pas}} [[comparison]] [[temperature]] °C",
           "sv": "Varmvattentemperaturen !{{är|är inte}} [[comparison]] [[temperature]] °C",
-          "pl": "Temperatura ciepłej wody !{{jest|nie jest}} [[comparison]] [[temperature]] °C"
+          "pl": "Temperatura cwu !{{jest|nie jest}} [[comparison]] [[temperature]] °C"
         },
         "args": [
           {
@@ -1927,7 +1927,7 @@
           "nl": "Waar zolang de compressor of de brander verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
           "fr": "Vrai tant que le compresseur ou le brûleur chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
           "sv": "Sant medan kompressorn eller brännaren värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
-          "pl": "Prawda, gdy sprężarka lub palnik grzeje, także ciepłą wodę (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
+          "pl": "Prawda, gdy sprężarka lub palnik grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
         }
       },
       {
@@ -1985,7 +1985,7 @@
                   "nl": "Warm water",
                   "fr": "Eau chaude",
                   "sv": "Varmvatten",
-                  "pl": "Ciepła woda"
+                  "pl": "Podgrzew cwu"
                 }
               },
               {
@@ -2088,7 +2088,7 @@
                   "nl": "Verlaagd",
                   "fr": "Réduit",
                   "sv": "Sänkt",
-                  "pl": "Obniżony"
+                  "pl": "Zredukowany"
                 }
               },
               {
@@ -2099,7 +2099,7 @@
                   "nl": "Comfort",
                   "fr": "Confort",
                   "sv": "Komfort",
-                  "pl": "Komfort"
+                  "pl": "Komfortowy"
                 }
               },
               {
@@ -2133,7 +2133,7 @@
           "nl": "Vakantieprogramma !{{is|is niet}} actief",
           "fr": "Le programme vacances !{{est|n'est pas}} actif",
           "sv": "Semesterprogrammet !{{är|är inte}} aktivt",
-          "pl": "Program urlopowy !{{jest|nie jest}} aktywny"
+          "pl": "Program wakacyjny !{{jest|nie jest}} aktywny"
         },
         "titleFormatted": {
           "en": "Holiday program !{{is|is not}} active",
@@ -2141,7 +2141,7 @@
           "nl": "Vakantieprogramma !{{is|is niet}} actief",
           "fr": "Le programme vacances !{{est|n'est pas}} actif",
           "sv": "Semesterprogrammet !{{är|är inte}} aktivt",
-          "pl": "Program urlopowy !{{jest|nie jest}} aktywny"
+          "pl": "Program wakacyjny !{{jest|nie jest}} aktywny"
         },
         "args": [
           {
@@ -2197,7 +2197,7 @@
                   "nl": "Alleen warm water",
                   "fr": "Eau chaude uniquement",
                   "sv": "Endast varmvatten",
-                  "pl": "Tylko ciepła woda"
+                  "pl": "Tylko cwu"
                 }
               },
               {
@@ -2219,7 +2219,7 @@
                   "nl": "Warm water en verwarming",
                   "fr": "Eau chaude et chauffage",
                   "sv": "Varmvatten och värme",
-                  "pl": "Ciepła woda i ogrzewanie"
+                  "pl": "Ogrzewanie i cwu"
                 }
               },
               {
@@ -2241,7 +2241,7 @@
                   "nl": "Geforceerd verlaagd",
                   "fr": "Réduit forcé",
                   "sv": "Tvingad sänkt",
-                  "pl": "Wymuszony obniżony"
+                  "pl": "Wymuszony zredukowany"
                 }
               },
               {
@@ -2275,7 +2275,7 @@
           "nl": "Gewenste verwarmingstemperatuur instellen",
           "fr": "Régler la consigne de chauffage",
           "sv": "Ställ in värmens börvärde",
-          "pl": "Ustaw temperaturę zadaną ogrzewania"
+          "pl": "Ustaw wymaganą temperaturę ogrzewania"
         },
         "titleFormatted": {
           "en": "Set heating target temperature to [[temperature]] °C",
@@ -2283,7 +2283,7 @@
           "nl": "Gewenste verwarmingstemperatuur instellen op [[temperature]] °C",
           "fr": "Régler la consigne de chauffage sur [[temperature]] °C",
           "sv": "Ställ in värmens börvärde på [[temperature]] °C",
-          "pl": "Ustaw temperaturę zadaną ogrzewania na [[temperature]] °C"
+          "pl": "Ustaw wymaganą temperaturę ogrzewania na [[temperature]] °C"
         },
         "args": [
           {
@@ -2316,7 +2316,7 @@
           "nl": "Gewenste warmwatertemperatuur instellen",
           "fr": "Régler la consigne d'eau chaude",
           "sv": "Ställ in varmvattnets börvärde",
-          "pl": "Ustaw temperaturę zadaną ciepłej wody"
+          "pl": "Ustaw wymaganą temperaturę cwu"
         },
         "titleFormatted": {
           "en": "Set hot water set point to [[temperature]] °C",
@@ -2324,7 +2324,7 @@
           "nl": "Gewenste warmwatertemperatuur instellen op [[temperature]] °C",
           "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C",
           "sv": "Ställ in varmvattnets börvärde på [[temperature]] °C",
-          "pl": "Ustaw temperaturę zadaną ciepłej wody na [[temperature]] °C"
+          "pl": "Ustaw wymaganą temperaturę cwu na [[temperature]] °C"
         },
         "args": [
           {
@@ -2357,7 +2357,7 @@
           "nl": "Eenmalig warm water opwarmen instellen",
           "fr": "Régler la charge unique d'eau chaude",
           "sv": "Ställ in engångsladdning av varmvatten",
-          "pl": "Ustaw jednorazowe podgrzanie ciepłej wody"
+          "pl": "Ustaw jednorazowy podgrzew cwu"
         },
         "titleFormatted": {
           "en": "Set one time hot water charge to [[active]]",
@@ -2365,7 +2365,7 @@
           "nl": "Eenmalig warm water opwarmen instellen op [[active]]",
           "fr": "Régler la charge unique d'eau chaude sur [[active]]",
           "sv": "Ställ in engångsladdning av varmvatten på [[active]]",
-          "pl": "Jednorazowe podgrzanie ciepłej wody: [[active]]"
+          "pl": "Jednorazowy podgrzew cwu: [[active]]"
         },
         "args": [
           {
@@ -2385,7 +2385,7 @@
                   "nl": "Actief",
                   "fr": "Activée",
                   "sv": "Aktiv",
-                  "pl": "Aktywne"
+                  "pl": "Aktywny"
                 }
               },
               {
@@ -2396,7 +2396,7 @@
                   "nl": "Inactief",
                   "fr": "Désactivée",
                   "sv": "Inaktiv",
-                  "pl": "Nieaktywne"
+                  "pl": "Nieaktywny"
                 }
               }
             ]
@@ -2411,7 +2411,7 @@
           "nl": "Gewenste warmwatertemperatuur 2 instellen",
           "fr": "Régler la consigne d'eau chaude 2",
           "sv": "Ställ in varmvattnets börvärde 2",
-          "pl": "Ustaw temperaturę zadaną ciepłej wody 2"
+          "pl": "Ustaw wymaganą temperaturę cwu 2"
         },
         "titleFormatted": {
           "en": "Set hot water set point 2 to [[temperature]] °C",
@@ -2419,7 +2419,7 @@
           "nl": "Gewenste warmwatertemperatuur 2 instellen op [[temperature]] °C",
           "fr": "Régler la consigne d'eau chaude 2 sur [[temperature]] °C",
           "sv": "Ställ in varmvattnets börvärde 2 på [[temperature]] °C",
-          "pl": "Ustaw temperaturę zadaną ciepłej wody 2 na [[temperature]] °C"
+          "pl": "Ustaw wymaganą temperaturę cwu 2 na [[temperature]] °C"
         },
         "args": [
           {
@@ -2539,7 +2539,7 @@
           "nl": "Verschuiving van de stooklijn instellen",
           "fr": "Régler le décalage de la courbe de chauffe",
           "sv": "Ställ in värmekurvans förskjutning",
-          "pl": "Ustaw przesunięcie krzywej grzewczej"
+          "pl": "Ustaw poziom krzywej grzewczej"
         },
         "titleFormatted": {
           "en": "Set heating curve shift to [[shift]]",
@@ -2547,7 +2547,7 @@
           "nl": "Verschuiving van de stooklijn instellen op [[shift]]",
           "fr": "Régler le décalage de la courbe de chauffe sur [[shift]]",
           "sv": "Ställ in värmekurvans förskjutning till [[shift]]",
-          "pl": "Ustaw przesunięcie krzywej grzewczej na [[shift]]"
+          "pl": "Ustaw poziom krzywej grzewczej na [[shift]]"
         },
         "args": [
           {
@@ -2567,7 +2567,7 @@
               "nl": "Verschuiving",
               "fr": "Décalage",
               "sv": "Förskjutning",
-              "pl": "Przesunięcie"
+              "pl": "Poziom"
             }
           }
         ],
@@ -2588,7 +2588,7 @@
           "nl": "Verschuiving van de stooklijn aanpassen",
           "fr": "Modifier le décalage de la courbe de chauffe",
           "sv": "Ändra värmekurvans förskjutning",
-          "pl": "Zmień przesunięcie krzywej grzewczej"
+          "pl": "Zmień poziom krzywej grzewczej"
         },
         "titleFormatted": {
           "en": "Change heating curve shift by [[change]]",
@@ -2596,7 +2596,7 @@
           "nl": "Verschuiving van de stooklijn aanpassen met [[change]]",
           "fr": "Modifier le décalage de la courbe de chauffe de [[change]]",
           "sv": "Ändra värmekurvans förskjutning med [[change]]",
-          "pl": "Zmień przesunięcie krzywej grzewczej o [[change]]"
+          "pl": "Zmień poziom krzywej grzewczej o [[change]]"
         },
         "args": [
           {
@@ -2686,7 +2686,7 @@
           "nl": "Warm water tijdelijk verhogen",
           "fr": "Augmenter temporairement l'eau chaude",
           "sv": "Höj varmvattnet tillfälligt",
-          "pl": "Tymczasowo podnieś temperaturę ciepłej wody"
+          "pl": "Tymczasowo podnieś temperaturę cwu"
         },
         "titleFormatted": {
           "en": "Raise hot water to [[temperature]] °C for [[minutes]] minutes",
@@ -2694,7 +2694,7 @@
           "nl": "Warm water [[minutes]] minuten verhogen naar [[temperature]] °C",
           "fr": "Monter l'eau chaude à [[temperature]] °C pendant [[minutes]] minutes",
           "sv": "Höj varmvattnet till [[temperature]] °C i [[minutes]] minuter",
-          "pl": "Podnieś temperaturę ciepłej wody do [[temperature]] °C na [[minutes]] min"
+          "pl": "Podnieś temperaturę cwu do [[temperature]] °C na [[minutes]] min"
         },
         "args": [
           {
@@ -2739,7 +2739,7 @@
           "nl": "Zet daarna de vorige doelwaarde terug, ook na een herstart van Homey. Is de doelwaarde intussen gewijzigd, dan blijft die staan. Een nieuwe boost verlengt de lopende. Hoogstens 12 boosts per uur.",
           "fr": "Rétablit ensuite la consigne précédente, même après un redémarrage de Homey. Si la consigne a été modifiée entre-temps, elle est conservée. Un nouveau boost prolonge celui en cours. Au plus 12 boosts par heure.",
           "sv": "Återställer sedan det tidigare börvärdet, även efter en omstart av Homey. Har börvärdet ändrats under tiden lämnas det som det är. En ny boost förlänger den pågående. Högst 12 boostar per timme.",
-          "pl": "Potem przywraca poprzednią temperaturę zadaną, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono temperaturę zadaną, pozostaje ona bez zmian. Nowe podniesienie wydłuża trwające. Najwyżej 12 podniesień na godzinę."
+          "pl": "Potem przywraca poprzednią wymaganą temperaturę, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono wymaganą temperaturę, pozostaje ona bez zmian. Nowe podniesienie wydłuża trwające. Najwyżej 12 podniesień na godzinę."
         }
       },
       {
@@ -2750,7 +2750,7 @@
           "nl": "Verschuiving van de stooklijn tijdelijk aanpassen",
           "fr": "Modifier temporairement le décalage de la courbe de chauffe",
           "sv": "Ändra värmekurvans förskjutning tillfälligt",
-          "pl": "Tymczasowo zmień przesunięcie krzywej grzewczej"
+          "pl": "Tymczasowo zmień poziom krzywej grzewczej"
         },
         "titleFormatted": {
           "en": "Change heating curve shift by [[change]] for [[minutes]] minutes",
@@ -2758,7 +2758,7 @@
           "nl": "Verschuiving van de stooklijn [[minutes]] minuten aanpassen met [[change]]",
           "fr": "Modifier le décalage de la courbe de chauffe de [[change]] pendant [[minutes]] minutes",
           "sv": "Ändra värmekurvans förskjutning med [[change]] i [[minutes]] minuter",
-          "pl": "Zmień przesunięcie krzywej grzewczej o [[change]] na [[minutes]] min"
+          "pl": "Zmień poziom krzywej grzewczej o [[change]] na [[minutes]] min"
         },
         "args": [
           {
@@ -2803,7 +2803,7 @@
           "nl": "Zet daarna de vorige verschuiving terug, ook na een herstart van Homey. Is de verschuiving intussen gewijzigd, dan blijft die staan. Een nieuwe boost verlengt de lopende. Telt mee voor de 12 wijzigingen van de stooklijn per uur.",
           "fr": "Rétablit ensuite le décalage précédent, même après un redémarrage de Homey. Si le décalage a été modifié entre-temps, il est conservé. Un nouveau boost prolonge celui en cours. Compte dans les 12 modifications de la courbe de chauffe par heure.",
           "sv": "Återställer sedan den tidigare förskjutningen, även efter en omstart av Homey. Har förskjutningen ändrats under tiden lämnas den som den är. En ny boost förlänger den pågående. Räknas in i de 12 ändringarna av värmekurvan per timme.",
-          "pl": "Potem przywraca poprzednie przesunięcie, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono przesunięcie, pozostaje ono bez zmian. Nowe podniesienie wydłuża trwające. Wlicza się do 12 zmian krzywej grzewczej na godzinę."
+          "pl": "Potem przywraca poprzedni poziom, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono poziom, pozostaje on bez zmian. Nowe podniesienie wydłuża trwające. Wlicza się do 12 zmian krzywej grzewczej na godzinę."
         }
       },
       {
@@ -2814,7 +2814,7 @@
           "nl": "Warm water nu tijdelijk opwarmen",
           "fr": "Chauffer l'eau chaude maintenant pour un temps",
           "sv": "Värm varmvatten nu en stund",
-          "pl": "Podgrzej teraz ciepłą wodę"
+          "pl": "Podgrzej teraz cwu"
         },
         "titleFormatted": {
           "en": "Heat hot water now for at most [[minutes]] minutes",
@@ -2822,7 +2822,7 @@
           "nl": "Warm water nu opwarmen, hoogstens [[minutes]] minuten",
           "fr": "Chauffer l'eau chaude maintenant, [[minutes]] minutes au plus",
           "sv": "Värm varmvatten nu i högst [[minutes]] minuter",
-          "pl": "Podgrzej teraz ciepłą wodę, najwyżej [[minutes]] min"
+          "pl": "Podgrzej teraz cwu, najwyżej [[minutes]] min"
         },
         "args": [
           {
@@ -2852,7 +2852,7 @@
           "nl": "Het opwarmen stopt vanzelf als de boiler warm is; deze kaart stopt het opwarmen dat ze zelf startte eerder als het na de opgegeven tijd nog loopt. Opwarmen dat al liep of dat na een herstart van Homey loopt, stopt vanzelf. Hoogstens 12 per uur.",
           "fr": "La charge s'arrête d'elle-même quand le ballon est chaud ; cette carte arrête plus tôt la charge qu'elle a lancée si celle-ci est encore en cours après la durée indiquée. Une charge déjà en cours, ou en cours après un redémarrage de Homey, s'arrête d'elle-même. Au plus 12 par heure.",
           "sv": "Laddningen slutar av sig själv när beredaren är varm; kortet stoppar den laddning det själv startade tidigare om den fortfarande pågår efter den angivna tiden. En laddning som redan pågick, eller som pågår efter en omstart av Homey, får sluta av sig själv. Högst 12 per timme.",
-          "pl": "Podgrzewanie kończy się samo, gdy zasobnik jest gorący; ta karta zatrzymuje uruchomione przez siebie podgrzewanie wcześniej, jeśli po podanym czasie nadal trwa. Podgrzewanie, które już trwało albo trwa po ponownym uruchomieniu Homey, kończy się samo. Najwyżej 12 na godzinę."
+          "pl": "Podgrzew kończy się sam, gdy podgrzewacz jest gorący; ta karta wcześniej zatrzymuje podgrzew, który sama uruchomiła, jeśli po podanym czasie nadal trwa. Podgrzew, który już trwał albo trwa po ponownym uruchomieniu Homey, kończy się sam. Najwyżej 12 na godzinę."
         }
       },
       {
@@ -3209,7 +3209,7 @@
                   "nl": "Verlaagd",
                   "fr": "Réduit",
                   "sv": "Sänkt",
-                  "pl": "Obniżony"
+                  "pl": "Zredukowany"
                 }
               },
               {
@@ -3220,7 +3220,7 @@
                   "nl": "Comfort",
                   "fr": "Confort",
                   "sv": "Komfort",
-                  "pl": "Komfort"
+                  "pl": "Komfortowy"
                 }
               },
               {
@@ -3243,7 +3243,7 @@
           "nl": "Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma van het apparaat, dus een van beide kiezen beëindigt comfort of eco.",
           "fr": "Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire de l'appareil : en choisir un arrête confort ou éco.",
           "sv": "Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer enhetens tidsprogram, så att välja något av dem avslutar komfort eller eko.",
-          "pl": "Komfort i eko się włącza; włączenie jednego kończy drugi. Normalny i obniżony działają według programu czasowego urządzenia, więc wybranie jednego z nich kończy komfort lub eko."
+          "pl": "Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego urządzenia, więc wybranie jednego z nich kończy program komfortowy lub eko."
         }
       },
       {
@@ -3254,7 +3254,7 @@
           "nl": "Verlaagde verwarmingstemperatuur instellen",
           "fr": "Régler la température de chauffage réduite",
           "sv": "Ställ in sänkt värmetemperatur",
-          "pl": "Ustaw obniżoną temperaturę ogrzewania"
+          "pl": "Ustaw zredukowaną temperaturę ogrzewania"
         },
         "titleFormatted": {
           "en": "Set reduced heating temperature to [[temperature]] °C",
@@ -3262,7 +3262,7 @@
           "nl": "Verlaagde verwarmingstemperatuur instellen op [[temperature]] °C",
           "fr": "Régler la température de chauffage réduite sur [[temperature]] °C",
           "sv": "Ställ in sänkt värmetemperatur på [[temperature]] °C",
-          "pl": "Ustaw obniżoną temperaturę ogrzewania na [[temperature]] °C"
+          "pl": "Ustaw zredukowaną temperaturę ogrzewania na [[temperature]] °C"
         },
         "args": [
           {
@@ -3336,7 +3336,7 @@
           "nl": "Vakantieprogramma starten",
           "fr": "Démarrer le programme vacances",
           "sv": "Starta semesterprogram",
-          "pl": "Uruchom program urlopowy"
+          "pl": "Uruchom program wakacyjny"
         },
         "titleFormatted": {
           "en": "Start holiday program from [[start]] to [[end]]",
@@ -3344,7 +3344,7 @@
           "nl": "Vakantieprogramma starten van [[start]] tot [[end]]",
           "fr": "Démarrer le programme vacances du [[start]] au [[end]]",
           "sv": "Starta semesterprogram från [[start]] till [[end]]",
-          "pl": "Uruchom program urlopowy od [[start]] do [[end]]"
+          "pl": "Uruchom program wakacyjny od [[start]] do [[end]]"
         },
         "args": [
           {
@@ -3383,7 +3383,7 @@
           "nl": "Plant het vakantieprogramma tussen de twee datums, zoals in de ViCare-app.",
           "fr": "Planifie le programme vacances entre les deux dates, comme dans l'application ViCare.",
           "sv": "Schemalägger semesterprogrammet mellan de två datumen, som i ViCare-appen.",
-          "pl": "Planuje program urlopowy między dwiema datami, tak jak w aplikacji ViCare."
+          "pl": "Planuje program wakacyjny między dwiema datami, tak jak w aplikacji ViCare."
         }
       },
       {
@@ -3394,7 +3394,7 @@
           "nl": "Vakantieprogramma beëindigen",
           "fr": "Terminer le programme vacances",
           "sv": "Avsluta semesterprogram",
-          "pl": "Zakończ program urlopowy"
+          "pl": "Zakończ program wakacyjny"
         },
         "titleFormatted": {
           "en": "End holiday program",
@@ -3402,7 +3402,7 @@
           "nl": "Vakantieprogramma beëindigen",
           "fr": "Terminer le programme vacances",
           "sv": "Avsluta semesterprogram",
-          "pl": "Zakończ program urlopowy"
+          "pl": "Zakończ program wakacyjny"
         },
         "args": [
           {
@@ -3417,7 +3417,7 @@
           "nl": "Annuleert ook een vakantieprogramma dat nog niet is begonnen.",
           "fr": "Annule aussi un programme vacances qui n'a pas encore commencé.",
           "sv": "Avbryter även ett semesterprogram som inte har börjat än.",
-          "pl": "Anuluje także program urlopowy, który jeszcze się nie rozpoczął."
+          "pl": "Anuluje także program wakacyjny, który jeszcze się nie rozpoczął."
         }
       },
       {
@@ -3428,7 +3428,7 @@
           "nl": "Warmwatermodus instellen",
           "fr": "Régler le mode eau chaude",
           "sv": "Ställ in varmvattenläge",
-          "pl": "Ustaw tryb ciepłej wody"
+          "pl": "Ustaw tryb cwu"
         },
         "titleFormatted": {
           "en": "Set hot water mode to [[mode]]",
@@ -3436,7 +3436,7 @@
           "nl": "Warmwatermodus instellen op [[mode]]",
           "fr": "Régler le mode eau chaude sur [[mode]]",
           "sv": "Ställ in varmvattenläge på [[mode]]",
-          "pl": "Ustaw tryb ciepłej wody: [[mode]]"
+          "pl": "Ustaw tryb cwu: [[mode]]"
         },
         "args": [
           {
@@ -3471,7 +3471,7 @@
           "nl": "Biedt alleen de warmwatermodi van dit apparaat.",
           "fr": "Propose uniquement les modes eau chaude de cet appareil.",
           "sv": "Visar bara de varmvattenlägen enheten har.",
-          "pl": "Pokazuje tylko tryby ciepłej wody, które ma to urządzenie."
+          "pl": "Pokazuje tylko tryby cwu, które ma to urządzenie."
         }
       },
       {
@@ -3482,7 +3482,7 @@
           "nl": "Warmwaterhysterese instellen",
           "fr": "Régler l'hystérésis eau chaude",
           "sv": "Ställ in varmvattenhysteres",
-          "pl": "Ustaw histerezę ciepłej wody"
+          "pl": "Ustaw histerezę cwu"
         },
         "titleFormatted": {
           "en": "Set hot water hysteresis to [[hysteresis]] K",
@@ -3490,7 +3490,7 @@
           "nl": "Warmwaterhysterese instellen op [[hysteresis]] K",
           "fr": "Régler l'hystérésis eau chaude sur [[hysteresis]] K",
           "sv": "Ställ in varmvattenhysteres på [[hysteresis]] K",
-          "pl": "Ustaw histerezę ciepłej wody na [[hysteresis]] K"
+          "pl": "Ustaw histerezę cwu na [[hysteresis]] K"
         },
         "args": [
           {
@@ -3520,7 +3520,7 @@
           "nl": "Hoeveel het warme water onder de doeltemperatuur mag afkoelen voordat het weer wordt verwarmd.",
           "fr": "De combien l'eau chaude peut refroidir sous sa température cible avant d'être réchauffée.",
           "sv": "Hur mycket varmvattnet får svalna under måltemperaturen innan det värms igen.",
-          "pl": "O ile ciepła woda może ostygnąć poniżej temperatury zadanej, zanim zostanie ponownie podgrzana."
+          "pl": "O ile ciepła woda użytkowa może ostygnąć poniżej temperatury wymaganej, zanim zostanie ponownie podgrzana."
         }
       }
     ]
@@ -3583,7 +3583,7 @@
         "nl": "Looptijd brander",
         "fr": "Durée de marche brûleur",
         "sv": "Brännare drifttid",
-        "pl": "Czas pracy palnika"
+        "pl": "Godziny pracy palnika"
       },
       "units": {
         "en": "hours",
@@ -3657,7 +3657,7 @@
         "nl": "Looptijd compressor",
         "fr": "Durée de marche compresseur",
         "sv": "Kompressor drifttid",
-        "pl": "Czas pracy sprężarki"
+        "pl": "Godziny pracy sprężarki"
       },
       "units": {
         "en": "hours",
@@ -3716,7 +3716,7 @@
         "nl": "Warm water opwarmen",
         "fr": "Chauffe de l'eau chaude",
         "sv": "Varmvattenberedning",
-        "pl": "Podgrzewanie ciepłej wody"
+        "pl": "Podgrzew cwu"
       },
       "getable": true,
       "setable": false,
@@ -3743,7 +3743,7 @@
         "nl": "Warm water opwarmen gestart",
         "fr": "Chauffe de l'eau chaude démarrée",
         "sv": "Varmvattenberedning startade",
-        "pl": "Podgrzewanie ciepłej wody rozpoczęte"
+        "pl": "Podgrzew cwu rozpoczęty"
       },
       "insightsTitleFalse": {
         "en": "Hot water heating stopped",
@@ -3751,7 +3751,7 @@
         "nl": "Warm water opwarmen gestopt",
         "fr": "Chauffe de l'eau chaude arrêtée",
         "sv": "Varmvattenberedning stannade",
-        "pl": "Podgrzewanie ciepłej wody zakończone"
+        "pl": "Podgrzew cwu zakończony"
       },
       "uiComponent": "sensor",
       "uiQuickAction": false,
@@ -3791,7 +3791,7 @@
         "nl": "Vorstbeveiliging",
         "fr": "Protection antigel",
         "sv": "Frostskydd",
-        "pl": "Ochrona przed zamarzaniem"
+        "pl": "Zabezpieczenie przed zamrożeniem"
       },
       "getable": true,
       "setable": false,
@@ -3802,7 +3802,7 @@
         "nl": "Aan",
         "fr": "Activée",
         "sv": "På",
-        "pl": "Wł."
+        "pl": "Wł"
       },
       "titleFalse": {
         "en": "Off",
@@ -3810,7 +3810,7 @@
         "nl": "Uit",
         "fr": "Désactivée",
         "sv": "Av",
-        "pl": "Wył."
+        "pl": "Wył"
       },
       "insightsTitleTrue": {
         "en": "Frost protection on",
@@ -3818,7 +3818,7 @@
         "nl": "Vorstbeveiliging aan",
         "fr": "Protection antigel activée",
         "sv": "Frostskydd på",
-        "pl": "Ochrona przed zamarzaniem włączona"
+        "pl": "Zabezpieczenie przed zamrożeniem włączone"
       },
       "insightsTitleFalse": {
         "en": "Frost protection off",
@@ -3826,7 +3826,7 @@
         "nl": "Vorstbeveiliging uit",
         "fr": "Protection antigel désactivée",
         "sv": "Frostskydd av",
-        "pl": "Ochrona przed zamarzaniem wyłączona"
+        "pl": "Zabezpieczenie przed zamrożeniem wyłączone"
       },
       "uiComponent": "sensor",
       "uiQuickAction": false,
@@ -3890,7 +3890,7 @@
         "nl": "Looptijd brandstofcel",
         "fr": "Durée de marche pile à combustible",
         "sv": "Bränslecell drifttid",
-        "pl": "Czas pracy ogniwa paliwowego"
+        "pl": "Godziny pracy ogniwa paliwowego"
       },
       "units": {
         "en": "hours",
@@ -4080,7 +4080,7 @@
         "nl": "Looptijd elektrisch element",
         "fr": "Durée de marche résistance électrique",
         "sv": "Elpatron drifttid",
-        "pl": "Czas pracy grzałki elektrycznej"
+        "pl": "Godziny pracy grzałki elektrycznej"
       },
       "units": {
         "en": "h",
@@ -4105,7 +4105,7 @@
         "nl": "Vakantieprogramma",
         "fr": "Programme vacances",
         "sv": "Semesterprogram",
-        "pl": "Program urlopowy"
+        "pl": "Program wakacyjny"
       },
       "getable": true,
       "setable": false,
@@ -4124,7 +4124,7 @@
         "nl": "Uit",
         "fr": "Arrêt",
         "sv": "Av",
-        "pl": "Wył."
+        "pl": "Wył"
       },
       "insightsTitleTrue": {
         "en": "Holiday program started",
@@ -4132,7 +4132,7 @@
         "nl": "Vakantieprogramma gestart",
         "fr": "Programme vacances démarré",
         "sv": "Semesterprogrammet startade",
-        "pl": "Program urlopowy rozpoczęty"
+        "pl": "Program wakacyjny rozpoczęty"
       },
       "insightsTitleFalse": {
         "en": "Holiday program ended",
@@ -4140,7 +4140,7 @@
         "nl": "Vakantieprogramma beëindigd",
         "fr": "Programme vacances terminé",
         "sv": "Semesterprogrammet slutade",
-        "pl": "Program urlopowy zakończony"
+        "pl": "Program wakacyjny zakończony"
       },
       "uiComponent": "sensor",
       "uiQuickAction": false,
@@ -4177,7 +4177,7 @@
             "nl": "Warm water",
             "fr": "Eau chaude",
             "sv": "Varmvatten",
-            "pl": "Ciepła woda"
+            "pl": "Podgrzew cwu"
           }
         },
         {
@@ -4277,7 +4277,7 @@
         "nl": "Seizoensrendement (SCOP)",
         "fr": "Rendement saisonnier (SCOP)",
         "sv": "Säsongsverkningsgrad (SCOP)",
-        "pl": "Sezonowa efektywność (SCOP)"
+        "pl": "SCOP"
       },
       "getable": true,
       "setable": false,
@@ -4327,7 +4327,7 @@
         "nl": "Looptijd compressor",
         "fr": "Durée de marche compresseur",
         "sv": "Kompressor drifttid",
-        "pl": "Czas pracy sprężarki"
+        "pl": "Godziny pracy sprężarki"
       },
       "units": {
         "en": "hours",
@@ -4352,7 +4352,7 @@
         "nl": "Seizoensprestatiefactor (SPF)",
         "fr": "Facteur de performance saisonnier (SPF)",
         "sv": "Årsvärmefaktor (SPF)",
-        "pl": "Sezonowy współczynnik wydajności (SPF)"
+        "pl": "SPF"
       },
       "getable": true,
       "setable": false,

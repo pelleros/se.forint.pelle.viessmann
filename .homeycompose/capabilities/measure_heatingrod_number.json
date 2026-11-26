@@ -6,7 +6,7 @@
     "nl": "Looptijd elektrisch element",
     "fr": "Durée de marche résistance électrique",
     "sv": "Elpatron drifttid",
-    "pl": "Czas pracy grzałki elektrycznej"
+    "pl": "Godziny pracy grzałki elektrycznej"
   },
   "units": {
     "en": "h",

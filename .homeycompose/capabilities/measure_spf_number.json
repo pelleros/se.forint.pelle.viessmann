@@ -6,7 +6,7 @@
     "nl": "Seizoensprestatiefactor (SPF)",
     "fr": "Facteur de performance saisonnier (SPF)",
     "sv": "Årsvärmefaktor (SPF)",
-    "pl": "Sezonowy współczynnik wydajności (SPF)"
+    "pl": "SPF"
   },
   "getable": true,
   "setable": false,

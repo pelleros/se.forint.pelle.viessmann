@@ -82,7 +82,7 @@ const HEATING_TARGETS = [
         nl: 'Gewenste kamertemperatuur',
         fr: 'Température ambiante souhaitée',
         sv: 'Önskad rumstemperatur',
-        pl: 'Zadana temperatura pomieszczenia',
+        pl: 'Wymagana temperatura pomieszczenia',
       },
     },
   },
@@ -92,7 +92,7 @@ const HEATING_TARGETS = [
 const FEATURES = {
   [PATHS.HOT_WATER_TARGET]: {
     capabilities: [createThermostatCapability('hotWater', {
-      en: 'Hot water set point', de: 'Warmwasser-Solltemperatur', nl: 'Gewenste warmwatertemperatuur', fr: 'Consigne eau chaude', sv: 'Börvärde varmvatten', pl: 'Temperatura zadana ciepłej wody',
+      en: 'Hot water set point', de: 'Warmwasser-Solltemperatur', nl: 'Gewenste warmwatertemperatuur', fr: 'Consigne eau chaude', sv: 'Börvärde varmvatten', pl: 'Wymagana temperatura cwu',
     })],
   },
   [PATHS.HOT_WATER_TARGET_2]: {
@@ -102,7 +102,7 @@ const FEATURES = {
       nl: 'Gewenste warmwatertemperatuur 2',
       fr: 'Consigne eau chaude 2',
       sv: 'Börvärde varmvatten 2',
-      pl: 'Temperatura zadana ciepłej wody 2',
+      pl: 'Wymagana temperatura cwu 2',
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_TARGET]: {
@@ -151,17 +151,17 @@ const FEATURES = {
           nl: 'Eenmalig warm water opwarmen',
           fr: "Charge unique d'eau chaude",
           sv: 'Engångsladdning varmvatten',
-          pl: 'Jednorazowe podgrzanie ciepłej wody',
+          pl: 'Jednorazowy podgrzew cwu',
         },
         values: [{
           id: 'activate',
           title: {
-            en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Activée', sv: 'Aktiv', pl: 'Aktywne',
+            en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Activée', sv: 'Aktiv', pl: 'Aktywny',
           },
         }, {
           id: 'deactivate',
           title: {
-            en: 'Inactive', de: 'Inaktiv', nl: 'Inactief', fr: 'Désactivée', sv: 'Inaktiv', pl: 'Nieaktywne',
+            en: 'Inactive', de: 'Inaktiv', nl: 'Inactief', fr: 'Désactivée', sv: 'Inaktiv', pl: 'Nieaktywny',
           },
         }],
         preventInsights: true,

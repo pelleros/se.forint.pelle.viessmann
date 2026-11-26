@@ -845,20 +845,20 @@
     {
       "id": "set-hot-water-thermostat",
       "title": {
-        "en": "Set hot water Normal target temperature to [[temperature]] °C",
-        "de": "Warmwasser-Solltemperatur (Normal) auf [[temperature]] °C setzen",
-        "nl": "Gewenste warmwatertemperatuur (normaal) instellen op [[temperature]] °C",
-        "fr": "Régler la consigne d'eau chaude (normale) sur [[temperature]] °C",
-        "sv": "Ställ in varmvattnets börvärde (normal) på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną ciepłej wody (normalną) na [[temperature]] °C"
+        "en": "Set hot water set point to [[temperature]] °C",
+        "de": "Warmwasser-Solltemperatur auf [[temperature]] °C setzen",
+        "nl": "Gewenste warmwatertemperatuur instellen op [[temperature]] °C",
+        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C",
+        "sv": "Ställ in varmvattnets börvärde på [[temperature]] °C",
+        "pl": "Ustaw temperaturę zadaną ciepłej wody na [[temperature]] °C"
       },
       "titleFormatted": {
-        "en": "Set hot water Normal target temperature to [[temperature]] °C",
-        "de": "Warmwasser-Solltemperatur (Normal) auf [[temperature]] °C setzen",
-        "nl": "Gewenste warmwatertemperatuur (normaal) instellen op [[temperature]] °C",
-        "fr": "Régler la consigne d'eau chaude (normale) sur [[temperature]] °C",
-        "sv": "Ställ in varmvattnets börvärde (normal) på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną ciepłej wody (normalną) na [[temperature]] °C"
+        "en": "Set hot water set point to [[temperature]] °C",
+        "de": "Warmwasser-Solltemperatur auf [[temperature]] °C setzen",
+        "nl": "Gewenste warmwatertemperatuur instellen op [[temperature]] °C",
+        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C",
+        "sv": "Ställ in varmvattnets börvärde på [[temperature]] °C",
+        "pl": "Ustaw temperaturę zadaną ciepłej wody na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.hotWater",
       "args": [
@@ -932,20 +932,20 @@
     {
       "id": "set-hot-water-thermostat2",
       "title": {
-        "en": "Set hot water Temp 2 target temperature to [[temperature]] °C",
+        "en": "Set hot water set point 2 to [[temperature]] °C",
         "de": "Warmwasser-Solltemperatur 2 auf [[temperature]] °C setzen",
         "nl": "Gewenste warmwatertemperatuur 2 instellen op [[temperature]] °C",
         "fr": "Régler la consigne d'eau chaude 2 sur [[temperature]] °C",
         "sv": "Ställ in varmvattnets börvärde 2 på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną 2 ciepłej wody na [[temperature]] °C"
+        "pl": "Ustaw temperaturę zadaną ciepłej wody 2 na [[temperature]] °C"
       },
       "titleFormatted": {
-        "en": "Set hot water Temp 2 target temperature to [[temperature]] °C",
+        "en": "Set hot water set point 2 to [[temperature]] °C",
         "de": "Warmwasser-Solltemperatur 2 auf [[temperature]] °C setzen",
         "nl": "Gewenste warmwatertemperatuur 2 instellen op [[temperature]] °C",
         "fr": "Régler la consigne d'eau chaude 2 sur [[temperature]] °C",
         "sv": "Ställ in varmvattnets börvärde 2 på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną 2 ciepłej wody na [[temperature]] °C"
+        "pl": "Ustaw temperaturę zadaną ciepłej wody 2 na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.hotWater2",
       "args": [

@@ -141,7 +141,7 @@ describe('writes', () => {
 
     jest.setSystemTime(NOW + 4 * MINUTE);
     await device.onFeaturesUpdated({ data: [temperature(45), target(48)] });
-    expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('Hot water Normal is 48 °C instead of 50 °C'));
+    expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('Hot water set point is 48 °C instead of 50 °C'));
     expect(device.homey.notifications.createNotification).toHaveBeenCalledTimes(1);
     expect(device.homey.notifications.createNotification).toHaveBeenCalledWith({ excerpt: expect.stringContaining('did not take') });
     // Not an alarm: the heating system works, it just kept its value

@@ -55,7 +55,7 @@ const FEATURES = {
   },
   [PATHS.HEATING_CIRCUIT_0_SUPPLY_TEMPERATURE]: {
     capabilities: [createTemperatureCapability('circuit0_supply', {
-      en: 'Heating Circuit Supply Temperature',
+      en: 'Heating supply temperature',
       de: 'Vorlauftemperatur Heizkreis',
       nl: 'Aanvoertemperatuur verwarming',
       fr: 'Température de départ chauffage',

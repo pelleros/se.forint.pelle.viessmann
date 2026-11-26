@@ -46,7 +46,7 @@ describe('Config funktioner', () => {
             },
           },
           capabilityOptions: {
-            title: { en: 'Hot water Normal' },
+            title: { en: 'Hot water set point' },
             units: '°C',
             min: 10,
             max: 60,
@@ -66,7 +66,7 @@ describe('Config funktioner', () => {
             },
           },
           capabilityOptions: {
-            title: { en: 'Hot water Temp 2' },
+            title: { en: 'Hot water set point 2' },
             units: '°C',
             min: 10,
             max: 60,
@@ -676,7 +676,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_temperature.boilerCommonSupply',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'Boiler Exit Temperature' },
+            title: { en: 'Boiler outlet temperature' },
             units: '°C',
             decimals: 1,
             preventInsights: false,
@@ -690,7 +690,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_temperature.boiler_main',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'Boiler Main Temperature' },
+            title: { en: 'Boiler temperature' },
             units: '°C',
             decimals: 1,
             preventTag: false,
@@ -703,7 +703,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_temperature.circuit0_supply',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'Heating Circuit Supply Temperature' },
+            title: { en: 'Heating supply temperature' },
             units: '°C',
             decimals: 1,
             preventInsights: false,

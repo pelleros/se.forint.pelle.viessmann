@@ -92,12 +92,17 @@ const HEATING_TARGETS = [
 const FEATURES = {
   [PATHS.HOT_WATER_TARGET]: {
     capabilities: [createThermostatCapability('hotWater', {
-      en: 'Hot water Normal', de: 'Warmwasser Normal', nl: 'Warm water normaal', fr: 'Eau chaude normale', sv: 'Varmvatten normal', pl: 'Ciepła woda normalna',
+      en: 'Hot water set point', de: 'Warmwasser-Solltemperatur', nl: 'Gewenste warmwatertemperatuur', fr: 'Consigne eau chaude', sv: 'Börvärde varmvatten', pl: 'Temperatura zadana ciepłej wody',
     })],
   },
   [PATHS.HOT_WATER_TARGET_2]: {
     capabilities: [createThermostatCapability('hotWater2', {
-      en: 'Hot water Temp 2', de: 'Warmwasser Temp. 2', nl: 'Warm water temp. 2', fr: 'Eau chaude temp. 2', sv: 'Varmvatten temp. 2', pl: 'Ciepła woda temp. 2',
+      en: 'Hot water set point 2',
+      de: 'Warmwasser-Solltemperatur 2',
+      nl: 'Gewenste warmwatertemperatuur 2',
+      fr: 'Consigne eau chaude 2',
+      sv: 'Börvärde varmvatten 2',
+      pl: 'Temperatura zadana ciepłej wody 2',
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_TARGET]: {

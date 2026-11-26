@@ -147,7 +147,7 @@ const FEATURES = {
   [PATHS.BOILER_COMMON_SUPPLY_TEMP]: {
     requireRole: 'type:boiler',
     capabilities: [createTemperatureCapability('boilerCommonSupply', {
-      en: 'Boiler Exit Temperature',
+      en: 'Boiler outlet temperature',
       de: 'Kessel-Austrittstemperatur',
       nl: 'Uitlaattemperatuur ketel',
       fr: 'Température de sortie chaudière',
@@ -160,12 +160,12 @@ const FEATURES = {
   [PATHS.BOILER_TEMPERATURE_MAIN]: {
     requireRole: 'type:boiler',
     capabilities: [createTemperatureCapability('boiler_main', {
-      en: 'Boiler Main Temperature', de: 'Kesseltemperatur', nl: 'Keteltemperatuur', fr: 'Température chaudière', sv: 'Panntemperatur', pl: 'Temperatura kotła',
+      en: 'Boiler temperature', de: 'Kesseltemperatur', nl: 'Keteltemperatuur', fr: 'Température chaudière', sv: 'Panntemperatur', pl: 'Temperatura kotła',
     })],
   },
   [PATHS.FUEL_CELL_RETURN_TEMP]: {
     capabilities: [createTemperatureCapability('fuelCellReturn', {
-      en: 'Fuel Cell Return Temperature',
+      en: 'Fuel cell return temperature',
       de: 'Rücklauftemperatur Brennstoffzelle',
       nl: 'Retourtemperatuur brandstofcel',
       fr: 'Température de retour pile à combustible',
@@ -177,7 +177,7 @@ const FEATURES = {
   },
   [PATHS.FUEL_CELL_SUPPLY_TEMP]: {
     capabilities: [createTemperatureCapability('fuelCellSupply', {
-      en: 'Fuel Cell Supply Temperature',
+      en: 'Fuel cell supply temperature',
       de: 'Vorlauftemperatur Brennstoffzelle',
       nl: 'Aanvoertemperatuur brandstofcel',
       fr: 'Température de départ pile à combustible',

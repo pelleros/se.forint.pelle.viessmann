@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 6.6v10.8l8.8-5.4z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" fill="none" stroke="#000" stroke-width="53" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="420" cy="560" r="300"/>
+  <path d="M420 260h400M820 180v160"/>
+  <circle cx="420" cy="560" r="70"/>
+  <path d="M420 490c0-80 40-140 120-170M490 560c80 0 140 40 170 120M370 610c-55 55-125 75-200 60"/>
 </svg>

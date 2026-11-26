@@ -108,6 +108,41 @@ async function updateCapabilityOptions(device) {
 }
 
 /**
+ * Whether options that follow the commands the device can run now (a derived capability's
+ * `followsCommands`, such as the program picker's `setable`) differ from the current ones.
+ * Pure.
+ * @param {string[] | undefined} keys the options that follow the commands
+ * @param {Record<string, any>} current the capability's options now
+ * @param {Record<string, any>} wanted its options for the device's last commands
+ * @returns {boolean}
+ */
+function commandOptionsChanged(keys, current, wanted) {
+  return (keys || []).some((key) => key in wanted && current[key] !== wanted[key]);
+}
+
+/**
+ * Sets the options of capabilities whose options follow the commands the device can run now
+ * again, after a response changed them (only then: setting options is expensive). Never throws:
+ * a failure is logged and the poll goes on.
+ * @param {any} device the ViessmannDevice
+ */
+async function followCommandOptions(device) {
+  try {
+    const context = device.deviceContext();
+    for (const capabilityName of device.getCapabilities()) {
+      const derived = featureMapper.derivedByName(capabilityName);
+      if (!derived?.followsCommands) continue;
+      const wanted = featureMapper.optionsFor(capabilityName, derived.sources[0], device._constraints, context);
+      if (commandOptionsChanged(derived.followsCommands, device.getCapabilityOptions(capabilityName) || {}, wanted)) {
+        await device.setCapabilityOptions(capabilityName, wanted);
+      }
+    }
+  } catch (error) {
+    device.error('Could not update the options that follow the commands:', error);
+  }
+}
+
+/**
  * The device's operating modes, with the translated titles of the modes the app knows.
  * @param {unknown} operatingModes the stored operating modes
  * @returns {ModeValue[]}
@@ -179,5 +214,12 @@ async function registerCapabilityListeners(device) {
 }
 
 module.exports = {
-  initializeCapabilities, updateCapabilityOptions, initializeOperatingModes, registerCapabilityListeners, optionsPath, withModeTitles,
+  initializeCapabilities,
+  updateCapabilityOptions,
+  followCommandOptions,
+  commandOptionsChanged,
+  initializeOperatingModes,
+  registerCapabilityListeners,
+  optionsPath,
+  withModeTitles,
 };

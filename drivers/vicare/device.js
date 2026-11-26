@@ -207,6 +207,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return capabilitySetup.updateCapabilityOptions(this);
   }
 
+  // Options that follow the commands the device can run now, after a poll
+  followCommandOptions() {
+    return capabilitySetup.followCommandOptions(this);
+  }
+
   initializeOperatingModes() {
     return capabilitySetup.initializeOperatingModes(this);
   }
@@ -244,7 +249,7 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     capabilityName => { value, gone }.
   */
   readCapabilityValues(response) {
-    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features });
+    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features, commandMetadata: this._commands });
   }
 
   // `trigger: false` updates the value without firing its trigger cards

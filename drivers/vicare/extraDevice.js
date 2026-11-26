@@ -45,6 +45,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
+const { commandOptionsChanged } = require('./capabilitySetup');
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
 const profiles = require('./extraProfiles');
@@ -182,6 +183,23 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
+  // Options that follow the commands the Viessmann device can run now (the program picker's
+  // `setable`), set again after a poll that changed them; a failure is logged
+  async followCommandOptions() {
+    const context = this.extraContext();
+    const options = profiles.optionsFor(this.kind, context);
+    for (const { name, source } of profiles.profileOf(this.kind, context)) {
+      const keys = source ? featureMapper.derivedByName(source)?.followsCommands : undefined;
+      if (!this.hasCapability(name)) continue;
+      if (!keys || !options[name]) continue;
+      try {
+        if (commandOptionsChanged(keys, this.getCapabilityOptions(name) || {}, options[name])) await this.setCapabilityOptions(name, options[name]);
+      } catch (error) {
+        this.error(`Could not update the options of ${name}:`, error);
+      }
+    }
+  }
+
   // A listener per writable capability; a value that equals the current one sends nothing
   registerListeners() {
     for (const name of this.getCapabilities()) {
@@ -275,6 +293,8 @@ class ExtraDevice extends OAuth2Device {
       const response = profiles.responseFor(this.kind, this.extraContext(), rawResponse);
       if (!response) return false;
       this._commands = featureMapper.updatedCommands(response, this._commands);
+      this._commandsReadAt = Date.now();
+      await this.followCommandOptions();
       recordFeatures(this, response);
       await this.addNewPaths(response);
 
@@ -380,7 +400,7 @@ class ExtraDevice extends OAuth2Device {
   }
 
   readCapabilityValues(response) {
-    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features });
+    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features, commandMetadata: this._commands });
   }
 
   // A written value of a configured capability: remembered, and shown where the device shows it

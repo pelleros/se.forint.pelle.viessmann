@@ -30,17 +30,33 @@
 // `success: false` is an error. Errors keep the API's reason, status and Retry-After. Anything
 // that must happen around every write belongs in sendFeatureCommand, so that capability
 // listeners and Flow cards get it alike: the account's allowance (writeQuota.js) and confirming
-// the written values on a later poll (deviceMonitor.js).
+// the written values on a later poll (deviceMonitor.js). A command the metadata says cannot run
+// now is refused with the user's text, unless the metadata may be older than a write to the
+// device: then it is sent, and Viessmann's refusal gets the same text.
 
 const validateCommand = require('../../lib/commandValidation');
 const { resolveCircuitPath } = require('./heatingCircuit');
 const { translate } = require('../../lib/errorMessages');
 const { takeAccountWrite } = require('./writeQuota');
+const { userError, userErrorFrom, isUserError } = require('./userErrors');
+
+const MINUTE = 60 * 1000;
+// Viessmann's data can lag behind a write: command metadata read less than this long after a
+// write to the same Viessmann device may not show what the write changed (a new operating mode)
+const COMMANDS_SETTLE = MINUTE;
+// Statuses with which Viessmann refuses a command it does not run now
+const REFUSAL_STATUSES = [400, 404, 409, 422];
+
+// When each Viessmann device last took a write, per Homey: the ViCare device and the extra devices
+// that show the same Viessmann device share it
+/** @type {WeakMap<object, Map<string, number>>} */
+const LAST_WRITES = new WeakMap();
 
 /**
  * The parts of a device a command needs.
  * @typedef {object} CommandDevice
  * @property {Record<string, any> | undefined} _commands the command metadata per feature
+ * @property {number} [_commandsReadAt] when `_commands` was last read from a response
  * @property {string} _installationId
  * @property {string} _gatewaySerial
  * @property {string} _deviceId
@@ -71,14 +87,52 @@ function capabilityCommand(capability, value) {
 }
 
 /**
- * Checks a command against the device's command metadata (throws when it is not allowed).
+ * The last writes of the device's Homey (or of the device itself when it has none).
+ * @param {CommandDevice} device
+ * @returns {Map<string, number>}
+ */
+function writesOf(device) {
+  const scope = device.homey && typeof device.homey === 'object' ? device.homey : device;
+  let writes = LAST_WRITES.get(scope);
+  if (!writes) {
+    writes = new Map();
+    LAST_WRITES.set(scope, writes);
+  }
+  return writes;
+}
+
+/** @param {CommandDevice} device the Viessmann device it shows */
+const writeKey = (device) => `${device._installationId}-${device._gatewaySerial}-${device._deviceId}`;
+
+/**
+ * Whether the device's command metadata may be older than the device's state: its Viessmann
+ * device took a write (through any Homey device that shows it) and no response has been read
+ * at least COMMANDS_SETTLE after it.
+ * @param {CommandDevice} device
+ * @returns {boolean}
+ */
+function metadataMayBeStale(device) {
+  const wroteAt = writesOf(device).get(writeKey(device));
+  return wroteAt !== undefined && (device._commandsReadAt ?? 0) < wroteAt + COMMANDS_SETTLE;
+}
+
+/**
+ * Checks a command against the device's command metadata (throws when it is not allowed): a
+ * command the device does not have, or says it cannot run now, gets the user's text. Whether it
+ * can run now is left to Viessmann while the metadata may be out of date (metadataMayBeStale).
  * @param {CommandDevice} device
  * @param {string} path circuit-normalized feature path
  * @param {string} command
  * @param {Record<string, any>} parameters
  */
 function checkFeatureCommand(device, path, command, parameters) {
-  validateCommand(device._commands, path, command, parameters);
+  try {
+    validateCommand(device._commands, path, command, parameters, { checkExecutable: !metadataMayBeStale(device) });
+  } catch (error) {
+    const translated = userErrorFrom(device, error);
+    if (translated !== error) /** @type {any} */ (translated).cause = error;
+    throw translated;
+  }
 }
 
 /**
@@ -90,7 +144,8 @@ function checkFeatureCommand(device, path, command, parameters) {
  * @returns {Error & { status?: number, retryAfterMs?: number }}
  */
 function commandError(device, error) {
-  device.error('Error executing command:', error);
+  device.error('Error executing command:', /** @type {any} */ (error)?.cause instanceof Error ? /** @type {any} */ (error).cause : error);
+  if (isUserError(error)) return /** @type {Error} */ (error);
   const reason = error instanceof Error ? error.message : String(error);
   const status = /** @type {any} */ (error)?.status;
   /** @type {Error & { status?: number, retryAfterMs?: number }} */
@@ -129,6 +184,8 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
     device.error('Write refused:', error instanceof Error ? error.message : error);
     throw error;
   }
+  // Sent although the metadata says it cannot run now, because the metadata may be out of date
+  const doubted = device._commands?.[path]?.[command]?.isExecutable === false;
   try {
     const result = await device.oAuth2Client.executeCommand({
       installationId: device._installationId,
@@ -139,11 +196,17 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
       body: parameters,
     });
     if (result?.data?.success === false) {
-      throw new Error(`Viessmann rejected command: ${result.data.reason || result.data.message || 'Unknown reason'}`);
+      throw Object.assign(new Error(`Viessmann rejected command: ${result.data.reason || result.data.message || 'Unknown reason'}`), { refused: true });
     }
   } catch (error) {
+    const refused = /** @type {any} */ (error)?.refused === true || REFUSAL_STATUSES.includes(/** @type {any} */ (error)?.status);
+    if (doubted && refused) {
+      device.error('Command refused:', error);
+      throw Object.assign(userError(device, 'command_not_executable'), { cause: error, status: /** @type {any} */ (error)?.status });
+    }
     throw commandError(device, error);
   }
+  writesOf(device).set(writeKey(device), Date.now());
   const monitor = device.getMonitor?.();
   for (const [capabilityName, value] of Object.entries(confirm)) monitor?.rememberWrite(capabilityName, value);
 }
@@ -186,5 +249,5 @@ async function sendCommands(device, commands, { check, confirm = {} } = {}) {
 }
 
 module.exports = {
-  capabilityCommand, checkFeatureCommand, sendFeatureCommand, sendCapabilityValue, sendCommands,
+  capabilityCommand, checkFeatureCommand, sendFeatureCommand, sendCapabilityValue, sendCommands, metadataMayBeStale, COMMANDS_SETTLE,
 };

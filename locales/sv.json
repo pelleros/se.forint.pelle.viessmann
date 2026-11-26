@@ -164,6 +164,9 @@
     "write_burst": "För många ändringar för det här Viessmann-kontot på kort tid (högst __limit__ per 10 minuter för alla dess enheter). Försök igen om __minutes__ minuter.",
     "program_follows_schedule": "Normal och sänkt följer enhetens tidsprogram och kan inte väljas direkt. Valet avslutar komfort eller eko om något av dem är på.",
     "program_not_available": "Enheten har inte det programmet.",
+    "command_not_executable": "Värmesystemet tillåter inte den här ändringen i sitt nuvarande driftläge eller program.",
+    "command_not_supported": "Värmesystemet erbjuder inte den här ändringen.",
+    "program_not_switchable": "På det här värmesystemet kan appen inte slå på det programmet.",
     "mode_not_available": "Enheten har inget driftläge för det.",
     "holiday_invalid_date": "Ange semesterdatumen som DD-MM-ÅÅÅÅ.",
     "holiday_end_before_start": "Semesterprogrammet måste sluta efter att det har börjat."

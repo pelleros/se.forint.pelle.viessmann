@@ -123,10 +123,67 @@ const programPath = (id, features) => PROGRAMS.find((program) => program.id === 
 /** @param {{ id: string, title: Record<string, string> }} program */
 const asValue = ({ id, title }) => ({ id, title });
 
+// The programs the app switches on and off by command; normal and reduced follow the time program
+const SWITCHED = ['comfort', 'eco'];
+
+/**
+ * The commands of a program's feature on the device, or undefined when they are not known.
+ * @param {string} id
+ * @param {import('./types').DeviceContext} context
+ * @returns {Record<string, any> | undefined}
+ */
+function programCommands(id, context) {
+  const path = programPath(id, context.features);
+  return path ? context.commandMetadata?.[path] : undefined;
+}
+
+/**
+ * Whether the device has a switched program (comfort, eco) without the command that switches it
+ * on: the picker neither offers nor shows it. Unknown commands count as having it.
+ * @param {string} id
+ * @param {import('./types').DeviceContext} context
+ */
+function lacksSwitchOn(id, context) {
+  const commands = programCommands(id, context);
+  return SWITCHED.includes(id) && commands !== undefined && !commands.activate;
+}
+
+/**
+ * Whether the app can switch a program now: it has `activate`, and the device's last commands do
+ * not report both switching it on and off as impossible (in a forced operating mode, or for a
+ * comfort program that follows the time program on some devices).
+ * @param {string} id
+ * @param {import('./types').DeviceContext} context
+ */
+function isSwitchable(id, context) {
+  if (!programPath(id, context.features) || lacksSwitchOn(id, context)) return false;
+  const commands = programCommands(id, context);
+  if (!commands) return true;
+  const offBlocked = !commands.deactivate || commands.deactivate.isExecutable === false;
+  return !(commands.activate.isExecutable === false && offBlocked);
+}
+
+/**
+ * The picker's options on a device: the programs it has, without those it cannot switch on, and
+ * whether it offers them to choose (`setable`: while the app can switch comfort or eco; otherwise
+ * it only shows the program running). `setable` follows the commands of each poll
+ * (`followsCommands`).
+ * @param {import('./types').DeviceContext} context
+ * @returns {{ values: { id: string, title: Record<string, string> }[], setable: boolean }}
+ */
+function programOptions(context) {
+  return {
+    values: programsFor(context.features).filter((program) => !lacksSwitchOn(program.id, context)).map(asValue),
+    setable: SWITCHED.some((id) => isSwitchable(id, context)),
+  };
+}
+
 /**
  * The commands that switch the picker to a program. Comfort and eco are switched on and off;
  * switching one on first switches the other off. Normal and reduced follow the device's time
- * program: choosing one ends comfort or eco, which hands control back to the time program.
+ * program: choosing one ends comfort or eco, which hands control back to the time program. A
+ * program without the command that switches it on is refused with the user's text; whether the
+ * command can run now is checked when it is sent (commands.js).
  * @param {string} value
  * @param {import('./types').DeviceContext} context
  * @returns {import('./types').DerivedWrite}
@@ -143,6 +200,9 @@ function switchProgram(value, context) {
     commands.push({ path, command, parameters: {} });
   };
   if (value === 'comfort' || value === 'eco') {
+    if (programPath(value, features) && lacksSwitchOn(value, context)) {
+      throw Object.assign(new Error(`This device does not let the app switch on its ${value} program`), { code: 'program_not_switchable' });
+    }
     const other = value === 'comfort' ? 'eco' : 'comfort';
     if (current === other) add(other, 'deactivate');
     add(value, 'activate');
@@ -310,11 +370,13 @@ const DERIVED = [
     capabilityName: 'thermostat_mode.heatingProgram',
     sources: [PATHS.HEATING_CIRCUIT_0_PROGRAM],
     available: (features) => programsFor(features).length > 0,
-    // Another active program (standby, holiday, fixed, ...) shows as no program
-    derive: (read) => {
+    // Another active program (standby, holiday, fixed, ...), or one the picker does not have
+    // (programOptions), shows as no program
+    derive: (read, context) => {
       const active = read(PATHS.HEATING_CIRCUIT_0_PROGRAM, 'value.value');
       if (typeof active !== 'string') return undefined;
-      return PROGRAMS.find((program) => program.active.includes(active))?.id ?? null;
+      const id = PROGRAMS.find((program) => program.active.includes(active))?.id ?? null;
+      return id !== null && lacksSwitchOn(id, context) ? null : id;
     },
     capabilityOptions: {
       title: {
@@ -323,11 +385,12 @@ const DERIVED = [
       values: PROGRAMS.map(asValue),
       preventInsights: true,
     },
-    options: (context) => ({ values: programsFor(context.features).map(asValue) }),
+    options: programOptions,
+    followsCommands: ['setable'],
     write: switchProgram,
   },
 ];
 
 module.exports = {
-  PATHS, FEATURES, DERIVED, PROGRAMS, ECO_PROGRAM, programsFor, programPath,
+  PATHS, FEATURES, DERIVED, PROGRAMS, ECO_PROGRAM, programsFor, programPath, programOptions, isSwitchable,
 };

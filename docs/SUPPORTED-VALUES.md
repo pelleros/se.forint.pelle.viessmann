@@ -737,7 +737,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Room target temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
 - Comfort temperature
 - Reduced temperature
@@ -1371,7 +1371,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Room target temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
 - Comfort temperature
 - Reduced temperature
@@ -1414,7 +1414,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Room temperature
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
 - Comfort temperature
 - Reduced temperature

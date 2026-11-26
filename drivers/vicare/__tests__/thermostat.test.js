@@ -256,12 +256,50 @@ describe('program picker', () => {
     expect(commandsSent(device)).toEqual([]);
   });
 
-  test('a program the device does not have, or cannot switch on now, is refused', async () => {
+  test('a program the device does not have, or cannot switch on now, is refused with the user\'s text', async () => {
     const { device } = await pairedDevice('pyvicare/Vitocal250A');
     await expect(device.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toThrow(en.flow.program_not_available);
     // comfortHeating lists activate, but not as executable
-    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow('currently unavailable');
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     expect(commandsSent(device)).toEqual([]);
+  });
+
+  test('the picker offers programs to choose only while comfort or eco can be switched', async () => {
+    const options = async (fixture) => {
+      const { device } = await pairedDevice(fixture);
+      const { values, setable } = device.getCapabilityOptions('thermostat_mode.heatingProgram');
+      return { values: values.map((value) => value.id), setable };
+    };
+    expect(await options('vitocal_222')).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // Hot water only: eco cannot run now, comfort can still be switched on
+    expect(await options('pyvicare/Vitodens300W')).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // Comfort follows the time program and eco has no commands: the picker shows the program running
+    expect(await options('vitodens_200_e3')).toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+    expect(await options('pyvicare/Vitocal250A')).toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+  });
+
+  test('the picker follows the commands of each poll: in a forced mode it only shows the program', async () => {
+    const { device, dump } = await pairedDevice('vitocal_222');
+    const blocked = (isExecutable) => {
+      for (const path of [PATHS.HEATING_CIRCUIT_0_COMFORT, ECO_PROGRAM]) {
+        const feature = dump.data.find((entry) => entry.feature === path);
+        feature.commands.activate.isExecutable = isExecutable;
+        feature.commands.deactivate.isExecutable = isExecutable;
+      }
+    };
+    blocked(false);
+    await device.onFeaturesUpdated(clone(dump), false);
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram')).toMatchObject({ setable: false });
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram').values).toHaveLength(4);
+    const setOptions = device.setCapabilityOptions;
+    setOptions.mockClear();
+    await device.onFeaturesUpdated(clone(dump), false);
+    // Unchanged: not set again
+    expect(setOptions).not.toHaveBeenCalled();
+    blocked(true);
+    await device.onFeaturesUpdated(clone(dump), false);
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(true);
+    expect(setOptions.mock.calls.map(([name]) => name)).toEqual(['thermostat_mode.heatingProgram']);
   });
 
   test('the program set points read and write their own program', async () => {

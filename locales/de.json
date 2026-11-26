@@ -164,6 +164,9 @@
     "write_burst": "Zu viele Änderungen an diesem Viessmann-Konto in kurzer Zeit (höchstens __limit__ pro 10 Minuten für alle seine Geräte). Versuche es in __minutes__ Minuten erneut.",
     "program_follows_schedule": "Normal und Reduziert folgen dem Zeitprogramm des Geräts und können nicht direkt gewählt werden. Die Auswahl beendet Komfort oder Eco, wenn eines davon läuft.",
     "program_not_available": "Dieses Gerät hat dieses Programm nicht.",
+    "command_not_executable": "Die Heizung lässt diese Änderung in der aktuellen Betriebsart oder im aktuellen Programm nicht zu.",
+    "command_not_supported": "Die Heizung bietet diese Änderung nicht an.",
+    "program_not_switchable": "Bei dieser Heizung kann die App dieses Programm nicht einschalten.",
     "mode_not_available": "Dieses Gerät hat dafür keine Betriebsart.",
     "holiday_invalid_date": "Gib die Urlaubsdaten als TT-MM-JJJJ ein.",
     "holiday_end_before_start": "Das Urlaubsprogramm muss nach seinem Beginn enden."

@@ -60,3 +60,55 @@ describe('switching programs', () => {
     expect(() => switchTo('nap', 'normal')).toThrow('Unknown program: nap');
   });
 });
+
+describe('what the picker offers', () => {
+  const on = (isExecutable) => ({ isExecutable });
+  const commands = (comfort, eco) => ({
+    [PATHS.HEATING_CIRCUIT_0_COMFORT]: comfort,
+    [ECO_PROGRAM]: eco,
+  });
+  const offered = (commandMetadata, features = ALL) => {
+    const { values, setable } = picker.options({ features, commandMetadata });
+    return { values: values.map((value) => value.id), setable };
+  };
+
+  test('every program to choose where comfort and eco can be switched, also while one cannot run now', () => {
+    // As an older heat pump in normal heating
+    expect(offered(commands({ activate: on(true), deactivate: on(false) }, { activate: on(true), deactivate: on(false) })))
+      .toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // In standby eco can do neither for now, comfort can still be switched on
+    expect(offered(commands({ activate: on(true), deactivate: on(false) }, { activate: on(false), deactivate: on(false) })))
+      .toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // Comfort running: only ending it can run
+    expect(offered(commands({ activate: on(false), deactivate: on(true) }, {})).setable).toBe(true);
+  });
+
+  test('only the program running where the app can switch none: comfort following the time program, eco without commands', () => {
+    expect(offered(commands({ activate: on(false), deactivate: on(false) }, {})))
+      .toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+    const e3 = [PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_REDUCED_E3, PATHS.HEATING_CIRCUIT_0_COMFORT_E3];
+    expect(offered({ [PATHS.HEATING_CIRCUIT_0_COMFORT_E3]: { activate: on(false), deactivate: on(false), setTemperature: on(true) } }, e3))
+      .toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+    // Only normal: nothing to switch
+    expect(offered({}, [PATHS.HEATING_CIRCUIT_0_TARGET])).toEqual({ values: ['normal'], setable: false });
+  });
+
+  test('everything as before while the commands are not known', () => {
+    expect(offered(undefined)).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    expect(offered({ [PATHS.HEATING_CIRCUIT_0_TARGET]: {} })).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+  });
+
+  test('a program it does not offer shows as no program, one it only shows as itself', () => {
+    const metadata = commands({ activate: on(false), deactivate: on(false) }, {});
+    const active = (value) => picker.derive(featureReader({ [PATHS.HEATING_CIRCUIT_0_PROGRAM]: { value: { value } } }), { features: ALL, commandMetadata: metadata });
+    expect(['normal', 'comfort', 'eco'].map(active)).toEqual(['normal', 'comfort', null]);
+  });
+
+  test('a program without the command that switches it on is refused with the user\'s text, before anything is planned', () => {
+    const write = (value, metadata) => () => picker.write(value, { features: ALL, commandMetadata: metadata, currentValue: () => 'normal' });
+    expect(write('eco', commands({ activate: on(true) }, {}))).toThrow(expect.objectContaining({ code: 'program_not_switchable' }));
+    // One that cannot run now is planned; the command check refuses it when it is sent (commands.js)
+    expect(write('comfort', commands({ activate: on(false), deactivate: on(false) }, {}))().commands)
+      .toEqual([{ path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {} }]);
+  });
+});

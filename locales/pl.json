@@ -164,6 +164,9 @@
     "write_burst": "Za dużo zmian na tym koncie Viessmann w krótkim czasie (najwyżej __limit__ na 10 minut dla wszystkich jego urządzeń). Spróbuj ponownie za __minutes__ min.",
     "program_follows_schedule": "Normalny i zredukowany działają według programu czasowego urządzenia i nie można ich wybrać bezpośrednio. Wybranie jednego z nich kończy program komfortowy lub eko, jeśli któryś z nich jest włączony.",
     "program_not_available": "To urządzenie nie ma tego programu.",
+    "command_not_executable": "Instalacja grzewcza nie pozwala na tę zmianę w obecnym trybie pracy lub programie.",
+    "command_not_supported": "Instalacja grzewcza nie oferuje tej zmiany.",
+    "program_not_switchable": "W tej instalacji grzewczej aplikacja nie może włączyć tego programu.",
     "mode_not_available": "To urządzenie nie ma trybu pracy do tego.",
     "holiday_invalid_date": "Wpisz daty programu wakacyjnego w formacie DD-MM-RRRR.",
     "holiday_end_before_start": "Program wakacyjny musi się kończyć po swoim rozpoczęciu."

@@ -164,6 +164,9 @@
     "write_burst": "Trop de modifications pour ce compte Viessmann en peu de temps (au plus __limit__ par période de 10 minutes pour tous ses appareils). Réessayez dans __minutes__ minutes.",
     "program_follows_schedule": "Normal et réduit suivent le programme horaire de l'appareil et ne peuvent pas être choisis directement. Ce choix arrête confort ou éco si l'un d'eux est actif.",
     "program_not_available": "Cet appareil n'a pas ce programme.",
+    "command_not_executable": "Le chauffage n'autorise pas cette modification dans son mode de fonctionnement ou son programme actuel.",
+    "command_not_supported": "Le chauffage ne propose pas cette modification.",
+    "program_not_switchable": "Sur ce chauffage, l'application ne peut pas activer ce programme.",
     "mode_not_available": "Cet appareil n'a pas de mode de fonctionnement pour cela.",
     "holiday_invalid_date": "Saisissez les dates de vacances au format JJ-MM-AAAA.",
     "holiday_end_before_start": "Le programme vacances doit se terminer après son début."

@@ -82,6 +82,8 @@ async function applyFeaturesResponse(device, rawResponse, extendedResponse, { tr
     if (!Array.isArray(rawResponse?.data)) throw new Error('Invalid features response: no feature list');
     const response = normalizeCircuitFeatures(rawResponse, device._heatingCircuitId);
     device._commands = featureMapper.updatedCommands(response, device._commands);
+    device._commandsReadAt = Date.now();
+    await device.followCommandOptions?.();
     // For the Flow cards that read any feature (featureCards.js)
     recordFeatures(device, response, { complete: Boolean(extendedResponse) });
     if (process.env.DEBUG) {

@@ -164,6 +164,9 @@
       "write_burst": "Too many changes to this Viessmann account in a short time (at most __limit__ per 10 minutes for all its devices). Try again in __minutes__ minutes.",
       "program_follows_schedule": "Normal and reduced follow the device's time program and cannot be chosen directly. Choosing one ends comfort or eco when one of them is on.",
       "program_not_available": "This device does not have that program.",
+      "command_not_executable": "The heating system does not allow this change in its current operating mode or program.",
+      "command_not_supported": "The heating system does not offer this change.",
+      "program_not_switchable": "This heating system does not let the app switch on that program.",
       "mode_not_available": "This device has no operating mode for that.",
       "holiday_invalid_date": "Enter the holiday dates as DD-MM-YYYY.",
       "holiday_end_before_start": "The holiday program must end after it starts."

@@ -16,6 +16,7 @@ const { extraEntries } = require('../extraPairing');
 const { EXTRA_FLOW_CARDS } = require('../flowCards');
 const { translate } = require('../../../lib/errorMessages');
 const { pollingKey } = require('../pollPlan');
+const { COMMANDS_SETTLE } = require('../commands');
 const { MODE_TITLES } = require('../config/modes');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const en = require('../../../locales/en.json');
@@ -286,9 +287,10 @@ describe('writes per circuit', () => {
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
   });
 
-  test('a program command the circuit cannot run now is refused before anything is sent', async () => {
+  test('a program command the circuit cannot run now is refused before anything is sent, with the user\'s text', async () => {
     const { client, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
-    await expect(second.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow('currently unavailable');
+    expect(second.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(false);
+    await expect(second.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     expect(client.executeCommand).not.toHaveBeenCalled();
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('normal');
   });
@@ -321,15 +323,19 @@ describe('program commands follow the program running', () => {
     } = await twoCircuits(TWO_CIRCUITS, { change: (features) => comfortRunning(features, false) });
     // At pairing, comfort could only be switched on
     expect(second.getStoreValue('commandMetadata')['heating.circuits.0.operating.programs.comfortHeating'].deactivate.isExecutable).toBe(false);
+    let now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
 
     await second.writeCapability(PROGRAM, 'comfort');
     comfortRunning(dump, true);
+    now += COMMANDS_SETTLE;
     await poll();
     expect(second.getCapabilityValue(PROGRAM)).toBe('comfort');
     // Comfort runs: switching it on again is refused before anything is sent, ending it is not
-    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow('currently unavailable');
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     await second.writeCapability(PROGRAM, 'normal');
     comfortRunning(dump, false);
+    now += COMMANDS_SETTLE;
     await poll();
     expect(second.getCapabilityValue(PROGRAM)).toBe('normal');
     await second.writeCapability(PROGRAM, 'comfort');
@@ -338,6 +344,40 @@ describe('program commands follow the program running', () => {
       [COMFORT, 'deactivate', {}],
       [COMFORT, 'activate', {}],
     ]);
+    jest.restoreAllMocks();
+  });
+
+  test('the circuit\'s picker offers programs to choose while a poll says comfort can be switched', async () => {
+    const { dump, poll, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
+    expect(second.getCapabilityOptions(PROGRAM)).toMatchObject({ setable: false });
+    expect(second.getCapabilityOptions(PROGRAM).values.map((value) => value.id)).toEqual(['normal', 'reduced', 'comfort']);
+    comfortRunning(dump, false);
+    await poll();
+    expect(second.getCapabilityOptions(PROGRAM).setable).toBe(true);
+    second.setCapabilityOptions.mockClear();
+    await poll();
+    expect(second.setCapabilityOptions).not.toHaveBeenCalled();
+  });
+
+  test('right after a write, a command the last poll said cannot run is sent; a refusal gets the user\'s text', async () => {
+    const {
+      client, dump, poll, devices: [, second],
+    } = await twoCircuits(TWO_CIRCUITS, { change: (features) => comfortRunning(features, false) });
+    let now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    await second.writeCapability(PROGRAM, 'comfort');
+    comfortRunning(dump, true);
+    await poll();
+    // Read right after the write: the metadata may not show the write yet, so Viessmann decides
+    client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('Viessmann HTTP 400: COMMAND_NOT_EXECUTABLE'), { status: 400 }));
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toMatchObject({ code: 'command_not_executable', status: 400 });
+    expect(sent(client)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'activate', {}]]);
+    // A poll a minute after the last write is trusted again: refused before anything is sent
+    now += COMMANDS_SETTLE;
+    await poll();
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow(en.flow.command_not_executable);
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+    jest.restoreAllMocks();
   });
 
   test('the ViCare device\'s shared poll brings the circuit\'s programs; a circuit that had not stored them gets them', async () => {

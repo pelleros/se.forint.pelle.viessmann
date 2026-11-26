@@ -105,6 +105,9 @@ class ExtraDevice extends OAuth2Device {
   /** @type {Map<string, { value: any, gone: boolean }>} the configured capabilities' last readings */
   _readings = new Map();
 
+  /** @type {Set<string>} capabilities whose options were set again after Homey refused a value */
+  _optionsRetried = new Set();
+
   /** @returns {import('./extraProfiles').ExtraKind} */
   get kind() {
     return /** @type {any} */ (this.constructor).KIND;
@@ -168,13 +171,19 @@ class ExtraDevice extends OAuth2Device {
     return effectiveRoles(this._roles, inferRoles(this._features));
   }
 
-  // Adds the capabilities the stored features give (never removes one) and sets their options
+  // Adds the capabilities the stored features give (never removes one) and sets their options. A
+  // new capability gets its options before it is added, as on the ViCare device: Homey's own
+  // defaults (such as 4–35 °C for a set point) would refuse a value outside them
   async setUpCapabilities() {
     const context = this.extraContext();
     const options = profiles.optionsFor(this.kind, context);
     for (const name of profiles.capabilitiesFor(this.kind, context)) {
       try {
-        if (!this.hasCapability(name)) await this.addCapability(name);
+        if (!this.hasCapability(name)) {
+          await this.setCapabilityOptions(name, options[name]);
+          await this.addCapability(name);
+          this.log(`Added ${name}`);
+        }
         const current = this.getCapabilityOptions(name) || {};
         if (JSON.stringify(current) !== JSON.stringify(options[name])) await this.setCapabilityOptions(name, options[name]);
       } catch (error) {
@@ -350,10 +359,30 @@ class ExtraDevice extends OAuth2Device {
       if (!this.hasCapability(name)) return;
       const previous = this.getCapabilityValue(name);
       if (previous === value) return;
-      await this.setCapabilityValue(name, value);
+      await this.setValueWithOptions(name, value);
       await fireValueTriggers(this, name, value, previous);
     } catch (error) {
       this.error(`Failed to set capability ${name}:`, error);
+    }
+  }
+
+  /*
+    Sets a value; when Homey refuses it the first time this run (a capability added with Homey's
+    own options, e.g. a set point limited to 35 °C), sets the capability's options again and
+    tries once more.
+  */
+  async setValueWithOptions(name, value) {
+    try {
+      await this.setCapabilityValue(name, value);
+    } catch (error) {
+      if (this._optionsRetried.has(name)) throw error;
+      this._optionsRetried.add(name);
+      const options = profiles.optionsFor(this.kind, this.extraContext())[name];
+      if (!options) throw error;
+      this.error(`Homey refused ${value} for ${name}, setting its options again:`, error);
+      await this.setCapabilityOptions(name, options);
+      await this.setCapabilityValue(name, value);
+      this.log(`${name} shows ${value} after its options were set again`);
     }
   }
 

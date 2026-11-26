@@ -424,6 +424,11 @@ describe('program commands follow the program running', () => {
     expect(Object.keys(circuit.getStoreValue('commandMetadata'))).toContain('heating.circuits.0.operating.programs.comfortHeating');
     expect(circuit.getCapabilityOptions(PROGRAM).values.map((value) => value.id)).toEqual(['normal', 'reduced', 'comfort']);
     expect(circuit.getCapabilityValue(PROGRAM)).toBe('normal');
+    // Its values were set before Homey created it (Homey's own would refuse "normal"), and it
+    // shows the program from the same poll
+    const call = (method) => circuit[method].mock.invocationCallOrder[circuit[method].mock.calls.findIndex(([id]) => id === PROGRAM)];
+    expect(call('setCapabilityOptions')).toBeLessThan(call('addCapability'));
+    expect(circuit.setCapabilityValue.mock.calls.filter(([id]) => id === PROGRAM).map(([, value]) => value)).toEqual(['normal']);
 
     await circuit.writeCapability(PROGRAM, 'comfort');
     expect(sent(client)).toEqual([[COMFORT, 'activate', {}]]);

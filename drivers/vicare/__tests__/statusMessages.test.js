@@ -28,7 +28,10 @@ test('values with their unit or mode title, titles in the language', () => {
 test('a write that did not take names the value wanted and the one reported', () => {
   expect(writeMessage({}, {
     capabilityName: 'target_temperature.hotWater', options: { units: '°C' }, wanted: 50, actual: 48,
-  })).toBe('The heating system did not take the change: Hot water set point is 48 °C instead of 50 °C.');
+  })).toBe('The heating system did not take the change: the set point "Hot water" is 48 °C instead of 50 °C.');
+  expect(writeMessage({}, {
+    capabilityName: 'thermostat_mode.heating', options: { values: [{ id: 'dhw', title: { en: 'Hot water' } }] }, wanted: 'dhw', actual: 'standby',
+  })).toBe('The heating system did not take the change: Operating mode is standby instead of Hot water.');
 });
 
 test('the warning lists faults, frozen values and writes, or is empty', () => {

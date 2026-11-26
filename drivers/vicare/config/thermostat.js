@@ -77,12 +77,12 @@ const HEATING_TARGETS = [
     capabilityOptions: {
       ...HEATING_TARGET.capabilityOptions,
       title: {
-        en: 'Room target temperature',
-        de: 'Raum-Solltemperatur',
-        nl: 'Gewenste kamertemperatuur',
-        fr: 'Température ambiante souhaitée',
-        sv: 'Önskad rumstemperatur',
-        pl: 'Wymagana temperatura pomieszczenia',
+        en: 'Room',
+        de: 'Raum',
+        nl: 'Kamer',
+        fr: 'Ambiance',
+        sv: 'Rum',
+        pl: 'Pomieszczenie',
       },
     },
   },
@@ -92,17 +92,17 @@ const HEATING_TARGETS = [
 const FEATURES = {
   [PATHS.HOT_WATER_TARGET]: {
     capabilities: [createThermostatCapability('hotWater', {
-      en: 'Hot water set point', de: 'Warmwasser-Solltemperatur', nl: 'Gewenste warmwatertemperatuur', fr: 'Consigne eau chaude', sv: 'Börvärde varmvatten', pl: 'Wymagana temperatura cwu',
+      en: 'Hot water', de: 'Warmwasser', nl: 'Warm water', fr: 'Eau chaude', sv: 'Varmvatten', pl: 'Cwu',
     })],
   },
   [PATHS.HOT_WATER_TARGET_2]: {
     capabilities: [createThermostatCapability('hotWater2', {
-      en: 'Hot water set point 2',
-      de: 'Warmwasser-Solltemperatur 2',
-      nl: 'Gewenste warmwatertemperatuur 2',
-      fr: 'Consigne eau chaude 2',
-      sv: 'Börvärde varmvatten 2',
-      pl: 'Wymagana temperatura cwu 2',
+      en: 'Hot water 2',
+      de: 'Warmwasser 2',
+      nl: 'Warm water 2',
+      fr: 'Eau chaude 2',
+      sv: 'Varmvatten 2',
+      pl: 'Cwu 2',
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_TARGET]: {

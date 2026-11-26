@@ -158,3 +158,27 @@ describe.each(Object.entries(SCENARIOS))('a device paired on 1.0.14 from PyViCar
     }
   });
 });
+
+test('a device paired with the longer titles gets the short ones on its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitocaldens222F.json');
+  const device = deviceFrom1014(dump);
+  // Titles before 2.0.0's short ones, on the capabilities this device had already
+  const LONG = {
+    target_temperature: 'Room target temperature',
+    'target_temperature.hotWater': 'Hot water set point',
+    'target_temperature.heatingComfort': 'Comfort temperature',
+    'target_temperature.heatingReduced': 'Reduced temperature',
+    'measure_pump_active.circuit0': 'Heating circulation pump',
+    'measure_pump_active.dhwCirculation': 'Hot water circulation pump',
+    'measure_temperature.supply': 'Primary supply temperature',
+    'measure_temperature.secondarySupply': 'Secondary supply temperature',
+  };
+  const had = Object.keys(LONG).filter((id) => device.hasCapability(id));
+  expect(had).toEqual(expect.arrayContaining(['target_temperature.hotWater']));
+  for (const id of had) device.__options.set(id, { title: { en: LONG[id] } });
+
+  await device.onOAuth2Init();
+
+  for (const id of had) expect(device.getCapabilityOptions(id).title).toEqual(getCapabilityOptions(id).title);
+  expect(device.getCapabilityOptions('target_temperature.hotWater').title.sv).toBe('Varmvatten');
+});

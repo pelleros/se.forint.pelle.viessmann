@@ -482,6 +482,18 @@ test('the extra drivers\' pairing views are byte-identical copies of their canon
   if (stale.length > 0) throw new Error(`Pairing views out of date:\n  ${stale.join('\n  ')}`);
 });
 
+test('an extra device paired with the longer set point titles gets the short ones on its next start', async () => {
+  const setup = extraHomey();
+  const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features);
+  const [entry] = entries('hotWater', 'pyvicare/Vitocal250A_TwoCircuits');
+  const paired = JSON.parse(JSON.stringify(entry));
+  paired.capabilitiesOptions.target_temperature.title = { en: 'Hot water set point', sv: 'Börvärde varmvatten' };
+  const device = await addExtraDevice(setup, 'hotWater', paired, client);
+  expect(device.getCapabilityOptions('target_temperature').title).toMatchObject({ en: 'Hot water', sv: 'Varmvatten' });
+  const [circuit] = entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
+  expect(circuit.capabilitiesOptions.target_temperature.title).toMatchObject({ en: 'Room', sv: 'Rum' });
+});
+
 test('a hot water write that did not take is reported with its unit', async () => {
   const setup = extraHomey();
   const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);

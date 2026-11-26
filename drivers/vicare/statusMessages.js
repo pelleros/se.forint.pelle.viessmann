@@ -76,7 +76,8 @@ function capabilityTitle(capabilityName, lang) {
 }
 
 /**
- * The message for a write that did not take.
+ * The message for a write that did not take. A set point says that it is one: its short title
+ * ("Hot water", "Room") alone would read as a temperature measured.
  * @param {any} homey
  * @param {WriteProblem} problem
  * @returns {string}
@@ -85,7 +86,8 @@ function writeMessage(homey, {
   capabilityName, options, wanted, actual,
 }) {
   const lang = language(homey);
-  return translate(homey, 'status.write_not_applied', {
+  const setPoint = capabilityName.split('.')[0] === 'target_temperature';
+  return translate(homey, setPoint ? 'status.write_not_applied_set_point' : 'status.write_not_applied', {
     capability: capabilityTitle(capabilityName, lang),
     wanted: describeValue(options, wanted, lang),
     actual: describeValue(options, actual, lang),

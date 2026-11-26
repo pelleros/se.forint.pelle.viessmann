@@ -13,7 +13,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -27,7 +27,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":45,"measure_temperature":51.6}
@@ -41,7 +41,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -55,7 +55,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":45,"measure_temperature":49.4}
@@ -69,7 +69,7 @@
           "id": "900003-9999000000000006-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}}],"preventInsights":true},
@@ -84,7 +84,7 @@
           "id": "900003-9999000000000006-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":50,"measure_temperature":48.7}
@@ -98,7 +98,7 @@
           "id": "900004-9999000000000009-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -112,7 +112,7 @@
           "id": "900004-9999000000000009-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -127,7 +127,7 @@
           "id": "900002-9999000000000004-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
@@ -142,7 +142,7 @@
           "id": "900002-9999000000000004-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -157,7 +157,7 @@
           "id": "900005-9999000000000011-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -171,7 +171,7 @@
           "id": "900005-9999000000000011-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -186,7 +186,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -262,7 +262,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -276,7 +276,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":50}
         }
@@ -289,7 +289,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}],"preventInsights":true},
@@ -304,7 +304,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":48,"measure_temperature":47.6}
@@ -318,7 +318,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":24,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":24,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"cool","title":{"en":"Cool","de":"Kühlen","nl":"Koelen","fr":"Refroidissement","sv":"Kyla","pl":"Chłodzenie"}},{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"cooling","title":{"en":"Cooling","de":"Kühlen","nl":"Koelen","fr":"Refroidissement","sv":"Kyla","pl":"Chłodzenie"}},{"id":"heatingCooling","title":{"en":"Heating and cooling","de":"Heizen und Kühlen","nl":"Verwarmen en koelen","fr":"Chauffage et refroidissement","sv":"Värme och kyla","pl":"Ogrzewanie i chłodzenie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -332,7 +332,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
           "values": {"target_temperature":50,"thermostat_mode":"heat"}
@@ -346,7 +346,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}],"preventInsights":true},
@@ -361,7 +361,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":50}
         }
@@ -374,7 +374,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -388,7 +388,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -403,7 +403,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -417,7 +417,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":48,"measure_temperature":32.1}
@@ -431,7 +431,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -445,7 +445,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":40}
         }
@@ -458,7 +458,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -470,7 +470,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -486,7 +486,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -500,7 +500,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
           "values": {"target_temperature":50,"thermostat_mode":"heat"}
@@ -514,7 +514,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}],"preventInsights":true},
@@ -529,7 +529,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":45}
         }
@@ -542,7 +542,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -556,7 +556,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -571,7 +571,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -585,7 +585,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -600,7 +600,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -612,7 +612,7 @@
           "id": "900001-9999000000000001-0-circuit-2",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -626,7 +626,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -641,7 +641,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -653,7 +653,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -667,7 +667,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -682,7 +682,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -696,7 +696,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -711,7 +711,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -725,7 +725,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -740,7 +740,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -755,7 +755,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -769,7 +769,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":50,"measure_temperature":52.4}
@@ -783,7 +783,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
@@ -796,7 +796,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
@@ -811,7 +811,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":45,"measure_temperature":45.1}
@@ -825,7 +825,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -839,7 +839,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":50,"measure_temperature":47.5}
@@ -853,7 +853,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -867,7 +867,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":54}
         }
@@ -880,7 +880,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":20,"max":82,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":20,"max":82,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
@@ -894,7 +894,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":30,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":30,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -909,7 +909,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -924,7 +924,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":2,"max":80,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":2,"max":80,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
@@ -938,7 +938,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -953,7 +953,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":8,"max":30,"step":0.5},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":8,"max":30,"step":0.5},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
@@ -968,7 +968,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":30,"max":67,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":30,"max":67,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":55}
         }
@@ -981,7 +981,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":8,"max":30,"step":0.5},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":8,"max":30,"step":0.5},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
@@ -996,7 +996,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":30,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":30,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":41}
         }
@@ -1009,7 +1009,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1023,7 +1023,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":55}
         }
@@ -1036,7 +1036,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1048,7 +1048,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1062,7 +1062,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":55}
         }
@@ -1075,7 +1075,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1089,7 +1089,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":45}
         }
@@ -1102,7 +1102,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1116,7 +1116,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -1131,7 +1131,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1145,7 +1145,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":55}
         }
@@ -1158,7 +1158,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1170,7 +1170,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1184,7 +1184,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":58}
         }
@@ -1197,7 +1197,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1209,7 +1209,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1223,7 +1223,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -1238,7 +1238,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1250,7 +1250,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1264,7 +1264,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":90,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":90,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":55}
         }
@@ -1277,7 +1277,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1291,7 +1291,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":50}
         }
@@ -1304,7 +1304,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":20,"max":82,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":20,"max":82,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
@@ -1318,7 +1318,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },
@@ -1333,7 +1333,7 @@
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "measure_temperature": {"title":{"en":"Room temperature","de":"Raumtemperatur","nl":"Kamertemperatuur","fr":"Température ambiante","sv":"Rumstemperatur","pl":"Temperatura pomieszczenia"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}],"preventInsights":true},
@@ -1348,7 +1348,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
           },
           "values": {"target_temperature":60}
         }
@@ -1361,7 +1361,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true,"setable":true}
@@ -1375,7 +1375,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
           },
           "values": {"target_temperature":38,"measure_temperature":60.8}
@@ -1389,7 +1389,7 @@
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room target temperature","de":"Raum-Solltemperatur","nl":"Gewenste kamertemperatuur","fr":"Température ambiante souhaitée","sv":"Önskad rumstemperatur","pl":"Wymagana temperatura pomieszczenia"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
+            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":3,"max":37,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"preventInsights":true,"setable":false}
@@ -1403,7 +1403,7 @@
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water set point","de":"Warmwasser-Solltemperatur","nl":"Gewenste warmwatertemperatuur","fr":"Consigne eau chaude","sv":"Börvärde varmvatten","pl":"Wymagana temperatura cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
             "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
           },

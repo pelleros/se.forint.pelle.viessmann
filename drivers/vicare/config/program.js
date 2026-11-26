@@ -63,10 +63,10 @@ const programTarget = (name, title) => createThermostatCapability(name, title, {
 });
 
 const REDUCED_TARGET = programTarget('heatingReduced', {
-  en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur', pl: 'Temperatura zredukowana',
+  en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Zredukowana',
 });
 const COMFORT_TARGET = programTarget('heatingComfort', {
-  en: 'Comfort temperature', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur', pl: 'Temperatura komfortowa',
+  en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowa',
 });
 
 // The programs the picker offers, each with the feature paths that stand for it on a device

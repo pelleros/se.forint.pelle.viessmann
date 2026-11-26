@@ -98,12 +98,12 @@ const TITLES = {
     en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
   },
   hotWaterTarget: {
-    en: 'Hot water set point',
-    de: 'Warmwasser-Solltemperatur',
-    nl: 'Gewenste warmwatertemperatuur',
-    fr: 'Consigne eau chaude',
-    sv: 'Börvärde varmvatten',
-    pl: 'Wymagana temperatura cwu',
+    en: 'Hot water',
+    de: 'Warmwasser',
+    nl: 'Warm water',
+    fr: 'Eau chaude',
+    sv: 'Varmvatten',
+    pl: 'Cwu',
   },
   hotWaterTemperature: {
     en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',

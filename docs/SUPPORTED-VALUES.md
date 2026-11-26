@@ -81,14 +81,20 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating circuit target temperature
@@ -96,12 +102,6 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -123,13 +123,19 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
@@ -138,12 +144,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -165,14 +165,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating circuit target temperature
@@ -180,12 +186,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -193,20 +193,20 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-A (outdoor unit)
 
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
 - Compressor running
-- Primary supply temperature
-- Secondary supply temperature
-- Power consumption
-- Compressor runtime
-- Compressor starts
 - Starts today (compressor)
 - Starts yesterday (compressor)
 - Starts in the last hour (compressor)
 - Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Primary supply temperature
+- Secondary supply temperature
+- Power consumption
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -227,26 +227,26 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -264,14 +264,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
 - Compressor load
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Buffer cylinder temperature
@@ -281,12 +287,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total
 - COP heating
 - COP hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
 
@@ -308,13 +308,19 @@ Optional extra devices: 2 heating circuits.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
@@ -323,12 +329,6 @@ Optional extra devices: 2 heating circuits.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -350,14 +350,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -365,12 +371,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -394,15 +394,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
 - Compressor load
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Buffer cylinder temperature
@@ -412,12 +418,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total
 - COP heating
 - COP hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
 
@@ -441,26 +441,26 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Buffer cylinder temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -483,14 +483,22 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -506,14 +514,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Heating rod runtime
-- Heating rod starts
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -537,14 +537,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating circuit target temperature
@@ -552,12 +558,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -580,15 +580,23 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating rod running
+- Heating rod runtime
+- Heating rod starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -606,14 +614,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Heating rod runtime
-- Heating rod starts
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -636,14 +636,22 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -652,24 +660,16 @@ Optional extra devices: 1 heating circuit, hot water.
 - Primary supply temperature
 - Secondary supply temperature
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
 - SCOP total
 - SCOP heating
 - SCOP hot water
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Heating rod runtime
-- Heating rod starts
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -692,15 +692,23 @@ Optional extra devices: 2 heating circuits, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating rod running
+- Heating rod runtime
+- Heating rod starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -709,24 +717,16 @@ Optional extra devices: 2 heating circuits, hot water.
 - Primary supply temperature
 - Secondary supply temperature
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
 - SCOP total
 - SCOP heating
 - SCOP hot water
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Heating rod runtime
-- Heating rod starts
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -749,13 +749,19 @@ Optional extra devices: 2 heating circuits, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Outside temperature
 - Heating supply temperature
 - Buffer cylinder temperature
@@ -765,12 +771,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -791,14 +791,22 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
 - Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -815,14 +823,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Heating rod runtime
-- Heating rod starts
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -838,29 +838,29 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water hysteresis
 - Hot water bottom temperature
 - Hot water middle temperature
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating rod running
 - Primary supply temperature
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
 - SCOP total
 - SCOP heating
 - SCOP hot water
 - SPF total
 - SPF heating
 - SPF hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature.
 
@@ -884,15 +884,21 @@ Optional extra devices: hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
 - Compressor load
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -904,12 +910,6 @@ Optional extra devices: hot water.
 - COP total
 - COP heating
 - COP hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
 
@@ -933,14 +933,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -948,12 +954,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Primary supply temperature
 - Primary return temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -978,14 +978,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating circuit target temperature
@@ -997,12 +1003,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total
 - COP heating
 - COP hot water
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
 
@@ -1027,33 +1027,33 @@ Optional extra devices: 2 heating circuits, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Secondary supply temperature
-- Compressor runtime
-- Compressor starts
-- Starts today (compressor)
-- Starts yesterday (compressor)
-- Starts in the last hour (compressor)
-- Run time per start yesterday (compressor)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1073,24 +1073,24 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Burner running
-- Heating circulation pump
 - Frost protection
+- Burner running
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
 - Outside temperature
 - Heating supply temperature
 - Buffer cylinder temperature
 - Heating return temperature
 - Boiler temperature
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 Optional extra devices: 1 heating circuit.
 
@@ -1109,16 +1109,22 @@ Optional extra devices: 1 heating circuit.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
 - Solar pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1129,12 +1135,6 @@ Optional extra devices: 1 heating circuit.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1150,23 +1150,23 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water temperature
 - Hot water
 - Hot water mode: Comfort, Eco, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
-- Hot water circulation pump
-- Frost protection
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Hot water circulation pump
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1180,23 +1180,23 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water temperature
 - Hot water
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
-- Hot water circulation pump
-- Frost protection
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Hot water circulation pump
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1208,12 +1208,18 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Outside temperature
 - Boiler outlet temperature
 - Electricity yesterday (Viessmann)
@@ -1222,12 +1228,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1243,23 +1243,23 @@ Optional extra devices: hot water.
 - Hot water temperature
 - Hot water
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
-- Hot water circulation pump
-- Frost protection
-- Heating circuit target temperature
-- Heating supply temperature
-- Boiler outlet temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Hot water circulation pump
+- Heating circuit target temperature
+- Heating supply temperature
+- Boiler outlet temperature
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1276,20 +1276,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
 - Burner running
-- Outside temperature
-- Room Temperature
-- Boiler outlet temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Outside temperature
+- Room Temperature
+- Boiler outlet temperature
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1304,20 +1304,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
 - Burner running
-- Room Temperature
-- Heating circuit target temperature
-- Boiler outlet temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Room Temperature
+- Heating circuit target temperature
+- Boiler outlet temperature
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1338,15 +1338,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating supply temperature
@@ -1355,12 +1361,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1382,14 +1382,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1399,12 +1405,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1425,14 +1425,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
-- Frost protection
 - Outside temperature
 - Room Temperature
 - Heating supply temperature
@@ -1443,12 +1449,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1466,15 +1466,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1484,12 +1490,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1510,15 +1510,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1526,12 +1532,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1551,24 +1551,24 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating curve slope
 - Hot water
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1591,14 +1591,20 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -1609,12 +1615,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1632,15 +1632,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1650,12 +1656,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1675,15 +1675,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1691,12 +1697,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1718,15 +1718,21 @@ Optional extra devices: 2 heating circuits, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -1737,12 +1743,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1763,27 +1763,27 @@ Optional extra devices: 2 heating circuits, hot water.
 - Hot water
 - Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
 - Boiler outlet temperature
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1803,15 +1803,21 @@ Optional extra devices: 2 heating circuits, hot water.
 - Heating curve slope
 - Hot water
 - Hot water one time charge: Active, Inactive
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Solar pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1823,12 +1829,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1847,24 +1847,24 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating curve slope
 - Hot water
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Burner running
-- Heating circulation pump
-- Hot water circulation pump
 - Frost protection
-- Outside temperature
-- Room Temperature
-- Heating supply temperature
-- Boiler temperature
-- Burner runtime
-- Burner starts
+- Burner running
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
+- Outside temperature
+- Room Temperature
+- Heating supply temperature
+- Boiler temperature
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1885,24 +1885,24 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water temperature
 - Hot water
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
-- Outside temperature
-- Heating supply temperature
-- Boiler temperature
-- Burner runtime
-- Burner starts
 - Starts today (burner)
 - Starts yesterday (burner)
 - Starts in the last hour (burner)
 - Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1927,37 +1927,37 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water bottom temperature
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Fuel cell phase
+- Fuel cell operation hours
+- Fuel cell production hours
+- Fuel cell starts
+- Fuel cell supply temperature
+- Fuel cell return temperature
 - Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Boiler outlet temperature
-- Fuel cell return temperature
-- Fuel cell supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
-- Fuel cell operation hours
-- Fuel cell production hours
-- Fuel cell starts
 
 With the device setting *Diagnostic values*: Hot water top temperature.
 
@@ -1981,37 +1981,37 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water bottom temperature
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Fuel cell phase
+- Fuel cell operation hours
+- Fuel cell production hours
+- Fuel cell starts
+- Fuel cell supply temperature
+- Fuel cell return temperature
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
 - Boiler outlet temperature
-- Fuel cell return temperature
-- Fuel cell supply temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Starts today (burner)
-- Starts yesterday (burner)
-- Starts in the last hour (burner)
-- Run time per start yesterday (burner)
-- Fuel cell operation hours
-- Fuel cell production hours
-- Fuel cell starts
 
 With the device setting *Diagnostic values*: Hot water top temperature, Secondary heating pump.
 
@@ -2036,21 +2036,21 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water one time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
 - Heating circuit target temperature
 - Heating supply temperature
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
 - SCOP total
 - SCOP heating
 - SCOP hot water

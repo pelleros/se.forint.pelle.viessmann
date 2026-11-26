@@ -473,15 +473,36 @@ describe('writes and the account\'s allowance', () => {
 });
 
 describe('capability order of new devices', () => {
-  test('groups the thermostat, mode and program, hot water, status, temperatures, energy and statistics', async () => {
+  test('groups the thermostat, mode and program, hot water, status, each component, pumps, temperatures and energy', async () => {
     const { device } = await pairedDevice('vitodens_200_e3');
     const order = device.getCapabilities();
     const position = (id) => order.indexOf(id);
     expect(order.slice(0, 3)).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
     expect(position('thermostat_mode.heatingProgram')).toBeLessThan(position('measure_temperature.hotWater'));
-    expect(position('target_temperature.hotWater')).toBeLessThan(position('measure_status_text'));
-    expect(position('measure_burner_active')).toBeLessThan(position('measure_temperature.outside'));
-    expect(position('measure_temperature.outside')).toBeLessThan(position('measure_burner_number.burnerHours'));
+    expect(position('target_temperature.hotWater')).toBeLessThan(position('measure_heating_active'));
+    expect(position('measure_frost_active.circuit0')).toBeLessThan(position('measure_burner_active'));
+    // Every value of the burner together, before the pumps, temperatures and energy
+    const burner = order.filter((id) => id.startsWith('measure_burner_'));
+    expect(burner).toEqual([
+      'measure_burner_active', 'measure_burner_number.burnerModulation', 'measure_burner_number.burnerStartsToday',
+      'measure_burner_number.burnerStartsYesterday', 'measure_burner_number.burnerStartsLastHour',
+      'measure_burner_number.burnerRuntimePerStartYesterday', 'measure_burner_number.burnerHours', 'measure_burner_number.burnerStarts',
+    ]);
+    expect(order.slice(position(burner[0]), position(burner[0]) + burner.length)).toEqual(burner);
+    expect(position('measure_burner_number.burnerStarts')).toBeLessThan(position('measure_pump_active.circuit0'));
+    expect(position('measure_pump_active.circuit0')).toBeLessThan(position('measure_temperature.outside'));
+    expect(position('measure_temperature.outside')).toBeLessThan(position('measure_gas_yesterday.total'));
+    expect(order[order.length - 1]).toBe('button.refreshFeatures');
+  });
+
+  test('a heat pump\'s compressor values are together', async () => {
+    const { device } = await pairedDevice('vitocal_222');
+    const order = device.getCapabilities();
+    const compressor = order.filter((id) => id.startsWith('measure_compressor_'));
+    const start = order.indexOf(compressor[0]);
+    expect(order.slice(start, start + compressor.length)).toEqual(compressor);
+    expect(compressor.slice(0, 2)).toEqual(['measure_compressor_active', 'measure_compressor_number.compressorModulation']);
+    expect(compressor.slice(-2)).toEqual(['measure_compressor_number.compressorHours', 'measure_compressor_number.compressorStarts']);
   });
 
   test('an existing device keeps its order and gets the new capabilities after its own', async () => {

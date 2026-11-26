@@ -89,7 +89,7 @@ function extraHomey() {
  * @param {any} client
  * @param {{ sessionId?: string }} [options]
  */
-async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session-1' } = {}) {
+async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session-1', prepare } = {}) {
   const { Device } = extraClasses()[kind];
   const device = new Device();
   device.driver = setup.extra[kind];
@@ -106,6 +106,8 @@ async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session
   device.addCapability.mockClear();
   device.setCapabilityOptions.mockClear();
   device.oAuth2Client = client;
+  // A test's changes to the device before it starts, e.g. how Homey behaves
+  if (prepare) prepare(device);
   await device.onOAuth2Init();
   return device;
 }

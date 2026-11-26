@@ -31,6 +31,7 @@
 const { featureMapper } = require('./featureMapper');
 const { capabilityRank } = require('./derivedCapabilities');
 const { CAPABILITY_ORDER } = require('./config');
+const { capabilityOptionsOf } = require('./capabilitySetup');
 
 // The pause after each capability moved: many changes at once are said to make apps crash
 const STEP_PAUSE = 500;
@@ -114,7 +115,7 @@ async function moveCapabilities(device, plan, { pause = STEP_PAUSE } = {}) {
       break;
     }
     const step = `Sort values ${index + 1}/${plan.length} ${name}:`;
-    const options = device.getCapabilityOptions(name) || {};
+    const options = capabilityOptionsOf(device, name) || {};
     const value = device.getCapabilityValue(name);
     device.log(step, 'removing');
     await device.removeCapability(name);

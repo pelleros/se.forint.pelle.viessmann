@@ -377,31 +377,72 @@ describe('writes', () => {
     expect(device.setCapabilityValue.mock.calls.filter(([name]) => name === 'target_temperature.hotWater2').map(([, value]) => value)).toEqual([55]);
   });
 
-  test('a value Homey refused gets the capability\'s options set again and is shown', async () => {
+  // Homey as seen on the dev twin: a capability without options gives none (reading them throws),
+  // and a set point is held to its limits without a word (Homey's own 4–35 °C without options)
+  const likeHomey = (device) => {
+    const set = device.setCapabilityValue.getMockImplementation();
+    device.getCapabilityOptions = (id) => {
+      if (!device.__values.has(id) || !device.__options.has(id)) throw new Error(`No options for ${id}`);
+      return device.__options.get(id);
+    };
+    device.setCapabilityValue.mockImplementation(async (id, value) => {
+      const options = device.__options.get(id) || {};
+      const [min, max] = id.startsWith('target_temperature') ? [options.min ?? 4, options.max ?? 35] : [-Infinity, Infinity];
+      return set(id, typeof value === 'number' ? Math.min(Math.max(value, min), max) : value);
+    });
+  };
+
+  test('a hot water device whose temp 2 was added without options shows its value after the next start', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice('vitocal_222').features);
-    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
-    // As Homey with its own limits for a set point (at most 35 °C) until the options are set again
-    let refuse = true;
-    const set = device.setCapabilityValue.getMockImplementation();
-    device.setCapabilityValue.mockImplementation(async (id, value) => {
-      if (refuse && id === 'target_temperature.hotWater2' && value > 35) throw new Error('Value above max');
-      return set(id, value);
+    // As the device on the dev twin: temp 2 stored and added on an update, without options, at 35
+    const asOnTheTwin = (created) => {
+      likeHomey(created);
+      created.__options.delete('target_temperature.hotWater2');
+      created.__values.set('target_temperature.hotWater2', 35);
+    };
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: asOnTheTwin });
+    await poller(setup).start();
+    expect(device.getCapabilityOptions('target_temperature.hotWater2')).toMatchObject({
+      title: expect.objectContaining({ en: 'Hot water 2', sv: 'Varmvatten 2' }), min: 10, max: 60, preventInsights: true,
     });
-    device.setCapabilityOptions.mockImplementation(async (id, options) => {
-      if (id === 'target_temperature.hotWater2') refuse = false;
-      device.__options.set(id, options);
-    });
+    expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(55);
+    expect(device.error).not.toHaveBeenCalledWith(expect.stringContaining('[options]'), expect.anything());
+  });
+
+  test('a value Homey shows otherwise than set gets the options set again, and is logged', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: likeHomey });
+    // Options that limit it to 35 °C, as if Homey had kept its own
+    device.__options.set('target_temperature.hotWater2', { ...device.__options.get('target_temperature.hotWater2'), max: 35 });
     device.__values.set('target_temperature.hotWater2', 35);
     await poller(setup).start();
+    expect(device.error).toHaveBeenCalledWith('[options] Homey shows 35 instead of 55 for target_temperature.hotWater2, setting its options again:', expect.any(String));
     expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(55);
-    expect(device.error).toHaveBeenCalledWith('Homey refused 55 for target_temperature.hotWater2, setting its options again:', expect.any(Error));
-    // Only once per run: a value refused again is logged, not retried
-    refuse = true;
-    device.__values.set('target_temperature.hotWater2', 35);
+    expect(device.log).toHaveBeenCalledWith('[options] target_temperature.hotWater2 shows 55 after its options were set again');
+
+    // Once per run: shown otherwise again, it is only logged
+    device.__options.set('target_temperature.hotWater2', { ...device.__options.get('target_temperature.hotWater2'), max: 35 });
+    device.__values.set('target_temperature.hotWater2', 30);
     device.setCapabilityOptions.mockClear();
     await poller(setup).start();
     expect(device.setCapabilityOptions).not.toHaveBeenCalledWith('target_temperature.hotWater2', expect.anything());
+    expect(device.error).toHaveBeenCalledWith('[options] Homey shows 35 instead of 55 for target_temperature.hotWater2');
+  });
+
+  test('options that do not take are logged with what Homey shows', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const optionsNotTaken = (created) => {
+      likeHomey(created);
+      created.setCapabilityOptions.mockImplementation(async (id, options) => {
+        if (id !== 'target_temperature.hotWater2') created.__options.set(id, options);
+      });
+      created.__options.delete('target_temperature.hotWater2');
+    };
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: optionsNotTaken });
+    expect(device.error).toHaveBeenCalledWith('[options] The options of target_temperature.hotWater2 did not take: Homey shows', 'none');
   });
 
   test('hot water off and heat again, back to the mode it had', async () => {

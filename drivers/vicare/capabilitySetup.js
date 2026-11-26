@@ -108,6 +108,34 @@ async function updateCapabilityOptions(device) {
 }
 
 /**
+ * A capability's options as Homey has them, or null when Homey does not give them (a capability
+ * added without options may have none to give, and reading them can throw).
+ * @param {any} device
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function capabilityOptionsOf(device, capabilityName) {
+  try {
+    return device.getCapabilityOptions(capabilityName) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Whether the options Homey shows for a capability have what was set: its English title and its
+ * limits (other keys Homey may add or leave out). Pure.
+ * @param {Record<string, any> | null} shown
+ * @param {Record<string, any>} wanted
+ * @returns {boolean}
+ */
+function optionsTook(shown, wanted) {
+  if (!shown) return false;
+  return ['min', 'max'].every((key) => !(key in wanted) || shown[key] === wanted[key])
+    && (!wanted.title || shown.title?.en === wanted.title.en);
+}
+
+/**
  * Whether options that follow the commands the device can run now (a derived capability's
  * `followsCommands`, such as the program picker's `setable`) differ from the current ones.
  * Pure.
@@ -133,7 +161,7 @@ async function followCommandOptions(device) {
       const derived = featureMapper.derivedByName(capabilityName);
       if (!derived?.followsCommands) continue;
       const wanted = featureMapper.optionsFor(capabilityName, derived.sources[0], device._constraints, context);
-      if (commandOptionsChanged(derived.followsCommands, device.getCapabilityOptions(capabilityName) || {}, wanted)) {
+      if (commandOptionsChanged(derived.followsCommands, capabilityOptionsOf(device, capabilityName) || {}, wanted)) {
         await device.setCapabilityOptions(capabilityName, wanted);
       }
     }
@@ -167,7 +195,7 @@ async function initializeOperatingModes(device) {
     const { capabilityName } = getCapability(PATHS.HEATING_CIRCUIT_0_MODE);
     if (!device.hasCapability(capabilityName)) return;
 
-    const capabilityOptions = device.getCapabilityOptions(capabilityName) || {};
+    const capabilityOptions = capabilityOptionsOf(device, capabilityName) || {};
     const currentModes = Array.isArray(capabilityOptions.values) ? capabilityOptions.values : [];
     const values = mergeOperatingModes(currentModes, deviceModes);
 
@@ -218,6 +246,8 @@ module.exports = {
   updateCapabilityOptions,
   followCommandOptions,
   commandOptionsChanged,
+  capabilityOptionsOf,
+  optionsTook,
   initializeOperatingModes,
   registerCapabilityListeners,
   optionsPath,

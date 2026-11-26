@@ -68,6 +68,17 @@ describe.each(cards)('%s', (name, group, card) => {
     if (argNames.length > 0) expect(card.titleFormatted).toBeDefined();
   });
 
+  test('the title is short and plain: no arguments and no parentheses, in every language', () => {
+    for (const [language, title] of Object.entries(card.title)) {
+      expect({
+        language, title, arguments: /\[\[/.test(title), parentheses: /[()]/.test(title),
+      })
+        .toEqual({
+          language, title, arguments: false, parentheses: false,
+        });
+    }
+  });
+
   test('$filter offers the card only on devices with the capability it works on', () => {
     const mapping = Object.values(RUNTIME[group]).find((runtime) => runtime.id === card.id);
     expect(mapping).toBeDefined();

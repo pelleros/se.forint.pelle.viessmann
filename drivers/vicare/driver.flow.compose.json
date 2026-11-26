@@ -488,12 +488,12 @@
     {
       "id": "operating-state-is",
       "title": {
-        "en": "Operating state !{{is|is not}} [[state]]",
-        "de": "Betriebszustand !{{ist|ist nicht}} [[state]]",
-        "nl": "Bedrijfstoestand !{{is|is niet}} [[state]]",
-        "fr": "L'état de fonctionnement !{{est|n'est pas}} [[state]]",
-        "sv": "Driftstatus !{{är|är inte}} [[state]]",
-        "pl": "Stan pracy !{{to|to nie}} [[state]]"
+        "en": "Operating state !{{is|is not}} …",
+        "de": "Betriebszustand !{{ist|ist nicht}} …",
+        "nl": "Bedrijfstoestand !{{is|is niet}} …",
+        "fr": "L'état de fonctionnement !{{est|n'est pas}} …",
+        "sv": "Driftstatus !{{är|är inte}} …",
+        "pl": "Stan pracy !{{to|to nie}} …"
       },
       "titleFormatted": {
         "en": "Operating state !{{is|is not}} [[state]]",
@@ -587,12 +587,12 @@
     {
       "id": "heating-program-is",
       "title": {
-        "en": "Program !{{is|is not}} [[program]]",
-        "de": "Programm !{{ist|ist nicht}} [[program]]",
-        "nl": "Programma !{{is|is niet}} [[program]]",
-        "fr": "Le programme !{{est|n'est pas}} [[program]]",
-        "sv": "Programmet !{{är|är inte}} [[program]]",
-        "pl": "Program !{{to|to nie}} [[program]]"
+        "en": "Program !{{is|is not}} …",
+        "de": "Programm !{{ist|ist nicht}} …",
+        "nl": "Programma !{{is|is niet}} …",
+        "fr": "Le programme !{{est|n'est pas}} …",
+        "sv": "Programmet !{{är|är inte}} …",
+        "pl": "Program !{{to|to nie}} …"
       },
       "titleFormatted": {
         "en": "Program !{{is|is not}} [[program]]",
@@ -706,12 +706,12 @@
     {
       "id": "set-operating-mode",
       "title": {
-        "en": "Set operating mode to [[mode]]",
-        "de": "Betriebsart auf [[mode]] setzen",
-        "nl": "Bedrijfsmodus instellen op [[mode]]",
-        "fr": "Régler le mode de fonctionnement sur [[mode]]",
-        "sv": "Ställ in driftläge på [[mode]]",
-        "pl": "Ustaw tryb pracy na [[mode]]"
+        "en": "Set operating mode",
+        "de": "Betriebsart setzen",
+        "nl": "Bedrijfsmodus instellen",
+        "fr": "Régler le mode de fonctionnement",
+        "sv": "Ställ in driftläge",
+        "pl": "Ustaw tryb pracy"
       },
       "titleFormatted": {
         "en": "Set operating mode to [[mode]]",
@@ -719,7 +719,7 @@
         "nl": "Bedrijfsmodus instellen op [[mode]]",
         "fr": "Régler le mode de fonctionnement sur [[mode]]",
         "sv": "Ställ in driftläge på [[mode]]",
-        "pl": "Ustaw tryb pracy na [[mode]]"
+        "pl": "Ustaw tryb pracy: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [
@@ -808,12 +808,12 @@
     {
       "id": "set-heating-thermostat",
       "title": {
-        "en": "Set heating target temperature to [[temperature]] °C",
-        "de": "Heiz-Solltemperatur auf [[temperature]] °C setzen",
-        "nl": "Gewenste verwarmingstemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la consigne de chauffage sur [[temperature]] °C",
-        "sv": "Ställ in värmens börvärde på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną ogrzewania na [[temperature]] °C"
+        "en": "Set heating target temperature",
+        "de": "Heiz-Solltemperatur setzen",
+        "nl": "Gewenste verwarmingstemperatuur instellen",
+        "fr": "Régler la consigne de chauffage",
+        "sv": "Ställ in värmens börvärde",
+        "pl": "Ustaw temperaturę zadaną ogrzewania"
       },
       "titleFormatted": {
         "en": "Set heating target temperature to [[temperature]] °C",
@@ -845,12 +845,12 @@
     {
       "id": "set-hot-water-thermostat",
       "title": {
-        "en": "Set hot water set point to [[temperature]] °C",
-        "de": "Warmwasser-Solltemperatur auf [[temperature]] °C setzen",
-        "nl": "Gewenste warmwatertemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C",
-        "sv": "Ställ in varmvattnets börvärde på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną ciepłej wody na [[temperature]] °C"
+        "en": "Set hot water set point",
+        "de": "Warmwasser-Solltemperatur setzen",
+        "nl": "Gewenste warmwatertemperatuur instellen",
+        "fr": "Régler la consigne d'eau chaude",
+        "sv": "Ställ in varmvattnets börvärde",
+        "pl": "Ustaw temperaturę zadaną ciepłej wody"
       },
       "titleFormatted": {
         "en": "Set hot water set point to [[temperature]] °C",
@@ -895,7 +895,7 @@
         "nl": "Eenmalig warm water opwarmen instellen op [[active]]",
         "fr": "Régler la charge unique d'eau chaude sur [[active]]",
         "sv": "Ställ in engångsladdning av varmvatten på [[active]]",
-        "pl": "Ustaw jednorazowe podgrzanie ciepłej wody na [[active]]"
+        "pl": "Jednorazowe podgrzanie ciepłej wody: [[active]]"
       },
       "$filter": "capabilities=thermostat_mode.hotWaterOneTimeCharge",
       "args": [
@@ -932,12 +932,12 @@
     {
       "id": "set-hot-water-thermostat2",
       "title": {
-        "en": "Set hot water set point 2 to [[temperature]] °C",
-        "de": "Warmwasser-Solltemperatur 2 auf [[temperature]] °C setzen",
-        "nl": "Gewenste warmwatertemperatuur 2 instellen op [[temperature]] °C",
-        "fr": "Régler la consigne d'eau chaude 2 sur [[temperature]] °C",
-        "sv": "Ställ in varmvattnets börvärde 2 på [[temperature]] °C",
-        "pl": "Ustaw temperaturę zadaną ciepłej wody 2 na [[temperature]] °C"
+        "en": "Set hot water set point 2",
+        "de": "Warmwasser-Solltemperatur 2 setzen",
+        "nl": "Gewenste warmwatertemperatuur 2 instellen",
+        "fr": "Régler la consigne d'eau chaude 2",
+        "sv": "Ställ in varmvattnets börvärde 2",
+        "pl": "Ustaw temperaturę zadaną ciepłej wody 2"
       },
       "titleFormatted": {
         "en": "Set hot water set point 2 to [[temperature]] °C",
@@ -969,12 +969,12 @@
     {
       "id": "set-fuelcell-mode",
       "title": {
-        "en": "Set fuel cell mode to [[mode]]",
-        "de": "Brennstoffzellen-Modus auf [[mode]] setzen",
-        "nl": "Modus brandstofcel instellen op [[mode]]",
-        "fr": "Régler le mode de la pile à combustible sur [[mode]]",
-        "sv": "Ställ in bränslecellens läge på [[mode]]",
-        "pl": "Ustaw tryb ogniwa paliwowego na [[mode]]"
+        "en": "Set fuel cell mode",
+        "de": "Brennstoffzellen-Modus setzen",
+        "nl": "Modus brandstofcel instellen",
+        "fr": "Régler le mode de la pile à combustible",
+        "sv": "Ställ in bränslecellens läge",
+        "pl": "Ustaw tryb ogniwa paliwowego"
       },
       "titleFormatted": {
         "en": "Set fuel cell mode to [[mode]]",
@@ -982,7 +982,7 @@
         "nl": "Modus brandstofcel instellen op [[mode]]",
         "fr": "Régler le mode de la pile à combustible sur [[mode]]",
         "sv": "Ställ in bränslecellens läge på [[mode]]",
-        "pl": "Ustaw tryb ogniwa paliwowego na [[mode]]"
+        "pl": "Ustaw tryb ogniwa paliwowego: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.fuelCell",
       "args": [
@@ -1195,12 +1195,12 @@
         "pl": "Tymczasowo podnieś temperaturę ciepłej wody"
       },
       "titleFormatted": {
-        "en": "Set the hot water target to [[temperature]] °C for [[minutes]] minutes, then restore it",
-        "de": "Warmwasser-Sollwert für [[minutes]] Minuten auf [[temperature]] °C setzen, danach zurücksetzen",
-        "nl": "Warmwaterdoelwaarde [[minutes]] minuten op [[temperature]] °C zetten en daarna terugzetten",
-        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C pendant [[minutes]] minutes, puis la rétablir",
-        "sv": "Sätt varmvattnets börvärde till [[temperature]] °C i [[minutes]] minuter och återställ det sedan",
-        "pl": "Ustaw temperaturę zadaną ciepłej wody na [[temperature]] °C na [[minutes]] min, a potem ją przywróć"
+        "en": "Raise hot water to [[temperature]] °C for [[minutes]] minutes",
+        "de": "Warmwasser für [[minutes]] Minuten auf [[temperature]] °C anheben",
+        "nl": "Warm water [[minutes]] minuten verhogen naar [[temperature]] °C",
+        "fr": "Monter l'eau chaude à [[temperature]] °C pendant [[minutes]] minutes",
+        "sv": "Höj varmvattnet till [[temperature]] °C i [[minutes]] minuter",
+        "pl": "Podnieś temperaturę ciepłej wody do [[temperature]] °C na [[minutes]] min"
       },
       "$filter": "capabilities=target_temperature.hotWater",
       "args": [
@@ -1255,12 +1255,12 @@
         "pl": "Tymczasowo zmień przesunięcie krzywej grzewczej"
       },
       "titleFormatted": {
-        "en": "Change heating curve shift by [[change]] for [[minutes]] minutes, then restore it",
-        "de": "Niveau der Heizkennlinie für [[minutes]] Minuten um [[change]] ändern, danach zurücksetzen",
-        "nl": "Verschuiving van de stooklijn [[minutes]] minuten aanpassen met [[change]] en daarna terugzetten",
-        "fr": "Modifier le décalage de la courbe de chauffe de [[change]] pendant [[minutes]] minutes, puis le rétablir",
-        "sv": "Ändra värmekurvans förskjutning med [[change]] i [[minutes]] minuter och återställ den sedan",
-        "pl": "Zmień przesunięcie krzywej grzewczej o [[change]] na [[minutes]] min, a potem je przywróć"
+        "en": "Change heating curve shift by [[change]] for [[minutes]] minutes",
+        "de": "Niveau der Heizkennlinie für [[minutes]] Minuten um [[change]] ändern",
+        "nl": "Verschuiving van de stooklijn [[minutes]] minuten aanpassen met [[change]]",
+        "fr": "Modifier le décalage de la courbe de chauffe de [[change]] pendant [[minutes]] minutes",
+        "sv": "Ändra värmekurvans förskjutning med [[change]] i [[minutes]] minuter",
+        "pl": "Zmień przesunięcie krzywej grzewczej o [[change]] na [[minutes]] min"
       },
       "$filter": "capabilities=measure_curve_number.circuit0Shift",
       "args": [
@@ -1315,12 +1315,12 @@
         "pl": "Podgrzej teraz ciepłą wodę"
       },
       "titleFormatted": {
-        "en": "Start a one-time hot water charge and stop it after at most [[minutes]] minutes",
-        "de": "Einmalige Warmwasserbereitung starten und nach spätestens [[minutes]] Minuten beenden",
-        "nl": "Eenmalig warm water opwarmen en na uiterlijk [[minutes]] minuten stoppen",
-        "fr": "Lancer une charge unique d'eau chaude et l'arrêter après [[minutes]] minutes au plus tard",
-        "sv": "Starta en engångsladdning av varmvatten och stoppa den efter högst [[minutes]] minuter",
-        "pl": "Uruchom jednorazowe podgrzanie ciepłej wody i zatrzymaj je najpóźniej po [[minutes]] min"
+        "en": "Heat hot water now for at most [[minutes]] minutes",
+        "de": "Warmwasser jetzt aufheizen, höchstens [[minutes]] Minuten",
+        "nl": "Warm water nu opwarmen, hoogstens [[minutes]] minuten",
+        "fr": "Chauffer l'eau chaude maintenant, [[minutes]] minutes au plus",
+        "sv": "Värm varmvatten nu i högst [[minutes]] minuter",
+        "pl": "Podgrzej teraz ciepłą wodę, najwyżej [[minutes]] min"
       },
       "$filter": "capabilities=thermostat_mode.hotWaterOneTimeCharge",
       "args": [
@@ -1352,20 +1352,20 @@
     {
       "id": "end-boosts",
       "title": {
-        "en": "End temporary changes and restore the previous settings",
-        "de": "Vorübergehende Änderungen beenden und vorherige Einstellungen wiederherstellen",
-        "nl": "Tijdelijke wijzigingen beëindigen en vorige instellingen terugzetten",
-        "fr": "Terminer les modifications temporaires et rétablir les réglages précédents",
-        "sv": "Avsluta tillfälliga ändringar och återställ tidigare inställningar",
-        "pl": "Zakończ tymczasowe zmiany i przywróć poprzednie ustawienia"
+        "en": "End temporary changes",
+        "de": "Vorübergehende Änderungen beenden",
+        "nl": "Tijdelijke wijzigingen beëindigen",
+        "fr": "Terminer les modifications temporaires",
+        "sv": "Avsluta tillfälliga ändringar",
+        "pl": "Zakończ tymczasowe zmiany"
       },
       "titleFormatted": {
-        "en": "End temporary changes and restore the previous settings",
-        "de": "Vorübergehende Änderungen beenden und vorherige Einstellungen wiederherstellen",
-        "nl": "Tijdelijke wijzigingen beëindigen en vorige instellingen terugzetten",
-        "fr": "Terminer les modifications temporaires et rétablir les réglages précédents",
-        "sv": "Avsluta tillfälliga ändringar och återställ tidigare inställningar",
-        "pl": "Zakończ tymczasowe zmiany i przywróć poprzednie ustawienia"
+        "en": "End temporary changes",
+        "de": "Vorübergehende Änderungen beenden",
+        "nl": "Tijdelijke wijzigingen beëindigen",
+        "fr": "Terminer les modifications temporaires",
+        "sv": "Avsluta tillfälliga ändringar",
+        "pl": "Zakończ tymczasowe zmiany"
       },
       "$filter": "capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge",
       "args": [],
@@ -1577,12 +1577,12 @@
     {
       "id": "set-device-operating-mode",
       "title": {
-        "en": "Change operating mode to [[mode]]",
-        "de": "Betriebsart ändern auf [[mode]]",
-        "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
-        "fr": "Changer le mode de fonctionnement en [[mode]]",
-        "sv": "Byt driftläge till [[mode]]",
-        "pl": "Zmień tryb pracy na [[mode]]"
+        "en": "Change operating mode",
+        "de": "Betriebsart ändern",
+        "nl": "Bedrijfsmodus wijzigen",
+        "fr": "Changer le mode de fonctionnement",
+        "sv": "Byt driftläge",
+        "pl": "Zmień tryb pracy"
       },
       "titleFormatted": {
         "en": "Change operating mode to [[mode]]",
@@ -1590,7 +1590,7 @@
         "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
         "fr": "Changer le mode de fonctionnement en [[mode]]",
         "sv": "Byt driftläge till [[mode]]",
-        "pl": "Zmień tryb pracy na [[mode]]"
+        "pl": "Zmień tryb pracy: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [
@@ -1627,12 +1627,12 @@
     {
       "id": "set-heating-program",
       "title": {
-        "en": "Set program to [[program]]",
-        "de": "Programm auf [[program]] setzen",
-        "nl": "Programma instellen op [[program]]",
-        "fr": "Régler le programme sur [[program]]",
-        "sv": "Ställ in program på [[program]]",
-        "pl": "Ustaw program na [[program]]"
+        "en": "Set program",
+        "de": "Programm setzen",
+        "nl": "Programma instellen",
+        "fr": "Régler le programme",
+        "sv": "Ställ in program",
+        "pl": "Ustaw program"
       },
       "titleFormatted": {
         "en": "Set program to [[program]]",
@@ -1640,7 +1640,7 @@
         "nl": "Programma instellen op [[program]]",
         "fr": "Régler le programme sur [[program]]",
         "sv": "Ställ in program på [[program]]",
-        "pl": "Ustaw program na [[program]]"
+        "pl": "Ustaw program: [[program]]"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [
@@ -1715,12 +1715,12 @@
     {
       "id": "set-heating-reduced-thermostat",
       "title": {
-        "en": "Set reduced heating temperature to [[temperature]] °C",
-        "de": "Reduzierte Heiztemperatur auf [[temperature]] °C setzen",
-        "nl": "Verlaagde verwarmingstemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la température de chauffage réduite sur [[temperature]] °C",
-        "sv": "Ställ in sänkt värmetemperatur på [[temperature]] °C",
-        "pl": "Ustaw obniżoną temperaturę ogrzewania na [[temperature]] °C"
+        "en": "Set reduced heating temperature",
+        "de": "Reduzierte Heiztemperatur setzen",
+        "nl": "Verlaagde verwarmingstemperatuur instellen",
+        "fr": "Régler la température de chauffage réduite",
+        "sv": "Ställ in sänkt värmetemperatur",
+        "pl": "Ustaw obniżoną temperaturę ogrzewania"
       },
       "titleFormatted": {
         "en": "Set reduced heating temperature to [[temperature]] °C",
@@ -1752,12 +1752,12 @@
     {
       "id": "set-heating-comfort-thermostat",
       "title": {
-        "en": "Set comfort heating temperature to [[temperature]] °C",
-        "de": "Komfort-Heiztemperatur auf [[temperature]] °C setzen",
-        "nl": "Comfortverwarmingstemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la température de chauffage confort sur [[temperature]] °C",
-        "sv": "Ställ in komfortvärmetemperatur på [[temperature]] °C",
-        "pl": "Ustaw komfortową temperaturę ogrzewania na [[temperature]] °C"
+        "en": "Set comfort heating temperature",
+        "de": "Komfort-Heiztemperatur setzen",
+        "nl": "Comfortverwarmingstemperatuur instellen",
+        "fr": "Régler la température de chauffage confort",
+        "sv": "Ställ in komfortvärmetemperatur",
+        "pl": "Ustaw komfortową temperaturę ogrzewania"
       },
       "titleFormatted": {
         "en": "Set comfort heating temperature to [[temperature]] °C",
@@ -1789,12 +1789,12 @@
     {
       "id": "start-holiday",
       "title": {
-        "en": "Start holiday program from [[start]] to [[end]]",
-        "de": "Urlaubsprogramm von [[start]] bis [[end]] starten",
-        "nl": "Vakantieprogramma starten van [[start]] tot [[end]]",
-        "fr": "Démarrer le programme vacances du [[start]] au [[end]]",
-        "sv": "Starta semesterprogram från [[start]] till [[end]]",
-        "pl": "Uruchom program urlopowy od [[start]] do [[end]]"
+        "en": "Start holiday program",
+        "de": "Urlaubsprogramm starten",
+        "nl": "Vakantieprogramma starten",
+        "fr": "Démarrer le programme vacances",
+        "sv": "Starta semesterprogram",
+        "pl": "Uruchom program urlopowy"
       },
       "titleFormatted": {
         "en": "Start holiday program from [[start]] to [[end]]",
@@ -1872,12 +1872,12 @@
     {
       "id": "set-hot-water-mode",
       "title": {
-        "en": "Set hot water mode to [[mode]]",
-        "de": "Warmwassermodus auf [[mode]] setzen",
-        "nl": "Warmwatermodus instellen op [[mode]]",
-        "fr": "Régler le mode eau chaude sur [[mode]]",
-        "sv": "Ställ in varmvattenläge på [[mode]]",
-        "pl": "Ustaw tryb ciepłej wody na [[mode]]"
+        "en": "Set hot water mode",
+        "de": "Warmwassermodus setzen",
+        "nl": "Warmwatermodus instellen",
+        "fr": "Régler le mode eau chaude",
+        "sv": "Ställ in varmvattenläge",
+        "pl": "Ustaw tryb ciepłej wody"
       },
       "titleFormatted": {
         "en": "Set hot water mode to [[mode]]",
@@ -1885,7 +1885,7 @@
         "nl": "Warmwatermodus instellen op [[mode]]",
         "fr": "Régler le mode eau chaude sur [[mode]]",
         "sv": "Ställ in varmvattenläge på [[mode]]",
-        "pl": "Ustaw tryb ciepłej wody na [[mode]]"
+        "pl": "Ustaw tryb ciepłej wody: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.hotWater",
       "args": [
@@ -1922,12 +1922,12 @@
     {
       "id": "set-hot-water-hysteresis",
       "title": {
-        "en": "Set hot water hysteresis to [[hysteresis]] K",
-        "de": "Warmwasser-Hysterese auf [[hysteresis]] K setzen",
-        "nl": "Warmwaterhysterese instellen op [[hysteresis]] K",
-        "fr": "Régler l'hystérésis eau chaude sur [[hysteresis]] K",
-        "sv": "Ställ in varmvattenhysteres på [[hysteresis]] K",
-        "pl": "Ustaw histerezę ciepłej wody na [[hysteresis]] K"
+        "en": "Set hot water hysteresis",
+        "de": "Warmwasser-Hysterese setzen",
+        "nl": "Warmwaterhysterese instellen",
+        "fr": "Régler l'hystérésis eau chaude",
+        "sv": "Ställ in varmvattenhysteres",
+        "pl": "Ustaw histerezę ciepłej wody"
       },
       "titleFormatted": {
         "en": "Set hot water hysteresis to [[hysteresis]] K",
@@ -1974,7 +1974,7 @@
         "nl": "Bedrijfsmodus is gewijzigd",
         "fr": "Le mode de fonctionnement a changé",
         "sv": "Driftläget ändrades",
-        "pl": "Tryb pracy się zmienił"
+        "pl": "Tryb pracy zmienił się"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [],
@@ -2004,7 +2004,7 @@
         "nl": "Circulatiepomp verwarming gestart",
         "fr": "Le circulateur chauffage a démarré",
         "sv": "Cirkulationspump värme startade",
-        "pl": "Pompa obiegu grzewczego uruchomiona"
+        "pl": "Pompa obiegu grzewczego uruchomiła się"
       },
       "titleFormatted": {
         "en": "Heating circulation pump started",
@@ -2012,7 +2012,7 @@
         "nl": "Circulatiepomp verwarming gestart",
         "fr": "Le circulateur chauffage a démarré",
         "sv": "Cirkulationspump värme startade",
-        "pl": "Pompa obiegu grzewczego uruchomiona"
+        "pl": "Pompa obiegu grzewczego uruchomiła się"
       },
       "$filter": "capabilities=measure_pump_active.circuit0",
       "args": [],
@@ -2033,7 +2033,7 @@
         "nl": "Circulatiepomp verwarming gestopt",
         "fr": "Le circulateur chauffage s'est arrêté",
         "sv": "Cirkulationspump värme stannade",
-        "pl": "Pompa obiegu grzewczego zatrzymana"
+        "pl": "Pompa obiegu grzewczego zatrzymała się"
       },
       "titleFormatted": {
         "en": "Heating circulation pump stopped",
@@ -2041,7 +2041,7 @@
         "nl": "Circulatiepomp verwarming gestopt",
         "fr": "Le circulateur chauffage s'est arrêté",
         "sv": "Cirkulationspump värme stannade",
-        "pl": "Pompa obiegu grzewczego zatrzymana"
+        "pl": "Pompa obiegu grzewczego zatrzymała się"
       },
       "$filter": "capabilities=measure_pump_active.circuit0",
       "args": [],
@@ -2062,7 +2062,7 @@
         "nl": "Circulatiepomp warm water gestart",
         "fr": "La pompe de bouclage eau chaude a démarré",
         "sv": "Cirkulationspump varmvatten startade",
-        "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiona"
+        "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiła się"
       },
       "titleFormatted": {
         "en": "Hot water circulation pump started",
@@ -2070,7 +2070,7 @@
         "nl": "Circulatiepomp warm water gestart",
         "fr": "La pompe de bouclage eau chaude a démarré",
         "sv": "Cirkulationspump varmvatten startade",
-        "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiona"
+        "pl": "Pompa cyrkulacyjna ciepłej wody uruchomiła się"
       },
       "$filter": "capabilities=measure_pump_active.dhwCirculation",
       "args": [],
@@ -2091,7 +2091,7 @@
         "nl": "Circulatiepomp warm water gestopt",
         "fr": "La pompe de bouclage eau chaude s'est arrêtée",
         "sv": "Cirkulationspump varmvatten stannade",
-        "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymana"
+        "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymała się"
       },
       "titleFormatted": {
         "en": "Hot water circulation pump stopped",
@@ -2099,7 +2099,7 @@
         "nl": "Circulatiepomp warm water gestopt",
         "fr": "La pompe de bouclage eau chaude s'est arrêtée",
         "sv": "Cirkulationspump varmvatten stannade",
-        "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymana"
+        "pl": "Pompa cyrkulacyjna ciepłej wody zatrzymała się"
       },
       "$filter": "capabilities=measure_pump_active.dhwCirculation",
       "args": [],
@@ -2120,7 +2120,7 @@
         "nl": "Buitentemperatuur is veranderd",
         "fr": "La température extérieure a changé",
         "sv": "Utetemperaturen ändrades",
-        "pl": "Temperatura zewnętrzna się zmieniła"
+        "pl": "Temperatura zewnętrzna zmieniła się"
       },
       "titleFormatted": {
         "en": "Outside temperature changed",
@@ -2128,7 +2128,7 @@
         "nl": "Buitentemperatuur is veranderd",
         "fr": "La température extérieure a changé",
         "sv": "Utetemperaturen ändrades",
-        "pl": "Temperatura zewnętrzna się zmieniła"
+        "pl": "Temperatura zewnętrzna zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.outside",
       "args": [],
@@ -2166,7 +2166,7 @@
         "nl": "Aanvoertemperatuur verwarming is veranderd",
         "fr": "La température de départ chauffage a changé",
         "sv": "Framledningstemperaturen värme ändrades",
-        "pl": "Temperatura zasilania ogrzewania się zmieniła"
+        "pl": "Temperatura zasilania ogrzewania zmieniła się"
       },
       "titleFormatted": {
         "en": "Heating supply temperature changed",
@@ -2174,7 +2174,7 @@
         "nl": "Aanvoertemperatuur verwarming is veranderd",
         "fr": "La température de départ chauffage a changé",
         "sv": "Framledningstemperaturen värme ändrades",
-        "pl": "Temperatura zasilania ogrzewania się zmieniła"
+        "pl": "Temperatura zasilania ogrzewania zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.circuit0_supply",
       "args": [],
@@ -2212,7 +2212,7 @@
         "nl": "Warmwatertemperatuur is veranderd",
         "fr": "La température de l'eau chaude a changé",
         "sv": "Varmvattentemperaturen ändrades",
-        "pl": "Temperatura ciepłej wody się zmieniła"
+        "pl": "Temperatura ciepłej wody zmieniła się"
       },
       "titleFormatted": {
         "en": "Hot water temperature changed",
@@ -2220,7 +2220,7 @@
         "nl": "Warmwatertemperatuur is veranderd",
         "fr": "La température de l'eau chaude a changé",
         "sv": "Varmvattentemperaturen ändrades",
-        "pl": "Temperatura ciepłej wody się zmieniła"
+        "pl": "Temperatura ciepłej wody zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.hotWater",
       "args": [],
@@ -2569,7 +2569,7 @@
         "nl": "Verwarmen gestart",
         "fr": "Chauffage démarré",
         "sv": "Uppvärmningen startade",
-        "pl": "Grzanie rozpoczęte"
+        "pl": "Grzanie rozpoczęło się"
       },
       "$filter": "capabilities=measure_heating_active",
       "args": [],
@@ -2590,7 +2590,7 @@
         "nl": "Verwarmen gestopt",
         "fr": "Chauffage arrêté",
         "sv": "Uppvärmningen stannade",
-        "pl": "Grzanie zakończone"
+        "pl": "Grzanie zakończyło się"
       },
       "$filter": "capabilities=measure_heating_active",
       "args": []
@@ -2603,7 +2603,7 @@
         "nl": "Bedrijfstoestand gewijzigd",
         "fr": "État de fonctionnement modifié",
         "sv": "Driftstatusen ändrades",
-        "pl": "Stan pracy się zmienił"
+        "pl": "Stan pracy zmienił się"
       },
       "$filter": "capabilities=measure_operating_state",
       "args": [],
@@ -2641,7 +2641,7 @@
         "nl": "Programma gewijzigd",
         "fr": "Programme modifié",
         "sv": "Programmet ändrades",
-        "pl": "Program się zmienił"
+        "pl": "Program zmienił się"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [],

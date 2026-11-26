@@ -46,7 +46,7 @@ of these cards runs at most 12 times an hour; if your meter reports every few se
 condition that lets the Flow run only once in a while, for example Homey's *Logic* card with a
 yes/no variable that a second Flow resets after 15 minutes.
 
-When the surplus is gone, **End temporary changes and restore the previous settings** puts
+When the surplus is gone, **End temporary changes** puts
 everything back right away.
 
 ## Away mode with the program picker

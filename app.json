@@ -74,9 +74,9 @@
         "cloud"
       ],
       "images": {
-        "small": "/drivers/vicare/assets/images/small.png",
-        "large": "/drivers/vicare/assets/images/large.png",
-        "xlarge": "/drivers/vicare/assets/images/xlarge.png"
+        "small": "/drivers/heating-circuit/assets/images/small.png",
+        "large": "/drivers/heating-circuit/assets/images/large.png",
+        "xlarge": "/drivers/heating-circuit/assets/images/xlarge.png"
       },
       "pair": [
         {
@@ -202,9 +202,9 @@
         "cloud"
       ],
       "images": {
-        "small": "/drivers/vicare/assets/images/small.png",
-        "large": "/drivers/vicare/assets/images/large.png",
-        "xlarge": "/drivers/vicare/assets/images/xlarge.png"
+        "small": "/drivers/room/assets/images/small.png",
+        "large": "/drivers/room/assets/images/large.png",
+        "xlarge": "/drivers/room/assets/images/xlarge.png"
       },
       "pair": [
         {

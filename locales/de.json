@@ -151,6 +151,7 @@
     "refresh_failed": "__device__: Die Viessmann-Funktionen konnten nicht neu eingelesen werden. __reason__",
     "refresh_retry": "Versuche es in ein paar Minuten erneut.",
     "sort_done": "__device__: Die Werte wurden sortiert. Verschoben: __count__.",
+    "sort_tile": "Wenn die Kachel keinen Wert mehr zeigt, wähle ihn in den Geräteeinstellungen erneut aus.",
     "sort_unchanged": "__device__: Die Werte waren bereits sortiert.",
     "sort_failed": "__device__: Das Sortieren der Werte wurde abgebrochen. Ein fehlender Wert kommt nach einem Neustart der App zurück."
   },

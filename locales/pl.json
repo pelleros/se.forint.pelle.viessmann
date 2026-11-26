@@ -151,6 +151,7 @@
     "refresh_failed": "__device__: nie udało się ponownie odczytać funkcji Viessmann. __reason__",
     "refresh_retry": "Spróbuj ponownie za kilka minut.",
     "sort_done": "__device__: wartości zostały posortowane. Przeniesione: __count__.",
+    "sort_tile": "Jeśli kafelek przestanie pokazywać wartość, wybierz ją ponownie w ustawieniach urządzenia.",
     "sort_unchanged": "__device__: wartości były już we właściwej kolejności.",
     "sort_failed": "__device__: sortowanie wartości zostało przerwane. Brakująca wartość wróci po ponownym uruchomieniu aplikacji."
   },

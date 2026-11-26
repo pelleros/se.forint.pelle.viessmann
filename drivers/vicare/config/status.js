@@ -155,17 +155,23 @@ const FEATURES = {
         },
         desc: {
           en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
-            + 'with its settings and last value. Insights history and Flows are kept.',
+            + 'with its settings and last value. Insights history and Flows are kept.'
+            + ' If the tile stops showing a value, choose it again in the device\'s settings.',
           de: 'Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und mit seinen Einstellungen '
-            + 'und seinem letzten Wert wieder hinzugefügt wird. Insights-Verlauf und Flows bleiben erhalten.',
+            + 'und seinem letzten Wert wieder hinzugefügt wird. Insights-Verlauf und Flows bleiben erhalten.'
+            + ' Wenn die Kachel keinen Wert mehr zeigt, wähle ihn in den Geräteeinstellungen erneut aus.',
           nl: 'Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en met haar '
-            + 'instellingen en laatste waarde opnieuw toe te voegen. De Insights-geschiedenis en Flows blijven behouden.',
+            + 'instellingen en laatste waarde opnieuw toe te voegen. De Insights-geschiedenis en Flows blijven behouden.'
+            + ' Toont de tegel geen waarde meer, kies die dan opnieuw in de instellingen van het apparaat.',
           fr: 'Range les valeurs dans l\'ordre d\'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée '
-            + 'avec ses réglages et sa dernière valeur. L\'historique Insights et les Flows sont conservés.',
+            + 'avec ses réglages et sa dernière valeur. L\'historique Insights et les Flows sont conservés.'
+            + ' Si la vignette n\'affiche plus de valeur, choisissez-la à nouveau dans les réglages de l\'appareil.',
           sv: 'Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen med sina '
-            + 'inställningar och sitt senaste värde. Insights-historik och flöden finns kvar.',
+            + 'inställningar och sitt senaste värde. Insights-historik och flöden finns kvar.'
+            + ' Om rutan slutar visa ett värde, välj det igen i enhetens inställningar.',
           pl: 'Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie '
-            + 'ze swoimi ustawieniami i ostatnią wartością. Historia Insights i Flow zostają zachowane.',
+            + 'ze swoimi ustawieniami i ostatnią wartością. Historia Insights i Flow zostają zachowane.'
+            + ' Jeśli kafelek przestanie pokazywać wartość, wybierz ją ponownie w ustawieniach urządzenia.',
         },
       },
     }],

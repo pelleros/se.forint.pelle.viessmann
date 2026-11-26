@@ -151,6 +151,7 @@
     "refresh_failed": "__device__: de Viessmann-functies konden niet opnieuw worden ingelezen. __reason__",
     "refresh_retry": "Probeer het over een paar minuten opnieuw.",
     "sort_done": "__device__: de waarden zijn gesorteerd. Verplaatst: __count__.",
+    "sort_tile": "Toont de tegel geen waarde meer, kies die dan opnieuw in de instellingen van het apparaat.",
     "sort_unchanged": "__device__: de waarden stonden al op volgorde.",
     "sort_failed": "__device__: het sorteren van de waarden is gestopt. Een ontbrekende waarde komt terug wanneer de app opnieuw start."
   },

@@ -151,6 +151,7 @@
     "refresh_failed": "__device__ : les fonctions Viessmann n'ont pas pu être relues. __reason__",
     "refresh_retry": "Réessayez dans quelques minutes.",
     "sort_done": "__device__ : les valeurs ont été triées. Déplacées : __count__.",
+    "sort_tile": "Si la vignette n'affiche plus de valeur, choisissez-la à nouveau dans les réglages de l'appareil.",
     "sort_unchanged": "__device__ : les valeurs étaient déjà dans l'ordre.",
     "sort_failed": "__device__ : le tri des valeurs s'est arrêté. Une valeur manquante revient au redémarrage de l'application."
   },

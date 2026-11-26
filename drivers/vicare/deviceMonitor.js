@@ -446,7 +446,10 @@ class DeviceMonitor {
         device.resumePolling();
       }
       device.log('Sort values: done, order now', device.getCapabilities());
-      await this.notify(translate(this.homey, 'status.sort_done', { device: this.deviceName(), count: moved.length }));
+      // Homey may forget the value the tile shows when its capability is added again; the app
+      // cannot choose it (no SDK call), the user can
+      const tile = moved.length > 0 ? ` ${translate(this.homey, 'status.sort_tile')}` : '';
+      await this.notify(`${translate(this.homey, 'status.sort_done', { device: this.deviceName(), count: moved.length })}${tile}`);
     } catch (error) {
       device.error('Sort values failed:', error);
       const missing = plan.filter((name) => !device.hasCapability(name));

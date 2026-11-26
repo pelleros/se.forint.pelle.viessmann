@@ -930,7 +930,8 @@ describe('Config funktioner', () => {
               title: { en: 'Sort values' },
               desc: {
                 en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
-                  + 'with its settings and last value. Insights history and Flows are kept.',
+                  + 'with its settings and last value. Insights history and Flows are kept.'
+                  + ' If the tile stops showing a value, choose it again in the device\'s settings.',
               },
             },
           },

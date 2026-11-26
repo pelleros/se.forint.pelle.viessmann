@@ -116,7 +116,10 @@ describe('Sort values on a device added on an older version', () => {
     const moved = wanted.length - firstOutOfPlace;
     expect(device.removeCapability.mock.calls.map(([name]) => name)).toEqual(wanted.slice(firstOutOfPlace));
     expect(device.addCapability.mock.calls.map(([name]) => name)).toEqual(wanted.slice(firstOutOfPlace));
-    expect(notifications(device)).toEqual([`Heat pump: the values have been sorted. Moved: ${moved}.`]);
+    // With the hint that the tile's value may have to be chosen again
+    expect(notifications(device)).toEqual([
+      `Heat pump: the values have been sorted. Moved: ${moved}. If the tile stops showing a value, choose it again in the device's settings.`,
+    ]);
     // The listeners work again: writable values, and both maintenance actions
     for (const name of featureMapper.writableCapabilities().filter((id) => device.hasCapability(id))) {
       expect(device.__listeners.has(name)).toBe(true);

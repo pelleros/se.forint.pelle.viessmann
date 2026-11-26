@@ -151,6 +151,7 @@
       "refresh_failed": "__device__: the Viessmann features could not be read again. __reason__",
       "refresh_retry": "Try again in a few minutes.",
       "sort_done": "__device__: the values have been sorted. Moved: __count__.",
+      "sort_tile": "If the tile stops showing a value, choose it again in the device's settings.",
       "sort_unchanged": "__device__: the values were already in order.",
       "sort_failed": "__device__: sorting the values stopped. A value that is missing comes back when the app restarts."
     },

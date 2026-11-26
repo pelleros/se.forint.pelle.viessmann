@@ -103,9 +103,11 @@
     },
     "extra": {
       "next": "Nästa",
-      "circuit_name": "__model__ värmekrets __circuit__",
-      "hot_water_name": "__model__ varmvatten",
-      "room_name": "Smart Climate-rum __room__",
+      "circuit_name": "Värmekrets __circuit__",
+      "circuit_name_model": "__model__ värmekrets __circuit__",
+      "hot_water_name": "Varmvatten",
+      "hot_water_name_model": "__model__ varmvatten",
+      "room_name": "Rum __room__",
       "circuit": {
         "title": "Värmekrets som termostat",
         "who": "Lägg till den här för varje värmekrets du vill ha som en egen termostat: i en annan zon, i Homeys klimatvy eller för att styra med Google Home eller med rösten. Annars behöver du den inte: ViCare-enheten visar och styr redan värmen.",

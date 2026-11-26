@@ -107,9 +107,11 @@
       },
       "extra": {
         "next": "Next",
-        "circuit_name": "__model__ heating circuit __circuit__",
-        "hot_water_name": "__model__ hot water",
-        "room_name": "Smart Climate room __room__",
+        "circuit_name": "Heating circuit __circuit__",
+        "circuit_name_model": "__model__ heating circuit __circuit__",
+        "hot_water_name": "Hot water",
+        "hot_water_name_model": "__model__ hot water",
+        "room_name": "Room __room__",
         "circuit": {
           "title": "Heating circuit as a thermostat",
           "who": "Add this for each heating circuit you want as a thermostat of its own: in another zone, in Homey's Climate view, or to control with Google Home or by voice. You don't need it otherwise: the ViCare device already shows and controls the heating.",

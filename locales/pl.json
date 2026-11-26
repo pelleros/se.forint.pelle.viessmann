@@ -107,9 +107,11 @@
     },
     "extra": {
       "next": "Dalej",
-      "circuit_name": "__model__ obieg grzewczy __circuit__",
-      "hot_water_name": "__model__ ciepła woda użytkowa",
-      "room_name": "Pomieszczenie Smart Climate __room__",
+      "circuit_name": "Obieg grzewczy __circuit__",
+      "circuit_name_model": "__model__ obieg grzewczy __circuit__",
+      "hot_water_name": "Ciepła woda użytkowa",
+      "hot_water_name_model": "__model__ ciepła woda użytkowa",
+      "room_name": "Pomieszczenie __room__",
       "circuit": {
         "title": "Obieg grzewczy jako termostat",
         "who": "Dodaj to dla każdego obiegu grzewczego, który ma być osobnym termostatem: w innej strefie, w widoku Klimat w Homey albo do sterowania przez Google Home lub głosem. W innym przypadku nie jest to potrzebne: urządzenie ViCare już pokazuje ogrzewanie i nim steruje.",

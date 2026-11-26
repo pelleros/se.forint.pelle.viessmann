@@ -103,9 +103,11 @@
     },
     "extra": {
       "next": "Weiter",
-      "circuit_name": "__model__ Heizkreis __circuit__",
-      "hot_water_name": "__model__ Warmwasser",
-      "room_name": "Smart Climate Raum __room__",
+      "circuit_name": "Heizkreis __circuit__",
+      "circuit_name_model": "__model__ Heizkreis __circuit__",
+      "hot_water_name": "Warmwasser",
+      "hot_water_name_model": "__model__ Warmwasser",
+      "room_name": "Raum __room__",
       "circuit": {
         "title": "Heizkreis als Thermostat",
         "who": "Füge dies für jeden Heizkreis hinzu, den du als eigenes Thermostat möchtest: in einer anderen Zone, in der Klimaansicht von Homey oder zur Steuerung mit Google Home oder per Sprache. Sonst brauchst du es nicht: Das ViCare-Gerät zeigt und steuert die Heizung bereits.",

@@ -401,12 +401,12 @@ describe('pairing', () => {
     const setup = extraHomey();
     const client = pairingClient([heating, roomControl], { 0: 'pyvicare/Vitocal250A_TwoCircuits', 'RoomControl-1': 'pyvicare/RoomControlOne' });
     const circuits = await setup.extra.circuit.onPairListDevices({ oAuth2Client: client });
-    expect(circuits.map((entry) => entry.name)).toEqual(['Vitocal 250 heating circuit 1', 'Vitocal 250 heating circuit 2']);
+    expect(circuits.map((entry) => entry.name)).toEqual(['Heating circuit 1', 'Heating circuit 2']);
     expect(client.getFeatures).toHaveBeenCalledTimes(1);
     const rooms = await setup.extra.room.onPairListDevices({ oAuth2Client: client });
     expect(rooms.map((entry) => entry.data.id)).toEqual(['0', '1', '2'].map((room) => `${pollingKey(ROOM_IDS)}-room-${room}`));
     const [hotWater] = await setup.extra.hotWater.onPairListDevices({ oAuth2Client: client });
-    expect(hotWater.name).toBe('Vitocal 250 hot water');
+    expect(hotWater.name).toBe('Hot water');
     // The log names models and counts, no ids
     expect(JSON.stringify(setup.extra.circuit.log.mock.calls)).not.toContain(IDS.gatewaySerial);
   });
@@ -512,8 +512,8 @@ describe('health on the settings page', () => {
 
     let health = await api.getHealth({ homey: setup.homey });
     expect(health.devices.map(({ name, intervalMinutes }) => [name, intervalMinutes])).toEqual([
-      ['Vitocal 250 heating circuit 1', 2],
-      ['Smart Climate room 1', 15],
+      ['Heating circuit 1', 2],
+      ['Room 1', 15],
     ]);
     expect(health.devices[0]).toMatchObject({
       account: 1, available: true, eventLogMinutes: 0, lastUpdateAt: expect.any(Number),
@@ -524,7 +524,7 @@ describe('health on the settings page', () => {
     await addMainDevice(setup, 'pyvicare/Vitocal250A_TwoCircuits', heatPump);
     await addExtraDevice(setup, 'circuit', circuitOne, heatPump);
     health = await api.getHealth({ homey: setup.homey });
-    expect(health.devices.map(({ name }) => name)).toEqual(['Viessmann Vitocal 250', 'Smart Climate room 1']);
+    expect(health.devices.map(({ name }) => name)).toEqual(['Viessmann Vitocal 250', 'Room 1']);
     expect(health.accounts[0].plannedPerDay).toBe(720 + 96);
   });
 });

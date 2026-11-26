@@ -9,7 +9,7 @@
     "vitocal_222_2024": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -23,7 +23,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -37,7 +37,7 @@
     "vitocal_222": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -51,7 +51,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -65,7 +65,7 @@
     "vitodens_200_2016": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900003-9999000000000006-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -80,7 +80,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900003-9999000000000006-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -94,7 +94,7 @@
     "vitodens_200_dh": {
       "circuit": [
         {
-          "name": "Vitodens 200 heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900004-9999000000000009-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -108,7 +108,7 @@
       ],
       "hotWater": [
         {
-          "name": "Vitodens 200 hot water",
+          "name": "Hot water",
           "id": "900004-9999000000000009-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -123,7 +123,7 @@
     "vitodens_200_e3": {
       "circuit": [
         {
-          "name": "Vitodens 200 heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900002-9999000000000004-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -138,7 +138,7 @@
       ],
       "hotWater": [
         {
-          "name": "Vitodens 200 hot water",
+          "name": "Hot water",
           "id": "900002-9999000000000004-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -153,7 +153,7 @@
     "vitovalor_pt2": {
       "circuit": [
         {
-          "name": "Vitovalor PT2 heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900005-9999000000000011-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -167,7 +167,7 @@
       ],
       "hotWater": [
         {
-          "name": "Vitovalor PT2 hot water",
+          "name": "Hot water",
           "id": "900005-9999000000000011-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -182,7 +182,7 @@
     "pyvicare/Ecotronic": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -198,7 +198,7 @@
     "pyvicare/RoomControl": {
       "room": [
         {
-          "name": "Smart Climate room 1",
+          "name": "Room 1",
           "id": "900001-9999000000000001-0-room-0",
           "capabilities": ["measure_temperature","measure_humidity"],
           "options": {
@@ -208,7 +208,7 @@
           "values": {"measure_temperature":23.4,"measure_humidity":49}
         },
         {
-          "name": "Smart Climate room 2",
+          "name": "Room 2",
           "id": "900001-9999000000000001-0-room-1",
           "capabilities": ["measure_temperature","measure_humidity"],
           "options": {
@@ -222,7 +222,7 @@
     "pyvicare/RoomControlOne": {
       "room": [
         {
-          "name": "Smart Climate room 1",
+          "name": "Room 1",
           "id": "900001-9999000000000001-0-room-0",
           "capabilities": ["measure_temperature","measure_humidity","measure_temperature.setPoint"],
           "options": {
@@ -233,7 +233,7 @@
           "values": {"measure_temperature":20.4,"measure_humidity":53,"measure_temperature.setPoint":20.5}
         },
         {
-          "name": "Smart Climate room 2",
+          "name": "Room 2",
           "id": "900001-9999000000000001-0-room-1",
           "capabilities": ["measure_temperature","measure_humidity","measure_temperature.setPoint"],
           "options": {
@@ -244,7 +244,7 @@
           "values": {"measure_temperature":20.5,"measure_humidity":45,"measure_temperature.setPoint":18}
         },
         {
-          "name": "Smart Climate room 3",
+          "name": "Room 3",
           "id": "900001-9999000000000001-0-room-2",
           "capabilities": ["measure_temperature","measure_temperature.setPoint"],
           "options": {
@@ -258,7 +258,7 @@
     "pyvicare/Solar": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -272,7 +272,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -285,7 +285,7 @@
     "pyvicare/Vitocal111S": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -300,7 +300,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -314,7 +314,7 @@
     "pyvicare/Vitocal151A": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -328,7 +328,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","thermostat_mode"],
           "options": {
@@ -342,7 +342,7 @@
     "pyvicare/Vitocal200": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -357,7 +357,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -370,7 +370,7 @@
     "pyvicare/Vitocal200A_SystemController": {
       "circuit": [
         {
-          "name": "Viessmann heating heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -384,7 +384,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heating hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -399,7 +399,7 @@
     "pyvicare/Vitocal200S-with-Vitovent300W": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -413,7 +413,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -427,7 +427,7 @@
     "pyvicare/Vitocal200S": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -441,7 +441,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -454,7 +454,7 @@
     "pyvicare/Vitocal200S_AWB-M-E-AC-201.D10": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -466,7 +466,7 @@
           "values": {"target_temperature":20,"thermostat_mode":"heat","thermostat_mode.heating":"heating","thermostat_mode.heatingProgram":"normal"}
         },
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -482,7 +482,7 @@
     "pyvicare/Vitocal200S_E8NEV": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -496,7 +496,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","thermostat_mode"],
           "options": {
@@ -510,7 +510,7 @@
     "pyvicare/Vitocal222S-with-Vitovent": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -525,7 +525,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -538,7 +538,7 @@
     "pyvicare/Vitocal222S": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -552,7 +552,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -567,7 +567,7 @@
     "pyvicare/Vitocal250A": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -581,7 +581,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -596,7 +596,7 @@
     "pyvicare/Vitocal250A_NoiseReduction": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -608,7 +608,7 @@
           "values": {"target_temperature":20,"thermostat_mode":"heat","thermostat_mode.heating":"heating","thermostat_mode.heatingProgram":"normal"}
         },
         {
-          "name": "Viessmann heat pump heating circuit 3",
+          "name": "Heating circuit 3",
           "id": "900001-9999000000000001-0-circuit-2",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -622,7 +622,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -637,7 +637,7 @@
     "pyvicare/Vitocal250A_TwoCircuits": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -649,7 +649,7 @@
           "values": {"target_temperature":19,"thermostat_mode":"heat","thermostat_mode.heating":"heating","thermostat_mode.heatingProgram":"normal"}
         },
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -663,7 +663,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -678,7 +678,7 @@
     "pyvicare/Vitocal252": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -692,7 +692,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -707,7 +707,7 @@
     "pyvicare/Vitocal252A": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -721,7 +721,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -736,7 +736,7 @@
     "pyvicare/Vitocal262A_T2H-R290": {
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -751,7 +751,7 @@
     "pyvicare/Vitocal300G_CU401B": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -765,7 +765,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -779,7 +779,7 @@
     "pyvicare/Vitocal333G-with-Vitovent300F": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -792,7 +792,7 @@
           "values": {"target_temperature":21,"measure_temperature":21.4,"thermostat_mode":"heat","thermostat_mode.heating":"dhwAndHeating","thermostat_mode.heatingProgram":null}
         },
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -807,7 +807,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -821,7 +821,7 @@
     "pyvicare/Vitocal333G": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -835,7 +835,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -849,7 +849,7 @@
     "pyvicare/Vitocaldens222F": {
       "circuit": [
         {
-          "name": "Viessmann heat pump heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -863,7 +863,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann heat pump hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -876,7 +876,7 @@
     "pyvicare/Vitodens050W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -890,7 +890,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -905,7 +905,7 @@
     "pyvicare/Vitodens100NA": {
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -920,7 +920,7 @@
     "pyvicare/Vitodens100W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -934,7 +934,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -949,7 +949,7 @@
     "pyvicare/Vitodens100W_B1HC-26": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -964,7 +964,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -977,7 +977,7 @@
     "pyvicare/Vitodens111W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -992,7 +992,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1005,7 +1005,7 @@
     "pyvicare/Vitodens200W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1019,7 +1019,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1032,7 +1032,7 @@
     "pyvicare/Vitodens200W_2": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1044,7 +1044,7 @@
           "values": {"target_temperature":21,"thermostat_mode":"off","thermostat_mode.heating":"dhw","thermostat_mode.heatingProgram":null}
         },
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1058,7 +1058,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1071,7 +1071,7 @@
     "pyvicare/Vitodens200W_B2HA": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1085,7 +1085,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1098,7 +1098,7 @@
     "pyvicare/Vitodens200W_B2HF": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1112,7 +1112,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -1127,7 +1127,7 @@
     "pyvicare/Vitodens222W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1141,7 +1141,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1154,7 +1154,7 @@
     "pyvicare/Vitodens300W": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1166,7 +1166,7 @@
           "values": {"target_temperature":21,"thermostat_mode":"off","thermostat_mode.heating":"dhw","thermostat_mode.heatingProgram":null}
         },
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1180,7 +1180,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1193,7 +1193,7 @@
     "pyvicare/Vitodens300W_B3HF-19": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1205,7 +1205,7 @@
           "values": {"target_temperature":19,"thermostat_mode":"off","thermostat_mode.heating":"standby","thermostat_mode.heatingProgram":null}
         },
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1219,7 +1219,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -1234,7 +1234,7 @@
     "pyvicare/Vitodens333F": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1246,7 +1246,7 @@
           "values": {"target_temperature":3,"thermostat_mode":"off","thermostat_mode.heating":"dhw","thermostat_mode.heatingProgram":null}
         },
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1260,7 +1260,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1273,7 +1273,7 @@
     "pyvicare/Vitodens343F_B3UF": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1287,7 +1287,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1300,7 +1300,7 @@
     "pyvicare/Vitodens_100_BHC_0421": {
       "circuit": [
         {
-          "name": "Vitodens 100 BHC heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1314,7 +1314,7 @@
       ],
       "hotWater": [
         {
-          "name": "Vitodens 100 BHC hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {
@@ -1329,7 +1329,7 @@
     "pyvicare/VitolaUniferral": {
       "circuit": [
         {
-          "name": "VitolaUniferral heating circuit 1",
+          "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1344,7 +1344,7 @@
       ],
       "hotWater": [
         {
-          "name": "VitolaUniferral hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature"],
           "options": {
@@ -1357,7 +1357,7 @@
     "pyvicare/Vitoladens300-C_J3RA": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1371,7 +1371,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature"],
           "options": {
@@ -1385,7 +1385,7 @@
     "pyvicare/VitovalorPT2": {
       "circuit": [
         {
-          "name": "Viessmann boiler heating circuit 2",
+          "name": "Heating circuit 2",
           "id": "900001-9999000000000001-0-circuit-1",
           "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
@@ -1399,7 +1399,7 @@
       ],
       "hotWater": [
         {
-          "name": "Viessmann boiler hot water",
+          "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
           "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
           "options": {

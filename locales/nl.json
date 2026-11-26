@@ -103,9 +103,11 @@
     },
     "extra": {
       "next": "Volgende",
-      "circuit_name": "__model__ verwarmingscircuit __circuit__",
-      "hot_water_name": "__model__ warm water",
-      "room_name": "Smart Climate-kamer __room__",
+      "circuit_name": "Verwarmingscircuit __circuit__",
+      "circuit_name_model": "__model__ verwarmingscircuit __circuit__",
+      "hot_water_name": "Warm water",
+      "hot_water_name_model": "__model__ warm water",
+      "room_name": "Kamer __room__",
       "circuit": {
         "title": "Verwarmingscircuit als thermostaat",
         "who": "Voeg dit toe voor elk verwarmingscircuit dat je als eigen thermostaat wilt: in een andere zone, in het klimaatoverzicht van Homey of om met Google Home of met spraak te bedienen. Anders heb je het niet nodig: het ViCare-apparaat toont en bedient de verwarming al.",

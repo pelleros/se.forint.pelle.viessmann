@@ -103,9 +103,11 @@
     },
     "extra": {
       "next": "Suivant",
-      "circuit_name": "__model__ circuit de chauffage __circuit__",
-      "hot_water_name": "__model__ eau chaude",
-      "room_name": "Pièce Smart Climate __room__",
+      "circuit_name": "Circuit de chauffage __circuit__",
+      "circuit_name_model": "__model__ circuit de chauffage __circuit__",
+      "hot_water_name": "Eau chaude",
+      "hot_water_name_model": "__model__ eau chaude",
+      "room_name": "Pièce __room__",
       "circuit": {
         "title": "Circuit de chauffage comme thermostat",
         "who": "Ajoutez-le pour chaque circuit de chauffage que vous voulez comme thermostat à part : dans une autre zone, dans la vue Climat de Homey, ou pour le piloter avec Google Home ou à la voix. Sinon, vous n'en avez pas besoin : l'appareil ViCare affiche et pilote déjà le chauffage.",

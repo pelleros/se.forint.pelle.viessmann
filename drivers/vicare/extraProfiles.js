@@ -29,8 +29,9 @@
 //             a real room sensor), Homey's standard mode (heat, off; cool and auto only where
 //             the circuit can cool), and, as on the ViCare device, every operating mode the
 //             circuit has (forced normal and reduced too) and its program
-//   hotWater  hot water as a thermostat: its set point, the cylinder temperature, and heat/off
-//             where the hot water can be switched off
+//   hotWater  hot water as a thermostat: its set point, the cylinder temperature, heat/off where
+//             the hot water can be switched off, and where the device has them the second set
+//             point and the one-time charge that heats to it
 //   room      a room of ViCare Smart Climate, read-only: temperature, humidity and set point
 // Pure: which capabilities an extra device gets, their options, the values of a poll response,
 // what a write sends and the paths a poll needs. The circuit and hot water devices read the same
@@ -105,6 +106,9 @@ const TITLES = {
     sv: 'Varmvatten',
     pl: 'Cwu',
   },
+  oneTimeCharge: {
+    en: 'One-time charge', de: 'Einmalige Warmwasserbereitung', nl: 'Eenmalig opwarmen', fr: 'Charge unique', sv: 'Engångsladdning', pl: 'Jednorazowy podgrzew',
+  },
   hotWaterTemperature: {
     en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',
   },
@@ -127,6 +131,30 @@ const TITLES = {
 
 // Hot water heats (any of its modes) or is off; only where its mode command has `off`
 const HOT_WATER_OFF = 'off';
+// The one-time charge's values: as polled (whether it runs) and as written (its command)
+const CHARGE_ON = [true, 'activate'];
+const CHARGE_OFF = [false, 'deactivate'];
+
+/**
+ * The one-time charge toggle's value for the charge's value as read or written.
+ * @param {unknown} value
+ * @returns {unknown}
+ */
+function chargeShown(value) {
+  if (CHARGE_ON.includes(/** @type {any} */ (value))) return true;
+  if (CHARGE_OFF.includes(/** @type {any} */ (value))) return false;
+  return value;
+}
+
+/**
+ * The one-time charge's command for the toggle's value.
+ * @param {unknown} value
+ * @returns {string}
+ */
+function chargeCommand(value) {
+  if (typeof value !== 'boolean') throw new Error(`Unknown one-time charge value: ${value}`);
+  return value ? 'activate' : 'deactivate';
+}
 const standardTitle = (/** @type {string} */ id) => STANDARD_MODES.find((mode) => mode.id === id)?.title;
 
 /**
@@ -260,6 +288,32 @@ const CONFIGURED = {
         values: ['heat', 'off'].map((id) => ({ id, title: standardTitle(id) })),
         preventInsights: true,
       }),
+    },
+    {
+      // The second set point: the temperature the one-time charge heats to, so the two follow
+      // each other. A sub-capability: target_temperature stays the main set point for Google
+      // Home and Homey's Climate view
+      name: 'target_temperature.hotWater2',
+      source: 'target_temperature.hotWater2',
+      paths: [PATHS.HOT_WATER_TARGET_2],
+      writable: true,
+      options: (context) => ({
+        title: featureMapper.configuredOptions('target_temperature.hotWater2').title,
+        units: '°C',
+        ...limitsOf('target_temperature.hotWater2', context),
+        ...NO_SECOND_HISTORY,
+      }),
+    },
+    {
+      // The one-time charge as a toggle of its own, not onoff: Google Home and "turn everything
+      // off" would take onoff for the device itself
+      name: 'dhw_one_time_charge',
+      source: 'thermostat_mode.hotWaterOneTimeCharge',
+      fromSource: chargeShown,
+      toSource: chargeCommand,
+      paths: [PATHS.HOT_WATER_CHARGE],
+      writable: true,
+      options: () => ({ title: TITLES.oneTimeCharge }),
     },
   ],
 };

@@ -538,7 +538,7 @@
     "hot-water": {
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-hotwater",
-      "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode"],
+      "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "target_temperature.hotWater2", "dhw_one_time_charge"],
       "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "version", "lastHotWaterMode"]
     },
     "room": {

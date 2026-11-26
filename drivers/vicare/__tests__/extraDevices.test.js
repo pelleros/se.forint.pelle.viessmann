@@ -318,6 +318,48 @@ describe('writes', () => {
     expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('25 °C'));
   });
 
+  test('the one-time charge as a toggle and the second set point it heats to', async () => {
+    const setup = extraHomey();
+    const { features } = findFixtureDevice('vitocal_222');
+    const dump = clone(features);
+    const client = fixtureClient(dump);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    await poller(setup).start();
+    expect(values(device)).toMatchObject({ 'target_temperature.hotWater2': 55, dhw_one_time_charge: false });
+    expect(device.hasCapability('onoff')).toBe(false);
+
+    await device.__listeners.get('dhw_one_time_charge')(true);
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({
+      feature: 'heating.dhw.oneTimeCharge', command: 'activate', body: {},
+    }));
+    expect(device.getCapabilityValue('dhw_one_time_charge')).toBe(true);
+    // The charge has ended by the next poll: the toggle follows
+    await poller(setup).start();
+    expect(device.getCapabilityValue('dhw_one_time_charge')).toBe(false);
+
+    await device.__listeners.get('target_temperature.hotWater2')(50);
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({
+      feature: 'heating.dhw.temperature.temp2', command: 'setTargetTemperature', body: { temperature: 50 },
+    }));
+    expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(50);
+    // The main set point stays the one Google Home and the Climate view use
+    expect(device.getCapabilityValue('target_temperature')).not.toBe(50);
+  });
+
+  test('a hot water device paired before gets temp 2 and the charge on its next poll', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const [entry] = entries('hotWater', 'vitocal_222');
+    const earlier = clone(entry);
+    earlier.capabilities = ['target_temperature', 'measure_temperature'];
+    earlier.store.features = earlier.store.features.filter((path) => !['heating.dhw.temperature.temp2', 'heating.dhw.oneTimeCharge'].includes(path));
+    const device = await addExtraDevice(setup, 'hotWater', earlier, client);
+    await poller(setup).start();
+    expect(device.addCapability.mock.calls.map(([name]) => name)).toEqual(['target_temperature.hotWater2', 'dhw_one_time_charge']);
+    expect(device.getCapabilities()).toEqual(['target_temperature', 'measure_temperature', 'target_temperature.hotWater2', 'dhw_one_time_charge']);
+    expect(device.getStoreValue('features')).toEqual(expect.arrayContaining(['heating.dhw.temperature.temp2', 'heating.dhw.oneTimeCharge']));
+  });
+
   test('hot water off and heat again, back to the mode it had', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);

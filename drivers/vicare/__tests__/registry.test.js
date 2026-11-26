@@ -297,8 +297,11 @@ describe('extra device drivers registry', () => {
   });
 
   test('the capabilities of the extra devices are Homey system capabilities or sub-capabilities of them', () => {
+    // Except the app's own controls that Google Home, the Matter bridge and "turn everything
+    // off" must not see: the hot water's one-time charge (as onoff it would read as the device)
+    const APP_ONLY = ['dhw_one_time_charge'];
     const all = Object.values(registry.drivers).flatMap((driver) => driver.capabilities);
-    expectNone(all.filter((id) => !HOMEY_SYSTEM_CAPABILITIES.includes(id.split('.')[0])),
+    expectNone(all.filter((id) => !HOMEY_SYSTEM_CAPABILITIES.includes(id.split('.')[0]) && !APP_ONLY.includes(id)),
       'Extra devices use Homey system capabilities (Google Home and the Matter bridge read only those):');
   });
 });

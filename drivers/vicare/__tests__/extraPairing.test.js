@@ -72,7 +72,7 @@ test('a hot water heat pump without heating circuits gets hot water only', () =>
   expect(entriesOf('circuit', 'pyvicare/Vitocal262A_T2H-R290')).toEqual([]);
   const [hotWater] = entriesOf('hotWater', 'pyvicare/Vitocal262A_T2H-R290', sourceOf('0', 'E3_Vitocal_262'));
   expect(hotWater.name).toBe('Hot water');
-  expect(hotWater.capabilities).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
+  expect(hotWater.capabilities).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode', 'dhw_one_time_charge']);
   expect(hotWater.store.features.every((path) => path.startsWith('heating.dhw.'))).toBe(true);
   expect(hotWater.store.operatingModes).toBeUndefined();
 });

@@ -55,6 +55,7 @@ what they are for (the picker already says they are set points).
 | supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framl. / Retur … | Zasilanie / Powrót …; the heating circuit: CO ¹ |
 | hot water top / middle / bottom | Warmwasser oben / Mitte / unten | Warm water boven / midden / onder | Eau chaude haut / milieu / bas | Varmvatten övre / mitten / nedre | Cwu na górze / pośrodku / na dole |
 | heating circulation pump, hot water circulation pump | Heizkreispumpe, Zirkulationspumpe Warmwasser | Verwarmingspomp, Circulatiepomp warm water | Circulateur chauffage, Pompe de bouclage eau chaude | Värmekretspump, VVC-pump | Pompa obiegu grzewczego, Pompa cyrkulacyjna cwu |
+| one-time charge (on the hot water device) | Einmalige Warmwasserbereitung | Eenmalig opwarmen | Charge unique | Engångsladdning | Jednorazowy podgrzew |
 | SCOP / SPF total, heating, hot water | SCOP / JAZ gesamt, Heizen, Warmwasser | SCOP / SPF totaal, verwarming, warm water | SCOP / SPF total, chauffage, eau chaude | SCOP / SPF totalt, värme, varmvatten | SCOP / SPF, dla ogrzewania, dla cwu |
 
 ## Homey

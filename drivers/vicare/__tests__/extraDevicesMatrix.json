@@ -25,12 +25,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":51.6}
+          "values": {"target_temperature":45,"measure_temperature":51.6,"target_temperature.hotWater2":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -53,12 +55,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":49.4}
+          "values": {"target_temperature":45,"measure_temperature":49.4,"target_temperature.hotWater2":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -82,12 +86,13 @@
         {
           "name": "Hot water",
           "id": "900003-9999000000000006-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":48.7}
+          "values": {"target_temperature":50,"measure_temperature":48.7,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -110,13 +115,14 @@
         {
           "name": "Hot water",
           "id": "900004-9999000000000009-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":45.5,"thermostat_mode":"heat"}
+          "values": {"target_temperature":45,"measure_temperature":45.5,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -140,13 +146,14 @@
         {
           "name": "Hot water",
           "id": "900002-9999000000000004-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":52.6,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"measure_temperature":52.6,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -169,13 +176,14 @@
         {
           "name": "Hot water",
           "id": "900005-9999000000000011-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":42.3,"thermostat_mode":"heat"}
+          "values": {"target_temperature":45,"measure_temperature":42.3,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -274,11 +282,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50}
+          "values": {"target_temperature":50,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -302,12 +311,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":48,"measure_temperature":47.6}
+          "values": {"target_temperature":48,"measure_temperature":47.6,"target_temperature.hotWater2":50,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -330,12 +341,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -359,11 +371,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50}
+          "values": {"target_temperature":50,"target_temperature.hotWater2":50,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -386,13 +400,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":51.4,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"measure_temperature":51.4,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -415,12 +430,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":48,"measure_temperature":32.1}
+          "values": {"target_temperature":48,"measure_temperature":32.1,"target_temperature.hotWater2":48,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -443,11 +460,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":40}
+          "values": {"target_temperature":40,"target_temperature.hotWater2":60,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -498,12 +517,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -527,11 +547,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45}
+          "values": {"target_temperature":45,"target_temperature.hotWater2":45,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -554,13 +576,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":52,"measure_temperature":50.9,"thermostat_mode":"heat"}
+          "values": {"target_temperature":52,"measure_temperature":50.9,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -583,13 +606,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55,"measure_temperature":46.8,"thermostat_mode":"heat"}
+          "values": {"target_temperature":55,"measure_temperature":46.8,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -624,13 +648,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":46,"measure_temperature":48.3,"thermostat_mode":"heat"}
+          "values": {"target_temperature":46,"measure_temperature":48.3,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -665,13 +690,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":54.8,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"measure_temperature":54.8,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -694,13 +720,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":46.7,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"measure_temperature":46.7,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -723,13 +750,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":35.6,"thermostat_mode":"heat"}
+          "values": {"target_temperature":45,"measure_temperature":35.6,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -738,13 +766,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55,"measure_temperature":55.3,"thermostat_mode":"heat"}
+          "values": {"target_temperature":55,"measure_temperature":55.3,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -767,12 +796,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":52.4}
+          "values": {"target_temperature":50,"measure_temperature":52.4,"target_temperature.hotWater2":60,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -809,12 +840,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":45,"measure_temperature":45.1}
+          "values": {"target_temperature":45,"measure_temperature":45.1,"target_temperature.hotWater2":45,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -837,12 +870,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature"],
+          "capabilities": ["target_temperature","measure_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
-            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true}
+            "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":47.5}
+          "values": {"target_temperature":50,"measure_temperature":47.5,"target_temperature.hotWater2":60,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -865,11 +900,13 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","target_temperature.hotWater2","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "target_temperature.hotWater2": {"title":{"en":"Hot water 2","de":"Warmwasser 2","nl":"Warm water 2","fr":"Eau chaude 2","sv":"Varmvatten 2","pl":"Cwu 2"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":54}
+          "values": {"target_temperature":54,"target_temperature.hotWater2":60,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -907,13 +944,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50,"measure_temperature":54.1,"thermostat_mode":"heat"}
+          "values": {"target_temperature":50,"measure_temperature":54.1,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -1021,11 +1059,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55}
+          "values": {"target_temperature":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1060,11 +1099,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55}
+          "values": {"target_temperature":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1114,13 +1154,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":47,"measure_temperature":57.4,"thermostat_mode":"heat"}
+          "values": {"target_temperature":47,"measure_temperature":57.4,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -1143,11 +1184,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55}
+          "values": {"target_temperature":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1182,11 +1224,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":58}
+          "values": {"target_temperature":58,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1221,13 +1264,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":35,"measure_temperature":54.6,"thermostat_mode":"heat"}
+          "values": {"target_temperature":35,"measure_temperature":54.6,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     },
@@ -1262,11 +1306,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":90,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":90,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":55}
+          "values": {"target_temperature":55,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1289,11 +1334,12 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature"],
+          "capabilities": ["target_temperature","dhw_one_time_charge"],
           "options": {
-            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true}
+            "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":50}
+          "values": {"target_temperature":50,"dhw_one_time_charge":false}
         }
       ]
     },
@@ -1401,13 +1447,14 @@
         {
           "name": "Hot water",
           "id": "900001-9999000000000001-0-hotwater",
-          "capabilities": ["target_temperature","measure_temperature","thermostat_mode"],
+          "capabilities": ["target_temperature","measure_temperature","thermostat_mode","dhw_one_time_charge"],
           "options": {
             "target_temperature": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","min":10,"max":60,"step":1,"preventInsights":true},
             "measure_temperature": {"title":{"en":"Hot water temperature","de":"Warmwassertemperatur","nl":"Warmwatertemperatuur","fr":"Température eau chaude","sv":"Varmvattentemperatur","pl":"Temperatura cwu"},"units":"°C","decimals":1,"preventInsights":true},
-            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true}
+            "thermostat_mode": {"title":{"en":"Hot water on/off","de":"Warmwasser an/aus","nl":"Warm water aan/uit","fr":"Eau chaude marche/arrêt","sv":"Varmvatten på/av","pl":"Cwu wł/wył"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+            "dhw_one_time_charge": {"title":{"en":"One-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig opwarmen","fr":"Charge unique","sv":"Engångsladdning","pl":"Jednorazowy podgrzew"}}
           },
-          "values": {"target_temperature":52,"measure_temperature":50,"thermostat_mode":"heat"}
+          "values": {"target_temperature":52,"measure_temperature":50,"thermostat_mode":"heat","dhw_one_time_charge":false}
         }
       ]
     }

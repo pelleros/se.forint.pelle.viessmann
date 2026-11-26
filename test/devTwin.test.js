@@ -11,7 +11,7 @@ const vm = require('vm');
 const {
   APP_ID, TWIN_ID, TWIN_NAME, FIXTURE_TWIN_ID, FIXTURE_TWIN_NAME, FIXTURE_DIR, FIXTURE_MARKER, DEFAULT_POLL_MINUTES, UsageError,
   parseArgs, patchPollInterval, patchPollIntervals, patchManifest, isTwinManifest, isInside, readActiveHomey,
-  installFixtureMode, patchLoginViews,
+  installFixtureMode, patchLoginViews, patchLoginViewTargets,
 } = require('../scripts/devTwin');
 const { findFixtureDevice } = require('./helpers/fixtureDevices');
 
@@ -242,7 +242,10 @@ describe('fixture mode', () => {
   // The files of this checkout that fixture mode changes, in a temporary app directory
   function exportedApp() {
     const dir = makeTempDir();
-    for (const file of ['app.js', 'lib/ViessmannOAuth2Client.js', 'drivers/vicare/driver.compose.json', 'drivers/hot-water/driver.compose.json']) {
+    for (const file of [
+      'app.js', 'lib/ViessmannOAuth2Client.js', 'drivers/vicare/driver.compose.json', 'drivers/hot-water/driver.compose.json',
+      'drivers/vicare/pair/client_id.html', 'drivers/vicare/pair/pair_check.html', 'drivers/hot-water/pair/client_id.html',
+    ]) {
       writeFile(dir, file, fs.readFileSync(path.join(REPO_ROOT, file)));
     }
     return dir;
@@ -270,7 +273,12 @@ describe('fixture mode', () => {
     expect(driverCompose.repair).toEqual([{ id: 'login_credentials', template: 'login_credentials' }]);
     expect(driverCompose.pair.map((view) => view.id)).toEqual(['client_id', 'login_credentials', 'pair_check', 'list_devices', 'add_devices']);
     // The Client ID view leads to the credentials login (the twin saves a Client ID of its own)
-    expect(driverCompose.pair[0].navigation).toEqual({ next: 'login_credentials' });
+    const clientIdView = fs.readFileSync(path.join(dir, 'drivers/vicare/pair/client_id.html'), 'utf8');
+    expect(clientIdView).toContain('Homey.showView("login_credentials")');
+    expect(clientIdView).not.toContain('login_oauth2');
+    expect(fs.readFileSync(path.join(dir, 'drivers/hot-water/pair/client_id.html'), 'utf8')).not.toContain('login_oauth2');
+    expect(fs.readFileSync(path.join(dir, 'drivers/vicare/pair/pair_check.html'), 'utf8'))
+      .toBe(fs.readFileSync(path.join(REPO_ROOT, 'drivers/vicare/pair/pair_check.html'), 'utf8'));
     expect(JSON.stringify(driverCompose)).not.toContain('login_oauth2');
     // The extra devices' drivers too
     const extraCompose = JSON.parse(fs.readFileSync(path.join(dir, 'drivers/hot-water/driver.compose.json'), 'utf8'));
@@ -287,6 +295,13 @@ describe('fixture mode', () => {
   it('keeps views other than the OAuth login', () => {
     expect(patchLoginViews({ pair: [{ id: 'list_devices', template: 'list_devices' }] }))
       .toEqual({ pair: [{ id: 'list_devices', template: 'list_devices' }], repair: [] });
+  });
+
+  it('points a custom view\'s own way on to the credentials login, and only that', () => {
+    expect(patchLoginViewTargets('Homey.showView("login_oauth2"); Homey.showView(\'login_oauth2\');'))
+      .toBe('Homey.showView("login_credentials"); Homey.showView(\'login_credentials\');');
+    expect(patchLoginViewTargets('Homey.showView("list_devices"); var id = "login_oauth2";'))
+      .toBe('Homey.showView("list_devices"); var id = "login_oauth2";');
   });
 
   it('finds fixtures by name and lists them for an unknown one', () => {

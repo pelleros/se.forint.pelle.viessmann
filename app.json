@@ -3292,16 +3292,12 @@
       },
       "pair": [
         {
-          "id": "intro",
-          "navigation": {
-            "next": "client_id"
-          }
+          "id": "intro"
         },
         {
           "id": "client_id",
           "navigation": {
-            "prev": "intro",
-            "next": "login_oauth2"
+            "prev": "intro"
           }
         },
         {
@@ -3356,16 +3352,12 @@
       },
       "pair": [
         {
-          "id": "intro",
-          "navigation": {
-            "next": "client_id"
-          }
+          "id": "intro"
         },
         {
           "id": "client_id",
           "navigation": {
-            "prev": "intro",
-            "next": "login_oauth2"
+            "prev": "intro"
           }
         },
         {
@@ -3420,16 +3412,12 @@
       },
       "pair": [
         {
-          "id": "intro",
-          "navigation": {
-            "next": "client_id"
-          }
+          "id": "intro"
         },
         {
           "id": "client_id",
           "navigation": {
-            "prev": "intro",
-            "next": "login_oauth2"
+            "prev": "intro"
           }
         },
         {
@@ -3484,10 +3472,7 @@
       },
       "pair": [
         {
-          "id": "client_id",
-          "navigation": {
-            "next": "login_oauth2"
-          }
+          "id": "client_id"
         },
         {
           "id": "login_oauth2",
@@ -3497,10 +3482,7 @@
           }
         },
         {
-          "id": "pair_check",
-          "navigation": {
-            "next": "list_devices"
-          }
+          "id": "pair_check"
         },
         {
           "id": "list_devices",

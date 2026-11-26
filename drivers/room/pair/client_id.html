@@ -18,7 +18,8 @@
 
 -->
 <!-- Asks for the Viessmann Client ID when none is saved, then continues to the Viessmann login.
-     With a saved Client ID it continues right away. -->
+     With a saved Client ID it continues right away. The view's own button is its only way on (the
+     manifest gives it no navigation.next, so Homey adds no button that would skip saving). -->
 <style>
   .client-id-steps { margin: 0 0 16px; padding-left: 20px; }
   .client-id-steps li { margin-bottom: 10px; line-height: 1.4; }
@@ -98,7 +99,7 @@
       var button = document.getElementById("save");
       button.disabled = true;
       Homey.emit("save_client_id", document.getElementById("clientId").value)
-        .then(function () { Homey.nextView(); })
+        .then(function () { Homey.showView("login_oauth2"); })
         .catch(function (err) {
           button.disabled = false;
           Homey.alert(err && err.message ? err.message : String(err));
@@ -107,7 +108,7 @@
 
     Homey.emit("get_client_id")
       .then(function (result) {
-        if (result.saved) return Homey.nextView();
+        if (result.saved) return Homey.showView("login_oauth2");
         showForm(result.redirectUri);
       })
       .catch(function (err) {

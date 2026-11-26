@@ -343,11 +343,18 @@ function patchLoginViews(driverCompose) {
   };
 }
 
+// The custom pairing views that go on to the Viessmann login themselves (`Homey.showView`) go to
+// the user name/password view instead
+function patchLoginViewTargets(html) {
+  return html.replace(/(Homey\.showView\(\s*["'])login_oauth2(["']\s*\))/g, '$1login_credentials$2');
+}
+
 /*
  * Turns the exported app in appDir into the fixture twin's: copies the fixture client and the
  * fixture (installation and features, from test/fixtures/ of this checkout) into fixtureMode/,
  * moves app.js to app.store.js and writes an app.js that uses the fixture client, and switches
- * pairing and Repair to the user name/password view. Returns what it did.
+ * pairing and Repair to the user name/password view (the manifests and the custom views that lead
+ * to the login). Returns what it did.
  */
 function installFixtureMode(appDir, fixture) {
   for (const required of ['app.js', 'lib/ViessmannOAuth2Client.js', 'drivers/vicare/driver.compose.json']) {
@@ -371,6 +378,12 @@ function installFixtureMode(appDir, fixture) {
     if (!fs.existsSync(driverComposeFile)) continue;
     const driverCompose = JSON.parse(fs.readFileSync(driverComposeFile, 'utf8'));
     fs.writeFileSync(driverComposeFile, `${JSON.stringify(patchLoginViews(driverCompose), null, 2)}\n`);
+    const pairDir = path.join(appDir, 'drivers', driver, 'pair');
+    if (!fs.existsSync(pairDir)) continue;
+    for (const view of fs.readdirSync(pairDir).filter((file) => file.endsWith('.html'))) {
+      const viewFile = path.join(pairDir, view);
+      fs.writeFileSync(viewFile, patchLoginViewTargets(fs.readFileSync(viewFile, 'utf8')));
+    }
   }
   return { fixture: fixture.name, features: fixture.features.data.length };
 }
@@ -634,6 +647,7 @@ module.exports = {
   FIXTURE_APP_JS,
   installFixtureMode,
   patchLoginViews,
+  patchLoginViewTargets,
   DEFAULT_POLL_MINUTES,
   POLL_PATTERNS,
   UsageError,

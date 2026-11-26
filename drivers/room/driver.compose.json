@@ -24,16 +24,12 @@
   },
   "pair": [
     {
-      "id": "intro",
-      "navigation": {
-        "next": "client_id"
-      }
+      "id": "intro"
     },
     {
       "id": "client_id",
       "navigation": {
-        "prev": "intro",
-        "next": "login_oauth2"
+        "prev": "intro"
       }
     },
     {

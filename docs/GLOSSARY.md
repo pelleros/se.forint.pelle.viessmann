@@ -44,15 +44,17 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 
 ### Short tile titles
 
-The device's tiles show about the first 13 characters of a title, so titles that belong
-together start with what tells them apart, and set points in the thermostat picker carry only
-what they are for (the picker already says they are set points).
+Titles that belong together start with what tells them apart where that reads naturally, so
+that the icon and the start of the title are enough on a tile cut short (large text on a
+phone); they are not shortened further, and use no abbreviations with a full stop. Set points
+in the thermostat picker carry only what they are for (the picker already says they are set
+points).
 
 | English | de | nl | fr | sv | pl |
 | --- | --- | --- | --- | --- | --- |
 | set points: Room, Hot water, Hot water 2, Comfort, Reduced | Raum, Warmwasser, Warmwasser 2, Komfort, Reduziert | Kamer, Warm water, Warm water 2, Comfort, Verlaagd | Ambiance, Eau chaude, Eau chaude 2, Confort, Réduit | Rum, Varmvatten, Varmvatten 2, Komfort, Sänkt | Pomieszczenie, Cwu, Cwu 2, Komfortowa, Zredukowana ¹ |
 | Starts today / yesterday / in the last hour (compressor) | Starts heute / gestern / letzte Stunde (Verdichter) | Starts vandaag / gisteren / afgelopen uur (compressor) | Démarrages aujourd'hui / hier / dernière heure (compresseur) | Starter i dag / i går / senaste timmen (kompressor) | Starty dziś / wczoraj / w ostatniej godzinie (sprężarka) |
-| supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framl. / Retur … | Zasilanie / Powrót …; the heating circuit: CO ¹ |
+| supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framledning / Retur … | Zasilanie / Powrót … |
 | hot water top / middle / bottom | Warmwasser oben / Mitte / unten | Warm water boven / midden / onder | Eau chaude haut / milieu / bas | Varmvatten övre / mitten / nedre | Cwu na górze / pośrodku / na dole |
 | heating circulation pump, hot water circulation pump | Heizkreispumpe, Zirkulationspumpe Warmwasser | Verwarmingspomp, Circulatiepomp warm water | Circulateur chauffage, Pompe de bouclage eau chaude | Värmekretspump, VVC-pump | Pompa obiegu grzewczego, Pompa cyrkulacyjna cwu |
 | one-time charge (on the hot water device) | Einmalige Warmwasserbereitung | Eenmalig opwarmen | Charge unique | Engångsladdning | Jednorazowy podgrzew |

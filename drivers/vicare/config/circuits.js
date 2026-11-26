@@ -59,8 +59,8 @@ const FEATURES = {
       de: 'Vorlauf Heizkreis',
       nl: 'Aanvoer verwarming',
       fr: 'Départ chauffage',
-      sv: 'Framl. värme',
-      pl: 'Zasilanie CO',
+      sv: 'Framledning värme',
+      pl: 'Zasilanie ogrzewania',
     }, {
       preventTag: true,
     })],

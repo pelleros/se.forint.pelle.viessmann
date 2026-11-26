@@ -57,7 +57,7 @@ const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
   en: 'Hot water middle temperature',
   de: 'Warmwasser Mitte',
   nl: 'Warm water midden',
-  fr: 'Eau chaude milieu',
+  fr: 'Eau chaude au milieu',
   sv: 'Varmvatten mitten',
   pl: 'Cwu pośrodku',
 }, {
@@ -105,7 +105,7 @@ const FEATURES = {
       nl: 'Retour verwarming',
       fr: 'Retour chauffage',
       sv: 'Retur värme',
-      pl: 'Powrót CO',
+      pl: 'Powrót ogrzewania',
     })],
   },
   [PATHS.PRIMARY_CIRCUIT_SUPPLY_TEMP]: {
@@ -114,8 +114,8 @@ const FEATURES = {
       de: 'Vorlauf Primärkreis',
       nl: 'Aanvoer primair circuit',
       fr: 'Départ primaire',
-      sv: 'Framl. primärkrets',
-      pl: 'Zasilanie pierwotne',
+      sv: 'Framledning primärkrets',
+      pl: 'Zasilanie obiegu pierwotnego',
     }, {
       preventTag: true,
     })],
@@ -127,7 +127,7 @@ const FEATURES = {
       nl: 'Retour primair circuit',
       fr: 'Retour primaire',
       sv: 'Retur primärkrets',
-      pl: 'Powrót pierwotny',
+      pl: 'Powrót obiegu pierwotnego',
     }, {
       preventTag: true,
     })],
@@ -138,8 +138,8 @@ const FEATURES = {
       de: 'Vorlauf Sekundärkreis',
       nl: 'Aanvoer secundair circuit',
       fr: 'Départ secondaire',
-      sv: 'Framl. sekundärkrets',
-      pl: 'Zasilanie wtórne',
+      sv: 'Framledning sekundärkrets',
+      pl: 'Zasilanie obiegu wtórnego',
     }, {
       preventTag: true,
     })],
@@ -181,7 +181,7 @@ const FEATURES = {
       de: 'Vorlauf Brennstoffzelle',
       nl: 'Aanvoer brandstofcel',
       fr: 'Départ pile à combustible',
-      sv: 'Framl. bränslecell',
+      sv: 'Framledning bränslecell',
       pl: 'Zasilanie ogniwa paliwowego',
     }, {
       preventTag: true,
@@ -192,7 +192,7 @@ const FEATURES = {
       en: 'Hot water bottom temperature',
       de: 'Warmwasser unten',
       nl: 'Warm water onder',
-      fr: 'Eau chaude bas',
+      fr: 'Eau chaude en bas',
       sv: 'Varmvatten nedre',
       pl: 'Cwu na dole',
     }, {
@@ -213,7 +213,7 @@ const FEATURES = {
       en: 'Hot water top temperature',
       de: 'Warmwasser oben',
       nl: 'Warm water boven',
-      fr: 'Eau chaude haut',
+      fr: 'Eau chaude en haut',
       sv: 'Varmvatten övre',
       pl: 'Cwu na górze',
     }, {

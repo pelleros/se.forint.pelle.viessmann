@@ -238,7 +238,15 @@ Google integration with the optional thermostat devices, or the Matter Bridge ap
 device itself). The problems people run into most:
 
 - **A device shows up twice in Google Home:** it is shared both through Homey's Google integration
-  and through the Matter Bridge. Share each device one way only.
+  and through the Matter Bridge. Share each device one way only. Two thermostats for the same heating
+  mean that both the *ViCare* device and the heating circuit device for the same circuit are shared:
+  share only one of them.
+- **The Google Home app can't find the Matter Bridge while you add it:** Homey and your Google
+  speaker or hub must be on the same network (not on separate networks or VLANs), your router must
+  not isolate Wi-Fi devices from each other (often called client or AP isolation), and your phone
+  must be on that same network while you add the bridge.
+- **Devices show "Offline" in Google Home after you share them:** wait a few minutes. If they stay
+  offline, restart the Matter Bridge (Homey app › More › Apps › Matter Bridge › Restart).
 - **The ViCare device is missing in Google Home, or new values don't show:** use the Matter Bridge
   app, version 0.9.2 or later, and restart it after every update of this app (Homey app › More ›
   Apps › Matter Bridge › Restart). Homey's Google integration shows thermostats only: for it, add

@@ -27,15 +27,23 @@ appareil ViCare et ne coûtent aucun appel API supplémentaire.
 
 **Le Matter Bridge** partage l'appareil *ViCare* lui-même comme thermostat : la consigne de
 température ambiante, chauffage ou arrêt, et la température ambiante si votre installation a une
-sonde d'ambiance. Installez *Matter Bridge* depuis l'App Store de Homey, choisissez les appareils à
-partager et ajoutez le bridge dans l'app Google Home. Google Home indique que le bridge est un
-appareil non certifié ; c'est normal, continuez.
+sonde d'ambiance. Installez *Matter Bridge* depuis l'App Store de Homey, puis ajoutez d'abord le
+bridge dans l'app Google Home en scannant le code qu'affiche l'app Matter Bridge. Google Home
+indique que le bridge est un appareil non certifié ; c'est normal, continuez. Choisissez ensuite les
+appareils à partager dans l'onglet des appareils du bridge : rien n'est partagé tant que vous ne
+l'avez pas choisi. Si l'app Google Home ne trouve pas le bridge, ou si des appareils restent hors
+ligne, voir [Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (en anglais).
 
 ## Quatre points importants
 
-1. **Un seul chemin par appareil.** Partagez chaque appareil via l'intégration Google de Homey *ou*
-   via le Matter Bridge, pas les deux, sinon il apparaît deux fois dans Google Home. Par exemple :
-   l'appareil *ViCare* via le Matter Bridge, et rien de lui via l'intégration Google de Homey.
+1. **Un seul chemin par appareil, un seul thermostat par circuit.** Partagez chaque appareil via
+   l'intégration Google de Homey *ou* via le Matter Bridge, pas les deux, sinon il apparaît deux
+   fois dans Google Home. Partagez aussi l'appareil *ViCare* *ou* l'appareil *ViCare – circuit de
+   chauffage (complément)* du même circuit, pas les deux : ils modifient la même consigne ambiante,
+   donc Google affiche deux thermostats pour un seul chauffage, et « règle le chauffage sur 22
+   degrés » devient ambigu. Avec un seul circuit de chauffage, les deux conviennent : l'appareil
+   *ViCare* via le Matter Bridge, ou l'appareil du circuit par l'un ou l'autre chemin. Avec
+   plusieurs circuits, partagez un appareil de circuit par circuit.
 2. **Redémarrez le Matter Bridge après une mise à jour de cette app.** Le bridge lit ce qu'un
    appareil possède au démarrage. Après une mise à jour de l'app Viessmann ViCare, redémarrez le
    bridge (app Homey › Plus › Apps › Matter Bridge › Redémarrer), ou retirez l'appareil du bridge et
@@ -52,8 +60,10 @@ appareil non certifié ; c'est normal, continuez.
 - « Éteins le chauffage. » Le chauffage s'arrête ; l'eau chaude reste en marche si votre
   installation le permet.
 - « Règle l'eau chaude sur 50 degrés. » (avec l'appareil *ViCare – eau chaude (complément)*)
-- « Quelle est la température de l'eau chaude ? » Avec l'intégration Google de Homey, Google donne
-  la consigne de l'eau chaude, pas la température dans le ballon.
+- « Quelle est la température de [nom de votre appareil d'eau chaude] ? » Google donne la consigne
+  de l'eau chaude. Il ne peut pas dire à la voix la température dans le ballon, et à « Quelle est la
+  température de l'eau chaude ? » il répond parfois qu'il n'a pas accès au chauffage. Demandez donc
+  avec le nom de l'appareil.
 - « Quelle est la température dans le salon ? » Google donne la température ambiante si votre
   installation a une sonde d'ambiance.
 
@@ -62,6 +72,8 @@ appareil non certifié ; c'est normal, continuez.
 - Dans l'app Google Home, l'appareil *ViCare – eau chaude (complément)* affiche la température de
   l'eau dans le ballon comme température intérieure. C'est ainsi que Google appelle la température
   actuelle d'un thermostat ; ce n'est pas une température ambiante.
+- La température extérieure dans l'app Google Home vient de la météo de Google pour votre adresse,
+  pas de la sonde extérieure de votre chauffage.
 - Les programmes (confort, éco, réduit), le programme vacances et les modes de fonctionnement
   propres à votre appareil se trouvent dans Homey : dans l'appareil *ViCare* ou ses cartes Flow, par
   exemple dans un Flow lancé par une routine Google Home.

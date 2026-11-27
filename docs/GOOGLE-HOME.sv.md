@@ -26,14 +26,21 @@ uppdateringarna från din ViCare-enhet och kostar inga extra API-anrop.
 
 **Matter Bridge** delar enheten *ViCare* själv som termostat: önskad rumstemperatur, värme eller av,
 och rumstemperaturen om din anläggning har en rumsgivare. Installera *Matter Bridge* från Homeys App
-Store, välj vilka enheter som ska delas och lägg till bryggan i Google Home-appen. Google Home säger
-att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
+Store och lägg först till bryggan i Google Home-appen genom att skanna koden som appen Matter Bridge
+visar. Google Home säger att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara. Välj
+sedan vilka enheter som ska delas på bryggans flik för enheter: inget delas förrän du väljer det. Om
+Google Home-appen inte hittar bryggan, eller om enheter förblir offline, se
+[Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (på engelska).
 
 ## Fyra saker som spelar roll
 
-1. **En väg per enhet.** Dela varje enhet via Homeys Google-integration *eller* via Matter Bridge,
-   inte båda, annars syns den två gånger i Google Home. Till exempel: enheten *ViCare* via Matter
-   Bridge och inget av den via Homeys Google-integration.
+1. **En väg per enhet, en termostat per värmekrets.** Dela varje enhet via Homeys Google-integration
+   *eller* via Matter Bridge, inte båda, annars syns den två gånger i Google Home. Dela också
+   enheten *ViCare* *eller* enheten *ViCare – värmekrets (tillägg)* för samma krets, inte båda: de
+   ändrar samma önskade rumstemperatur, så Google visar två termostater för en och samma värme, och
+   ”ställ värmen på 22 grader” blir otydligt. Med en värmekrets fungerar båda: enheten *ViCare* via
+   Matter Bridge, eller värmekretsenheten på valfri väg. Med flera värmekretsar delar du en
+   värmekretsenhet per krets.
 2. **Starta om Matter Bridge efter en uppdatering av den här appen.** Bryggan läser vad en enhet har
    när den startar. Starta om bryggan efter en uppdatering av appen Viessmann ViCare (Homey-appen ›
    Mer › Appar › Matter Bridge › Starta om), eller ta bort enheten från bryggan och dela den igen.
@@ -48,8 +55,10 @@ att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
 - ”Ställ värmen på 21 grader.” Börvärdet håller sig inom värmesystemets gränser.
 - ”Stäng av värmen.” Uppvärmningen stannar; varmvattnet är kvar på där anläggningen klarar det.
 - ”Ställ varmvattnet på 50 grader.” (med enheten *ViCare – varmvatten (tillägg)*)
-- ”Hur varmt är varmvattnet?” Med Homeys Google-integration svarar Google med varmvattnets börvärde,
-  inte temperaturen i tanken.
+- ”Vad är temperaturen på Varmvatten?” (med namnet på din varmvattenenhet) Google svarar med
+  varmvattnets börvärde. Temperaturen i tanken kan Google inte säga med rösten, och på ”Hur varmt är
+  varmvattnet?” kan Google svara att den inte har åtkomst till värmesystemet, så fråga med enhetens
+  namn.
 - ”Hur varmt är det i vardagsrummet?” Google svarar med rumstemperaturen om din anläggning har en
   rumsgivare.
 
@@ -58,6 +67,8 @@ att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
 - I Google Home-appen visar enheten *ViCare – varmvatten (tillägg)* vattnets temperatur i tanken som
   ”inomhus”, till exempel ”52 inomhus”. Det är Googles egen etikett för en termostats aktuella
   temperatur, inte en rumstemperatur.
+- Utomhustemperaturen i Google Home-appen kommer från Googles väder för din adress, inte från
+  värmesystemets utegivare.
 - Program (komfort, eko, sänkt), semesterprogrammet och enhetens egna driftlägen finns i Homey: i
   enheten *ViCare* eller dess Flow-kort, till exempel i ett Flow som en Google Home-rutin startar.
 - Smart Climate-rum är skrivskyddade och är till för Homey (Insights, Flows).

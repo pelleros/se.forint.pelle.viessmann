@@ -27,15 +27,23 @@ API.
 
 **Matter Bridge** udostępnia samo urządzenie *ViCare* jako termostat: wymaganą temperaturę
 pomieszczenia, grzanie lub wyłączenie oraz temperaturę pomieszczenia, jeśli twoja instalacja ma
-czujnik pokojowy. Zainstaluj *Matter Bridge* z Homey App Store, wybierz urządzenia do udostępnienia
-i dodaj mostek w aplikacji Google Home. Google Home poinformuje, że mostek jest niecertyfikowanym
-urządzeniem; to normalne, po prostu kontynuuj.
+czujnik pokojowy. Zainstaluj *Matter Bridge* z Homey App Store i najpierw dodaj mostek w aplikacji
+Google Home, skanując kod, który pokazuje aplikacja Matter Bridge. Google Home poinformuje, że
+mostek jest niecertyfikowanym urządzeniem; to normalne, po prostu kontynuuj. Potem wybierz
+urządzenia do udostępnienia na karcie urządzeń mostka: nic nie jest udostępniane, dopóki tego nie
+wybierzesz. Jeśli aplikacja Google Home nie znajduje mostka albo urządzenia pozostają offline,
+zobacz [Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (po angielsku).
 
 ## Cztery ważne rzeczy
 
-1. **Jedna droga na urządzenie.** Udostępnij każde urządzenie przez integrację Google w Homey
-   *albo* przez Matter Bridge, nie przez obie, bo inaczej pojawi się w Google Home dwa razy. Na
-   przykład: urządzenie *ViCare* przez Matter Bridge i nic z niego przez integrację Google w Homey.
+1. **Jedna droga na urządzenie, jeden termostat na obieg grzewczy.** Udostępnij każde urządzenie
+   przez integrację Google w Homey *albo* przez Matter Bridge, nie przez obie, bo inaczej pojawi się
+   w Google Home dwa razy. Udostępnij też urządzenie *ViCare* *albo* urządzenie *ViCare – obieg
+   grzewczy (dodatek)* dla tego samego obiegu, nie oba: zmieniają tę samą wymaganą temperaturę
+   pomieszczenia, więc Google pokaże dwa termostaty dla jednego ogrzewania, a „ustaw ogrzewanie na
+   22 stopnie” stanie się niejednoznaczne. Przy jednym obiegu grzewczym działa jedno i drugie:
+   urządzenie *ViCare* przez Matter Bridge albo urządzenie obiegu dowolną drogą. Przy kilku obiegach
+   udostępnij jedno urządzenie obiegu na każdy obieg.
 2. **Uruchom ponownie Matter Bridge po aktualizacji tej aplikacji.** Mostek odczytuje, co ma
    urządzenie, przy uruchomieniu. Po aktualizacji aplikacji Viessmann ViCare uruchom mostek ponownie
    (aplikacja Homey › Więcej › Aplikacje › Matter Bridge › Uruchom ponownie) albo usuń urządzenie z
@@ -53,8 +61,10 @@ urządzeniem; to normalne, po prostu kontynuuj.
   instalacja na to pozwala.
 - „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *ViCare – ciepła woda użytkowa (dodatek)* nazwanym
   „Ciepła woda”)
-- „Jaka jest temperatura ciepłej wody?” Przez integrację Google w Homey odpowiedzią jest wymagana
-  temperatura ciepłej wody, a nie temperatura w zasobniku.
+- „Jaka jest temperatura [nazwa urządzenia ciepłej wody]?” Google poda wymaganą temperaturę ciepłej
+  wody. Temperatury w zasobniku Google nie poda głosowo, a na pytanie „Jaka jest temperatura ciepłej
+  wody?” może odpowiedzieć, że nie ma dostępu do instalacji grzewczej. Dlatego pytaj nazwą
+  urządzenia.
 - „Jaka jest temperatura w salonie?” Google poda temperaturę pomieszczenia, jeśli twoja instalacja
   ma czujnik pokojowy.
 
@@ -63,6 +73,8 @@ urządzeniem; to normalne, po prostu kontynuuj.
 - W aplikacji Google Home urządzenie *ViCare – ciepła woda użytkowa (dodatek)* pokazuje temperaturę
   wody w zasobniku jako temperaturę wewnętrzną. Tak Google nazywa bieżącą temperaturę termostatu; to
   nie jest temperatura pomieszczenia.
+- Temperatura zewnętrzna w aplikacji Google Home pochodzi z prognozy pogody Google dla twojego
+  adresu, a nie z czujnika zewnętrznego instalacji grzewczej.
 - Programy (komfortowy, eko, zredukowany), program wakacyjny i własne tryby pracy urządzenia są w Homey: w
   urządzeniu *ViCare* lub w jego kartach Flow, na przykład we Flow uruchamianym przez rutynę Google
   Home.

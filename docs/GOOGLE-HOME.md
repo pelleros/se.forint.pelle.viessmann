@@ -25,16 +25,23 @@ Homey, choose *Add device* › *Viessmann ViCare* › *ViCare – heating circui
 circuit, and *ViCare – hot water (add-on)* for hot water. They use the login and the updates of your
 ViCare device, so they cost no extra API calls.
 
-**The Matter Bridge** shares the *ViCare* device itself as a thermostat: its room set point, heat
-or off, and the room temperature where your system has a room sensor. Install *Matter Bridge* from
-the Homey App Store, choose the devices to share, and add the bridge in the Google Home app. Google
-Home says that the bridge is an uncertified device; that is expected, so continue.
+**The Matter Bridge** shares the *ViCare* device itself as a thermostat: its room set point, heat or
+off, and the room temperature where your system has a room sensor. Install *Matter Bridge* from the
+Homey App Store and first add the bridge in the Google Home app by scanning the code that the Matter
+Bridge app shows. Google Home says that the bridge is an uncertified device; that is expected, so
+continue. Then choose the devices to share in the bridge's *Devices* tab: nothing is shared until
+you choose it. If the Google Home app can't find the bridge, or devices stay offline, see
+[Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice).
 
 ## Four things that matter
 
-1. **One way per device.** Share each device through Homey's Google integration *or* through the
-   Matter Bridge, not both, or it shows up twice in Google Home. For example: the *ViCare* device
-   through the Matter Bridge, and nothing of it through Homey's Google integration.
+1. **One way per device, one thermostat per heating circuit.** Share each device through Homey's
+   Google integration *or* through the Matter Bridge, not both, or it shows up twice in Google Home.
+   And share the *ViCare* device *or* the *ViCare – heating circuit (add-on)* device for the same
+   circuit, not both: they change the same room set point, so Google shows two thermostats for one
+   heating, and "set the heating to 22 degrees" becomes unclear. With one heating circuit, either
+   works: the *ViCare* device through the Matter Bridge, or the heating circuit device either way.
+   With several heating circuits, share one heating circuit device per circuit.
 2. **Restart the Matter Bridge after updating this app.** The bridge reads what a device has when it
    starts. After an update of the Viessmann ViCare app, restart the bridge (Homey app › More › Apps ›
    Matter Bridge › Restart), or remove the device from the bridge and share it again.
@@ -49,8 +56,10 @@ Home says that the bridge is an uncertified device; that is expected, so continu
 - "Set the heating to 21 degrees." The set point stays within the limits of your heating system.
 - "Turn off the heating." Heating stops; hot water stays on where your system supports that.
 - "Set the hot water to 50 degrees." (with the *ViCare – hot water (add-on)* device)
-- "How warm is the hot water?" With Homey's Google integration, Google answers with the hot water
-  set point, not the temperature in the tank.
+- "What's the temperature of Hot water?" (with the name of your hot water device) Google answers
+  with the hot water set point. Google can't tell the temperature in the tank by voice, and to "How
+  hot is the hot water?" it may answer that it has no access to the heating system, so ask by the
+  device's name.
 - "What's the temperature in the living room?" Google answers with the room temperature where your
   system has a room sensor.
 
@@ -59,6 +68,8 @@ Home says that the bridge is an uncertified device; that is expected, so continu
 - In the Google Home app, the *ViCare – hot water (add-on)* device shows the water temperature in
   its tank as "indoor", for example "52 indoor". That is Google's own label for a thermostat's
   current temperature, not a room temperature.
+- The outdoor temperature in the Google Home app comes from Google's weather for your address, not
+  from your heating system's outside sensor.
 - Programs (comfort, eco, reduced), the holiday program and your device's own operating modes are
   in Homey: use the *ViCare* device or its Flow cards, for example in a Flow that a Google Home
   routine starts.

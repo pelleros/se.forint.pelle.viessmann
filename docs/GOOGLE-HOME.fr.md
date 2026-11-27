@@ -52,11 +52,16 @@ appareil non certifié ; c'est normal, continuez.
 - « Éteins le chauffage. » Le chauffage s'arrête ; l'eau chaude reste en marche si votre
   installation le permet.
 - « Règle l'eau chaude sur 50 degrés. » (avec l'appareil *ViCare – eau chaude (complément)*)
+- « Quelle est la température de l'eau chaude ? » Avec l'intégration Google de Homey, Google donne
+  la consigne de l'eau chaude, pas la température dans le ballon.
 - « Quelle est la température dans le salon ? » Google donne la température ambiante si votre
   installation a une sonde d'ambiance.
 
 ## Bon à savoir
 
+- Dans l'app Google Home, l'appareil *ViCare – eau chaude (complément)* affiche la température de
+  l'eau dans le ballon comme température intérieure. C'est ainsi que Google appelle la température
+  actuelle d'un thermostat ; ce n'est pas une température ambiante.
 - Les programmes (confort, éco, réduit), le programme vacances et les modes de fonctionnement
   propres à votre appareil se trouvent dans Homey : dans l'appareil *ViCare* ou ses cartes Flow, par
   exemple dans un Flow lancé par une routine Google Home.

@@ -53,11 +53,16 @@ is; dat is normaal, ga gewoon verder.
 - „Zet de verwarming uit.” Het verwarmen stopt; het warm water blijft aan waar je installatie dat
   ondersteunt.
 - „Zet het warm water op 50 graden.” (met het apparaat *ViCare – warm water (aanvulling)*)
+- „Hoe warm is het warm water?” Met Homey's Google-integratie noemt Google de gewenste temperatuur
+  van het warm water, niet de temperatuur in de boiler.
 - „Hoe warm is het in de woonkamer?” Google noemt de kamertemperatuur als je installatie een
   kamervoeler heeft.
 
 ## Goed om te weten
 
+- In de Google Home-app toont het apparaat *ViCare – warm water (aanvulling)* de temperatuur van het
+  water in de boiler als binnentemperatuur. Zo noemt Google de actuele temperatuur van een
+  thermostaat; het is geen kamertemperatuur.
 - Programma's (comfort, eco, verlaagd), het vakantieprogramma en de eigen bedrijfsmodi van je
   apparaat vind je in Homey: in het apparaat *ViCare* of in zijn Flow-kaarten, bijvoorbeeld in een
   Flow die een Google Home-routine start.

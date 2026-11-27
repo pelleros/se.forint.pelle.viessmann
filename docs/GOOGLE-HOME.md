@@ -49,11 +49,16 @@ Home says that the bridge is an uncertified device; that is expected, so continu
 - "Set the heating to 21 degrees." The set point stays within the limits of your heating system.
 - "Turn off the heating." Heating stops; hot water stays on where your system supports that.
 - "Set the hot water to 50 degrees." (with the *ViCare – hot water (add-on)* device)
+- "How warm is the hot water?" With Homey's Google integration, Google answers with the hot water
+  set point, not the temperature in the tank.
 - "What's the temperature in the living room?" Google answers with the room temperature where your
   system has a room sensor.
 
 ## Good to know
 
+- In the Google Home app, the *ViCare – hot water (add-on)* device shows the water temperature in
+  its tank as "indoor", for example "52 indoor". That is Google's own label for a thermostat's
+  current temperature, not a room temperature.
 - Programs (comfort, eco, reduced), the holiday program and your device's own operating modes are
   in Homey: use the *ViCare* device or its Flow cards, for example in a Flow that a Google Home
   routine starts.

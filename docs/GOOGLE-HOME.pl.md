@@ -53,11 +53,16 @@ urządzeniem; to normalne, po prostu kontynuuj.
   instalacja na to pozwala.
 - „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *ViCare – ciepła woda użytkowa (dodatek)* nazwanym
   „Ciepła woda”)
+- „Jaka jest temperatura ciepłej wody?” Przez integrację Google w Homey odpowiedzią jest wymagana
+  temperatura ciepłej wody, a nie temperatura w zasobniku.
 - „Jaka jest temperatura w salonie?” Google poda temperaturę pomieszczenia, jeśli twoja instalacja
   ma czujnik pokojowy.
 
 ## Dobrze wiedzieć
 
+- W aplikacji Google Home urządzenie *ViCare – ciepła woda użytkowa (dodatek)* pokazuje temperaturę
+  wody w zasobniku jako temperaturę wewnętrzną. Tak Google nazywa bieżącą temperaturę termostatu; to
+  nie jest temperatura pomieszczenia.
 - Programy (komfortowy, eko, zredukowany), program wakacyjny i własne tryby pracy urządzenia są w Homey: w
   urządzeniu *ViCare* lub w jego kartach Flow, na przykład we Flow uruchamianym przez rutynę Google
   Home.

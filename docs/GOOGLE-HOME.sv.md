@@ -48,11 +48,16 @@ att bryggan är en ocertifierad enhet; det är väntat, fortsätt bara.
 - ”Ställ värmen på 21 grader.” Börvärdet håller sig inom värmesystemets gränser.
 - ”Stäng av värmen.” Uppvärmningen stannar; varmvattnet är kvar på där anläggningen klarar det.
 - ”Ställ varmvattnet på 50 grader.” (med enheten *ViCare – varmvatten (tillägg)*)
+- ”Hur varmt är varmvattnet?” Med Homeys Google-integration svarar Google med varmvattnets börvärde,
+  inte temperaturen i tanken.
 - ”Hur varmt är det i vardagsrummet?” Google svarar med rumstemperaturen om din anläggning har en
   rumsgivare.
 
 ## Bra att veta
 
+- I Google Home-appen visar enheten *ViCare – varmvatten (tillägg)* vattnets temperatur i tanken som
+  ”inomhus”, till exempel ”52 inomhus”. Det är Googles egen etikett för en termostats aktuella
+  temperatur, inte en rumstemperatur.
 - Program (komfort, eko, sänkt), semesterprogrammet och enhetens egna driftlägen finns i Homey: i
   enheten *ViCare* eller dess Flow-kort, till exempel i ett Flow som en Google Home-rutin startar.
 - Smart Climate-rum är skrivskyddade och är till för Homey (Insights, Flows).

@@ -50,11 +50,16 @@ normal, fahre einfach fort.
 - „Stelle die Heizung auf 21 Grad.“ Der Sollwert bleibt innerhalb der Grenzen deiner Heizung.
 - „Schalte die Heizung aus.“ Das Heizen stoppt; das Warmwasser bleibt an, wo deine Anlage das kann.
 - „Stelle das Warmwasser auf 50 Grad.“ (mit dem Gerät *ViCare – Warmwasser (Zusatz)*)
+- „Wie warm ist das Warmwasser?“ Mit Homeys Google-Integration nennt Google den Sollwert des
+  Warmwassers, nicht die Temperatur im Speicher.
 - „Wie warm ist es im Wohnzimmer?“ Google nennt die Raumtemperatur, wenn deine Anlage einen
   Raumfühler hat.
 
 ## Gut zu wissen
 
+- In der Google Home App zeigt das Gerät *ViCare – Warmwasser (Zusatz)* die Temperatur des Wassers
+  im Speicher als Innentemperatur an. So bezeichnet Google die aktuelle Temperatur eines
+  Thermostats; es ist keine Raumtemperatur.
 - Programme (Komfort, Eco, Reduziert), das Urlaubsprogramm und die eigenen Betriebsarten deines
   Geräts findest du in Homey: im Gerät *ViCare* oder in seinen Flow-Karten, zum Beispiel in einem
   Flow, den eine Google-Home-Routine startet.

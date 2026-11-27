@@ -420,6 +420,25 @@ describe('operating modes per device', () => {
     // The existing card is unchanged
     await expect(listeners['set-operating-mode']({ device, mode: 'heating' })).rejects.toThrow('not supported by this heating circuit');
   });
+
+  test('forced normal and forced reduced where the circuit\'s mode command takes them; the old card works on, hidden', async () => {
+    const { device, listeners } = await pairedDevice('vitodens_200_2016', { language: 'sv' });
+    const offered = (await listeners['set-device-operating-mode:mode']('', { device })).map((mode) => mode.id);
+    expect(offered).toEqual(['dhw', 'dhwAndHeating', 'standby', 'forcedNormal', 'forcedReduced']);
+    await listeners['set-device-operating-mode']({ device, mode: { id: 'forcedReduced', name: 'Tvingad sänkt' } });
+    expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.modes.active', 'setMode', { mode: 'forcedReduced' }]]);
+    // The card with the fixed list still runs in the Flows that use it, but is no longer offered
+    await listeners['set-operating-mode']({ device, mode: 'forcedNormal' });
+    expect(commandsSent(device)[1]).toEqual(['heating.circuits.0.operating.modes.active', 'setMode', { mode: 'forcedNormal' }]);
+    // eslint-disable-next-line global-require
+    const { actions } = require('../driver.flow.compose.json');
+    expect(actions.find((card) => card.id === 'set-operating-mode').deprecated).toBe(true);
+
+    // A heat pump whose forced modes have no command does not offer them
+    const heatPump = await pairedDevice('vitocal_222');
+    expect((await heatPump.listeners['set-device-operating-mode:mode']('', { device: heatPump.device })).map((mode) => mode.id))
+      .toEqual(['dhw', 'dhwAndHeating', 'standby']);
+  });
 });
 
 describe('heating now, operating state and status text', () => {

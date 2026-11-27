@@ -1903,6 +1903,7 @@
       },
       {
         "id": "set-operating-mode",
+        "deprecated": true,
         "title": {
           "en": "Set operating mode",
           "de": "Betriebsart setzen",

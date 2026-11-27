@@ -14,57 +14,57 @@ The COP values are long-term averages the heat pump works out itself and change 
 
 | Model | Values | Flow cards | Optional extra devices |
 | --- | ---: | ---: | --- |
-| [Vitocal 111-S](#vitocal-111-s) | 39 | 49 | 1 heating circuit, hot water |
-| [Vitocal 151-A](#vitocal-151-a) | 36 | 44 | 1 heating circuit, hot water |
-| [Vitocal 200](#vitocal-200) | 38 | 47 | 1 heating circuit, hot water |
+| [Vitocal 111-S](#vitocal-111-s) | 39 | 48 | 1 heating circuit, hot water |
+| [Vitocal 151-A](#vitocal-151-a) | 36 | 43 | 1 heating circuit, hot water |
+| [Vitocal 200](#vitocal-200) | 38 | 46 | 1 heating circuit, hot water |
 | [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 15 | 14 | – |
-| [Vitocal 200-S](#vitocal-200-s) | 36 | 47 | 1 heating circuit, hot water |
-| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 36 | 2 heating circuits |
-| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 36 | 44 | 1 heating circuit, hot water |
-| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 49 | 1 heating circuit, hot water |
-| [Vitocal 222](#vitocal-222) | 41 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222-S](#vitocal-222-s) | 47 | 46 | 1 heating circuit, hot water |
-| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 47 | 1 heating circuit, hot water |
-| [Vitocal 250-A](#vitocal-250-a) | 50 | 49 | 1 heating circuit, hot water |
-| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 50 | 46 | 2 heating circuits, hot water |
-| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 51 | 49 | 2 heating circuits, hot water |
-| [Vitocal 252](#vitocal-252) | 38 | 46 | 1 heating circuit, hot water |
-| [Vitocal 252-A](#vitocal-252-a) | 48 | 46 | 1 heating circuit, hot water |
+| [Vitocal 200-S](#vitocal-200-s) | 36 | 46 | 1 heating circuit, hot water |
+| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 35 | 2 heating circuits |
+| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 36 | 43 | 1 heating circuit, hot water |
+| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 48 | 1 heating circuit, hot water |
+| [Vitocal 222](#vitocal-222) | 41 | 46 | 1 heating circuit, hot water |
+| [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 46 | 1 heating circuit, hot water |
+| [Vitocal 222-S](#vitocal-222-s) | 47 | 45 | 1 heating circuit, hot water |
+| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 46 | 1 heating circuit, hot water |
+| [Vitocal 250-A](#vitocal-250-a) | 50 | 48 | 1 heating circuit, hot water |
+| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 50 | 45 | 2 heating circuits, hot water |
+| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 51 | 48 | 2 heating circuits, hot water |
+| [Vitocal 252](#vitocal-252) | 38 | 45 | 1 heating circuit, hot water |
+| [Vitocal 252-A](#vitocal-252-a) | 48 | 45 | 1 heating circuit, hot water |
 | [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 26 | hot water |
-| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 49 | 1 heating circuit, hot water |
-| [Vitocal 333-G](#vitocal-333-g) | 38 | 49 | 1 heating circuit, hot water |
-| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 47 | 2 heating circuits, hot water |
-| [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 48 | 1 heating circuit, hot water |
-| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 38 | 1 heating circuit |
-| [Boiler with solar thermal](#boiler-with-solar-thermal) | 40 | 45 | 1 heating circuit, hot water |
-| [Vitodens 050-W](#vitodens-050-w) | 26 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 26 | 32 | 1 heating circuit, hot water |
+| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 48 | 1 heating circuit, hot water |
+| [Vitocal 333-G](#vitocal-333-g) | 38 | 48 | 1 heating circuit, hot water |
+| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 46 | 2 heating circuits, hot water |
+| [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 47 | 1 heating circuit, hot water |
+| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 37 | 1 heating circuit |
+| [Boiler with solar thermal](#boiler-with-solar-thermal) | 40 | 44 | 1 heating circuit, hot water |
+| [Vitodens 050-W](#vitodens-050-w) | 26 | 31 | 1 heating circuit, hot water |
+| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 26 | 31 | 1 heating circuit, hot water |
 | [Vitodens 100-NA](#vitodens-100-na) | 25 | 24 | hot water |
-| [Vitodens 100-W](#vitodens-100-w) | 26 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 28 | 1 heating circuit, hot water |
-| [Vitodens 111-W](#vitodens-111-w) | 24 | 26 | 1 heating circuit, hot water |
-| [Vitodens 200 (2016)](#vitodens-200-2016) | 39 | 47 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3)](#vitodens-200-e3) | 38 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 40 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W](#vitodens-200-w) | 37 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 36 | 45 | 2 heating circuits, hot water |
-| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 31 | 43 | 1 heating circuit, hot water |
-| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 40 | 46 | 1 heating circuit, hot water |
-| [Vitodens 222-W](#vitodens-222-w) | 37 | 45 | 1 heating circuit, hot water |
-| [Vitodens 300-W](#vitodens-300-w) | 35 | 42 | 2 heating circuits, hot water |
-| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 40 | 48 | 2 heating circuits, hot water |
-| [Vitodens 333-F](#vitodens-333-f) | 35 | 45 | 2 heating circuits, hot water |
-| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 39 | 42 | 1 heating circuit, hot water |
-| [Vitola Uniferral](#vitola-uniferral) | 32 | 43 | 1 heating circuit, hot water |
-| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 45 | 1 heating circuit, hot water |
-| [Vitovalor PT2](#vitovalor-pt2) | 47 | 45 | 1 heating circuit, hot water |
-| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 48 | 49 | 1 heating circuit, hot water |
+| [Vitodens 100-W](#vitodens-100-w) | 26 | 31 | 1 heating circuit, hot water |
+| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 27 | 1 heating circuit, hot water |
+| [Vitodens 111-W](#vitodens-111-w) | 24 | 25 | 1 heating circuit, hot water |
+| [Vitodens 200 (2016)](#vitodens-200-2016) | 39 | 46 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3)](#vitodens-200-e3) | 38 | 44 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 40 | 44 | 1 heating circuit, hot water |
+| [Vitodens 200-W](#vitodens-200-w) | 37 | 44 | 1 heating circuit, hot water |
+| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 36 | 44 | 2 heating circuits, hot water |
+| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 31 | 42 | 1 heating circuit, hot water |
+| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 40 | 45 | 1 heating circuit, hot water |
+| [Vitodens 222-W](#vitodens-222-w) | 37 | 44 | 1 heating circuit, hot water |
+| [Vitodens 300-W](#vitodens-300-w) | 35 | 41 | 2 heating circuits, hot water |
+| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 40 | 47 | 2 heating circuits, hot water |
+| [Vitodens 333-F](#vitodens-333-f) | 35 | 44 | 2 heating circuits, hot water |
+| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 39 | 41 | 1 heating circuit, hot water |
+| [Vitola Uniferral](#vitola-uniferral) | 32 | 42 | 1 heating circuit, hot water |
+| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 44 | 1 heating circuit, hot water |
+| [Vitovalor PT2](#vitovalor-pt2) | 47 | 44 | 1 heating circuit, hot water |
+| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 48 | 48 | 1 heating circuit, hot water |
 | [Room Control](#room-control) | 2 | 8 | – |
 | [Room Control One](#room-control-one) | 2 | 8 | – |
 | [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
 | [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 37 | 46 | 1 heating circuit, hot water |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 37 | 45 | 1 heating circuit, hot water |
 | [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
 | [Vitocharge03](#vitocharge03) | 2 | 8 | – |
 | [Vitocharge05](#vitocharge05) | 2 | 8 | – |

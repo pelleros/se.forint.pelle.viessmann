@@ -172,6 +172,7 @@
     "program_not_available": "Cet appareil n'a pas ce programme.",
     "command_not_executable": "Le chauffage n'autorise pas cette modification dans son mode de fonctionnement ou son programme actuel.",
     "command_not_supported": "Le chauffage ne propose pas cette modification.",
+    "command_failed_temporarily": "Viessmann n'a pas pu effectuer la modification pour le moment. Réessayez dans un moment.",
     "program_not_switchable": "Sur ce chauffage, l'application ne peut pas activer ce programme.",
     "no_program_to_choose": "Le programme de ce chauffage suit son programme horaire : un Flow ne peut pas le changer.",
     "mode_not_available": "Cet appareil n'a pas de mode de fonctionnement pour cela.",

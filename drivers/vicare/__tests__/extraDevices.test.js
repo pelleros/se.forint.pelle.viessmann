@@ -446,6 +446,25 @@ describe('writes', () => {
     expect(device.error).toHaveBeenCalledWith('[options] The options of target_temperature.hotWater2 did not take: Homey shows', 'none');
   });
 
+  test('a set point Viessmann fails to write (HTTP 500) gets the user\'s text, keeps the old value and is not sent again', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'pyvicare/Vitocal262A_T2H-R290')[0], client);
+    const before = device.getCapabilityValue('target_temperature');
+    const failure = apiError({
+      status: 500, statusText: 'Internal Server Error', body: { viErrorId: 'abc', errorType: 'INTERNAL_SERVER_ERROR', message: '' },
+    });
+    client.executeCommand.mockRejectedValueOnce(failure);
+
+    await expect(device.__listeners.get('target_temperature')(before === 45 ? 46 : 45))
+      .rejects.toThrow(/^Viessmann could not carry out the change right now\. Try again in a while\.$/);
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+    expect(device.getCapabilityValue('target_temperature')).toBe(before);
+    // The log keeps the status and Viessmann's error
+    expect(device.error).toHaveBeenCalledWith('Error executing command:', failure);
+    expect(failure.message).toBe('Viessmann HTTP 500: Internal Server Error — INTERNAL_SERVER_ERROR');
+  });
+
   test('hot water off and heat again, back to the mode it had', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);

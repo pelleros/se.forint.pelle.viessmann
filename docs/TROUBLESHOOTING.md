@@ -179,6 +179,15 @@ keeps the device and its values as they are.
 
 **Fix:** try again later. If it lasts, check that the change works in the ViCare app.
 
+### "Viessmann could not carry out the change right now"
+
+**Cause:** Viessmann failed on its side while it handled a change (an HTTP 5xx error), as it can for
+a while after a power cut or during maintenance. The change was not made, and the app does not send
+it again by itself. The app's log has the HTTP status and Viessmann's error.
+
+**Fix:** try again in a few minutes. If it lasts, see
+[Viessmann outages and maintenance](#viessmann-outages-and-maintenance).
+
 ### "The Viessmann account has only … API calls left today" or "Too many changes to this Viessmann account in a short time"
 
 **Cause:** the app did not send a change, so that the regular updates keep running. It refuses a

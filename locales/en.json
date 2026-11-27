@@ -172,6 +172,7 @@
       "program_not_available": "This device does not have that program.",
       "command_not_executable": "The heating system does not allow this change in its current operating mode or program.",
       "command_not_supported": "The heating system does not offer this change.",
+      "command_failed_temporarily": "Viessmann could not carry out the change right now. Try again in a while.",
       "program_not_switchable": "This heating system does not let the app switch on that program.",
       "no_program_to_choose": "This heating system's program follows its time program: a Flow cannot switch it.",
       "mode_not_available": "This device has no operating mode for that.",

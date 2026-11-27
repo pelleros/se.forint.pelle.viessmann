@@ -172,6 +172,7 @@
     "program_not_available": "Dieses Gerät hat dieses Programm nicht.",
     "command_not_executable": "Die Heizung lässt diese Änderung in der aktuellen Betriebsart oder im aktuellen Programm nicht zu.",
     "command_not_supported": "Die Heizung bietet diese Änderung nicht an.",
+    "command_failed_temporarily": "Viessmann konnte die Änderung gerade nicht ausführen. Versuche es in Kürze erneut.",
     "program_not_switchable": "Bei dieser Heizung kann die App dieses Programm nicht einschalten.",
     "no_program_to_choose": "Das Programm dieser Heizung folgt ihrem Zeitprogramm: Ein Flow kann es nicht wechseln.",
     "mode_not_available": "Dieses Gerät hat dafür keine Betriebsart.",

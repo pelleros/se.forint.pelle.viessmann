@@ -27,7 +27,9 @@
 // capability plans (sendCommands, from capabilityWrites.js), the heating curve (both of its
 // values at once) or the generic command card. A command is checked against the device's
 // command metadata before it is sent, goes to the device's heating circuit, and a response with
-// `success: false` is an error. Errors keep the API's reason, status and Retry-After. Anything
+// `success: false` is an error. Errors keep the API's reason, status and Retry-After; a failure
+// on Viessmann's side (5xx) shows the user a text to try again later, the details stay in the
+// log, and the write is not sent again by itself. Anything
 // that must happen around every write belongs in sendFeatureCommand, so that capability
 // listeners and Flow cards get it alike: the account's allowance (writeQuota.js) and confirming
 // the written values on a later poll (deviceMonitor.js). A command the metadata says cannot run
@@ -136,9 +138,18 @@ function checkFeatureCommand(device, path, command, parameters) {
 }
 
 /**
+ * Whether Viessmann failed on its side (HTTP 5xx), as it can for a while after a power cut.
+ * @param {unknown} status
+ * @returns {boolean}
+ */
+const isServerError = (status) => typeof status === 'number' && status >= 500 && status <= 599;
+
+/**
  * The error the user sees for a command that failed, keeping the API's reason (status,
  * Viessmann error type/message), status and Retry-After. A refused write (403) can be a temporary
- * fault at Viessmann: nothing is removed for it.
+ * fault at Viessmann: nothing is removed for it. A failure on Viessmann's side (5xx) gets the
+ * user's text that asks to try again later, and is not sent again by itself (a change that took
+ * effect later would surprise); the log keeps the status and Viessmann's error.
  * @param {CommandDevice} device
  * @param {unknown} error
  * @returns {Error & { status?: number, retryAfterMs?: number }}
@@ -148,6 +159,11 @@ function commandError(device, error) {
   if (isUserError(error)) return /** @type {Error} */ (error);
   const reason = error instanceof Error ? error.message : String(error);
   const status = /** @type {any} */ (error)?.status;
+  if (isServerError(status)) {
+    return Object.assign(userError(device, 'command_failed_temporarily'), {
+      cause: error, status, retryAfterMs: /** @type {any} */ (error)?.retryAfterMs,
+    });
+  }
   /** @type {Error & { status?: number, retryAfterMs?: number }} */
   const wrapped = new Error(status === 403
     ? translate(device.homey, 'errors.command_refused', { detail: reason })

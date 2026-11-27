@@ -190,6 +190,13 @@
           }
         }
       },
+      "device-program-is": {
+        "args": {
+          "program": {
+            "type": "autocomplete"
+          }
+        }
+      },
       "holiday-is-active": {
         "args": {}
       },
@@ -347,6 +354,13 @@
           "program": {
             "type": "dropdown",
             "values": ["normal", "reduced", "comfort", "eco"]
+          }
+        }
+      },
+      "set-device-program": {
+        "args": {
+          "program": {
+            "type": "autocomplete"
           }
         }
       },

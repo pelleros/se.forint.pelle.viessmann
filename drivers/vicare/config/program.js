@@ -179,6 +179,20 @@ function programOptions(context) {
 }
 
 /**
+ * The programs a Flow can switch the device to now: comfort and eco where the app can switch them
+ * (isSwitchable), and normal and reduced (which end comfort or eco) where it can switch one of
+ * them; none where the program only follows the time program.
+ * @param {import('./types').DeviceContext} context
+ * @returns {string[]}
+ */
+function choosablePrograms(context) {
+  const switchable = SWITCHED.filter((id) => isSwitchable(id, context));
+  if (switchable.length === 0) return [];
+  return programsFor(context.features).map((program) => program.id)
+    .filter((id) => !SWITCHED.includes(id) || switchable.includes(id));
+}
+
+/**
  * The commands that switch the picker to a program. Comfort and eco are switched on and off;
  * switching one on first switches the other off. Normal and reduced follow the device's time
  * program: choosing one ends comfort or eco, which hands control back to the time program. A
@@ -387,10 +401,11 @@ const DERIVED = [
     },
     options: programOptions,
     followsCommands: ['setable'],
+    choices: choosablePrograms,
     write: switchProgram,
   },
 ];
 
 module.exports = {
-  PATHS, FEATURES, DERIVED, PROGRAMS, ECO_PROGRAM, programsFor, programPath, programOptions, isSwitchable,
+  PATHS, FEATURES, DERIVED, PROGRAMS, ECO_PROGRAM, programsFor, programPath, programOptions, isSwitchable, choosablePrograms,
 };

@@ -41,6 +41,8 @@ const { PATHS, getCapability } = require('./config');
  *   (see flowHandlers.js); cards without a kind read or write the capability directly
  * @property {string} [argument] the card's argument that a kind compares the value with
  *   (`equals`) or takes the value from (`chooseValue`)
+ * @property {boolean} [choosable] an action's autocomplete offers only the values the device can
+ *   be set to now (a derived capability's `choices`), not every value it can show
  * @property {string} [token] the token that carries the new value (trigger kind `valueChanged`)
  * @property {boolean} [event] a trigger the app fires for an event (with its own tokens),
  *   not for a change of the capability's value; the capability is the card's $filter
@@ -101,10 +103,17 @@ const FLOW_CONDITIONS = {
     kind: 'equals',
     argument: 'state',
   },
+  // Deprecated: a fixed list; the device's own programs are offered by DEVICE_PROGRAM_IS
   HEATING_PROGRAM_IS: {
     id: 'heating-program-is',
     capability: 'thermostat_mode.heatingProgram',
     kind: 'equals',
+    argument: 'program',
+  },
+  DEVICE_PROGRAM_IS: {
+    id: 'device-program-is',
+    capability: 'thermostat_mode.heatingProgram',
+    kind: 'chooseValue',
     argument: 'program',
   },
   HOLIDAY_ACTIVE: {
@@ -202,9 +211,17 @@ const FLOW_ACTIONS = {
     kind: 'chooseValue',
     argument: 'mode',
   },
+  // Deprecated: a fixed list; the programs the device can switch to are offered by SET_DEVICE_PROGRAM
   SET_HEATING_PROGRAM: {
     id: 'set-heating-program',
     capability: 'thermostat_mode.heatingProgram',
+  },
+  SET_DEVICE_PROGRAM: {
+    id: 'set-device-program',
+    capability: 'thermostat_mode.heatingProgram',
+    kind: 'chooseValue',
+    argument: 'program',
+    choosable: true,
   },
   SET_HEATING_REDUCED_TEMPERATURE: {
     id: 'set-heating-reduced-thermostat',
@@ -346,7 +363,7 @@ const CIRCUIT_FLOW_CARDS = {
       id: 'set-circuit-operating-mode', capability: OPERATING_MODE, kind: 'chooseValue', argument: 'mode',
     },
     SET_PROGRAM: {
-      id: 'set-circuit-program', capability: PROGRAM, kind: 'chooseValue', argument: 'program',
+      id: 'set-circuit-program', capability: PROGRAM, kind: 'chooseValue', argument: 'program', choosable: true,
     },
   },
   triggers: {

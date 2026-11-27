@@ -173,6 +173,7 @@
     "command_not_executable": "De verwarming staat deze wijziging niet toe in de huidige bedrijfsmodus of het huidige programma.",
     "command_not_supported": "De verwarming biedt deze wijziging niet aan.",
     "program_not_switchable": "Bij deze verwarming kan de app dat programma niet inschakelen.",
+    "no_program_to_choose": "Het programma van deze verwarming volgt het tijdprogramma: een Flow kan het niet wisselen.",
     "mode_not_available": "Dit apparaat heeft daarvoor geen bedrijfsmodus.",
     "holiday_invalid_date": "Voer de vakantiedatums in als DD-MM-JJJJ.",
     "holiday_end_before_start": "Het vakantieprogramma moet na de start eindigen."

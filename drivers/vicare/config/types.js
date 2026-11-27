@@ -94,6 +94,8 @@
  *   capability writable; throws a user-facing error for a value the device cannot take
  * @property {string[]} [followsCommands] options that depend on the commands the device can run
  *   now: set again after a poll that changed them
+ * @property {(context: DeviceContext) => string[]} [choices] the values a write can set now (a
+ *   Flow action's autocomplete offers only these); without it, every value
  */
 
 /**

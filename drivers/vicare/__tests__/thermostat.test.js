@@ -441,6 +441,38 @@ describe('operating modes per device', () => {
   });
 });
 
+describe('program cards of the device', () => {
+  const ids = (choices) => choices.map((choice) => choice.id);
+
+  test('offer the programs the device can switch to and show its own; the cards with fixed lists run on, hidden', async () => {
+    const { device, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });
+    expect(ids(await listeners['set-device-program:program']('', { device }))).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    expect(await listeners['device-program-is:program']('kom', { device })).toEqual([{ id: 'comfort', name: 'Komfort' }]);
+
+    await listeners['set-device-program']({ device, program: { id: 'comfort', name: 'Komfort' } });
+    expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.programs.comfort', 'activate', {}]]);
+    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfort' } })).toBe(true);
+
+    // The cards with a fixed list still run in the Flows that use them, but are no longer offered
+    await listeners['set-heating-program']({ device, program: 'normal' });
+    expect(commandsSent(device)[1]).toEqual(['heating.circuits.0.operating.programs.comfort', 'deactivate', {}]);
+    // eslint-disable-next-line global-require
+    const compose = require('../driver.flow.compose.json');
+    expect(compose.actions.find((card) => card.id === 'set-heating-program').deprecated).toBe(true);
+    expect(compose.conditions.find((card) => card.id === 'heating-program-is').deprecated).toBe(true);
+  });
+
+  test('a device whose program only follows the time program offers no program to switch to, and says why', async () => {
+    const { device, listeners } = await pairedDevice('pyvicare/Vitocal250A');
+    const [only] = await listeners['set-device-program:program']('', { device });
+    expect(only).toEqual({ id: 'none', name: en.flow.no_program_to_choose });
+    await expect(listeners['set-device-program']({ device, program: only })).rejects.toThrow(en.flow.no_program_to_choose);
+    expect(commandsSent(device)).toEqual([]);
+    // The condition still shows the programs it can run
+    expect(ids(await listeners['device-program-is:program']('', { device }))).toEqual(['normal', 'reduced', 'comfort']);
+  });
+});
+
 describe('heating now, operating state and status text', () => {
   test('on a device: values, the tile state, triggers and the condition', async () => {
     const { device, cards, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });

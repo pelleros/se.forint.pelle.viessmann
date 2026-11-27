@@ -173,6 +173,7 @@
     "command_not_executable": "Instalacja grzewcza nie pozwala na tę zmianę w obecnym trybie pracy lub programie.",
     "command_not_supported": "Instalacja grzewcza nie oferuje tej zmiany.",
     "program_not_switchable": "W tej instalacji grzewczej aplikacja nie może włączyć tego programu.",
+    "no_program_to_choose": "Program tej instalacji grzewczej działa według programu czasowego: Flow nie może go zmienić.",
     "mode_not_available": "To urządzenie nie ma trybu pracy do tego.",
     "holiday_invalid_date": "Wpisz daty programu wakacyjnego w formacie DD-MM-RRRR.",
     "holiday_end_before_start": "Program wakacyjny musi się kończyć po swoim rozpoczęciu."

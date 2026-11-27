@@ -43,6 +43,7 @@ Guidance rather than rules: use judgement, and leave the code easier to follow t
 - **Split a file or function when it gets hard to follow, not at a line count.** Code that mixes several jobs, or that you have to read up and down to understand, is worth splitting; a long but plain table of configuration is not.
 - **Reuse before writing new.** Look for the module that already does the job and extend it: every command goes through `commands.js`, every error shown to users through `userErrors.js`, every Flow card through `flowCards.js` and `flowHandlers.js`.
 - **New datapoints are configuration, not code.** A new Viessmann value is an entry in `drivers/vicare/config/` (see *Add a datapoint* in the architecture document); change code only for what the configuration cannot express.
+- **Flow cards with choices offer only what the device can do:** an autocomplete from the device's own data, not a fixed list. A card that needs other behaviour (other choices, another type of argument) is replaced by a new card, and the old one gets `"deprecated": true`: Homey no longer offers it, and the Flows that use it keep working. Changing a released card's arguments breaks those Flows.
 - **Types and tests next to the code.** A new module starts with `// @ts-check`, its exported functions have JSDoc types, and its tests are in the `__tests__/` folder next to it.
 
 ## Translations

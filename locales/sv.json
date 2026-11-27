@@ -173,6 +173,7 @@
     "command_not_executable": "Värmesystemet tillåter inte den här ändringen i sitt nuvarande driftläge eller program.",
     "command_not_supported": "Värmesystemet erbjuder inte den här ändringen.",
     "program_not_switchable": "På det här värmesystemet kan appen inte slå på det programmet.",
+    "no_program_to_choose": "Det här värmesystemets program följer tidsprogrammet: ett flöde kan inte byta det.",
     "mode_not_available": "Enheten har inget driftläge för det.",
     "holiday_invalid_date": "Ange semesterdatumen som DD-MM-ÅÅÅÅ.",
     "holiday_end_before_start": "Semesterprogrammet måste sluta efter att det har börjat."

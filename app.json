@@ -1667,6 +1667,7 @@
       },
       {
         "id": "heating-program-is",
+        "deprecated": true,
         "title": {
           "en": "Program !{{is|is not}} …",
           "de": "Programm !{{ist|ist nicht}} …",
@@ -1746,6 +1747,60 @@
                 }
               }
             ]
+          }
+        ],
+        "hint": {
+          "en": "Uses the last update from Viessmann, which can be a few minutes old.",
+          "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
+          "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
+          "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
+          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+          "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
+        }
+      },
+      {
+        "id": "device-program-is",
+        "title": {
+          "en": "Program !{{is|is not}} …",
+          "de": "Programm !{{ist|ist nicht}} …",
+          "nl": "Programma !{{is|is niet}} …",
+          "fr": "Le programme !{{est|n'est pas}} …",
+          "sv": "Programmet !{{är|är inte}} …",
+          "pl": "Program !{{to|to nie}} …"
+        },
+        "titleFormatted": {
+          "en": "Program !{{is|is not}} [[program]]",
+          "de": "Programm !{{ist|ist nicht}} [[program]]",
+          "nl": "Programma !{{is|is niet}} [[program]]",
+          "fr": "Le programme !{{est|n'est pas}} [[program]]",
+          "sv": "Programmet !{{är|är inte}} [[program]]",
+          "pl": "Program !{{to|to nie}} [[program]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=thermostat_mode.heatingProgram"
+          },
+          {
+            "name": "program",
+            "type": "autocomplete",
+            "title": {
+              "en": "Program",
+              "de": "Programm",
+              "nl": "Programma",
+              "fr": "Programme",
+              "sv": "Program",
+              "pl": "Program"
+            },
+            "placeholder": {
+              "en": "Choose a program",
+              "de": "Programm wählen",
+              "nl": "Kies een programma",
+              "fr": "Choisir un programme",
+              "sv": "Välj ett program",
+              "pl": "Wybierz program"
+            }
           }
         ],
         "hint": {
@@ -2897,6 +2952,7 @@
       },
       {
         "id": "set-heating-program",
+        "deprecated": true,
         "title": {
           "en": "Set program",
           "de": "Programm setzen",
@@ -2985,6 +3041,60 @@
           "fr": "Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire de l'appareil : en choisir un arrête confort ou éco.",
           "sv": "Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer enhetens tidsprogram, så att välja något av dem avslutar komfort eller eko.",
           "pl": "Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego urządzenia, więc wybranie jednego z nich kończy program komfortowy lub eko."
+        }
+      },
+      {
+        "id": "set-device-program",
+        "title": {
+          "en": "Change program",
+          "de": "Programm wechseln",
+          "nl": "Programma wijzigen",
+          "fr": "Changer de programme",
+          "sv": "Byt program",
+          "pl": "Zmień program"
+        },
+        "titleFormatted": {
+          "en": "Change program to [[program]]",
+          "de": "Programm wechseln auf [[program]]",
+          "nl": "Programma wijzigen naar [[program]]",
+          "fr": "Changer de programme pour [[program]]",
+          "sv": "Byt program till [[program]]",
+          "pl": "Zmień program: [[program]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=thermostat_mode.heatingProgram"
+          },
+          {
+            "name": "program",
+            "type": "autocomplete",
+            "title": {
+              "en": "Program",
+              "de": "Programm",
+              "nl": "Programma",
+              "fr": "Programme",
+              "sv": "Program",
+              "pl": "Program"
+            },
+            "placeholder": {
+              "en": "Choose a program",
+              "de": "Programm wählen",
+              "nl": "Kies een programma",
+              "fr": "Choisir un programme",
+              "sv": "Välj ett program",
+              "pl": "Wybierz program"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Offers only the programs this device can switch to. Comfort and eco are switched on; switching one on ends the other. Normal and reduced follow the time program, so choosing one of them ends comfort or eco.",
+          "de": "Bietet nur die Programme an, auf die dieses Gerät wechseln kann. Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm, die Auswahl beendet daher Komfort oder Eco.",
+          "nl": "Biedt alleen de programma's waarnaar dit apparaat kan wisselen. Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma, dus een van beide kiezen beëindigt comfort of eco.",
+          "fr": "Propose uniquement les programmes vers lesquels cet appareil peut passer. Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire : en choisir un arrête confort ou éco.",
+          "sv": "Visar bara de program enheten kan byta till. Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer tidsprogrammet, så att välja något av dem avslutar komfort eller eko.",
+          "pl": "Pokazuje tylko programy, na które to urządzenie może przełączyć. Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego, więc wybranie jednego z nich kończy program komfortowy lub eko."
         }
       },
       {

@@ -54,15 +54,16 @@ everything back right away.
 | | Card |
 | --- | --- |
 | **When** | *Presence* › The last person left home |
-| **Then** | *ViCare* › **Set program to** Eco |
+| **Then** | *ViCare* › **Change program to** Eco |
 
 | | Card |
 | --- | --- |
 | **When** | *Presence* › The first person came home |
-| **Then** | *ViCare* › **Set program to** Normal |
+| **Then** | *ViCare* › **Change program to** Normal |
 
 Eco lowers the room temperature until you come back; choosing Normal ends eco and returns to the
-heating system's time program. For a longer trip, use **Start holiday program from … to …** with
+heating system's time program. The card offers only the programs your heating system lets a Flow
+switch to: where its program only follows the time program, it says so instead. For a longer trip, use **Start holiday program from … to …** with
 the dates of your trip, and **End holiday program** if you come back earlier.
 
 ## Another pump that follows the circulation pump

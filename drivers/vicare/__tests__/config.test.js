@@ -560,7 +560,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.total',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP total' },
+            title: { en: 'COP total (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,
@@ -572,7 +572,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.heating',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP heating' },
+            title: { en: 'COP heating (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,
@@ -584,7 +584,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.dhw',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP hot water' },
+            title: { en: 'COP hot water (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,

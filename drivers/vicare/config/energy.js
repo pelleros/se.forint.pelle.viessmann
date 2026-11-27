@@ -362,19 +362,21 @@ const FEATURES = {
       ...createDailyStatisticsCapabilities('compressor'),
     ],
   },
+  // The heat pump's own long-term averages, which change slowly: the titles say so, so that they
+  // are not read as the efficiency right now
   [PATHS.COP_TOTAL]: {
     capabilities: [createCopCapability('total', {
-      en: 'COP total', de: 'COP gesamt', nl: 'COP totaal', fr: 'COP total', sv: 'COP totalt', pl: 'COP systemu',
+      en: 'COP total (average)', de: 'COP gesamt (Mittelwert)', nl: 'COP totaal (gemiddeld)', fr: 'COP total (moyenne)', sv: 'COP totalt (medel)', pl: 'COP systemu (średnia)',
     })],
   },
   [PATHS.COP_HEATING]: {
     capabilities: [createCopCapability('heating', {
-      en: 'COP heating', de: 'COP Heizen', nl: 'COP verwarming', fr: 'COP chauffage', sv: 'COP värme', pl: 'COP dla ogrzewania',
+      en: 'COP heating (average)', de: 'COP Heizen (Mittelwert)', nl: 'COP verwarming (gemiddeld)', fr: 'COP chauffage (moyenne)', sv: 'COP värme (medel)', pl: 'COP dla ogrzewania (średnia)',
     })],
   },
   [PATHS.COP_DHW]: {
     capabilities: [createCopCapability('dhw', {
-      en: 'COP hot water', de: 'COP Warmwasser', nl: 'COP warm water', fr: 'COP eau chaude', sv: 'COP varmvatten', pl: 'COP dla cwu',
+      en: 'COP hot water (average)', de: 'COP Warmwasser (Mittelwert)', nl: 'COP warm water (gemiddeld)', fr: 'COP eau chaude (moyenne)', sv: 'COP varmvatten (medel)', pl: 'COP dla cwu (średnia)',
     })],
   },
   [PATHS.HEAT_OUTPUT]: {

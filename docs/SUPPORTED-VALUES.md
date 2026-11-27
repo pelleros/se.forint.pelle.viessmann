@@ -8,6 +8,8 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 
 ¹ Not shown on the device: used by Flows, voice assistants and Insights. The device shows the same setting once.
 
+The COP values are long-term averages the heat pump works out itself and change slowly: use them to follow its efficiency over months, not to control anything.
+
 ## Overview
 
 | Model | Values | Flow cards | Optional extra devices |
@@ -305,9 +307,9 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - Heating circulation pump
-- COP total
-- COP heating
-- COP hot water
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
 - Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
@@ -439,9 +441,9 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- COP total
-- COP heating
-- COP hot water
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
@@ -941,9 +943,9 @@ Optional extra devices: hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- COP total
-- COP heating
-- COP hot water
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
@@ -1036,9 +1038,9 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- COP total
-- COP heating
-- COP hot water
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.

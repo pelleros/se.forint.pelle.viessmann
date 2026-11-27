@@ -214,7 +214,7 @@ describe('COP and compressor load', () => {
 
     expect(COP.map((id) => device.getCapabilityValue(id))).toEqual([3.3, 3.4, 3]);
     expect(device.getCapabilityValue(LOAD)).toBe(42);
-    expect(COP.map((id) => device.__options.get(id).title.en)).toEqual(['COP total', 'COP heating', 'COP hot water']);
+    expect(COP.map((id) => device.__options.get(id).title.en)).toEqual(['COP total (average)', 'COP heating (average)', 'COP hot water (average)']);
     expect(device.__options.get(LOAD)).toMatchObject({ title: { en: 'Compressor load' }, units: '%' });
   });
 

@@ -151,7 +151,7 @@ The place to change when adding or removing a Viessmann datapoint. `require('./c
 | `temperatures.js` | Temperature sensors outside the heating circuit (hot water cylinder and its middle, bottom and top sensors, outside, buffer, return, primary/secondary circuit, boiler, fuel cell, compressor) |
 | `circuits.js` | Readings of the heating circuit (room, circuit temperature, supply, frost protection, heating curve) |
 | `status.js` | Running states (compressor, burner, heating rod), compressor load, burner modulation, fuel cell phase; faults, logbook, the problem alarm and the maintenance action |
-| `energy.js` | Power, the heat output now, Viessmann's consumption for yesterday, coefficients of performance, the seasonal efficiency figures (SCOP and SPF, own capabilities, never shown as a COP; a 0 for a part that has not run yet shows as no value), the statistics counters (also the heating rod's) and the daily figures of the compressor and burner counters |
+| `energy.js` | Power, the heat output now, Viessmann's consumption for yesterday, coefficients of performance (the heat pump's own long-term averages, titled "(average)" so that they are not read as the efficiency right now), the seasonal efficiency figures (SCOP and SPF, own capabilities, never shown as a COP; a 0 for a part that has not run yet shows as no value), the statistics counters (also the heating rod's) and the daily figures of the compressor and burner counters |
 | `pumps.js` | Circulation pumps (on/off), and the factory for on/off states |
 | `hotWater.js` | Hot water charging |
 | `solar.js` | Solar thermal collectors (collector and hot water temperature, solar pump) |

@@ -2635,7 +2635,7 @@
             "pl": "Obieg"
           },
           "example": {
-            "en": "Heizkreis"
+            "en": "0"
           }
         }
       ]
@@ -2688,7 +2688,12 @@
             "pl": "Opis"
           },
           "example": {
-            "en": "Burner fault"
+            "en": "Burner fault",
+            "de": "Brennerstörung",
+            "nl": "Branderstoring",
+            "fr": "Défaut brûleur",
+            "sv": "Brännarfel",
+            "pl": "Usterka palnika"
           }
         },
         {
@@ -2780,7 +2785,12 @@
             "pl": "Opis"
           },
           "example": {
-            "en": "Burner fault"
+            "en": "Burner fault",
+            "de": "Brennerstörung",
+            "nl": "Branderstoring",
+            "fr": "Défaut brûleur",
+            "sv": "Brännarfel",
+            "pl": "Usterka palnika"
           }
         },
         {

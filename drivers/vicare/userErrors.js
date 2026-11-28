@@ -74,7 +74,8 @@ function isUserError(error) {
 function userErrorFrom(device, error) {
   const code = /** @type {any} */ (error)?.code;
   if (typeof code !== 'string' || translate(undefined, `flow.${code}`) === `flow.${code}`) return error;
-  return userError(device, code);
+  const tags = /** @type {any} */ (error)?.tags;
+  return userError(device, code, tags && typeof tags === 'object' ? tags : {});
 }
 
 module.exports = { userError, userErrorFrom, isUserError };

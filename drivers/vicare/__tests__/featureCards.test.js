@@ -189,8 +189,8 @@ describe('commands', () => {
     await expect(featureCards.runCommand(device, curve, '[1]')).rejects.toThrow('The parameters must be a JSON object');
     await expect(featureCards.runCommand(device, curve, '{"slope": 1, "shift": 2, "speed": 3}'))
       .rejects.toThrow('The command has no parameter speed.');
-    await expect(featureCards.runCommand(device, curve, '{"slope": 9, "shift": 2}')).rejects.toThrow('slope is outside the supported range');
-    await expect(featureCards.runCommand(device, curve, '{"shift": 2}')).rejects.toThrow('Missing required parameter: slope');
+    await expect(featureCards.runCommand(device, curve, '{"slope": 9, "shift": 2}')).rejects.toThrow('The value of slope is outside the range the heating system accepts.');
+    await expect(featureCards.runCommand(device, curve, '{"shift": 2}')).rejects.toThrow('The command needs a value for slope.');
     await expect(featureCards.runCommand(device, { name: 'x' }, '{}')).rejects.toThrow('Choose an entry from the list.');
     device._commands = undefined;
     await expect(featureCards.runCommand(device, curve, '{"slope": 1, "shift": 2}')).rejects.toThrow('The commands of the device are not known yet');

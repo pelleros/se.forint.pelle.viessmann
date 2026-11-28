@@ -92,7 +92,7 @@ describe('hot water', () => {
 
   test('is refused without a known target, outside the device\'s limits, or when the change fails', async () => {
     const { device } = await heatPump();
-    await expect(boostsOf(device).boostHotWater(75, 30)).rejects.toThrow('temperature is outside the supported range');
+    await expect(boostsOf(device).boostHotWater(75, 30)).rejects.toThrow('The value of temperature is outside the range the heating system accepts.');
 
     device.oAuth2Client.executeCommand.mockRejectedValueOnce(new Error('HTTP 502'));
     await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Error executing command: HTTP 502');

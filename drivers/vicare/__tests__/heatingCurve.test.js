@@ -73,8 +73,8 @@ test('a value the curve already has is not sent and not counted', async () => {
 
 test('a value outside the device\'s limits is refused before anything is sent or counted', async () => {
   const { device } = await polledFixtureDevice();
-  await expect(heatingCurve.writeCurve(device, { shift: 41 })).rejects.toThrow('shift is outside the supported range');
-  await expect(heatingCurve.adjustShift(device, -8)).rejects.toThrow('shift is outside the supported range');
+  await expect(heatingCurve.writeCurve(device, { shift: 41 })).rejects.toThrow('The value of shift is outside the range the heating system accepts.');
+  await expect(heatingCurve.adjustShift(device, -8)).rejects.toThrow('The value of shift is outside the range the heating system accepts.');
   expect(sent(device)).toEqual([]);
   expect(device._writeLimiters).toBeUndefined();
 });

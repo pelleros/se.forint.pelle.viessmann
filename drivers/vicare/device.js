@@ -50,6 +50,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { enabledGroups } = require('./optionalGroups');
 const { pollFilter, pollingKey } = require('./pollPlan');
 const { boostsOf } = require('./boost');
+const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
 
 module.exports = class ViessmannDevice extends OAuth2Device {
 
@@ -57,6 +58,10 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   static PATHS = PATHS;
 
   async onOAuth2Init() {
+    // Before the first await: the listeners the library just added to the login's client for this
+    // device (clientListeners.js). A repair runs this again and keeps the ones noted first
+    this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
+    this._clientListenersBefore = undefined;
     // The polling key is known before the first await, so that onOAuth2Deleted and
     // onOAuth2Uninit can stop polling at any moment (pairings before 1.0.4 keep it in data)
     this._uninitialized = false;
@@ -109,6 +114,7 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   }
 
   async onInit() {
+    this._clientListenersBefore = listenersBefore(this);
     await super.onInit();
     if (process.env.DEBUG) {
       this.log('[ViessmannDevice::onInit] called');
@@ -122,6 +128,9 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   async onOAuth2Deleted() {
     // Stop polling right away: a poll that runs after deletion fails with device_not_found
     await this.stopUpdates();
+    // The login's client no longer keeps the deleted device in memory
+    releaseClient(this, this._ownClientListeners);
+    this._ownClientListeners = null;
   }
 
   // Stops polling, the event log and the timers of temporary changes (the store keeps those)

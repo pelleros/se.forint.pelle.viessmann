@@ -10,6 +10,7 @@
 // eslint-disable-next-line global-require
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
+const { EventEmitter } = require('events');
 const { OAuth2Driver } = require('homey-oauth2app');
 const ViessmannDevice = require('../device');
 const { extraEntries } = require('../extraPairing');
@@ -34,23 +35,34 @@ const source = (deviceId = '0', modelId = 'E3_Vitocal_250') => ({
 const entries = (kind, fixture, deviceId) => extraEntries(kind, source(deviceId), findFixtureDevice(fixture).features, { t, version: APP_VERSION });
 const filters = (client) => client.getFeatures.mock.calls.map(([request]) => request.filter?.split(','));
 
-// The ViCare device of a fixture, on the same Homey and polled by the ViCare driver
-async function addMainDevice(setup, fixture, client) {
+// The ViCare device of a fixture, on the same Homey and polled by the ViCare driver. `onInit`:
+// started as Homey starts a device, the library's part first (the login's client from
+// `setup.homey.app`); otherwise onOAuth2Init with `client`
+async function addMainDevice(setup, fixture, client, { onInit = false } = {}) {
   const { features } = findFixtureDevice(fixture);
   const device = new ViessmannDevice();
   device.driver = setup.vicare;
   device.homey = setup.homey;
   device.__store = clone({
-    ...IDS, roles: source().device.roles, ...setup.vicare._readDeviceMetadata(clone(features)), version: APP_VERSION, OAuth2SessionId: 'session-1',
+    ...IDS,
+    roles: source().device.roles,
+    ...setup.vicare._readDeviceMetadata(clone(features)),
+    version: APP_VERSION,
+    OAuth2SessionId: 'session-1',
+    ...(onInit ? { OAuth2ConfigId: 'default' } : {}),
   });
   device.__data = { id: KEY };
   device.__settings = { heatingCircuit: 'auto' };
   device.setWarning = jest.fn(async () => {});
   device.unsetWarning = jest.fn(async () => {});
   device.getName = () => 'Viessmann Vitocal 250';
-  device.oAuth2Client = client;
   setup.vicare.getDevices = () => [device];
-  await device.onOAuth2Init();
+  if (onInit) {
+    await device.onInit();
+  } else {
+    device.oAuth2Client = client;
+    await device.onOAuth2Init();
+  }
   return device;
 }
 
@@ -64,6 +76,140 @@ beforeEach(() => {
 afterEach(() => {
   random.mockRestore();
   jest.restoreAllMocks();
+});
+
+describe('devices added and deleted on a login that other devices share', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+  const EVENTS = ['save', 'destroy', 'expired'];
+  const counts = (client) => Object.fromEntries(EVENTS.map((event) => [event, client.listenerCount(event)]));
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  // The app's OAuth2 clients, as homey-oauth2app 3.7's OAuth2App: one per login, made on first
+  // use, with the app's own 'destroy' listener
+  function oAuth2App(makeClient) {
+    const clients = new Map();
+    const key = ({ sessionId, configId }) => `${configId}/${sessionId}`;
+    return {
+      hasOAuth2Client: (ids) => clients.has(key(ids)),
+      getOAuth2Client(ids) {
+        if (!clients.has(key(ids))) {
+          const client = makeClient();
+          client.on('destroy', () => clients.delete(key(ids)));
+          clients.set(key(ids), client);
+        }
+        return clients.get(key(ids));
+      },
+    };
+  }
+
+  // The ViCare device and the hot water device of one Viessmann device, on one login, started as
+  // Homey starts a device that was just paired (onInit)
+  async function oneLogin() {
+    const setup = extraHomey();
+    const client = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    setup.homey.app = oAuth2App(() => client);
+    const main = await addMainDevice(setup, FIXTURE, undefined, { onInit: true });
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], undefined, { onInit: true });
+    return {
+      setup, client, main, hotWater,
+    };
+  }
+
+  test('a new ViCare device and a new extra device start polling by themselves and share one poll', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    expect(main.oAuth2Client).toBe(client);
+    expect(hotWater.oAuth2Client).toBe(client);
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main, hotWater]);
+    // The ViCare device's first poll, and the hot water device takes its values from it
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(main.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(hotWater.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+  });
+
+  test('a deleted device removes only its own listeners from the login; the other keeps them and its poll', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    // Each device's three, and the app's own 'destroy' listener
+    expect(counts(client)).toEqual({ save: 2, destroy: 3, expired: 2 });
+
+    await hotWater.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 2, expired: 1 });
+    client.emit('expired');
+    await settle();
+    expect(main.setUnavailable).toHaveBeenCalledWith('The session has expired. Please re-authorize.');
+    expect(hotWater.setUnavailable).not.toHaveBeenCalled();
+
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main]);
+    client.getFeatures.mockClear();
+    await poller(setup).start();
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 0, destroy: 1, expired: 0 });
+    expect(poller(setup)).toBeUndefined();
+    // What stays is the app's own: a login removed later reaches no deleted device
+    main.setUnavailable.mockClear();
+    client.emit('destroy');
+    await settle();
+    expect(main.setUnavailable).not.toHaveBeenCalled();
+    expect(setup.homey.app.hasOAuth2Client({ sessionId: 'session-1', configId: 'default' })).toBe(false);
+    expect(main.error).not.toHaveBeenCalled();
+    expect(hotWater.error).not.toHaveBeenCalled();
+  });
+
+  test('a poll answered after the devices were deleted leaves them alone', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    let answer;
+    client.getFeatures.mockImplementationOnce(() => new Promise((resolve) => {
+      answer = resolve;
+    }));
+    const onFeaturesUpdated = jest.spyOn(main, 'onFeaturesUpdated');
+    const onSharedFeatures = jest.spyOn(hotWater, 'onSharedFeatures');
+    const poll = poller(setup).start();
+
+    await hotWater.onDeleted();
+    const mainDeleted = main.onDeleted();
+    answer(clone(findFixtureDevice(FIXTURE).features));
+    await Promise.all([poll, mainDeleted]);
+    await settle();
+
+    expect(onFeaturesUpdated).not.toHaveBeenCalled();
+    expect(onSharedFeatures).not.toHaveBeenCalled();
+    expect(setup.vicare.error).not.toHaveBeenCalled();
+    expect(main.error).not.toHaveBeenCalled();
+    expect(hotWater.error).not.toHaveBeenCalled();
+    expect(counts(client)).toEqual({ save: 0, destroy: 1, expired: 0 });
+  });
+
+  test('a repaired device, deleted, removes the listeners it had on its first login', async () => {
+    const { client, main } = await oneLogin();
+    // The library's repair gives the device a new client and runs onOAuth2Init again
+    const repaired = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    main.oAuth2Client = repaired;
+    await main.onOAuth2Init();
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 2, expired: 1 });
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('where its own listeners cannot be told apart, a deleted device removes none and is deleted anyway', async () => {
+    const setup = extraHomey();
+    const client = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    // Another version of the library, whose app cannot say whether a login has a client yet
+    setup.homey.app = { getOAuth2Client: () => client };
+    const main = await addMainDevice(setup, FIXTURE, undefined, { onInit: true });
+    expect(counts(client)).toEqual({ save: 1, destroy: 1, expired: 1 });
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 1, expired: 1 });
+    expect(main.error).not.toHaveBeenCalled();
+    expect(poller(setup)).toBeUndefined();
+  });
 });
 
 describe('the shared poll', () => {

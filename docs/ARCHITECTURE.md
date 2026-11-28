@@ -46,6 +46,7 @@ The design choice that shapes everything: **there is one device type for every V
 │   ├── capabilityWrites.js      # Capability writes: the device's own path, or a derived capability's commands
 │   ├── holiday.js               # The holiday program's Flow actions (dates checked as pure functions)
 │   ├── migrations.js            # Store migrations, one step per release
+│   ├── clientListeners.js       # A deleted device's listeners on its login's OAuth2 client, removed
 │   ├── device.js                # OAuth2Device: the device's state and lifecycle, wired to the modules above
 │   ├── driver.js                # OAuth2Driver: the pollers, trigger cards and pairing, wired to the modules
 │   ├── flowCards.js             # Runtime mapping of the Flow cards: card id → capability (and kind)
@@ -112,11 +113,14 @@ The design choice that shapes everything: **there is one device type for every V
 
 | When | Device method | Module |
 |---|---|---|
-| Start | `onOAuth2Init` | `migrations.js`, then `capabilitySetup.js` (capabilities, options, modes, listeners), `boost.js`, polling |
+| Start | `onInit`, `onOAuth2Init` | `clientListeners.js` (notes the device's own listeners on its login's client), `migrations.js`, then `capabilitySetup.js` (capabilities, options, modes, listeners), `boost.js`, polling |
+| Deleted | `onOAuth2Deleted` | stops polling, the event log and the boost timers, then `clientListeners.js` removes the device's own listeners |
 | Poll response | `onFeaturesUpdated`, `setCapabilityValueIfPossible` | `featureUpdates.js`, with `deviceMetadata.js` (new features, learned roles) and `deviceMonitor.js` |
 | Write | `writeCapability`, `executeCommand`, `showWrittenValues`, `checkOperatingMode` | `capabilityWrites.js`, which sends through `commands.js` |
 | Setting changed | `onSettings`, `applyEnabledGroups` | `deviceSettings.js` |
 | Metadata refresh, circuit change, maintenance action | `refreshStoredMetadata`, `mergeRefreshedMetadata`, `applyCircuitMetadata` | `deviceMetadata.js` |
+
+homey-oauth2app's `OAuth2Device.onInit` adds a `save`, `destroy` and `expired` listener for every device to its login's OAuth2 client and never removes them; the client is shared by every device of the login, so a deleted device would stay in memory while another device of the login remains. `clientListeners.js` notes a device's own listeners, the ones that appear on the client between the start of its `onInit` and the start of its `onOAuth2Init` (the library adds them in between without an `await`, so no other device's can), and removes exactly those in `onOAuth2Deleted`, not on unload. Where they cannot be told apart (another version of the library), nothing is noted and nothing removed, as before; a repair, which runs `onOAuth2Init` again with a new client, keeps the listeners noted first. Polls, boost timers and the event log already stop when a device is deleted, and a poll answered after that leaves it alone.
 
 The module functions take the device as their first argument and call its methods for the steps another module or a test may replace (`device.initializeCapabilities()`, not the module's own function), so a method stays on the device as a one-line delegation that returns the module's promise. Decisions that need no device are exported as pure functions and tested on their own (`optionsPath`, `mergeMetadata`, `readDeviceMetadata`, `circuitSetting`, `pollFilter`, `pairedDevice`, `retryDelay`, `pollErrorMessage`, …). The driver keeps its pollers (`_startPolling`, `_pausePolling`, `_resumePolling`, `_stopPolling`, and `follow`/`unfollow` for the extra devices), the trigger cards per capability and `onPairListDevices`, and takes the rest from `pollPlan.js`, `lib/apiError.js`, `lib/errorMessages.js`, `pairSession.js`, `deviceMetadata.js` and `flowHandlers.js`.
 

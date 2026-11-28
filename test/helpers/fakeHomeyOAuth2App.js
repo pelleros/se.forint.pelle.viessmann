@@ -99,6 +99,49 @@ class FakeOAuth2Device {
     return this.__data;
   }
 
+  // As homey-oauth2app 3.7's OAuth2Device (without the migration of old pairings): onInit takes
+  // the login's shared client from the app, adds this device's save, destroy and expired
+  // listeners to it, then runs onOAuth2Init; onDeleted runs onOAuth2Deleted. The library never
+  // removes the listeners. Tests that use them give the device a `homey.app`
+  async onInit() {
+    const { OAuth2SessionId: sessionId, OAuth2ConfigId: configId } = this.getStore();
+    this.oAuth2Client = this.homey.app.getOAuth2Client({ sessionId, configId });
+    this.oAuth2Client.on('save', () => {
+      this.onOAuth2Saved().catch((error) => this.error(error));
+    });
+    this.oAuth2Client.on('destroy', () => {
+      this.onOAuth2Destroyed().catch((error) => this.error(error));
+    });
+    this.oAuth2Client.on('expired', () => {
+      this.onOAuth2Expired().catch((error) => this.error(error));
+    });
+    await this.onOAuth2Init();
+  }
+
+  async onOAuth2Init() {
+    // Extended by the device
+  }
+
+  async onOAuth2Saved() {
+    // As the library: nothing
+  }
+
+  async onOAuth2Destroyed() {
+    await this.setUnavailable('The session has been revoked. Please re-authorize.');
+  }
+
+  async onOAuth2Expired() {
+    await this.setUnavailable('The session has expired. Please re-authorize.');
+  }
+
+  async onDeleted() {
+    await this.onOAuth2Deleted();
+  }
+
+  async onOAuth2Deleted() {
+    // Extended by the device
+  }
+
 }
 
 class FakeOAuth2Driver {

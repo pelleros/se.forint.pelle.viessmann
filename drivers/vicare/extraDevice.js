@@ -49,6 +49,7 @@ const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./c
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
 const profiles = require('./extraProfiles');
+const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
 
 // The driver that polls every Viessmann device
 const POLL_DRIVER = 'vicare';
@@ -116,7 +117,16 @@ class ExtraDevice extends OAuth2Device {
     return /** @type {any} */ (this.constructor).KIND;
   }
 
+  async onInit() {
+    this._clientListenersBefore = listenersBefore(this);
+    await super.onInit();
+  }
+
   async onOAuth2Init() {
+    // Before the first await: the listeners the library just added to the login's client for this
+    // device (clientListeners.js). A repair runs this again and keeps the ones noted first
+    this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
+    this._clientListenersBefore = undefined;
     this._uninitialized = false;
     this._installationId = this.getStoreValue('installationId');
     this._gatewaySerial = this.getStoreValue('gatewaySerial');
@@ -147,6 +157,9 @@ class ExtraDevice extends OAuth2Device {
 
   async onOAuth2Deleted() {
     await this.stopUpdates();
+    // The login's client no longer keeps the deleted device in memory
+    releaseClient(this, this._ownClientListeners);
+    this._ownClientListeners = null;
   }
 
   /* The device's part of the Viessmann device */

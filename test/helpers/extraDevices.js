@@ -89,12 +89,14 @@ function extraHomey() {
  * @param {any} client
  * @param {{ sessionId?: string }} [options]
  */
-async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session-1', prepare } = {}) {
+// `onInit`: started as Homey starts a device, the library's part first (the login's client from
+// `setup.homey.app`); otherwise onOAuth2Init with `client`
+async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session-1', prepare, onInit = false } = {}) {
   const { Device } = extraClasses()[kind];
   const device = new Device();
   device.driver = setup.extra[kind];
   device.homey = setup.homey;
-  device.__store = clone({ ...entry.store, OAuth2SessionId: sessionId });
+  device.__store = clone({ ...entry.store, OAuth2SessionId: sessionId, ...(onInit ? { OAuth2ConfigId: 'default' } : {}) });
   device.__data = clone(entry.data);
   device.getName = () => entry.name;
   device.setWarning = jest.fn(async () => {});
@@ -105,10 +107,10 @@ async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session
   }
   device.addCapability.mockClear();
   device.setCapabilityOptions.mockClear();
-  device.oAuth2Client = client;
+  if (!onInit) device.oAuth2Client = client;
   // A test's changes to the device before it starts, e.g. how Homey behaves
   if (prepare) prepare(device);
-  await device.onOAuth2Init();
+  await (onInit ? device.onInit() : device.onOAuth2Init());
   return device;
 }
 

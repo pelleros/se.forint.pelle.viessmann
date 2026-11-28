@@ -130,7 +130,9 @@ const CONDITIONS = {
   equals: (args, mapping) => knownValue(args.device, mapping) === args[/** @type {string} */ (mapping.argument)],
   // The value is the one chosen in the card's `argument` (an autocomplete of the device's values)
   chooseValue: (args, mapping) => knownValue(args.device, mapping) === chosenId(args, mapping),
-  compare: (args, mapping) => compareNumber(knownValue(args.device, mapping), args.comparison, Number(args.temperature)),
+  // Above or below the number in the card's `argument` (`temperature` on the temperature cards)
+  compare: (args, mapping) => compareNumber(knownValue(args.device, mapping), args.comparison,
+    Number(args[mapping.argument || 'temperature'])),
   // Any numeric feature of the device (featureCards.js), for standard Flows
   async compareFeature(args) {
     const { number } = await featureCards.readNumber(args.device, args.feature);

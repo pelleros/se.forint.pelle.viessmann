@@ -36,6 +36,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | heating circulation pump | tile, Flow | Heizkreispumpe | circulatiepomp verwarming | circulateur chauffage | cirkulationspump värme | pompa obiegu grzewczego |
 | hot water loading pump | tile | Speicherladepumpe | boilerlaadpomp | pompe de charge eau chaude | laddpump varmvatten | pompa ładująca podgrzewacz cwu |
 | buffer cylinder | tile | Pufferspeicher | buffervat | ballon tampon | bufferttank | zasobnik buforowy |
+| system pressure (water pressure of the heating system) | tile, Flow | Anlagendruck | installatiedruk ¹ | pression de l'installation ¹ | systemtryck | ciśnienie w instalacji ¹ |
 | frost protection | tile | Frostschutz | vorstbeveiliging | protection antigel | frostskydd | zabezpieczenie przed zamrożeniem |
 | defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
 | starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |

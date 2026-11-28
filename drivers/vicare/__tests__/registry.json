@@ -103,7 +103,8 @@
     "measure_scop_number.dhw",
     "measure_spf_number.total",
     "measure_spf_number.heating",
-    "measure_spf_number.dhw"
+    "measure_spf_number.dhw",
+    "measure_pressure.system"
   ],
   "retiredCapabilities": {
     "measure_something_active.compressor": "Renamed to measure_compressor_active in commit d9a0906 (v1.0.11). Users lost their compressor Insights history at the time.",
@@ -153,6 +154,17 @@
             "values": ["above", "below"]
           },
           "temperature": {
+            "type": "number"
+          }
+        }
+      },
+      "system-pressure-is": {
+        "args": {
+          "comparison": {
+            "type": "dropdown",
+            "values": ["above", "below"]
+          },
+          "pressure": {
             "type": "number"
           }
         }
@@ -455,6 +467,12 @@
         "args": {},
         "tokens": {
           "temperature": "number"
+        }
+      },
+      "system-pressure-changed": {
+        "args": {},
+        "tokens": {
+          "pressure": "number"
         }
       },
       "fault-reported": {

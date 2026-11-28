@@ -32,7 +32,7 @@ const CUSTOM_CAPABILITIES_DIR = path.join(__dirname, '../../../.homeycompose/cap
 
 // Homey system capabilities this app builds sub-capabilities on
 // (https://apps-sdk-v3.developer.homey.app/tutorial-device-capabilities.html).
-const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity'];
+const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity', 'measure_pressure'];
 
 // Runtime mapping in flowCards.js per card group of a compose file, per driver: the ViCare
 // driver's, and each extra driver's own (by its kind)

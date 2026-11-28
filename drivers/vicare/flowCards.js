@@ -40,7 +40,8 @@ const { PATHS, getCapability } = require('./config');
  * @property {string} [kind] how a card that does more than read or write its capability runs
  *   (see flowHandlers.js); cards without a kind read or write the capability directly
  * @property {string} [argument] the card's argument that a kind compares the value with
- *   (`equals`) or takes the value from (`chooseValue`)
+ *   (`equals`; `compare`, whose argument is `temperature` without one) or takes the value from
+ *   (`chooseValue`)
  * @property {boolean} [choosable] an action's autocomplete offers only the values the device can
  *   be set to now (a derived capability's `choices`), not every value it can show
  * @property {string} [token] the token that carries the new value (trigger kind `valueChanged`)
@@ -86,6 +87,12 @@ const FLOW_CONDITIONS = {
     id: 'hot-water-temperature-is',
     capability: capabilityOf(PATHS.HOT_WATER_TEMP),
     kind: 'compare',
+  },
+  SYSTEM_PRESSURE_IS: {
+    id: 'system-pressure-is',
+    capability: capabilityOf(PATHS.SYSTEM_PRESSURE),
+    kind: 'compare',
+    argument: 'pressure',
   },
   // Any numeric Viessmann feature by name (featureCards.js); every device, also in standard Flows
   FEATURE_VALUE_IS: {
@@ -319,6 +326,12 @@ const FLOW_TRIGGERS = {
     id: 'hot-water-temperature-changed',
     capability: capabilityOf(PATHS.HOT_WATER_TEMP),
     kind: 'changed',
+  },
+  SYSTEM_PRESSURE_CHANGED: {
+    id: 'system-pressure-changed',
+    capability: capabilityOf(PATHS.SYSTEM_PRESSURE),
+    kind: 'valueChanged',
+    token: 'pressure',
   },
   // Events, fired by deviceMonitor.js (offered on every device: alarm_problem is on every device)
   FAULT_REPORTED: {

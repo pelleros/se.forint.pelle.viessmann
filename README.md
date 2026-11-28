@@ -13,7 +13,7 @@ Optional extra devices: in "Add device" the app also offers *ViCare – heating 
 ## Guides
 
 - [Google Home and voice](docs/GOOGLE-HOME.md): control the heating and hot water with Google Home and by voice (also in [Deutsch](docs/GOOGLE-HOME.de.md), [Nederlands](docs/GOOGLE-HOME.nl.md), [Français](docs/GOOGLE-HOME.fr.md), [Svenska](docs/GOOGLE-HOME.sv.md) and [Polski](docs/GOOGLE-HOME.pl.md)).
-- [Flow examples](docs/FLOW-EXAMPLES.md): hot water in the cheapest hours, solar surplus, away mode, a pump that follows the circulation pump.
+- [Flow examples](docs/FLOW-EXAMPLES.md): hot water in the cheapest hours, solar surplus, away mode, a pump that follows the circulation pump, a low water pressure.
 - [Supported values per model](docs/SUPPORTED-VALUES.md): what the app shows for each heating system it is tested with.
 - [Troubleshooting](docs/TROUBLESHOOTING.md): setup, common problems and how to send a useful report.
 

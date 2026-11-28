@@ -236,6 +236,64 @@ describe('triggers from polled values', () => {
   });
 });
 
+describe('the system pressure (Vitodens 200 E3 with TCU: 1.6 bar)', () => {
+  const GAS_BOILER = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'vitodens_200_dh_features.json'), 'utf8'));
+  const PRESSURE = 'heating.sensors.pressure.supply';
+  const enabledFeatures = (dump) => dump.data.filter((feature) => feature.isEnabled).map((feature) => feature.feature);
+
+  async function gasBoiler(features = enabledFeatures(GAS_BOILER)) {
+    const { driver, cards } = driverWithFlow();
+    await driver.onOAuth2Init();
+    const device = new ViessmannDevice();
+    device.driver = driver;
+    device._roles = ['type:boiler', 'type:heating;integrated', 'type:dhw;integrated'];
+    device._features = features;
+    await device.initializeCapabilities();
+    return { device, cards };
+  }
+
+  test('shows the pressure in bar, as Viessmann reports it', async () => {
+    const { device } = await gasBoiler();
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(device.getCapabilityValue('measure_pressure.system')).toBe(1.6);
+    expect(device.getCapabilityOptions('measure_pressure.system')).toEqual(expect.objectContaining({
+      units: 'bar', decimals: 1, preventInsights: false,
+    }));
+  });
+
+  test('a change fires "System pressure changed" with the new pressure; the first value is no change', async () => {
+    const { device, cards } = await gasBoiler();
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(cards['trigger/system-pressure-changed'].trigger).not.toHaveBeenCalled();
+    await device.onFeaturesUpdated(withProperty(GAS_BOILER, PRESSURE, 'value', 0.9), false);
+    expect(cards['trigger/system-pressure-changed'].trigger).toHaveBeenCalledWith(device, { pressure: 0.9 }, {});
+    expect(cards['trigger/outside-temperature-changed'].trigger).not.toHaveBeenCalled();
+  });
+
+  test('the condition compares with the limit the user chose, and fails while no pressure is known', async () => {
+    const { device, cards } = await gasBoiler();
+    const run = (comparison, pressure) => cards['condition/system-pressure-is'].run({ device, comparison, pressure });
+    await expect(run('below', 1)).rejects.toThrow('No current value from Viessmann yet');
+    await device.onFeaturesUpdated(withProperty(GAS_BOILER, PRESSURE, 'value', 0.9), false);
+    await expect(run('below', 1)).resolves.toBe(true);
+    await expect(run('below', 0.9)).resolves.toBe(false);
+    await expect(run('above', 0.8)).resolves.toBe(true);
+  });
+
+  test('only a device that reports the pressure gets it, and a device paired before gets it from an extended poll', async () => {
+    const heatPump = await pairedHeatPump(driverWithFlow().driver);
+    expect(heatPump.hasCapability('measure_pressure.system')).toBe(false);
+
+    const { device } = await gasBoiler(enabledFeatures(GAS_BOILER).filter((feature) => feature !== PRESSURE));
+    expect(device.hasCapability('measure_pressure.system')).toBe(false);
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(device.hasCapability('measure_pressure.system')).toBe(false);
+    await device.onFeaturesUpdated(clone(GAS_BOILER), true);
+    expect(device.hasCapability('measure_pressure.system')).toBe(true);
+    expect(device.getStoreValue('features')).toContain(PRESSURE);
+  });
+});
+
 describe('fireValueTriggers', () => {
   test('a failing trigger is logged and the others still run', async () => {
     const failing = {

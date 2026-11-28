@@ -466,6 +466,57 @@
         ]
       },
       {
+        "id": "system-pressure-changed",
+        "title": {
+          "en": "System pressure changed",
+          "de": "Anlagendruck hat sich geändert",
+          "nl": "Installatiedruk is veranderd",
+          "fr": "La pression de l'installation a changé",
+          "sv": "Systemtrycket ändrades",
+          "pl": "Ciśnienie w instalacji zmieniło się"
+        },
+        "titleFormatted": {
+          "en": "System pressure changed",
+          "de": "Anlagendruck hat sich geändert",
+          "nl": "Installatiedruk is veranderd",
+          "fr": "La pression de l'installation a changé",
+          "sv": "Systemtrycket ändrades",
+          "pl": "Ciśnienie w instalacji zmieniło się"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_pressure.system"
+          }
+        ],
+        "hint": {
+          "en": "Runs when an update from Viessmann shows the change, so up to a few minutes after it happened.",
+          "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
+          "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
+          "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
+          "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+          "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
+        },
+        "tokens": [
+          {
+            "name": "pressure",
+            "type": "number",
+            "title": {
+              "en": "Pressure",
+              "de": "Druck",
+              "nl": "Druk",
+              "fr": "Pression",
+              "sv": "Tryck",
+              "pl": "Ciśnienie"
+            },
+            "example": {
+              "en": "1.6"
+            }
+          }
+        ]
+      },
+      {
         "id": "fault-reported",
         "title": {
           "en": "The heating system reported a fault",
@@ -1414,6 +1465,91 @@
               "fr": "Température",
               "sv": "Temperatur",
               "pl": "Temperatura"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Uses the last value Viessmann reported (updated every few minutes). The card fails while no value is known.",
+          "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
+          "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
+          "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
+          "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+          "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
+        }
+      },
+      {
+        "id": "system-pressure-is",
+        "title": {
+          "en": "System pressure !{{is|is not}} above/below",
+          "de": "Anlagendruck !{{ist|ist nicht}} über/unter",
+          "nl": "Installatiedruk !{{is|is niet}} boven/onder",
+          "fr": "La pression de l'installation !{{est|n'est pas}} au-dessus/en dessous",
+          "sv": "Systemtrycket !{{är|är inte}} över/under",
+          "pl": "Ciśnienie w instalacji !{{jest|nie jest}} powyżej/poniżej"
+        },
+        "titleFormatted": {
+          "en": "System pressure !{{is|is not}} [[comparison]] [[pressure]] bar",
+          "de": "Anlagendruck !{{ist|ist nicht}} [[comparison]] [[pressure]] bar",
+          "nl": "Installatiedruk !{{is|is niet}} [[comparison]] [[pressure]] bar",
+          "fr": "La pression de l'installation !{{est|n'est pas}} [[comparison]] [[pressure]] bar",
+          "sv": "Systemtrycket !{{är|är inte}} [[comparison]] [[pressure]] bar",
+          "pl": "Ciśnienie w instalacji !{{jest|nie jest}} [[comparison]] [[pressure]] bar"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_pressure.system"
+          },
+          {
+            "name": "comparison",
+            "type": "dropdown",
+            "title": {
+              "en": "Comparison",
+              "de": "Vergleich",
+              "nl": "Vergelijking",
+              "fr": "Comparaison",
+              "sv": "Jämförelse",
+              "pl": "Porównanie"
+            },
+            "values": [
+              {
+                "id": "above",
+                "title": {
+                  "en": "above",
+                  "de": "über",
+                  "nl": "boven",
+                  "fr": "au-dessus de",
+                  "sv": "över",
+                  "pl": "powyżej"
+                }
+              },
+              {
+                "id": "below",
+                "title": {
+                  "en": "below",
+                  "de": "unter",
+                  "nl": "onder",
+                  "fr": "en dessous de",
+                  "sv": "under",
+                  "pl": "poniżej"
+                }
+              }
+            ]
+          },
+          {
+            "name": "pressure",
+            "type": "number",
+            "min": 0,
+            "max": 6,
+            "step": 0.1,
+            "title": {
+              "en": "Pressure",
+              "de": "Druck",
+              "nl": "Druk",
+              "fr": "Pression",
+              "sv": "Tryck",
+              "pl": "Ciśnienie"
             }
           }
         ],

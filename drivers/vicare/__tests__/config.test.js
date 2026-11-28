@@ -1120,6 +1120,19 @@ describe('Config funktioner', () => {
           },
         ],
       },
+      'heating.sensors.pressure.supply': {
+        capabilities: [{
+          capabilityName: 'measure_pressure.system',
+          propertyPath: 'value.value',
+          capabilityOptions: {
+            title: { en: 'System pressure' },
+            units: 'bar',
+            decimals: 1,
+            preventInsights: false,
+            preventTag: false,
+          },
+        }],
+      },
     };
     // A fallback path with the capabilities of its main path
     for (const expected of Object.values(expectedFeatures)) {

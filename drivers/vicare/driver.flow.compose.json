@@ -1023,7 +1023,7 @@
     {
       "id": "do-one-time-hot-water-charge",
       "title": {
-        "en": "Set one time hot water charge",
+        "en": "Set one-time hot water charge",
         "de": "Einmalige Warmwasserbereitung einstellen",
         "nl": "Eenmalig warm water opwarmen instellen",
         "fr": "Régler la charge unique d'eau chaude",
@@ -1031,7 +1031,7 @@
         "pl": "Ustaw jednorazowy podgrzew cwu"
       },
       "titleFormatted": {
-        "en": "Set one time hot water charge to [[active]]",
+        "en": "Set one-time hot water charge to [[active]]",
         "de": "Einmalige Warmwasserbereitung auf [[active]] setzen",
         "nl": "Eenmalig warm water opwarmen instellen op [[active]]",
         "fr": "Régler la charge unique d'eau chaude sur [[active]]",

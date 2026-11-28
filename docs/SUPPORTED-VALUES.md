@@ -91,7 +91,7 @@ The COP values are long-term averages the heat pump works out itself and change 
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Room temperature
 - Room Temperature ¹
 - Hot water temperature
@@ -136,7 +136,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
 - Outside temperature
 - Heating supply temperature
@@ -178,7 +178,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Room temperature
 - Room Temperature ¹
 - Outside temperature
@@ -244,7 +244,7 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -327,7 +327,7 @@ Optional extra devices: 2 heating circuits.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
 - Outside temperature
 - Heating supply temperature
@@ -369,7 +369,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -414,7 +414,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -462,7 +462,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -505,7 +505,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -561,7 +561,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Room temperature
 - Room Temperature ¹
 - Outside temperature
@@ -605,7 +605,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -663,7 +663,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -721,7 +721,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -780,7 +780,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -823,7 +823,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Outside temperature
@@ -872,7 +872,7 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitocal 262-A (T2H-R290)
 
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, Off
 - Hot water temperature
 - Hot water middle temperature
@@ -919,7 +919,7 @@ Optional extra devices: hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -969,7 +969,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -1014,7 +1014,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Room temperature
 - Room Temperature ¹
 - Hot water temperature
@@ -1066,7 +1066,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Reduced
 - Hot water
 - Hot water 2
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -1151,7 +1151,7 @@ Optional extra devices: 1 heating circuit.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water (solar)
 - Solar collector temperature
 - Outside temperature
@@ -1255,7 +1255,7 @@ Optional extra devices: 1 heating circuit, hot water.
 ### Vitodens 100-NA
 
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Outside temperature
@@ -1386,7 +1386,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Room temperature
 - Room Temperature ¹
 - Hot water temperature
@@ -1432,7 +1432,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Outside temperature
@@ -1476,7 +1476,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Room temperature
 - Room Temperature ¹
@@ -1521,7 +1521,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1565,7 +1565,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1646,7 +1646,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Outside temperature
@@ -1692,7 +1692,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
@@ -1736,7 +1736,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1778,7 +1778,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Outside temperature
@@ -1826,7 +1826,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
@@ -1868,7 +1868,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water (solar)
 - Solar collector temperature
 - Outside temperature
@@ -1992,7 +1992,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Hot water bottom temperature
@@ -2048,7 +2048,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Fuel cell mode: Standby, Maintenance, Heat controlled, Economical, Ecological
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
 - Hot water temperature
 - Hot water bottom temperature
@@ -2125,7 +2125,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Comfort
 - Reduced
 - Hot water
-- Hot water one time charge: Active, Inactive
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water temperature
 - Heating circuit target temperature

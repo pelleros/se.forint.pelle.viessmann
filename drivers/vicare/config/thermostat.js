@@ -146,7 +146,7 @@ const FEATURES = {
       },
       capabilityOptions: {
         title: {
-          en: 'Hot water one time charge',
+          en: 'Hot water one-time charge',
           de: 'Einmalige Warmwasserbereitung',
           nl: 'Eenmalig warm water opwarmen',
           fr: "Charge unique d'eau chaude",

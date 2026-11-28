@@ -131,7 +131,7 @@ describe('Config funktioner', () => {
             false: 'deactivate',
           },
           capabilityOptions: {
-            title: { en: 'Hot water one time charge' },
+            title: { en: 'Hot water one-time charge' },
             values: [{
               id: 'activate',
               title: { en: 'Active' },

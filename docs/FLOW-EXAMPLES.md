@@ -91,7 +91,7 @@ circulation pump.
 
 | | Card |
 | --- | --- |
-| **When** | *ViCare* › **The heating system reported a fault** |
+| **When** | *ViCare* › **A fault was reported** |
 | **Then** | *Notifications* › Send a push notification: "Heating fault [Fault code]" |
 
 The card runs once for each new fault code; the manual of your heating system explains the code.

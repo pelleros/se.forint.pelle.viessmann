@@ -2186,6 +2186,14 @@
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [],
+      "hint": {
+        "en": "The mode is one of the operating modes your heating system has, for example dhw, dhwAndHeating or standby.",
+        "de": "Die Betriebsart ist eine der Betriebsarten deiner Heizung, zum Beispiel dhw, dhwAndHeating oder standby.",
+        "nl": "De modus is een van de bedrijfsmodi van je verwarming, bijvoorbeeld dhw, dhwAndHeating of standby.",
+        "fr": "Le mode est l'un des modes de fonctionnement de votre chauffage, par exemple dhw, dhwAndHeating ou standby.",
+        "sv": "Läget är ett av värmesystemets driftlägen, till exempel dhw, dhwAndHeating eller standby.",
+        "pl": "Tryb to jeden z trybów pracy twojej instalacji grzewczej, na przykład dhw, dhwAndHeating lub standby."
+      },
       "tokens": [
         {
           "name": "mode",
@@ -2507,12 +2515,12 @@
     {
       "id": "fault-reported",
       "title": {
-        "en": "The heating system reported a fault",
-        "de": "Die Heizung hat eine Störung gemeldet",
-        "nl": "De verwarming heeft een storing gemeld",
-        "fr": "Le chauffage a signalé un défaut",
-        "sv": "Värmesystemet rapporterade ett fel",
-        "pl": "Instalacja grzewcza zgłosiła usterkę"
+        "en": "A fault was reported",
+        "de": "Eine Störung wurde gemeldet",
+        "nl": "Er is een storing gemeld",
+        "fr": "Un défaut a été signalé",
+        "sv": "Ett fel rapporterades",
+        "pl": "Zgłoszono usterkę"
       },
       "hint": {
         "en": "Fires once for each new fault code the heating system reports, for example F.160. The manual of your heating system explains the code.",
@@ -2857,7 +2865,15 @@
         "pl": "Grzanie zakończyło się"
       },
       "$filter": "capabilities=measure_heating_active",
-      "args": []
+      "args": [],
+      "hint": {
+        "en": "The compressor or the burner stopped heating, also after heating hot water.",
+        "de": "Der Verdichter oder der Brenner hat aufgehört zu heizen, auch nach dem Aufheizen von Warmwasser.",
+        "nl": "De compressor of de brander is gestopt met verwarmen, ook na het opwarmen van warm water.",
+        "fr": "Le compresseur ou le brûleur a cessé de chauffer, aussi après avoir chauffé l'eau chaude.",
+        "sv": "Kompressorn eller brännaren slutade värma, även efter att ha värmt varmvatten.",
+        "pl": "Sprężarka lub palnik przestały grzać, także po podgrzaniu cwu."
+      }
     },
     {
       "id": "operating-state-changed",

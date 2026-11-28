@@ -157,8 +157,8 @@ itself once new values arrive.
 ### The device reports a fault (problem alarm, a code such as F.160)
 
 **Cause:** the heating system itself reports a fault. The device shows the code in a warning, its
-problem alarm is on, and Homey's timeline gets one notification per fault. The Flow trigger "The
-heating system reported a fault" fires once for each new code.
+problem alarm is on, and Homey's timeline gets one notification per fault. The Flow trigger "A
+fault was reported" fires once for each new code.
 
 **Fix:** look up the code in the manual of your heating system, or ask your installer. The alarm
 and the warning clear by themselves when the heating system no longer reports the fault.

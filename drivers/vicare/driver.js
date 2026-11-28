@@ -432,13 +432,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     try {
       const result = await new PairSession(this, socket).attach(() => super.onPair(socket));
       this.log('Pairing process completed');
-
-      // When a new device is added, start polling for it
-      this.once('device_add', (device) => {
-        this.log('New device added, starting polling');
-        this._startPolling(device, pollingKey(device.getStore())).catch((error) => this.error('Could not start polling:', error));
-      });
-
+      // A new device starts polling in its own onOAuth2Init
       return result;
     } catch (error) {
       this.error('Error in onPair:', error);

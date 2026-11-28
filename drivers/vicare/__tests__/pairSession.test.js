@@ -69,6 +69,7 @@ async function startPairing({
     settings: { get: (key) => settings.get(key), set: jest.fn((key, value) => settings.set(key, value)) },
     app: { getConfig: () => ({ redirectUrl: 'https://callback.athom.com/oauth2/callback' }) },
   };
+  driver.on = jest.fn();
   driver.once = jest.fn();
   const socket = fakeSocket();
   await driver.onPair(socket);
@@ -79,6 +80,12 @@ async function startPairing({
 
 afterEach(() => {
   delete OAuth2Driver.prototype.onPair;
+});
+
+test('a pairing leaves no listener on the driver, also one that adds no device: a new device starts polling by itself', async () => {
+  const { driver } = await startPairing();
+  expect(driver.on).not.toHaveBeenCalled();
+  expect(driver.once).not.toHaveBeenCalled();
 });
 
 describe('device names', () => {

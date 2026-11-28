@@ -492,6 +492,123 @@ describe('writes', () => {
   });
 });
 
+describe('a write shows at once on every device of the same Viessmann device', () => {
+  const TWO_CIRCUITS = 'pyvicare/Vitocal250A_TwoCircuits';
+
+  // The ViCare device (circuit 1), both heating circuits and hot water, after a poll; the
+  // listeners record their calls
+  async function family(fixture = TWO_CIRCUITS) {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(fixture).features);
+    const main = await addMainDevice(setup, fixture, client);
+    const circuits = [];
+    for (const entry of entries('circuit', fixture)) circuits.push(await addExtraDevice(setup, 'circuit', entry, client));
+    const [circuitOne, circuitTwo] = circuits;
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', fixture)[0], client);
+    await poller(setup).start();
+    client.executeCommand.mockClear();
+    const listened = [];
+    for (const device of [main, circuitOne, circuitTwo, hotWater].filter(Boolean)) {
+      for (const [name, listener] of device.__listeners) {
+        device.__listeners.set(name, async (value) => {
+          listened.push(name);
+          return listener(value);
+        });
+      }
+    }
+    return {
+      setup, client, main, circuitOne, circuitTwo, hotWater, listened,
+    };
+  }
+
+  test('a heating set point: the ViCare device shows it on both of its set points, the other circuit keeps its own', async () => {
+    const {
+      client, main, circuitOne, circuitTwo, listened,
+    } = await family();
+    const otherCircuit = circuitTwo.getCapabilityValue('target_temperature');
+    await circuitOne.__listeners.get('target_temperature')(23);
+    expect(main.getCapabilityValue('target_temperature')).toBe(23);
+    expect(main.getCapabilityValue('target_temperature.heating')).toBe(23);
+    expect(circuitTwo.getCapabilityValue('target_temperature')).toBe(otherCircuit);
+    // One command, no listener of another device called, nothing sent again
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+    expect(listened).toEqual(['target_temperature']);
+
+    // The other way round, and a bridge that repeats the new value sends nothing
+    await main.__listeners.get('target_temperature.heating')(21);
+    expect(circuitOne.getCapabilityValue('target_temperature')).toBe(21);
+    expect(main.getCapabilityValue('target_temperature')).toBe(21);
+    await circuitOne.__listeners.get('target_temperature')(21);
+    await main.__listeners.get('target_temperature')(21);
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+  });
+
+  test('the operating mode: off on the circuit is hot water only on the ViCare device, and back', async () => {
+    const {
+      client, main, circuitOne, listened,
+    } = await family('vitocal_222');
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({ command: 'setMode', body: { mode: 'dhw' } }));
+    expect(main.getCapabilityValue('thermostat_mode.heating')).toBe('dhw');
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('off');
+
+    await main.__listeners.get('thermostat_mode.heating')('dhwAndHeating');
+    expect(circuitOne.getCapabilityValue('thermostat_mode')).toBe('heat');
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('heat');
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+    expect(listened).toEqual(['thermostat_mode', 'thermostat_mode.heating']);
+  });
+
+  test('the program, hot water set points and the one-time charge', async () => {
+    const { main, circuitOne, hotWater } = await family();
+    // A heating system that lets the app switch on comfort now
+    main._commands['heating.circuits.0.operating.programs.comfortHeating'].activate.isExecutable = true;
+    await main.writeCapability('thermostat_mode.heatingProgram', 'comfort');
+    expect(main.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+
+    await hotWater.__listeners.get('target_temperature')(51);
+    expect(main.getCapabilityValue('target_temperature.hotWater')).toBe(51);
+    await main.__listeners.get('target_temperature.hotWater')(48);
+    expect(hotWater.getCapabilityValue('target_temperature')).toBe(48);
+
+    await hotWater.__listeners.get('dhw_one_time_charge')(true);
+    expect(main.getCapabilityValue('thermostat_mode.hotWaterOneTimeCharge')).toBe('activate');
+  });
+
+  test('hot water 2 shows on the hot water device', async () => {
+    const { main, hotWater } = await family('vitocal_222');
+    await main.__listeners.get('target_temperature.hotWater2')(52);
+    expect(hotWater.getCapabilityValue('target_temperature.hotWater2')).toBe(52);
+  });
+
+  test('a write that fails or is refused shows nowhere', async () => {
+    const {
+      client, main, circuitOne,
+    } = await family();
+    const before = main.getCapabilityValue('target_temperature');
+    client.executeCommand.mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error' }));
+    await expect(circuitOne.__listeners.get('target_temperature')(23)).rejects.toThrow();
+    await expect(circuitOne.__listeners.get('target_temperature')(80)).rejects.toThrow();
+    expect(main.getCapabilityValue('target_temperature')).toBe(before);
+    expect(main.getCapabilityValue('target_temperature.heating')).toBe(before);
+  });
+
+  test('only the device written through checks the write; the next poll decides for every device', async () => {
+    const {
+      setup, main, circuitOne,
+    } = await family();
+    const before = main.getCapabilityValue('target_temperature');
+    await circuitOne.__listeners.get('target_temperature')(23);
+    expect(main.getCapabilityValue('target_temperature')).toBe(23);
+    expect([...circuitOne.getMonitor().writes.writes.keys()]).toEqual(['target_temperature']);
+    expect(main.getMonitor().writes.writes.size).toBe(0);
+    // Viessmann still reports the old set point
+    await poller(setup).start();
+    expect(main.getCapabilityValue('target_temperature')).toBe(before);
+  });
+});
+
 describe('rooms', () => {
   test('rooms share one slow poll of the Smart Climate device, counted in the account\'s calls', async () => {
     const setup = extraHomey();

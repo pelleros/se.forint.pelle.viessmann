@@ -191,6 +191,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return pollingKey({ installationId: this._installationId, gatewaySerial: this._gatewaySerial, deviceId: this._deviceId });
   }
 
+  // The Homey devices that share this device's poll, this one included (driver.js)
+  sharingDevices() {
+    return this.driver?.devicesSharingPoll?.(this.getPollingKey()) || [];
+  }
+
   // What the device does with a poll beyond copying values: see deviceMonitor.js
   getMonitor() {
     if (!this._monitor) this._monitor = new DeviceMonitor(this);

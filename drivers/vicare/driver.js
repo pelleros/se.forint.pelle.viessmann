@@ -248,6 +248,13 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     if (!used) poller.pollSoon(JOIN_POLL_DELAY);
   }
 
+  // The Homey devices that share a poll (the main device and the extra devices of a polling
+  // key): a write through one of them shows on the others at once (capabilityWrites.js)
+  devicesSharingPoll(deviceKey) {
+    const target = this._pollTargets.get(deviceKey);
+    return target ? [target.main, ...target.followers].filter(Boolean) : [];
+  }
+
   // An extra device no longer shares the poll (deleted or unloaded)
   async unfollow(deviceKey, follower) {
     const target = this._pollTargets.get(deviceKey);

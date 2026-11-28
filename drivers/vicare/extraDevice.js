@@ -294,6 +294,16 @@ class ExtraDevice extends OAuth2Device {
     return pollingKey({ installationId: this._installationId, gatewaySerial: this._gatewaySerial, deviceId: this._deviceId });
   }
 
+  // The Homey devices that share this device's poll, this one included (driver.js); none when the
+  // poll driver is not ready
+  sharingDevices() {
+    try {
+      return this.pollHost().devicesSharingPoll(this.getPollingKey());
+    } catch (error) {
+      return [];
+    }
+  }
+
   // Shares the poll of the Viessmann device; tries again later when the poll driver is not ready
   async joinPoll() {
     try {

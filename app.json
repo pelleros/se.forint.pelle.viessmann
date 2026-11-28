@@ -2120,6 +2120,14 @@
           {
             "name": "mode",
             "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "de": "Modus",
+              "nl": "Modus",
+              "fr": "Mode",
+              "sv": "Läge",
+              "pl": "Tryb"
+            },
             "values": [
               {
                 "id": "dhw",
@@ -2308,6 +2316,14 @@
           {
             "name": "active",
             "type": "dropdown",
+            "title": {
+              "en": "State",
+              "de": "Zustand",
+              "nl": "Toestand",
+              "fr": "État",
+              "sv": "Status",
+              "pl": "Stan"
+            },
             "values": [
               {
                 "id": "activate",
@@ -2403,6 +2419,14 @@
           {
             "name": "mode",
             "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "de": "Modus",
+              "nl": "Modus",
+              "fr": "Mode",
+              "sv": "Läge",
+              "pl": "Tryb"
+            },
             "values": [
               {
                 "id": "standby",

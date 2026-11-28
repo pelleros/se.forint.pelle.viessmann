@@ -305,6 +305,10 @@ describe('writes per circuit', () => {
 });
 
 describe('program commands follow the program running', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   const COMFORT = 'heating.circuits.1.operating.programs.comfortHeating';
   const PROGRAM = 'thermostat_mode.heatingProgram';
   // Circuit 2 (API index 1) with comfort running or not, as Viessmann reports it: only the
@@ -381,6 +385,9 @@ describe('program commands follow the program running', () => {
   });
 
   test('the ViCare device\'s shared poll brings the circuit\'s programs; a circuit that had not stored them gets them', async () => {
+    // Regular (filtered) polls only: with a ViCare device, about 3 % of polls ask for every
+    // feature instead (pollPlan.isExtendedPoll), and this test reads the poll's filter
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
     const setup = extraHomey();
     setup.homey.flow = flowFake().flow;
     await setup.extra.circuit.onOAuth2Init();

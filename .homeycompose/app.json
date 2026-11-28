@@ -22,6 +22,92 @@
     "sv": "Spara tid och energi",
     "pl": "Oszczędzaj czas i energię"
   },
+  "tags": {
+    "en": [
+      "Viessmann",
+      "ViCare",
+      "heat pump",
+      "boiler",
+      "gas boiler",
+      "fuel cell",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "hot water",
+      "heating",
+      "thermostat"
+    ],
+    "de": [
+      "Viessmann",
+      "ViCare",
+      "Wärmepumpe",
+      "Heizkessel",
+      "Gasheizung",
+      "Brennstoffzelle",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "Warmwasser",
+      "Heizung",
+      "Thermostat"
+    ],
+    "nl": [
+      "Viessmann",
+      "ViCare",
+      "warmtepomp",
+      "ketel",
+      "cv-ketel",
+      "brandstofcel",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "warm water",
+      "verwarming",
+      "thermostaat"
+    ],
+    "fr": [
+      "Viessmann",
+      "ViCare",
+      "pompe à chaleur",
+      "chaudière",
+      "chaudière gaz",
+      "pile à combustible",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "eau chaude",
+      "chauffage",
+      "thermostat"
+    ],
+    "sv": [
+      "Viessmann",
+      "ViCare",
+      "värmepump",
+      "panna",
+      "gaspanna",
+      "bränslecell",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "varmvatten",
+      "värme",
+      "termostat"
+    ],
+    "pl": [
+      "Viessmann",
+      "ViCare",
+      "pompa ciepła",
+      "kocioł",
+      "kocioł gazowy",
+      "ogniwo paliwowe",
+      "Vitocal",
+      "Vitodens",
+      "Vitovalor",
+      "ciepła woda",
+      "ogrzewanie",
+      "termostat"
+    ]
+  },
   "category": [
     "climate"
   ],

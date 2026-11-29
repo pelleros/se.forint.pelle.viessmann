@@ -35,7 +35,7 @@ const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
 const { loggedWrite, logUnchanged } = require('./writeLog');
-const { isEcho, asksForShownValue } = require('./echoGuard');
+const { isEcho } = require('./echoGuard');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
@@ -249,8 +249,7 @@ async function registerCapabilityListeners(device) {
           logUnchanged(device, capabilityName, value);
           return;
         }
-        const options = { shownMayBeBehind: asksForShownValue(device, capabilityName, value) };
-        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value, options));
+        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value));
       });
       device._listeners.push(capabilityName);
     } catch (err) {

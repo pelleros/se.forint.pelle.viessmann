@@ -102,6 +102,17 @@ describe('hot water', () => {
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
+  test('a boost to the target shown is sent when that may be behind the heating system, and restores nothing', async () => {
+    const { device, timers } = await heatPump();
+    // The last poll was five minutes ago
+    clock.now += 5 * MINUTE;
+    await boostsOf(device).boostHotWater(45, 10);
+    expect(sent(device)).toEqual([['setTargetTemperature', { temperature: 45 }]]);
+    await later(timers, 10 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
   test('is refused without a known target, outside the device\'s limits, or when the change fails', async () => {
     const { device } = await heatPump();
     await expect(boostsOf(device).boostHotWater(75, 30)).rejects.toThrow('The value of temperature is outside the range the heating system accepts.');
@@ -502,6 +513,8 @@ describe('one-time hot water charge', () => {
   test('a charge that already runs is not this boost\'s: not started again, not stopped later', async () => {
     const { device, timers } = await heatPump();
     device.__values.set(CHARGE, 'activate');
+    // Also when the value shown is not current: a charge that may still run is left alone
+    clock.now += 5 * MINUTE;
     await boostsOf(device).boostHotWaterCharge(45);
     expect(sent(device)).toEqual([]);
     expect(device.getStoreValue(STORE_KEY)?.hotWaterCharge).toBeUndefined();

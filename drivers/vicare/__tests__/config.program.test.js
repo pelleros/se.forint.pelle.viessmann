@@ -55,6 +55,12 @@ describe('switching programs', () => {
     expect(() => switchTo('reduced', 'normal')).toThrow(expect.objectContaining({ code: 'program_follows_schedule' }));
   });
 
+  test('the program shown needs nothing while it is current; otherwise which one to end cannot be told', () => {
+    expect(switchTo('normal', 'normal')).toEqual({ commands: [], values: {} });
+    expect(() => picker.write('normal', { features: ALL, currentValue: () => 'normal', shownMayBeBehind: true }))
+      .toThrow(expect.objectContaining({ code: 'program_follows_schedule' }));
+  });
+
   test('a program the device does not have, or an unknown one, is refused', () => {
     expect(() => switchTo('eco', 'normal', [PATHS.HEATING_CIRCUIT_0_TARGET])).toThrow(expect.objectContaining({ code: 'program_not_available' }));
     expect(() => switchTo('nap', 'normal')).toThrow('Unknown program: nap');

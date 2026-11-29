@@ -566,6 +566,20 @@ describe('writes', () => {
     expect(client.executeCommand).toHaveBeenCalledTimes(1);
   });
 
+  test('a Flow card on the circuit asking for the program shown follows the same rule', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { client, device } = await circuitOne();
+    const shown = device.getCapabilityValue('thermostat_mode.heatingProgram');
+    expect(['normal', 'reduced']).toContain(shown);
+    // Just polled: nothing to do, no error
+    await device.writeCapability('thermostat_mode.heatingProgram', shown);
+    // Later the program may have changed in the ViCare app: which one to end cannot be told
+    now += 5 * MINUTE;
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', shown)).rejects.toThrow();
+    expect(client.executeCommand).not.toHaveBeenCalled();
+  });
+
   test('a write is not judged while the values are frozen', async () => {
     let now = Date.parse('2026-11-26T12:00:00Z');
     jest.spyOn(Date, 'now').mockImplementation(() => now);

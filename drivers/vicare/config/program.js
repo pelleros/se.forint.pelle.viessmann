@@ -195,9 +195,11 @@ function choosablePrograms(context) {
 /**
  * The commands that switch the picker to a program. Comfort and eco are switched on and off;
  * switching one on first switches the other off. Normal and reduced follow the device's time
- * program: choosing one ends comfort or eco, which hands control back to the time program. A
- * program without the command that switches it on is refused with the user's text; whether the
- * command can run now is checked when it is sent (commands.js).
+ * program: choosing one ends comfort or eco, which hands control back to the time program; the
+ * one the device shows needs nothing while that is current (not `context.shownMayBeBehind`), and
+ * otherwise is refused, since which program to end cannot be told. A program without the command
+ * that switches it on is refused with the user's text; whether the command can run now is checked
+ * when it is sent (commands.js).
  * @param {string} value
  * @param {import('./types').DeviceContext} context
  * @returns {import('./types').DerivedWrite}
@@ -223,6 +225,7 @@ function switchProgram(value, context) {
     return { commands, values: { 'thermostat_mode.heatingProgram': value } };
   }
   if (value === 'normal' || value === 'reduced') {
+    if (value === current && !context.shownMayBeBehind) return { commands, values: {} };
     if (current !== 'comfort' && current !== 'eco') {
       throw Object.assign(new Error(`The ${value} program follows the device's time program and cannot be chosen directly`), {
         code: 'program_follows_schedule',

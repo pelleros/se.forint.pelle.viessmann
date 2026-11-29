@@ -46,7 +46,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
-const { isEcho, asksForShownValue } = require('./echoGuard');
+const { isEcho, shownIsCurrent } = require('./echoGuard');
 const { loggedWrite, logUnchanged } = require('./writeLog');
 const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
@@ -311,8 +311,7 @@ class ExtraDevice extends OAuth2Device {
           logUnchanged(this, name, value);
           return;
         }
-        const options = { shownMayBeBehind: asksForShownValue(this, name, value) };
-        await loggedWrite(this, name, value, () => this.writeCapability(name, value, options));
+        await loggedWrite(this, name, value, () => this.writeCapability(name, value));
       });
       this._listeners.push(name);
     }
@@ -515,10 +514,13 @@ class ExtraDevice extends OAuth2Device {
   /* Writes: the same path as the ViCare device's (capabilityWrites.js) */
 
   // Writes a value of the device through the configured capability it shows
-  async writeCapability(name, value, { shownMayBeBehind = false } = {}) {
+  // From a capability listener or a Flow action. The value shown may be behind the heating system
+  // when no poll or write showed it in the last minute (echoGuard.js)
+  async writeCapability(name, value, options = {}) {
     const context = this.extraContext();
     const capability = profiles.writableCapability(this.kind, context, name);
     if (!capability) throw new Error(`${name} cannot be changed`);
+    const { shownMayBeBehind = !shownIsCurrent(this, [capability.source || name]) } = options;
     let sourceValue = value;
     if (capability.toSource) {
       try {

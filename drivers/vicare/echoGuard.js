@@ -27,8 +27,10 @@
 // that value is current: a poll or a write showed it less than ECHO_WINDOW ago. Then nothing is
 // sent, so a bridge or voice assistant repeating a value costs no API call. Later, Homey's copy
 // may be behind a change made in the ViCare app or on the panel, and the request is sent (one
-// call; a write that would find the value in effect sends it again, `shownMayBeBehind`). The ViCare
-// device and the extra devices use it alike.
+// call; a write that would find the value in effect sends it again, `shownMayBeBehind`). The app's
+// own Flow cards follow the same rule where they would send nothing for a value in effect
+// (capabilityWrites.writeCapability, heatingCurve.writeCurve, boost.js). The ViCare device and the
+// extra devices use it alike.
 
 const { sameValue } = require('./writeChecks');
 
@@ -48,14 +50,16 @@ function noteWritten(device, capabilityNames, now = Date.now()) {
 }
 
 /**
- * Whether a request asks for the value the device shows (numbers within rounding), current or not.
- * @param {{ getCapabilityValue: (name: string) => any }} device
- * @param {string} capabilityName
- * @param {any} value
+ * Whether the values the device shows for these (configured or derived) capabilities are current:
+ * a poll, or a write of one of them, showed them less than ECHO_WINDOW ago.
+ * @param {{ _writtenAt?: Map<string, number>, getMonitor?: () => any }} device
+ * @param {string[]} capabilityNames
+ * @param {number} [now]
  * @returns {boolean}
  */
-function asksForShownValue(device, capabilityName, value) {
-  return sameValue(value, device.getCapabilityValue(capabilityName));
+function shownIsCurrent(device, capabilityNames, now = Date.now()) {
+  const shownAt = [...capabilityNames.map((name) => device._writtenAt?.get(name)), device.getMonitor?.()?.health?.lastUpdateAt];
+  return shownAt.some((at) => typeof at === 'number' && now - at < ECHO_WINDOW);
 }
 
 /**
@@ -70,11 +74,9 @@ function asksForShownValue(device, capabilityName, value) {
  * @returns {boolean}
  */
 function isEcho(device, capabilityName, value, { writtenName = capabilityName, now = Date.now() } = {}) {
-  if (!asksForShownValue(device, capabilityName, value)) return false;
-  const shownAt = [device._writtenAt?.get(writtenName), device.getMonitor?.()?.health?.lastUpdateAt];
-  return shownAt.some((at) => typeof at === 'number' && now - at < ECHO_WINDOW);
+  return sameValue(value, device.getCapabilityValue(capabilityName)) && shownIsCurrent(device, [writtenName], now);
 }
 
 module.exports = {
-  isEcho, asksForShownValue, noteWritten, ECHO_WINDOW,
+  isEcho, shownIsCurrent, noteWritten, ECHO_WINDOW,
 };

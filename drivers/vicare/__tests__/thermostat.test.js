@@ -259,6 +259,30 @@ describe('program picker', () => {
     expect(commandsSent(device)).toEqual([]);
   });
 
+  test('a Flow card asking for the program shown: nothing to do while it is current, refused once it may be behind', async () => {
+    jest.useFakeTimers({ now: Date.parse('2026-11-26T12:00:00Z') });
+    const { device, listeners } = await pairedDevice('vitocal_222');
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('normal');
+    await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
+    expect(commandsSent(device)).toEqual([]);
+    // Five minutes after the last poll, comfort may have been switched on in the ViCare app
+    jest.setSystemTime(Date.parse('2026-11-26T12:05:00Z'));
+    await expect(listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } }))
+      .rejects.toThrow(en.flow.program_follows_schedule);
+    expect(commandsSent(device)).toEqual([]);
+  });
+
+  test('a Flow card writing a value the device shows sends it once that may be behind (standard mode)', async () => {
+    jest.useFakeTimers({ now: Date.parse('2026-11-26T12:00:00Z') });
+    const { device } = await pairedDevice('vitocal_222');
+    expect(device.getCapabilityValue('thermostat_mode')).toBe('heat');
+    await device.writeCapability('thermostat_mode', 'heat');
+    expect(commandsSent(device)).toEqual([]);
+    jest.setSystemTime(Date.parse('2026-11-26T12:05:00Z'));
+    await device.writeCapability('thermostat_mode', 'heat');
+    expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.modes.active', 'setMode', { mode: device.getCapabilityValue('thermostat_mode.heating') }]]);
+  });
+
   test('a program the device does not have, or cannot switch on now, is refused with the user\'s text', async () => {
     const { device } = await pairedDevice('pyvicare/Vitocal250A');
     await expect(device.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toThrow(en.flow.program_not_available);

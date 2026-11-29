@@ -54,6 +54,7 @@ const { capabilityCommand, checkFeatureCommand } = require('./commands');
 const { userError, isUserError } = require('./userErrors');
 const { takeWrite } = require('./writeLimits');
 const { WRITE_CHECK_AFTER } = require('./writeChecks');
+const { shownIsCurrent } = require('./echoGuard');
 const heatingCurve = require('./heatingCurve');
 
 const STORE_KEY = 'boostRestores';
@@ -259,7 +260,8 @@ class BoostController {
       const previous = running ? running.previous : current;
       if (typeof previous !== 'number' || typeof current !== 'number') throw userError(this.device, 'value_unknown');
       const write = capabilityWrite(HOT_WATER_TARGET, temperature);
-      const changes = current !== temperature;
+      // The target shown may be behind the heating system: then it is sent (and restores nothing)
+      const changes = current !== temperature || !shownIsCurrent(this.device, [HOT_WATER_TARGET]);
       if (changes) {
         checkFeatureCommand(this.device, write.path, write.command, write.parameters);
         takeWrite(this.device, 'hotWaterBoost', this.now);
@@ -303,7 +305,9 @@ class BoostController {
       const running = this.restores().hotWaterCharge;
       const active = this.device.getCapabilityValue(HOT_WATER_CHARGE) === 'activate';
       if (active && !this.owned.has('hotWaterCharge')) {
-        // Someone else's charge: it ends by itself, and this boost will not stop it
+        // Someone else's charge: it ends by itself, and this boost will not stop it. Also when the
+        // value shown is not current: starting one over a charge that may still run would make
+        // this boost stop a charge it did not start
         this.device.log('A one-time charge is already running; leaving it as it is');
         return;
       }

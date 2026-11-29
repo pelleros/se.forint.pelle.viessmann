@@ -44,7 +44,7 @@ const { featureMapper } = require('./featureMapper');
 const { sendCommands, sendCapabilityValue } = require('./commands');
 const { userError, userErrorFrom } = require('./userErrors');
 const { knownFeatures, recordWrittenValues } = require('./featureCards');
-const { noteWritten } = require('./echoGuard');
+const { noteWritten, shownIsCurrent } = require('./echoGuard');
 
 /** @typedef {import('./config/types').CapabilityConfig} CapabilityConfig */
 
@@ -207,16 +207,18 @@ async function executeCommand(device, path, capability, value, { restoring = fal
 }
 
 /**
- * Writes `value` to a capability of the device. Throws for a capability that cannot be changed,
- * and the user's text for a value the device cannot take. `shownMayBeBehind`: the value is the one
- * shown, which may be behind the heating system (echoGuard.js); a derived write then sends it again.
+ * Writes `value` to a capability of the device, from a capability listener or a Flow action.
+ * Throws for a capability that cannot be changed, and the user's text for a value the device
+ * cannot take. `shownMayBeBehind` (by default: no poll or write showed the capability's value
+ * in the last minute, echoGuard.js): a derived write that would find the value in effect sends
+ * it again.
  * @param {WriteDevice} device
  * @param {string} capabilityName
  * @param {any} value
  * @param {{ shownMayBeBehind?: boolean }} [options]
  * @returns {Promise<boolean>}
  */
-async function writeCapability(device, capabilityName, value, { shownMayBeBehind = false } = {}) {
+async function writeCapability(device, capabilityName, value, { shownMayBeBehind = !shownIsCurrent(device, [capabilityName]) } = {}) {
   const derived = featureMapper.derivedByName(capabilityName);
   if (!derived?.write) {
     const target = featureMapper.commandTarget(capabilityName, device._features);

@@ -43,6 +43,20 @@ describe('writeRefusal', () => {
     })).toEqual({ reason: 'quota', left: 0, resetsAt: RESET });
   });
 
+  test('a plan over the limit reserves no more than the limit, so writes are not refused all day', () => {
+    const MIDNIGHT = Date.parse('2026-11-26T00:00:30Z');
+    expect(writeRefusal({
+      usedToday: 1, plannedPerDay: 1536, burstWaitMs: 0, now: MIDNIGHT,
+    })).toBeNull();
+    // At noon, half of the 1,400 a day are still reserved
+    expect(writeRefusal({
+      usedToday: 749, plannedPerDay: 1536, burstWaitMs: 0, now: NOON,
+    })).toBeNull();
+    expect(writeRefusal({
+      usedToday: 750, plannedPerDay: 1536, burstWaitMs: 0, now: NOON,
+    })).toEqual({ reason: 'quota', left: 700, resetsAt: RESET });
+  });
+
   test('a burst of writes waits for the window', () => {
     expect(writeRefusal({
       usedToday: 10, plannedPerDay: 720, burstWaitMs: 90 * 1000, now: NOON,

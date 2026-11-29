@@ -227,9 +227,17 @@
           healthDevicesElement.textContent = "";
           var resetsAt = new Date(health.resetsAt).toLocaleTimeString([], { timeStyle: "short" });
           health.accounts.forEach(function (account) {
-            addItem(healthAccountsElement, t("settings.health.account", {
+            var item = addItem(healthAccountsElement, t("settings.health.account", {
               account: account.account, used: account.usedToday, limit: health.limit, planned: account.plannedPerDay, time: resetsAt,
             }));
+            // More updates planned than the account can spare: said where it stands out
+            if (health.plannedLimit && account.plannedPerDay > health.plannedLimit) {
+              var warning = document.createElement("span");
+              warning.className = "health-error";
+              warning.textContent = t("settings.health.over_plan", { planned: account.plannedPerDay, limit: health.plannedLimit });
+              item.appendChild(document.createElement("br"));
+              item.appendChild(warning);
+            }
           });
           if (health.devices.length === 0) addItem(healthDevicesElement, t("settings.health.no_devices"));
           health.devices.forEach(function (device) {

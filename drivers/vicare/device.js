@@ -129,6 +129,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     await this.stopUpdates();
   }
 
+  // Added by the user: a notification when the account now plans more API calls than it can spare
+  async onOAuth2Added() {
+    await deviceSettings.warnWhenOverPlan(this);
+  }
+
   async onOAuth2Deleted() {
     // Stop polling right away: a poll that runs after deletion fails with device_not_found
     await this.stopUpdates();

@@ -56,7 +56,8 @@
       "last_update": "Dernière mise à jour : __time__",
       "no_update": "Aucune mise à jour réussie depuis le démarrage de l'application.",
       "last_error": "Dernière erreur (__time__) : __message__",
-      "no_devices": "Aucun appareil ajouté pour l'instant."
+      "no_devices": "Aucun appareil ajouté pour l'instant.",
+      "over_plan": "Plus de mises à jour sont prévues que ce compte n'en permet : environ __planned__ appels API par jour, __limit__ au maximum. Les modifications depuis Homey peuvent être refusées plus tard dans la journée. Choisissez un intervalle de mise à jour plus long dans les réglages d'un appareil, ou désactivez un journal des événements."
     },
     "report": {
       "title": "Rapport pour le développeur",
@@ -146,6 +147,7 @@
     "write_not_applied_set_point": "Le chauffage n'a pas pris en compte la modification : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
     "restore_failed": "Une modification temporaire n'a pas pu être annulée : __capability__ vaut __actual__ au lieu de __wanted__.",
     "restore_failed_set_point": "Une modification temporaire n'a pas pu être annulée : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
+    "plan_exceeded": "__device__ a été ajouté : les appareils de ce compte Viessmann prévoient maintenant environ __calls__ appels API par jour pour les mises à jour, plus que les __limit__ que le compte permet. Les modifications depuis Homey peuvent être refusées plus tard dans la journée. Choisissez un intervalle de mise à jour plus long dans les réglages d'un appareil.",
     "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
     "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
     "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",

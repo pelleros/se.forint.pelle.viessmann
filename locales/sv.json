@@ -56,7 +56,8 @@
       "last_update": "Senaste uppdatering: __time__",
       "no_update": "Ingen lyckad uppdatering sedan appen startade.",
       "last_error": "Senaste fel (__time__): __message__",
-      "no_devices": "Inga enheter tillagda än."
+      "no_devices": "Inga enheter tillagda än.",
+      "over_plan": "Fler uppdateringar är planerade än kontot räcker till: ungefär __planned__ API-anrop per dag, högst __limit__. Ändringar från Homey kan nekas senare under dagen. Välj ett längre uppdateringsintervall i en enhets inställningar, eller stäng av en händelselogg."
     },
     "report": {
       "title": "Rapport till utvecklaren",
@@ -146,6 +147,7 @@
     "write_not_applied_set_point": "Värmesystemet tog inte emot ändringen: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
     "restore_failed": "En tillfällig ändring kunde inte återställas: __capability__ är __actual__ i stället för __wanted__.",
     "restore_failed_set_point": "En tillfällig ändring kunde inte återställas: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
+    "plan_exceeded": "__device__ har lagts till: enheterna på det här Viessmann-kontot planerar nu ungefär __calls__ API-anrop per dag för uppdateringar, fler än de __limit__ som kontot räcker till. Ändringar från Homey kan nekas senare under dagen. Välj ett längre uppdateringsintervall i en enhets inställningar.",
     "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. Försök igen om __minutes__ minuter.",
     "refresh_done": "__device__: Viessmann-funktionerna har lästs in igen. Det finns inga nya värden.",
     "refresh_done_new": "__device__: Viessmann-funktionerna har lästs in igen. Nya värden: __count__.",

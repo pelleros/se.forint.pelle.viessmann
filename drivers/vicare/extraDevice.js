@@ -40,6 +40,7 @@ const { OAuth2Device } = require('homey-oauth2app');
 const { featureMapper } = require('./featureMapper');
 const capabilityWrites = require('./capabilityWrites');
 const { recordFeatures } = require('./featureCards');
+const { warnWhenOverPlan } = require('./deviceSettings');
 const { markSeen, setAvailabilitySafely } = require('./featureUpdates');
 const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
@@ -157,6 +158,11 @@ class ExtraDevice extends OAuth2Device {
 
   async onOAuth2Uninit() {
     await this.stopUpdates();
+  }
+
+  // Added by the user: a notification when the account now plans more API calls than it can spare
+  async onOAuth2Added() {
+    await warnWhenOverPlan(this);
   }
 
   async onOAuth2Deleted() {

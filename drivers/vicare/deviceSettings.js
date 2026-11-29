@@ -24,7 +24,7 @@
 
 // What changing a device setting does (device.onSettings): the update interval and the event log
 // (refused before anything changes when they would plan more API calls a day than the account can
-// spare, pollPlan.js), the optional groups of values (optionalGroups.js) and the heating circuit
+// spare and more than it plans now, pollPlan.js), the optional groups of values (optionalGroups.js) and the heating circuit
 // the device works on. Switching circuits reads all features once, shows the new circuit's values
 // from that read and pauses the device's poller meanwhile; when anything fails, the previous
 // circuit's metadata is restored. An error thrown here is shown by Homey, which then keeps the
@@ -37,14 +37,35 @@ const { translate } = require('../../lib/errorMessages');
 const { circuitNumber } = require('./heatingCircuit');
 
 /**
- * Refuses settings that would plan more API calls a day than the account can spare (pollPlan.js).
+ * Refuses settings that would plan more API calls a day than the account can spare (pollPlan.js);
+ * a change that plans no more than now is always taken, so that an account already over the plan
+ * (devices added since) can get under it again.
  * @param {any} device the ViessmannDevice
  * @param {Record<string, any>} newSettings
  */
 function checkPollSettings(device, newSettings) {
+  const sessionId = device.getStoreValue('OAuth2SessionId');
   const settings = { pollInterval: newSettings.pollInterval, eventLog: newSettings.eventLog };
-  const calls = device.driver.plannedCallsPerDay(device.getStoreValue('OAuth2SessionId'), { device, settings });
-  if (!withinPlan(calls)) throw new Error(translate(device.homey, 'device_settings.too_many_calls', { calls, limit: PLANNED_LIMIT }));
+  const calls = device.driver.plannedCallsPerDay(sessionId, { device, settings });
+  if (withinPlan(calls) || calls <= device.driver.plannedCallsPerDay(sessionId)) return;
+  throw new Error(translate(device.homey, 'device_settings.too_many_calls', { calls, limit: PLANNED_LIMIT }));
+}
+
+/**
+ * Tells the user (a notification) when the devices of the account of a device just added plan
+ * more API calls a day than the account can spare: adding a device is never refused for it, and
+ * the device settings let the user choose longer intervals. Never throws.
+ * @param {any} device a device of any of the app's drivers
+ */
+async function warnWhenOverPlan(device) {
+  try {
+    const calls = device.driver.plannedCallsPerDay(device.getStoreValue('OAuth2SessionId'));
+    if (withinPlan(calls)) return;
+    const excerpt = translate(device.homey, 'status.plan_exceeded', { device: device.getName(), calls, limit: PLANNED_LIMIT });
+    await device.homey.notifications.createNotification({ excerpt });
+  } catch (error) {
+    device.error('Could not check the planned API calls:', error);
+  }
 }
 
 /**
@@ -191,5 +212,5 @@ async function applySettings(device, { newSettings, changedKeys }) {
 }
 
 module.exports = {
-  applySettings, applyEnabledGroups, circuitSetting, circuitNotAvailableMessage, circuitCapabilitiesNotReported,
+  applySettings, applyEnabledGroups, circuitSetting, circuitNotAvailableMessage, circuitCapabilitiesNotReported, checkPollSettings, warnWhenOverPlan,
 };

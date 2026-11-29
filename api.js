@@ -30,7 +30,9 @@
  */
 
 const { Anonymizer, TROUBLESHOOTING_STYLE } = require('./lib/anonymize');
-const { ApiQuota, DAILY_LIMIT, nextReset } = require('./lib/apiQuota');
+const {
+  ApiQuota, DAILY_LIMIT, PLANNED_LIMIT, nextReset,
+} = require('./lib/apiQuota');
 const { collectReport, summarizeReport } = require('./lib/report');
 
 const anonymizers = new WeakMap();
@@ -64,6 +66,7 @@ module.exports = {
     const accountOf = (device) => sessions.indexOf(device.getStoreValue('OAuth2SessionId')) + 1;
     return {
       limit: DAILY_LIMIT,
+      plannedLimit: PLANNED_LIMIT,
       resetsAt: new Date(nextReset(Date.now())).toISOString(),
       accounts: sessions.map((sessionId, index) => ({
         account: index + 1,

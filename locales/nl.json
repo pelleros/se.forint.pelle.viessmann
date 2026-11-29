@@ -56,7 +56,8 @@
       "last_update": "Laatste update: __time__",
       "no_update": "Geen geslaagde update sinds de app is gestart.",
       "last_error": "Laatste fout (__time__): __message__",
-      "no_devices": "Nog geen apparaten toegevoegd."
+      "no_devices": "Nog geen apparaten toegevoegd.",
+      "over_plan": "Er zijn meer updates gepland dan dit account toestaat: ongeveer __planned__ API-aanroepen per dag, hoogstens __limit__. Wijzigingen vanuit Homey kunnen later op de dag worden geweigerd. Kies in de instellingen van een apparaat een langer update-interval, of zet een gebeurtenissenlogboek uit."
     },
     "report": {
       "title": "Rapport voor de ontwikkelaar",
@@ -146,6 +147,7 @@
     "write_not_applied_set_point": "De verwarming heeft de wijziging niet overgenomen: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
     "restore_failed": "Een tijdelijke wijziging kon niet worden teruggedraaid: __capability__ is __actual__ in plaats van __wanted__.",
     "restore_failed_set_point": "Een tijdelijke wijziging kon niet worden teruggedraaid: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
+    "plan_exceeded": "__device__ is toegevoegd: de apparaten van dit Viessmann-account plannen nu ongeveer __calls__ API-aanroepen per dag voor updates, meer dan de __limit__ die het account toestaat. Wijzigingen vanuit Homey kunnen later op de dag worden geweigerd. Kies in de instellingen van een apparaat een langer update-interval.",
     "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw.",
     "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
     "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",

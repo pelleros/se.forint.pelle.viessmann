@@ -56,7 +56,8 @@
       "last_update": "Ostatnia aktualizacja: __time__",
       "no_update": "Brak udanej aktualizacji od uruchomienia aplikacji.",
       "last_error": "Ostatni błąd (__time__): __message__",
-      "no_devices": "Nie dodano jeszcze żadnych urządzeń."
+      "no_devices": "Nie dodano jeszcze żadnych urządzeń.",
+      "over_plan": "Zaplanowano więcej aktualizacji, niż pozwala to konto: około __planned__ wywołań API dziennie, najwyżej __limit__. Zmiany z Homey mogą zostać odrzucone później w ciągu dnia. Wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia albo wyłącz dziennik zdarzeń."
     },
     "report": {
       "title": "Raport dla dewelopera",
@@ -146,6 +147,7 @@
     "write_not_applied_set_point": "Instalacja grzewcza nie przyjęła zmiany: temperatura wymagana „__capability__” wynosi __actual__ zamiast __wanted__.",
     "restore_failed": "Nie udało się cofnąć tymczasowej zmiany: __capability__ wynosi __actual__ zamiast __wanted__.",
     "restore_failed_set_point": "Nie udało się cofnąć tymczasowej zmiany: temperatura wymagana „__capability__” wynosi __actual__ zamiast __wanted__.",
+    "plan_exceeded": "Dodano __device__: urządzenia tego konta Viessmann planują teraz około __calls__ wywołań API dziennie na aktualizacje, więcej niż __limit__, na które pozwala konto. Zmiany z Homey mogą zostać odrzucone później w ciągu dnia. Wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia.",
     "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. Spróbuj ponownie za __minutes__ min.",
     "refresh_done": "__device__: funkcje Viessmann zostały odczytane ponownie. Brak nowych wartości.",
     "refresh_done_new": "__device__: funkcje Viessmann zostały odczytane ponownie. Nowe wartości: __count__.",

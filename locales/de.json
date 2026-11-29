@@ -56,7 +56,8 @@
       "last_update": "Letzte Aktualisierung: __time__",
       "no_update": "Seit dem Start der App keine erfolgreiche Aktualisierung.",
       "last_error": "Letzter Fehler (__time__): __message__",
-      "no_devices": "Noch keine Geräte hinzugefügt."
+      "no_devices": "Noch keine Geräte hinzugefügt.",
+      "over_plan": "Es sind mehr Aktualisierungen geplant, als dieses Konto erlaubt: etwa __planned__ API-Aufrufe pro Tag, höchstens __limit__. Änderungen aus Homey können später am Tag abgelehnt werden. Wähle in den Einstellungen eines Geräts ein längeres Aktualisierungsintervall oder schalte ein Ereignisprotokoll aus."
     },
     "report": {
       "title": "Bericht für den Entwickler",
@@ -146,6 +147,7 @@
     "write_not_applied_set_point": "Die Heizung hat die Änderung nicht übernommen: Der Sollwert „__capability__“ ist __actual__ statt __wanted__.",
     "restore_failed": "Eine vorübergehende Änderung konnte nicht zurückgenommen werden: __capability__ ist __actual__ statt __wanted__.",
     "restore_failed_set_point": "Eine vorübergehende Änderung konnte nicht zurückgenommen werden: Der Sollwert „__capability__“ ist __actual__ statt __wanted__.",
+    "plan_exceeded": "__device__ wurde hinzugefügt: Die Geräte dieses Viessmann-Kontos planen jetzt etwa __calls__ API-Aufrufe pro Tag für Aktualisierungen, mehr als die __limit__, die das Konto erlaubt. Änderungen aus Homey können später am Tag abgelehnt werden. Wähle in den Einstellungen eines Geräts ein längeres Aktualisierungsintervall.",
     "refresh_too_soon": "Die Viessmann-Funktionen wurden gerade erst eingelesen. Versuche es in __minutes__ Minuten erneut.",
     "refresh_done": "__device__: Die Viessmann-Funktionen wurden neu eingelesen. Es gibt keine neuen Werte.",
     "refresh_done_new": "__device__: Die Viessmann-Funktionen wurden neu eingelesen. Neue Werte: __count__.",

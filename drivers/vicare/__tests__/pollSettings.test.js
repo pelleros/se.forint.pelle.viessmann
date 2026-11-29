@@ -113,6 +113,54 @@ describe('update interval', () => {
   });
 });
 
+describe('an account already over the plan (devices added since)', () => {
+  // A on 2 minutes with the event log every 15 (816 a day), B on 3 minutes (480), C automatic:
+  // 240 with three devices, together 1,536
+  function overPlan() {
+    const { driver, devices } = createDriver();
+    const a = createDevice(driver, { settings: { pollInterval: '2', eventLog: '15' } });
+    const b = createDevice(driver, { settings: { pollInterval: '3' } });
+    const c = createDevice(driver);
+    devices.push(a, b, c);
+    driver._startPolling = jest.fn(async () => {});
+    expect(driver.plannedCallsPerDay('session-1')).toBe(1536);
+    return {
+      driver, a, b, c,
+    };
+  }
+
+  test('a change that plans fewer calls is taken, also while still over the plan', async () => {
+    const { a } = overPlan();
+    await a.onSettings({ newSettings: { ...a.__settings, eventLog: 'off' }, changedKeys: ['eventLog'] });
+    expect(a.getPollSetting('eventLog')).toBe('off');
+  });
+
+  test('a change that plans more is still refused', async () => {
+    const { b } = overPlan();
+    await expect(b.onSettings({ newSettings: { ...b.__settings, pollInterval: '2' }, changedKeys: ['pollInterval'] }))
+      .rejects.toThrow('API calls a day');
+    expect(b.getPollSetting('pollInterval')).toBe('3');
+  });
+
+  test('adding a device tells the user when the account now plans too many calls', async () => {
+    const { c } = overPlan();
+    c.homey.notifications = { createNotification: jest.fn(async () => {}) };
+    c.getName = () => 'Heat pump';
+    await c.onOAuth2Added();
+    expect(c.homey.notifications.createNotification).toHaveBeenCalledWith({ excerpt: expect.stringContaining('Heat pump') });
+    expect(c.homey.notifications.createNotification.mock.calls[0][0].excerpt).toMatch(/1536.*1400/);
+  });
+
+  test('adding a device within the plan says nothing', async () => {
+    const { driver, devices } = createDriver();
+    const only = createDevice(driver);
+    devices.push(only);
+    only.homey.notifications = { createNotification: jest.fn(async () => {}) };
+    await only.onOAuth2Added();
+    expect(only.homey.notifications.createNotification).not.toHaveBeenCalled();
+  });
+});
+
 describe('event log', () => {
   const event = (minutesAgo, errorCode, extra = {}) => ({
     eventType: 'device-error',

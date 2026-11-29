@@ -43,6 +43,15 @@ jobs:
       - name: Validate Homey app
         run: npx --yes homey@4.4.0 app validate --level publish
 
+      # Validating regenerates app.json from .homeycompose/ and the driver compose files. The tests
+      # and the app read the committed one, so it must be the same.
+      - name: Check that app.json is up to date
+        run: |
+          git diff --exit-code app.json || {
+            echo "::error file=app.json::app.json does not match its sources. Run npx homey app build and commit app.json."
+            exit 1
+          }
+
       # Only runtime files may end up in the app package (see .homeyignore), and never the dev
       # twin's fixture mode.
       - name: Check app package contents

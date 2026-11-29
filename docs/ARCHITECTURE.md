@@ -136,7 +136,7 @@ The module functions take the device as their first argument and call its method
 | `drivers/vicare/__tests__/extraDevicesMatrix.json` | `npm run matrix` | the same, for the extra devices |
 | `docs/SUPPORTED-VALUES.md` | `npm run values` (also run by `npm run matrix`) | the two capability matrices, with the titles users see |
 
-All are committed. `capabilityMatrix.test.js` and `extraDevicesMatrix.test.js` fail when a matrix is out of date, `test/supportedValues.test.js` when the page is. `driver.flow.compose.json` is edited by hand (it was generated until 2.0.0).
+All are committed. `capabilityMatrix.test.js` and `extraDevicesMatrix.test.js` fail when a matrix is out of date, `test/supportedValues.test.js` when the page is, and CI when `app.json` differs from the one validating generates (`git diff --exit-code app.json`). `driver.flow.compose.json` is edited by hand (it was generated until 2.0.0).
 
 ## Icons
 

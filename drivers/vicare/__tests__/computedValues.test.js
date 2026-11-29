@@ -131,6 +131,35 @@ describe('ComputedValues', () => {
     expect(unknown.values.get('measure_burner_number.burnerStartsToday')).toEqual({ value: null });
   });
 
+  test('a whole day without starts and run time is 0 minutes per start, for the compressor and the burner', () => {
+    const beforeMidnight = Date.parse('2026-11-26T22:58:00Z'); // 23:58 in Stockholm
+    const afterMidnight = beforeMidnight + 4 * MINUTE;
+    // The counters at yesterday's midnight (base) and at its last reading (starts, hours)
+    const day = (path, base, end) => ({
+      [path]: {
+        date: localDate(beforeMidnight, TZ), at: beforeMidnight, ...end, base, yesterday: null,
+      },
+    });
+    const read = (dailyCounters, path, end) => new ComputedValues({ dailyCounters })
+      .read({ data: [feature(path, stats(end.starts, end.hours))] }, ['type:heatpump'], { now: afterMidnight, timeZone: TZ }).values;
+
+    // Neither started nor ran
+    const still = { starts: 100, hours: 10.5 };
+    const compressor = read(day(PATHS.COMPRESSOR_STATS, still, still), PATHS.COMPRESSOR_STATS, still);
+    expect(compressor.get('measure_compressor_number.compressorStartsYesterday')).toEqual({ value: 0 });
+    expect(compressor.get('measure_compressor_number.compressorRuntimePerStartYesterday')).toEqual({ value: 0 });
+    const burner = read(day(PATHS.BURNER_STATS, { starts: 50, hours: 3 }, { starts: 50, hours: 3 }), PATHS.BURNER_STATS, { starts: 50, hours: 3 });
+    expect(burner.get('measure_burner_number.burnerStartsYesterday')).toEqual({ value: 0 });
+    expect(burner.get('measure_burner_number.burnerRuntimePerStartYesterday')).toEqual({ value: 0 });
+    // Ran without a new start: empty
+    const ran = read(day(PATHS.BURNER_STATS, { starts: 50, hours: 3 }, { starts: 50, hours: 5 }), PATHS.BURNER_STATS, { starts: 50, hours: 5 });
+    expect(ran.get('measure_burner_number.burnerStartsYesterday')).toEqual({ value: 0 });
+    expect(ran.get('measure_burner_number.burnerRuntimePerStartYesterday')).toEqual({ value: null });
+    // An incomplete day (no baseline at its midnight): empty
+    const partial = read(day(PATHS.COMPRESSOR_STATS, null, still), PATHS.COMPRESSOR_STATS, still);
+    expect(partial.get('measure_compressor_number.compressorRuntimePerStartYesterday')).toEqual({ value: null });
+  });
+
   test('stored state survives a restart: today\'s figure continues', () => {
     const dailyCounters = {
       [PATHS.BURNER_STATS]: {

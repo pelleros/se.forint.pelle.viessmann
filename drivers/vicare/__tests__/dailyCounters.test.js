@@ -125,9 +125,36 @@ describe('daily counters', () => {
     // 12 whole hours over 10 starts
     expect(updateDailyCounter({ ...state, hours: 1012 }, { starts: 110, hours: 1012 }, MIDNIGHT_27 + MINUTE, TZ))
       .toMatchObject({ runtimePerStartYesterday: 72 });
-    // No starts: no average
+    // Run time without a start (one long run): no average
     expect(updateDailyCounter({ ...state, starts: 100, hours: 1012 }, { starts: 100, hours: 1012 }, MIDNIGHT_27 + MINUTE, TZ))
       .toMatchObject({ startsYesterday: 0, runtimePerStartYesterday: null });
+  });
+
+  test('a whole day without starts and without run time is 0 minutes per start; anything less known stays empty', () => {
+    const state = (yesterdayEnd, extra = {}) => ({
+      date: '2026-11-26', at: MIDNIGHT_27 - MINUTE, base: { starts: 100, hours: 1000 }, yesterday: null, ...yesterdayEnd, ...extra,
+    });
+    const afterMidnight = (before, reading = { starts: before.starts, hours: before.hours }) => updateDailyCounter(before, reading, MIDNIGHT_27 + MINUTE, TZ);
+
+    // Neither started nor ran: 0, with whole and with tenths of hours
+    expect(afterMidnight(state({ starts: 100, hours: 1000 }))).toMatchObject({ startsYesterday: 0, runtimePerStartYesterday: 0 });
+    expect(afterMidnight(state({ starts: 100, hours: 1000.4 }, { base: { starts: 100, hours: 1000.4 }, fractionalHours: true })))
+      .toMatchObject({ startsYesterday: 0, runtimePerStartYesterday: 0 });
+    // Ran without a new start, even for a tenth of an hour: empty
+    expect(afterMidnight(state({ starts: 100, hours: 1000.1 }, { fractionalHours: true })))
+      .toMatchObject({ startsYesterday: 0, runtimePerStartYesterday: null });
+    // Too little run time to average: empty
+    expect(afterMidnight(state({ starts: 102, hours: 1000.5 }, { fractionalHours: true })))
+      .toMatchObject({ startsYesterday: 2, runtimePerStartYesterday: null });
+    // Run time not known: empty
+    expect(afterMidnight(state({ starts: 100, hours: null }, { base: { starts: 100, hours: null } })))
+      .toMatchObject({ startsYesterday: 0, runtimePerStartYesterday: null });
+    // An incomplete day (no baseline at its midnight, or a gap at this one): empty
+    expect(afterMidnight(state({ starts: 100, hours: 1000 }, { base: null })))
+      .toMatchObject({ startsYesterday: null, runtimePerStartYesterday: null });
+    const gap = state({ starts: 100, hours: 1000 }, { at: MIDNIGHT_27 - 3 * HOUR });
+    expect(updateDailyCounter(gap, { starts: 100, hours: 1000 }, MIDNIGHT_27 + MINUTE, TZ))
+      .toMatchObject({ startsYesterday: null, runtimePerStartYesterday: null });
   });
 
   test('offline or restarted around midnight: no baseline for the new day, and no yesterday the day after', () => {

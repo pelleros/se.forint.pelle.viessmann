@@ -21,12 +21,12 @@
       "$filter": "capabilities=measure_compressor_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
-        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
-        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
-        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
-        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
-        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
       }
     },
     {
@@ -50,12 +50,12 @@
       "$filter": "capabilities=measure_burner_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
-        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
-        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
-        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
-        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
-        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
       }
     },
     {
@@ -587,12 +587,12 @@
       "$filter": "capabilities=measure_heating_active",
       "args": [],
       "hint": {
-        "en": "True while the compressor or the burner heats, also for hot water (not while defrosting or cooling). Uses the last update from Viessmann.",
-        "de": "Wahr, solange der Verdichter oder der Brenner heizt, auch für Warmwasser (nicht beim Abtauen oder Kühlen). Verwendet die letzte Aktualisierung von Viessmann.",
-        "nl": "Waar zolang de compressor of de brander verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
-        "fr": "Vrai tant que le compresseur ou le brûleur chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
-        "sv": "Sant medan kompressorn eller brännaren värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
-        "pl": "Prawda, gdy sprężarka lub palnik grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
+        "en": "True while the compressor, the burner, the heating rod or the fuel cell heats, also for hot water (not while defrosting or cooling). Uses the last update from Viessmann.",
+        "de": "Wahr, solange der Verdichter, der Brenner, der Heizstab oder die Brennstoffzelle heizt, auch für Warmwasser (nicht beim Abtauen oder Kühlen). Verwendet die letzte Aktualisierung von Viessmann.",
+        "nl": "Waar zolang de compressor, de brander, het elektrisch element of de brandstofcel verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
+        "fr": "Vrai tant que le compresseur, le brûleur, la résistance électrique ou la pile à combustible chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
+        "sv": "Sant medan kompressorn, brännaren, elpatronen eller bränslecellen värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
+        "pl": "Prawda, gdy sprężarka, palnik, grzałka elektryczna lub ogniwo paliwowe grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
       }
     },
     {
@@ -2767,12 +2767,12 @@
       "$filter": "capabilities=measure_heating_active",
       "args": [],
       "hint": {
-        "en": "The compressor or the burner started heating, also for hot water.",
-        "de": "Der Verdichter oder der Brenner hat zu heizen begonnen, auch für Warmwasser.",
-        "nl": "De compressor of de brander is begonnen met verwarmen, ook voor warm water.",
-        "fr": "Le compresseur ou le brûleur a commencé à chauffer, aussi pour l'eau chaude.",
-        "sv": "Kompressorn eller brännaren började värma, även för varmvatten.",
-        "pl": "Sprężarka lub palnik zaczęły grzać, także cwu."
+        "en": "The compressor, the burner, the heating rod or the fuel cell started heating, also for hot water.",
+        "de": "Der Verdichter, der Brenner, der Heizstab oder die Brennstoffzelle hat zu heizen begonnen, auch für Warmwasser.",
+        "nl": "De compressor, de brander, het elektrisch element of de brandstofcel is begonnen met verwarmen, ook voor warm water.",
+        "fr": "Le compresseur, le brûleur, la résistance électrique ou la pile à combustible a commencé à chauffer, aussi pour l'eau chaude.",
+        "sv": "Kompressorn, brännaren, elpatronen eller bränslecellen började värma, även för varmvatten.",
+        "pl": "Sprężarka, palnik, grzałka elektryczna lub ogniwo paliwowe zaczęły grzać, także cwu."
       }
     },
     {
@@ -2788,12 +2788,12 @@
       "$filter": "capabilities=measure_heating_active",
       "args": [],
       "hint": {
-        "en": "The compressor or the burner stopped heating, also after heating hot water.",
-        "de": "Der Verdichter oder der Brenner hat aufgehört zu heizen, auch nach dem Aufheizen von Warmwasser.",
-        "nl": "De compressor of de brander is gestopt met verwarmen, ook na het opwarmen van warm water.",
-        "fr": "Le compresseur ou le brûleur a cessé de chauffer, aussi après avoir chauffé l'eau chaude.",
-        "sv": "Kompressorn eller brännaren slutade värma, även efter att ha värmt varmvatten.",
-        "pl": "Sprężarka lub palnik przestały grzać, także po podgrzaniu cwu."
+        "en": "Nothing heats any more (compressor, burner, heating rod or fuel cell), also after heating hot water.",
+        "de": "Nichts heizt mehr (Verdichter, Brenner, Heizstab oder Brennstoffzelle), auch nach dem Aufheizen von Warmwasser.",
+        "nl": "Niets verwarmt meer (compressor, brander, elektrisch element of brandstofcel), ook na het opwarmen van warm water.",
+        "fr": "Plus rien ne chauffe (compresseur, brûleur, résistance électrique ou pile à combustible), aussi après avoir chauffé l'eau chaude.",
+        "sv": "Inget värmer längre (kompressor, brännare, elpatron eller bränslecell), även efter att ha värmt varmvatten.",
+        "pl": "Nic już nie grzeje (sprężarka, palnik, grzałka elektryczna ani ogniwo paliwowe), także po podgrzaniu cwu."
       }
     },
     {

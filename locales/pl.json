@@ -34,7 +34,7 @@
         "fix": "Raport na tej stronie korzysta z logowania dodanego urządzenia. Najpierw dodaj urządzenie Viessmann ViCare, a potem spróbuj ponownie. Podczas dodawania urządzenia raport można też przygotować zaraz po zalogowaniu do Viessmann, bez dodawania urządzenia."
       },
       "reauth": {
-        "title": "Urządzenie niedostępne po tygodniach lub miesiącach („Authentication failed” albo utrata połączenia)",
+        "title": "Urządzenie niedostępne po tygodniach lub miesiącach („Uwierzytelnianie nie powiodło się” albo utrata połączenia)",
         "fix": "Krótkie przerwy po stronie Viessmann rozwiązują się same. Jeśli urządzenie pozostaje niedostępne, twoje logowanie do Viessmann prawdopodobnie wygasło, na przykład po zmianie hasła. Otwórz urządzenie, przejdź do jego ustawień, wybierz Napraw i zaloguj się ponownie kontem ViCare."
       },
       "report": "Nadal nie działa? Otwórz aplikację Viessmann ViCare w Homey, wyślij raport diagnostyczny i krótko opisz swoje kroki oraz to, co się pojawiło."
@@ -134,6 +134,7 @@
     }
   },
   "errors": {
+    "repair": "Uwierzytelnianie nie powiodło się, otwórz urządzenie i wybierz Napraw",
     "package_not_paid": "Viessmann odmawia dostępu do danych tego konta. Często jest to chwilowy problem po stronie Viessmann; aplikacja próbuje ponownie co godzinę. Jeśli to się utrzymuje, skontaktuj się z pomocą dla deweloperów Viessmann.",
     "gateway_offline": "Bramka Viessmann jest offline. Sprawdź, czy ma zasilanie i połączenie z internetem.",
     "api_limit": "Osiągnięto limit API Viessmann, aktualizacje zostaną wznowione o __time__.",

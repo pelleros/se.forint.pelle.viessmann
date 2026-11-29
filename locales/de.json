@@ -34,7 +34,7 @@
         "fix": "Der Bericht auf dieser Seite nutzt die Anmeldung eines hinzugefügten Geräts. Füge zuerst ein Viessmann-ViCare-Gerät hinzu und versuche es dann erneut. Beim Hinzufügen eines Geräts lässt sich der Bericht auch direkt nach der Viessmann-Anmeldung erstellen, ohne ein Gerät hinzuzufügen."
       },
       "reauth": {
-        "title": "Gerät nach Wochen oder Monaten nicht verfügbar („Authentication failed“ oder Verbindung verloren)",
+        "title": "Gerät nach Wochen oder Monaten nicht verfügbar („Anmeldung fehlgeschlagen“ oder Verbindung verloren)",
         "fix": "Kurze Störungen bei Viessmann beheben sich von selbst. Bleibt das Gerät nicht verfügbar, ist deine Viessmann-Anmeldung wahrscheinlich abgelaufen, zum Beispiel nach einer Passwortänderung. Öffne das Gerät, gehe zu den Einstellungen, wähle Reparieren und melde dich erneut mit deinem ViCare-Konto an."
       },
       "report": "Kommst du nicht weiter? Öffne die App Viessmann ViCare in Homey, sende einen Diagnosebericht und beschreibe kurz, was du gemacht und was du gesehen hast."
@@ -130,6 +130,7 @@
     }
   },
   "errors": {
+    "repair": "Anmeldung fehlgeschlagen, öffne das Gerät und wähle Reparieren",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; die App versucht es jede Stunde erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
     "gateway_offline": "Das Viessmann-Gateway ist offline. Prüfe, ob es Strom und eine Internetverbindung hat.",
     "api_limit": "Limit der Viessmann-API erreicht, ab __time__ Uhr wird wieder aktualisiert.",

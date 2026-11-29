@@ -34,7 +34,7 @@
         "fix": "Rapporten på den här sidan använder inloggningen från en tillagd enhet. Lägg till en Viessmann ViCare-enhet först och försök sedan igen. När du lägger till en enhet kan rapporten också förberedas direkt efter Viessmann-inloggningen, utan att någon enhet läggs till."
       },
       "reauth": {
-        "title": "Enheten är otillgänglig efter veckor eller månader (\"Authentication failed\" eller tappad anslutning)",
+        "title": "Enheten är otillgänglig efter veckor eller månader (\"Inloggningen misslyckades\" eller tappad anslutning)",
         "fix": "Korta driftstörningar hos Viessmann går över av sig själva. Om enheten förblir otillgänglig har din Viessmann-inloggning troligen gått ut, till exempel efter ett lösenordsbyte. Öppna enheten, gå till dess inställningar, välj Reparera och logga in med ditt ViCare-konto igen."
       },
       "report": "Kommer du inte vidare? Öppna appen Viessmann ViCare i Homey, skicka en diagnostikrapport och beskriv kort vad du gjorde och vad som hände."
@@ -130,6 +130,7 @@
     }
   },
   "errors": {
+    "repair": "Inloggningen misslyckades, öppna enheten och välj Reparera",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",

@@ -34,7 +34,7 @@
         "fix": "Het rapport op deze pagina gebruikt de login van een toegevoegd apparaat. Voeg eerst een Viessmann ViCare-apparaat toe en probeer het dan opnieuw. Tijdens het toevoegen van een apparaat kun je het rapport ook direct na de Viessmann-login maken, zonder een apparaat toe te voegen."
       },
       "reauth": {
-        "title": "Apparaat na weken of maanden niet beschikbaar (\"Authentication failed\" of verbinding verbroken)",
+        "title": "Apparaat na weken of maanden niet beschikbaar (\"Aanmelden mislukt\" of verbinding verbroken)",
         "fix": "Korte storingen bij Viessmann lossen zichzelf op. Blijft het apparaat niet beschikbaar, dan is je Viessmann-login waarschijnlijk verlopen, bijvoorbeeld na een wachtwoordwijziging. Open het apparaat, ga naar de instellingen, kies Repareren en log opnieuw in met je ViCare-account."
       },
       "report": "Kom je er niet uit? Open de app Viessmann ViCare in Homey, stuur een diagnoserapport en beschrijf kort wat je deed en wat je zag."
@@ -130,6 +130,7 @@
     }
   },
   "errors": {
+    "repair": "Aanmelden mislukt, open het apparaat en kies Repareren",
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; de app probeert het elk uur opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
     "gateway_offline": "De Viessmann-gateway is offline. Controleer of hij stroom en een internetverbinding heeft.",
     "api_limit": "Limiet van de Viessmann-API bereikt, updates worden om __time__ hervat.",

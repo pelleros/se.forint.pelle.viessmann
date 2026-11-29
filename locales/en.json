@@ -134,6 +134,7 @@
       }
     },
     "errors": {
+      "repair": "Authentication failed, open the device and choose Repair",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; the app tries again every hour. If it lasts, contact Viessmann's developer support.",
       "gateway_offline": "The Viessmann gateway is offline. Check that it has power and an internet connection.",
       "api_limit": "Viessmann API limit reached, updates resume at __time__.",

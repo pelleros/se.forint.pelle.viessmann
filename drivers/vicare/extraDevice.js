@@ -46,6 +46,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
+const { isEcho, asksForShownValue } = require('./echoGuard');
 const { loggedWrite, logUnchanged } = require('./writeLog');
 const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
@@ -299,17 +300,19 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
-  // A listener per writable capability; a value that equals the current one sends nothing. One
-  // log line per write (writeLog.js)
+  // A listener per writable capability; a value that equals the current one, while that one is
+  // current, sends nothing (echoGuard.js). One log line per write (writeLog.js)
   registerListeners() {
     for (const name of this.getCapabilities()) {
-      if (this._listeners.includes(name) || !profiles.writableCapability(this.kind, this.extraContext(), name)) continue;
+      const writable = profiles.writableCapability(this.kind, this.extraContext(), name);
+      if (this._listeners.includes(name) || !writable) continue;
       this.registerCapabilityListener(name, async (value) => {
-        if (sameValue(value, this.getCapabilityValue(name))) {
+        if (isEcho(this, name, value, { writtenName: writable.source })) {
           logUnchanged(this, name, value);
           return;
         }
-        await loggedWrite(this, name, value, () => this.writeCapability(name, value));
+        const options = { shownMayBeBehind: asksForShownValue(this, name, value) };
+        await loggedWrite(this, name, value, () => this.writeCapability(name, value, options));
       });
       this._listeners.push(name);
     }
@@ -512,7 +515,7 @@ class ExtraDevice extends OAuth2Device {
   /* Writes: the same path as the ViCare device's (capabilityWrites.js) */
 
   // Writes a value of the device through the configured capability it shows
-  async writeCapability(name, value) {
+  async writeCapability(name, value, { shownMayBeBehind = false } = {}) {
     const context = this.extraContext();
     const capability = profiles.writableCapability(this.kind, context, name);
     if (!capability) throw new Error(`${name} cannot be changed`);
@@ -523,6 +526,7 @@ class ExtraDevice extends OAuth2Device {
           current: this._readings.get(capability.source || '')?.value,
           lastOnMode: this.getStoreValue('lastHotWaterMode'),
           context,
+          shownMayBeBehind,
         });
       } catch (error) {
         throw userErrorFrom(this, error);
@@ -533,7 +537,7 @@ class ExtraDevice extends OAuth2Device {
         return true;
       }
     }
-    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue);
+    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue, { shownMayBeBehind });
   }
 
   /*

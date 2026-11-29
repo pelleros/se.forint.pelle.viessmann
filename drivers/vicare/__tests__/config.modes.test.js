@@ -55,6 +55,13 @@ describe('standardModeWrite', () => {
       .toEqual([sets('dhwAndHeatingCooling')]);
   });
 
+  test('a mode that stands for the value is sent again when the mode shown may be behind the heating system', () => {
+    const behind = { ...context(modes('dhw', 'dhwAndHeating', 'forcedNormal'), 'forcedNormal'), shownMayBeBehind: true };
+    expect(standardModeWrite('heat', behind, MODE_PATH)).toEqual({
+      commands: [sets('forcedNormal')], values: { thermostat_mode: 'heat', 'thermostat_mode.heating': 'forcedNormal' },
+    });
+  });
+
   test('a mode that already stands for the value stays, and unknown modes use the first choice', () => {
     expect(standardModeWrite('heat', context(modes('dhwAndHeating', 'forcedNormal'), 'forcedNormal'), MODE_PATH))
       .toEqual({ commands: [], values: { thermostat_mode: 'heat' } });

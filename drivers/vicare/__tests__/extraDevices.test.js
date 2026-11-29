@@ -547,6 +547,25 @@ describe('writes', () => {
     expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('25 °C'));
   });
 
+  test('"heat" while Homey shows heat is sent when the mode shown may be behind the heating system', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { client, device } = await circuitOne();
+    const listener = device.__listeners.get('thermostat_mode');
+    // Just polled: Google repeating the mode costs nothing
+    await listener('heat');
+    expect(client.executeCommand).not.toHaveBeenCalled();
+    // Five minutes later the heating may have been switched off in the ViCare app
+    now += 5 * MINUTE;
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenCalledWith(expect.objectContaining({
+      feature: 'heating.circuits.1.operating.modes.active', command: 'setMode', body: { mode: 'heating' },
+    }));
+    // ...and repeated right after that write, nothing is sent again
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+  });
+
   test('a write is not judged while the values are frozen', async () => {
     let now = Date.parse('2026-11-26T12:00:00Z');
     jest.spyOn(Date, 'now').mockImplementation(() => now);

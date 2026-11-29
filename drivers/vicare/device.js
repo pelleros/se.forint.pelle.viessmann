@@ -289,8 +289,8 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   /* Writes (capabilityWrites.js) */
 
   // Writes a capability value, from a capability listener or a Flow action
-  writeCapability(capabilityName, value) {
-    return capabilityWrites.writeCapability(this, capabilityName, value);
+  writeCapability(capabilityName, value, options) {
+    return capabilityWrites.writeCapability(this, capabilityName, value, options);
   }
 
   // Writes a configured capability on `path` and shows the value. `restoring`: undoing a

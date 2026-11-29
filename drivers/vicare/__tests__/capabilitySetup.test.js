@@ -164,14 +164,21 @@ describe('listeners', () => {
     expect(device.listeners.has('target_temperature')).toBe(true);
   });
 
-  test('a value that equals the current one sends nothing; another value is written', async () => {
+  test('a value that equals the current one sends nothing while it is current; another value is written', async () => {
     const device = fakeDevice({ capabilities: ['target_temperature'], values: { target_temperature: 20 } });
+    // A poll showed the values a moment ago
+    const health = { lastUpdateAt: Date.now() - 30 * 1000 };
+    device.getMonitor = () => ({ health });
     await registerCapabilityListeners(device);
     const listener = device.listeners.get('target_temperature');
     await listener(20);
     expect(device.writeCapability).not.toHaveBeenCalled();
     await listener(21);
-    expect(device.writeCapability).toHaveBeenCalledWith('target_temperature', 21);
+    expect(device.writeCapability).toHaveBeenCalledWith('target_temperature', 21, { shownMayBeBehind: false });
+    // Homey's copy may be behind the heating system (changed in the ViCare app): sent
+    health.lastUpdateAt = Date.now() - 5 * 60 * 1000;
+    await listener(20);
+    expect(device.writeCapability).toHaveBeenLastCalledWith('target_temperature', 20, { shownMayBeBehind: true });
   });
 
   test('a listener that cannot be registered is logged and tried again on the next run', async () => {

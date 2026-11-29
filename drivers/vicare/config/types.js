@@ -78,6 +78,9 @@
  * @property {Map<string, any>} [readings]
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value
+ * @property {boolean} [shownMayBeBehind] a write from Homey asks for the value the device shows,
+ *   but that value may be behind the heating system (echoGuard.js): a write that would send
+ *   nothing because the value is in effect sends it again
  */
 
 /**

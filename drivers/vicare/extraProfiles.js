@@ -91,6 +91,8 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  * @property {unknown} current the source's current value
  * @property {unknown} [lastOnMode] the hot water mode before it was switched off
  * @property {ExtraContext} context
+ * @property {boolean} [shownMayBeBehind] the value asked for is the one shown, which may be behind
+ *   the heating system (echoGuard.js): send the fitting value again
  */
 
 const TEMPERATURE = { units: '°C', decimals: 1 };
@@ -527,16 +529,19 @@ function shownFrom(kind, context, source, value) {
 /**
  * The hot water mode that `heat` or `off` stands for: off, or (for heat) the mode it had before
  * it was switched off, else the first mode the device offers besides off. Null when the mode the
- * hot water has already fits (nothing to send).
+ * hot water has already fits (nothing to send); that mode again when the mode shown may be behind
+ * the heating system (`shownMayBeBehind`).
  * @param {'heat' | 'off' | string} value
- * @param {{ current: unknown, lastOnMode?: unknown, context: ExtraContext }} state
+ * @param {WriteState} state
  * @returns {string | null}
  */
-function hotWaterModeFor(value, { current, lastOnMode, context }) {
+function hotWaterModeFor(value, {
+  current, lastOnMode, context, shownMayBeBehind = false,
+}) {
   if (value !== 'heat' && value !== 'off') throw new Error(`Unknown thermostat mode: ${value}`);
   const modes = hotWaterModes(context);
-  if (value === 'off') return current === HOT_WATER_OFF ? null : HOT_WATER_OFF;
-  if (typeof current === 'string' && current !== HOT_WATER_OFF) return null;
+  if (value === 'off') return current === HOT_WATER_OFF && !shownMayBeBehind ? null : HOT_WATER_OFF;
+  if (typeof current === 'string' && current !== HOT_WATER_OFF) return shownMayBeBehind ? current : null;
   if (typeof lastOnMode === 'string' && lastOnMode !== HOT_WATER_OFF && (modes.length === 0 || modes.includes(lastOnMode))) return lastOnMode;
   const first = modes.find((mode) => mode !== HOT_WATER_OFF);
   if (!first) throw Object.assign(new Error('This hot water has no mode to switch it on'), { code: 'mode_not_available' });

@@ -35,6 +35,7 @@ const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
 const { loggedWrite, logUnchanged } = require('./writeLog');
+const { isEcho, asksForShownValue } = require('./echoGuard');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
@@ -226,7 +227,8 @@ async function initializeOperatingModes(device) {
 
 /**
  * Registers one listener per writable capability the device has (a command or a derived
- * `write`), once. A value that equals the current one sends nothing, so a Matter bridge or voice
+ * `write`), once. A value that equals the current one, while that one is current (a poll or a
+ * write less than a minute ago, echoGuard.js), sends nothing, so a Matter bridge or voice
  * assistant repeating the set point costs no API call. A capability the device does not have yet
  * gets its listener on a later run (e.g. after an extended poll found its feature).
  * @param {any} device the ViessmannDevice
@@ -243,11 +245,12 @@ async function registerCapabilityListeners(device) {
       }
       // One log line per write (writeLog.js)
       device.registerCapabilityListener(capabilityName, async (/** @type {any} */ value) => {
-        if (value === device.getCapabilityValue(capabilityName)) {
+        if (isEcho(device, capabilityName, value)) {
           logUnchanged(device, capabilityName, value);
           return;
         }
-        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value));
+        const options = { shownMayBeBehind: asksForShownValue(device, capabilityName, value) };
+        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value, options));
       });
       device._listeners.push(capabilityName);
     } catch (err) {

@@ -73,7 +73,7 @@ class DeviceMonitor {
     this.eventPosition = eventPositionFrom(known?.events);
     this.frozen = new FrozenValues();
     this.writes = new WriteChecks();
-    /** @type {Map<string, { wanted: unknown, actual: unknown, at: number }>} */
+    /** @type {Map<string, { wanted: unknown, actual: unknown, at: number, restore?: boolean }>} */
     this.writeProblems = new Map();
     this.problem = { faults: /** @type {string[]} */ ([]), frozenSince: /** @type {number | null} */ (null) };
     /** @type {string | undefined} */
@@ -205,6 +205,22 @@ class DeviceMonitor {
   }
 
   /**
+   * A temporary change from a Flow that could not be undone (boost.js): the user gets a
+   * notification, and the device's warning says so until a poll shows the wanted value, a write
+   * replaces it or WRITE_MESSAGE_DURATION has passed, as for a write that did not take.
+   * @param {string} capabilityName
+   * @param {unknown} wanted
+   * @param {unknown} actual
+   */
+  async restoreFailed(capabilityName, wanted, actual) {
+    this.writeProblems.set(capabilityName, {
+      wanted, actual, at: Date.now(), restore: true,
+    });
+    await this.notify(writeMessage(this.homey, this.writeProblem(capabilityName, wanted, actual, true)));
+    await this.safely('warning', () => this.applyProblem());
+  }
+
+  /**
    * @param {FeaturesResponse} response
    * @param {number} now
    * @param {boolean} triggers
@@ -255,9 +271,10 @@ class DeviceMonitor {
    * @param {string} capabilityName
    * @param {unknown} wanted
    * @param {unknown} actual
+   * @param {boolean} [restore] a temporary change that could not be undone
    * @returns {import('./statusMessages').WriteProblem}
    */
-  writeProblem(capabilityName, wanted, actual) {
+  writeProblem(capabilityName, wanted, actual, restore = false) {
     let options = {};
     try {
       options = this.device.getCapabilityOptions(capabilityName) || {};
@@ -265,7 +282,7 @@ class DeviceMonitor {
       // no options
     }
     return {
-      capabilityName, options, wanted, actual,
+      capabilityName, options, wanted, actual, restore,
     };
   }
 
@@ -275,7 +292,7 @@ class DeviceMonitor {
     if (this.device.hasCapability(PROBLEM_CAPABILITY)) {
       await this.device.setCapabilityValueIfPossible(PROBLEM_CAPABILITY, faults.length > 0 || frozenSince !== null);
     }
-    const writes = [...this.writeProblems].map(([name, { wanted, actual }]) => this.writeProblem(name, wanted, actual));
+    const writes = [...this.writeProblems].map(([name, { wanted, actual, restore }]) => this.writeProblem(name, wanted, actual, restore));
     const warning = warningText(this.homey, { faults, frozenSince, writes });
     if (warning === (this.warning ?? '')) return;
     this.warning = warning;

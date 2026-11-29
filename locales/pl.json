@@ -144,6 +144,8 @@
     "frozen": "Viessmann nie przesłał nowych wartości od __time__. Zwykle pomaga ponowne uruchomienie modułu internetowego instalacji grzewczej: odłącz Vitoconnect od zasilania na minutę albo wyłącz i włącz instalację grzewczą, jeśli moduł jest wbudowany.",
     "write_not_applied": "Instalacja grzewcza nie przyjęła zmiany: __capability__ wynosi __actual__ zamiast __wanted__.",
     "write_not_applied_set_point": "Instalacja grzewcza nie przyjęła zmiany: temperatura wymagana „__capability__” wynosi __actual__ zamiast __wanted__.",
+    "restore_failed": "Nie udało się cofnąć tymczasowej zmiany: __capability__ wynosi __actual__ zamiast __wanted__.",
+    "restore_failed_set_point": "Nie udało się cofnąć tymczasowej zmiany: temperatura wymagana „__capability__” wynosi __actual__ zamiast __wanted__.",
     "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. Spróbuj ponownie za __minutes__ min.",
     "refresh_done": "__device__: funkcje Viessmann zostały odczytane ponownie. Brak nowych wartości.",
     "refresh_done_new": "__device__: funkcje Viessmann zostały odczytane ponownie. Nowe wartości: __count__.",

@@ -149,6 +149,8 @@ async function changeHeatingCircuit(device, newSettings) {
     throw error;
   }
   const metadata = device.mergeRefreshedMetadata(fresh);
+  // A temporary change of the heating curve is undone on the circuit it was made on (boost.js)
+  if (metadata.heatingCircuitId !== device._heatingCircuitId) await device._boosts?.endCircuitBoosts();
   // Pausing (not replacing) the poller keeps its backoff and Retry-After; a poll still in
   // progress for the old circuit is dropped
   await device.driver._pausePolling(device.getPollingKey());

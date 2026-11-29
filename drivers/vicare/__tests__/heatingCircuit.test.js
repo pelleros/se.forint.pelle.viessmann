@@ -224,7 +224,12 @@ test('changing the circuit setting refreshes metadata and pauses the poller inst
   target.updateCapabilityOptions = jest.fn();
   target.initializeOperatingModes = jest.fn();
   target.registerCapabilityListeners = jest.fn();
+  // A temporary change of the heating curve is undone on the old circuit, before the switch
+  const order = [];
+  target._boosts = { endCircuitBoosts: jest.fn(async () => order.push(`boosts on ${target._heatingCircuitId}`)) };
+  target.driver._pausePolling.mockImplementation(async () => order.push('pause'));
   await target.onSettings({ changedKeys: ['heatingCircuit'], newSettings: { heatingCircuit: '1' } });
+  expect(order).toEqual(['boosts on 0', 'pause']);
   expect(target.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
   expect(target.oAuth2Client.getFeatures.mock.calls[0][0].filter).toBeUndefined();
   expect(target.driver._readDeviceMetadata.mock.calls[0][1]).toBe('1');

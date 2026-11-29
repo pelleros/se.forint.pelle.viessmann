@@ -144,6 +144,8 @@
     "frozen": "Viessmann heeft sinds __time__ geen nieuwe waarden gestuurd. Meestal helpt het om de internetmodule van de verwarming opnieuw te starten: haal de stekker van de Vitoconnect een minuut uit het stopcontact, of zet de verwarming uit en weer aan als de module ingebouwd is.",
     "write_not_applied": "De verwarming heeft de wijziging niet overgenomen: __capability__ is __actual__ in plaats van __wanted__.",
     "write_not_applied_set_point": "De verwarming heeft de wijziging niet overgenomen: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
+    "restore_failed": "Een tijdelijke wijziging kon niet worden teruggedraaid: __capability__ is __actual__ in plaats van __wanted__.",
+    "restore_failed_set_point": "Een tijdelijke wijziging kon niet worden teruggedraaid: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
     "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw.",
     "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
     "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",

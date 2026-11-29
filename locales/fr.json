@@ -144,6 +144,8 @@
     "frozen": "Viessmann n'a envoyé aucune nouvelle valeur depuis __time__. Redémarrer le module internet du chauffage aide généralement : débranchez la Vitoconnect pendant une minute, ou éteignez et rallumez le chauffage si le module est intégré.",
     "write_not_applied": "Le chauffage n'a pas pris en compte la modification : __capability__ vaut __actual__ au lieu de __wanted__.",
     "write_not_applied_set_point": "Le chauffage n'a pas pris en compte la modification : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
+    "restore_failed": "Une modification temporaire n'a pas pu être annulée : __capability__ vaut __actual__ au lieu de __wanted__.",
+    "restore_failed_set_point": "Une modification temporaire n'a pas pu être annulée : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
     "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
     "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
     "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",

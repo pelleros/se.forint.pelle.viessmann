@@ -390,11 +390,10 @@ describe('conditions', () => {
   });
 
   test('equals compares the value with the card\'s argument', () => {
-    const { OPERATING_STATE_IS, HEATING_PROGRAM_IS } = FLOW_CONDITIONS;
+    const { OPERATING_STATE_IS } = FLOW_CONDITIONS;
     expect(checkCondition({ device: device('heating'), state: 'heating' }, OPERATING_STATE_IS)).toBe(true);
     expect(checkCondition({ device: device('defrost'), state: 'heating' }, OPERATING_STATE_IS)).toBe(false);
-    expect(checkCondition({ device: device('eco'), program: 'eco' }, HEATING_PROGRAM_IS)).toBe(true);
-    expect(() => checkCondition({ device: device(null), program: 'eco' }, HEATING_PROGRAM_IS)).toThrow('No current value from Viessmann yet');
+    expect(() => checkCondition({ device: device(null), state: 'heating' }, OPERATING_STATE_IS)).toThrow('No current value from Viessmann yet');
   });
 
   test('an unknown value fails the card, in the user\'s language', () => {

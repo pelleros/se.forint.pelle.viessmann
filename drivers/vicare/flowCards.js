@@ -116,13 +116,6 @@ const FLOW_CONDITIONS = {
     kind: 'equals',
     argument: 'state',
   },
-  // Deprecated: a fixed list; the device's own programs are offered by DEVICE_PROGRAM_IS
-  HEATING_PROGRAM_IS: {
-    id: 'heating-program-is',
-    capability: 'thermostat_mode.heatingProgram',
-    kind: 'equals',
-    argument: 'program',
-  },
   // The device's own operating modes, as the circuit's card and the action offer them
   DEVICE_OPERATING_MODE_IS: {
     id: 'device-operating-mode-is',
@@ -230,11 +223,6 @@ const FLOW_ACTIONS = {
     capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
     kind: 'chooseValue',
     argument: 'mode',
-  },
-  // Deprecated: a fixed list; the programs the device can switch to are offered by SET_DEVICE_PROGRAM
-  SET_HEATING_PROGRAM: {
-    id: 'set-heating-program',
-    capability: 'thermostat_mode.heatingProgram',
   },
   SET_DEVICE_PROGRAM: {
     id: 'set-device-program',

@@ -201,14 +201,6 @@
           }
         }
       },
-      "heating-program-is": {
-        "args": {
-          "program": {
-            "type": "dropdown",
-            "values": ["normal", "reduced", "comfort", "eco"]
-          }
-        }
-      },
       "device-operating-mode-is": {
         "args": {
           "mode": {
@@ -372,14 +364,6 @@
         "args": {
           "mode": {
             "type": "autocomplete"
-          }
-        }
-      },
-      "set-heating-program": {
-        "args": {
-          "program": {
-            "type": "dropdown",
-            "values": ["normal", "reduced", "comfort", "eco"]
           }
         }
       },

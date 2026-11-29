@@ -246,17 +246,19 @@ class DeviceMonitor {
 
   /**
    * Checks remembered writes against the values of a poll, as the capabilities show them.
+   * Frozen values say nothing about a write: by default the device's own (applyStatus has just
+   * updated the problem).
    * @param {FeaturesResponse} response
    * @param {number} now
+   * @param {{ frozen?: boolean }} [options]
    */
-  async checkWrites(response, now) {
+  async checkWrites(response, now, { frozen = this.problem.frozenSince !== null } = {}) {
     const readings = featureMapper.readValues(response, this.device.getRoles());
     const reported = (/** @type {string} */ name) => {
       const value = readings.get(name)?.value;
       return value === undefined || value === null ? value : featureMapper.displayValue(name, value);
     };
-    // Frozen values say nothing about a write (applyStatus has just updated the problem)
-    const { rejected, confirmed } = this.writes.check(reported, now, { frozen: this.problem.frozenSince !== null });
+    const { rejected, confirmed } = this.writes.check(reported, now, { frozen });
     for (const name of confirmed) this.writeProblems.delete(name);
     for (const { capabilityName, wanted, actual } of rejected) {
       this.writeProblems.set(capabilityName, { wanted, actual, at: now });

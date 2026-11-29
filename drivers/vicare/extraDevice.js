@@ -60,17 +60,23 @@ const POLL_DRIVER = 'vicare';
 const JOIN_RETRY = 30 * 1000;
 
 /**
- * What an extra device does with a poll beyond its values: only checking that its writes took.
- * Faults, values that stopped updating and computed values are shown by the ViCare device.
+ * What an extra device does with a poll beyond its values: only checking that its writes took,
+ * not while the values are frozen (told from the whole poll, as on the ViCare device). Faults,
+ * values that stopped updating and computed values are shown by the ViCare device.
  */
 class ExtraDeviceMonitor extends DeviceMonitor {
 
-  /** @param {any} response the device's part of the response */
-  async onResponse(response) {
+  /**
+   * @param {any} response the device's part of the response
+   * @param {any} [polled] the whole response of the shared poll
+   */
+  async onResponse(response, polled = response) {
     const now = Date.now();
     this.health.lastUpdateAt = now;
+    const data = Array.isArray(polled?.data) ? polled.data : response.data;
+    const frozen = this.frozen.update({ data }, now) !== null;
     await this.safely('write checks', async () => {
-      await this.checkWrites(response, now);
+      await this.checkWrites(response, now, { frozen });
       await this.applyProblem();
     });
   }
@@ -422,7 +428,7 @@ class ExtraDevice extends OAuth2Device {
         else if (gone && this.getCapabilityValue(name) !== null) await this.showValue(name, null);
       }
       await this.rememberHotWaterMode();
-      await this.getMonitor().onResponse(response);
+      await this.getMonitor().onResponse(response, rawResponse);
     } catch (error) {
       this.error('Could not apply a poll:', error);
       await setAvailabilitySafely(this, false, error instanceof Error ? error.message : String(error));

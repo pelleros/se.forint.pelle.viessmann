@@ -547,6 +547,23 @@ describe('writes', () => {
     expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('25 °C'));
   });
 
+  test('a write is not judged while the values are frozen', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { setup, device } = await circuitOne();
+    // The fixture's timestamps never move: after six hours of polls the values count as frozen
+    await poller(setup).start();
+    now += 6 * 60 * MINUTE;
+    await poller(setup).start();
+    await device.__listeners.get('target_temperature')(25);
+    now += 2 * MINUTE;
+    await poller(setup).start();
+    now += 2 * MINUTE;
+    await poller(setup).start();
+    expect(setup.homey.notifications.createNotification).not.toHaveBeenCalled();
+    expect(device.setWarning).not.toHaveBeenCalled();
+  });
+
   test('the one-time charge as a toggle and the second set point it heats to', async () => {
     const setup = extraHomey();
     const { features } = findFixtureDevice('vitocal_222');

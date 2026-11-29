@@ -24,14 +24,14 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitocal 222](#vitocal-222) | 41 | 47 | 1 heating circuit, hot water |
 | [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222-S](#vitocal-222-s) | 48 | 48 | 1 heating circuit, hot water |
+| [Vitocal 222-S](#vitocal-222-s) | 48 | 49 | 1 heating circuit, hot water |
 | [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 47 | 1 heating circuit, hot water |
-| [Vitocal 250-A](#vitocal-250-a) | 51 | 51 | 1 heating circuit, hot water |
-| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 51 | 48 | 2 heating circuits, hot water |
-| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 52 | 51 | 2 heating circuits, hot water |
+| [Vitocal 250-A](#vitocal-250-a) | 51 | 52 | 1 heating circuit, hot water |
+| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 51 | 49 | 2 heating circuits, hot water |
+| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 52 | 52 | 2 heating circuits, hot water |
 | [Vitocal 252](#vitocal-252) | 38 | 46 | 1 heating circuit, hot water |
-| [Vitocal 252-A](#vitocal-252-a) | 49 | 48 | 1 heating circuit, hot water |
-| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 26 | hot water |
+| [Vitocal 252-A](#vitocal-252-a) | 49 | 49 | 1 heating circuit, hot water |
+| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 27 | hot water |
 | [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 49 | 1 heating circuit, hot water |
 | [Vitocal 333-G](#vitocal-333-g) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 47 | 2 heating circuits, hot water |
@@ -64,7 +64,7 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Room Control One](#room-control-one) | 2 | 8 | – |
 | [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
 | [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 37 | 46 | 1 heating circuit, hot water |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 37 | 47 | 1 heating circuit, hot water |
 | [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
 | [Vitocharge03](#vitocharge03) | 2 | 8 | – |
 | [Vitocharge05](#vitocharge05) | 2 | 8 | – |

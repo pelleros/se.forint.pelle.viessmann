@@ -59,6 +59,35 @@
       }
     },
     {
+      "id": "heating-rod-is-running",
+      "title": {
+        "en": "Heating rod is !{{running|not running}}",
+        "de": "Heizstab !{{läuft|läuft nicht}}",
+        "nl": "Elektrisch element is !{{actief|niet actief}}",
+        "fr": "La résistance électrique !{{est|n'est pas}} en marche",
+        "sv": "Elpatronen !{{är|är inte}} igång",
+        "pl": "Grzałka elektryczna !{{pracuje|nie pracuje}}"
+      },
+      "titleFormatted": {
+        "en": "Heating rod is !{{running|not running}}",
+        "de": "Heizstab !{{läuft|läuft nicht}}",
+        "nl": "Elektrisch element is !{{actief|niet actief}}",
+        "fr": "La résistance électrique !{{est|n'est pas}} en marche",
+        "sv": "Elpatronen !{{är|är inte}} igång",
+        "pl": "Grzałka elektryczna !{{pracuje|nie pracuje}}"
+      },
+      "$filter": "capabilities=measure_heatingrod_active",
+      "args": [],
+      "hint": {
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
+      }
+    },
+    {
       "id": "circulation-pump-is-running",
       "title": {
         "en": "Heating circulation pump !{{is|is not}} running",

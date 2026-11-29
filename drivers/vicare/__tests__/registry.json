@@ -119,6 +119,9 @@
       "burner-is-running": {
         "args": {}
       },
+      "heating-rod-is-running": {
+        "args": {}
+      },
       "circulation-pump-is-running": {
         "args": {}
       },

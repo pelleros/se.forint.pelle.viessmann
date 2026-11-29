@@ -1403,6 +1403,7 @@
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/supply-temperature-is",
@@ -1999,6 +2000,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/outside-temperature-is",
         "condition/supply-temperature-is",
@@ -2118,6 +2120,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/outside-temperature-is",
@@ -2240,6 +2243,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/outside-temperature-is",
         "condition/supply-temperature-is",
@@ -2360,6 +2364,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/outside-temperature-is",
@@ -2581,6 +2586,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/outside-temperature-is",
         "condition/supply-temperature-is",
@@ -2675,6 +2681,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/hot-water-temperature-is",
         "condition/feature-value-is",
         "condition/heating-is-active",

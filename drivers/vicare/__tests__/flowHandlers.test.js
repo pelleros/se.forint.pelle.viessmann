@@ -134,6 +134,19 @@ describe('registration', () => {
     expect(device.writeCapability).toHaveBeenCalledWith(FLOW_ACTIONS.SET_DHW_TEMPERATURE.capability, 50);
   });
 
+  test('the heating rod condition answers whether the heating rod runs', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    /** @type {Record<string, any>} */
+    const values = { measure_heatingrod_active: true };
+    const device = { getCapabilityValue: jest.fn((name) => values[name]) };
+
+    await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(true);
+    values.measure_heatingrod_active = false;
+    await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(false);
+    expect(FLOW_CONDITIONS.HEATING_ROD_RUNNING.capability).toBe('measure_heatingrod_active');
+  });
+
   test('a card without a kind that cannot be registered is logged and the others still work', () => {
     const { driver, cards } = driverWithFlow();
     const { getConditionCard } = driver.homey.flow;

@@ -48,9 +48,9 @@ Viessmann's free plan allows about 1,450 API calls per day per user. The app mak
 
 ## Upgrade test
 
-Checks that a user on the App Store version (1.0.14, commit `874e0df`) who updates to the release candidate keeps everything. Use `install` for both steps, never `run`, and don't uninstall the twin in between.
+Checks that a user on a released version who updates to the release candidate keeps everything. Run it from both versions users have: 1.0.14 (commit `874e0df`), which most users still run, and 1.0.16 (commit `7acde3d`). Use `install` for both steps, never `run`, and don't uninstall the twin in between. The automated simulations cover both too (`upgrade.simulation.test.js` and `pyvicare.upgrade.test.js` from 1.0.14, `upgrade1016.simulation.test.js` from 1.0.16).
 
-1. Install the twin as the App Store version:
+1. Install the twin as the released version (`7acde3d` for 1.0.16):
 
    ```bash
    npm run homey:twin -- install --ref 874e0df

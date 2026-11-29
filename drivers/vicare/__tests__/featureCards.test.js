@@ -44,6 +44,21 @@ describe('reading a value', () => {
     expect(apiReads(device)).toHaveLength(2);
   });
 
+  test('reuses a value for 1.5 of the device\'s own update interval, not the automatic one', async () => {
+    const { device } = await heatPump();
+    // The automatic interval would be 2 minutes; this device updates every 30
+    device.driver._calculatePollInterval = jest.fn((polled) => (polled === device ? 30 * MINUTE : 2 * MINUTE));
+    const rotation = choice('heating.primaryCircuit.sensors.rotation');
+    await featureCards.readNumber(device, rotation);
+    clock.now += 45 * MINUTE;
+    await featureCards.readNumber(device, rotation);
+    expect(apiReads(device)).toHaveLength(1);
+    clock.now += 1;
+    await featureCards.readNumber(device, rotation);
+    expect(apiReads(device)).toHaveLength(2);
+    expect(device.driver._calculatePollInterval).toHaveBeenCalledWith(device);
+  });
+
   test('reads any property of a feature, also on the device\'s other heating circuit', async () => {
     const { device } = await polledFixtureDevice({ clock, fixture: 'pyvicare/Vitocal250A_TwoCircuits.json', heatingCircuitId: '1' });
     const levels = choice('heating.circuits.0.temperature.levels', 'max');

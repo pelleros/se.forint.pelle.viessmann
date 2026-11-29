@@ -57,7 +57,7 @@ const MAX_RESULTS = 50;
  *   _featureCache?: FeatureCache,
  *   oAuth2Client: { getFeatures: (request: Record<string, any>) => Promise<any>,
  *     executeCommand: (request: Record<string, any>) => Promise<any> },
- *   driver?: { _calculatePollInterval?: () => number },
+ *   driver?: { _calculatePollInterval?: (device: any) => number },
  * }} FeatureDevice
  * @typedef {{ name: string, description?: string, path: string, property?: string, command?: string }} Choice
  */
@@ -252,7 +252,8 @@ function commandChoices(device, query) {
  */
 async function readValue(device, choice, now = Date.now()) {
   if (!choice?.path || !choice.property) throw userError(device, 'choose_from_list');
-  const pollInterval = device.driver?._calculatePollInterval?.();
+  // The device's own interval (its setting), not the automatic one
+  const pollInterval = device.driver?._calculatePollInterval?.(device);
   const maxAge = Number.isFinite(pollInterval) ? /** @type {number} */ (pollInterval) * 1.5 : DEFAULT_MAX_AGE_MS;
   let entry = cacheOf(device).features.get(choice.path);
   if (!entry || now - entry.at > maxAge) {

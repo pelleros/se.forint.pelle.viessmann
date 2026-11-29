@@ -256,6 +256,8 @@ device itself). The problems people run into most:
   put the *ViCare – hot water (add-on)* device in a zone of its own and give it a clear name.
 - **Google shows the set point instead of the room temperature:** your heating circuit has no room
   sensor, so there is no room temperature to show.
+- **Apple Home shows "Now 0.0°" for a heating circuit without a room sensor:** that is how Apple
+  displays a missing room temperature; the set point and mode work normally.
 
 ## Energy values
 

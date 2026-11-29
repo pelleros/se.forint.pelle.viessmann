@@ -60,11 +60,36 @@ function readDeviceMetadata(rawResponse, selectedCircuit = 'auto') {
   };
 }
 
+/** @param {unknown} value @returns {boolean} */
+const isEmpty = (value) => !value || typeof value !== 'object' || Object.keys(value).length === 0;
+
+/**
+ * The fresh entries per feature, except where a feature the read reports with no commands at all
+ * has commands or limits stored: Viessmann has sent empty commands for a while before (as
+ * featureMapper.updatedCommands keeps commands through a poll), so the stored entry stays. Only
+ * on the same heating circuit, whose features the stored entries describe.
+ * @param {Record<string, any> | undefined} storedEntries per feature
+ * @param {Record<string, any>} freshEntries per feature
+ * @param {Record<string, any> | undefined} freshCommands the fresh commands per feature
+ * @param {boolean} sameCircuit
+ * @returns {Record<string, any>}
+ */
+function keepingStoredEntries(storedEntries, freshEntries, freshCommands, sameCircuit) {
+  const entries = { ...freshEntries };
+  if (!sameCircuit) return entries;
+  for (const [path, entry] of Object.entries(freshEntries)) {
+    if (isEmpty(entry) && isEmpty(freshCommands?.[path]) && !isEmpty(storedEntries?.[path])) entries[path] = storedEntries?.[path];
+  }
+  return entries;
+}
+
 /**
  * Combines freshly read metadata with what the device has stored. The feature list only grows.
- * Constraints are merged per feature, and the stored operating modes are kept when the API
- * reports none right now. Everything else comes from the fresh metadata.
- * @param {{ features?: unknown, constraints?: Record<string, any>, operatingModes?: any }} stored
+ * Constraints are merged per feature, and a feature read without any commands keeps its stored
+ * constraints and commands (keepingStoredEntries). The stored operating modes are kept when the
+ * API reports none right now. Everything else comes from the fresh metadata.
+ * @param {{ features?: unknown, constraints?: Record<string, any>, operatingModes?: any,
+ *   commandMetadata?: Record<string, any>, heatingCircuitId?: unknown }} stored
  * @param {Record<string, any> | undefined} fresh
  * @returns {Record<string, any> & { features: string[] }}
  */
@@ -73,12 +98,20 @@ function mergeMetadata(stored, fresh) {
   for (const feature of Array.isArray(fresh?.features) ? fresh.features : []) {
     if (!features.includes(feature)) features.push(feature);
   }
-  return {
+  const sameCircuit = stored.heatingCircuitId === undefined || stored.heatingCircuitId === null || fresh?.heatingCircuitId === undefined
+    || String(stored.heatingCircuitId) === String(fresh.heatingCircuitId);
+  const freshCommands = fresh?.commandMetadata;
+  /** @type {Record<string, any> & { features: string[] }} */
+  const merged = {
     ...fresh,
     features,
-    constraints: { ...stored.constraints, ...fresh?.constraints },
+    constraints: { ...stored.constraints, ...keepingStoredEntries(stored.constraints, fresh?.constraints || {}, freshCommands, sameCircuit) },
     operatingModes: fresh?.operatingModes?.length ? fresh.operatingModes : stored.operatingModes,
   };
+  if (freshCommands && typeof freshCommands === 'object') {
+    merged.commandMetadata = keepingStoredEntries(stored.commandMetadata, freshCommands, freshCommands, sameCircuit);
+  }
+  return merged;
 }
 
 /**
@@ -91,6 +124,8 @@ function mergeWithStored(device, fresh) {
     features: device.getStoreValue('features'),
     constraints: device.getStoreValue('constraints'),
     operatingModes: device.getStoreValue('operatingModes'),
+    commandMetadata: device.getStoreValue('commandMetadata'),
+    heatingCircuitId: device.getStoreValue('heatingCircuitId'),
   }, fresh);
 }
 

@@ -323,7 +323,15 @@ describe('program picker', () => {
     cards['heating-program-changed'].trigger.mockClear();
     await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', 'comfort');
     await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', null);
-    expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'comfort' }, {}]]);
+    expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'comfort', programText: 'Comfort' }, {}]]);
+  });
+
+  test('the mode and program triggers give the title in Homey\'s language too', async () => {
+    const { device, cards } = await pairedDevice('vitocal_222', { language: 'sv' });
+    await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', 'comfort');
+    await device.setCapabilityValueIfPossible('thermostat_mode.heating', 'dhw');
+    expect(cards['heating-program-changed'].trigger).toHaveBeenLastCalledWith(device, { program: 'comfort', programText: 'Komfort' }, {});
+    expect(cards['heating-mode-changed'].trigger).toHaveBeenLastCalledWith(device, { mode: 'dhw', modeText: 'Varmvatten' }, {});
   });
 });
 

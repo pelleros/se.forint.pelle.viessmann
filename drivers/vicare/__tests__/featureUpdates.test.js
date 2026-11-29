@@ -110,7 +110,8 @@ describe('showing a value', () => {
     expect(device.setCapabilityValue).toHaveBeenCalledWith(PUMP, true);
     expect(device._boosts.valueChanged).toHaveBeenCalledWith(PUMP, true);
     expect(device.driver.getValueTriggers).toHaveBeenCalledWith(PUMP);
-    expect(device.triggerCard.trigger).toHaveBeenCalledWith(device, { mode: 'on' }, {});
+    // A capability without titles gives its value as the title
+    expect(device.triggerCard.trigger).toHaveBeenCalledWith(device, { mode: 'on', modeText: 'true' }, {});
   });
 
   test('the same value sets nothing; `trigger: false` sets the value without firing anything', async () => {

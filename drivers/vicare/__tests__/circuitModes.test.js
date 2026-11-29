@@ -186,13 +186,13 @@ describe('cards of the heating circuit driver', () => {
     setValue(dump, 'heating.circuits.1.operating.modes.active', 'value', 'standby');
     setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'comfortHeating');
     await poll();
-    expect(modeChanged.mock.calls).toEqual([[second, { mode: 'standby' }, {}]]);
-    expect(programChanged.mock.calls).toEqual([[second, { program: 'comfort' }, {}]]);
+    expect(modeChanged.mock.calls).toEqual([[second, { mode: 'standby', modeText: 'Standby' }, {}]]);
+    expect(programChanged.mock.calls).toEqual([[second, { program: 'comfort', programText: 'Comfort' }, {}]]);
     expect(modes(first)).toEqual({ thermostat_mode: 'heat', 'thermostat_mode.heating': 'heating' });
 
     // A write fires them too, at once
     await cards['action/set-circuit-operating-mode'].run({ device: first, mode: { id: 'standby', name: 'Standby' } });
-    expect(modeChanged).toHaveBeenLastCalledWith(first, { mode: 'standby' }, {});
+    expect(modeChanged).toHaveBeenLastCalledWith(first, { mode: 'standby', modeText: 'Standby' }, {});
   });
 
   test('a poll fires a circuit\'s triggers after all of its values: the Flow reads the new mode and program', async () => {

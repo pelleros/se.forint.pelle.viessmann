@@ -434,7 +434,8 @@
       "heating-mode-changed": {
         "args": {},
         "tokens": {
-          "mode": "string"
+          "mode": "string",
+          "modeText": "string"
         }
       },
       "circulation-pump-started": {
@@ -526,19 +527,22 @@
       "heating-program-changed": {
         "args": {},
         "tokens": {
-          "program": "string"
+          "program": "string",
+          "programText": "string"
         }
       },
       "circuit-operating-mode-changed": {
         "args": {},
         "tokens": {
-          "mode": "string"
+          "mode": "string",
+          "modeText": "string"
         }
       },
       "circuit-program-changed": {
         "args": {},
         "tokens": {
-          "program": "string"
+          "program": "string",
+          "programText": "string"
         }
       }
     }

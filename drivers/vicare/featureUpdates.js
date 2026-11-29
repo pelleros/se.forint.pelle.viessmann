@@ -33,7 +33,7 @@
 const { normalizeCircuitFeatures } = require('./heatingCircuit');
 const { featureMapper } = require('./featureMapper');
 const { recordFeatures } = require('./featureCards');
-const { fireValueTriggers } = require('./flowHandlers');
+const { fireValueTriggers, valueTitle } = require('./flowHandlers');
 const { addNewFeatures, addInferredRoles } = require('./deviceMetadata');
 const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 
@@ -163,7 +163,8 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
       try {
         const triggerCard = device.driver.getTriggerCard(capabilityName);
         if (triggerCard) {
-          await triggerCard.trigger(device, { mode: value }, {});
+          // The mode's id, and its title in Homey's language
+          await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
         }
       } catch (error) {
         // Ignore if no trigger card exists

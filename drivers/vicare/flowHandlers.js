@@ -143,13 +143,14 @@ const CONDITIONS = {
 /**
  * The title of an enum capability's value in Homey's language: from the device's options of the
  * capability, else from the capability's definition in the app's manifest; the value itself when
- * neither has it.
+ * neither has it, and empty for no value.
  * @param {any} device
  * @param {string} capabilityName
  * @param {any} value
  * @returns {string}
  */
 function valueTitle(device, capabilityName, value) {
+  if (value === null || value === undefined) return '';
   let values;
   try {
     values = device.getCapabilityOptions(capabilityName)?.values;
@@ -380,6 +381,7 @@ module.exports = {
   checkCondition,
   runAction,
   fireValueTriggers,
+  valueTitle,
   valueTriggerCards,
   registerFlowCards,
   registerPlainFlowCards,

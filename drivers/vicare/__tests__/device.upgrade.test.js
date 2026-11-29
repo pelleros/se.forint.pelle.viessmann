@@ -454,7 +454,7 @@ describe('switching the heating circuit while the device polls', () => {
     await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
     expect(device.getCapabilityValue('thermostat_mode.heating')).toBe('dhw');
     expect(trigger).toHaveBeenCalledTimes(1);
-    expect(trigger).toHaveBeenCalledWith(device, { mode: 'dhw' }, {});
+    expect(trigger).toHaveBeenCalledWith(device, { mode: 'dhw', modeText: 'Hot water' }, {});
     expect(device.getCapabilityValue('measure_temperature.circuit0_room')).toBeNull();
   });
 

@@ -2088,12 +2088,12 @@
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [],
       "hint": {
-        "en": "The mode is one of the operating modes your heating system has, for example dhw, dhwAndHeating or standby.",
-        "de": "Die Betriebsart ist eine der Betriebsarten deiner Heizung, zum Beispiel dhw, dhwAndHeating oder standby.",
-        "nl": "De modus is een van de bedrijfsmodi van je verwarming, bijvoorbeeld dhw, dhwAndHeating of standby.",
-        "fr": "Le mode est l'un des modes de fonctionnement de votre chauffage, par exemple dhw, dhwAndHeating ou standby.",
-        "sv": "Läget är ett av värmesystemets driftlägen, till exempel dhw, dhwAndHeating eller standby.",
-        "pl": "Tryb to jeden z trybów pracy twojej instalacji grzewczej, na przykład dhw, dhwAndHeating lub standby."
+        "en": "The mode is one of the operating modes your heating system has, for example dhw, dhwAndHeating or standby; Mode (text) is the same in your language.",
+        "de": "Die Betriebsart ist eine der Betriebsarten deiner Heizung, zum Beispiel dhw, dhwAndHeating oder standby; Modus (Text) ist dieselbe in deiner Sprache.",
+        "nl": "De modus is een van de bedrijfsmodi van je verwarming, bijvoorbeeld dhw, dhwAndHeating of standby; Modus (tekst) is dezelfde in je taal.",
+        "fr": "Le mode est l'un des modes de fonctionnement de votre chauffage, par exemple dhw, dhwAndHeating ou standby ; Mode (texte) est le même dans votre langue.",
+        "sv": "Läget är ett av värmesystemets driftlägen, till exempel dhw, dhwAndHeating eller standby; Läge (text) är detsamma på ditt språk.",
+        "pl": "Tryb to jeden z trybów pracy twojej instalacji grzewczej, na przykład dhw, dhwAndHeating lub standby; Tryb (tekst) to ten sam tryb w twoim języku."
       },
       "tokens": [
         {
@@ -2109,6 +2109,26 @@
           },
           "example": {
             "en": "dhw"
+          }
+        },
+        {
+          "name": "modeText",
+          "type": "string",
+          "title": {
+            "en": "Mode (text)",
+            "de": "Modus (Text)",
+            "nl": "Modus (tekst)",
+            "fr": "Mode (texte)",
+            "sv": "Läge (text)",
+            "pl": "Tryb (tekst)"
+          },
+          "example": {
+            "en": "Hot water",
+            "de": "Warmwasser",
+            "nl": "Warm water",
+            "fr": "Eau chaude",
+            "sv": "Varmvatten",
+            "pl": "Tylko cwu"
           }
         }
       ]
@@ -2861,15 +2881,35 @@
           "example": {
             "en": "comfort"
           }
+        },
+        {
+          "name": "programText",
+          "type": "string",
+          "title": {
+            "en": "Program (text)",
+            "de": "Programm (Text)",
+            "nl": "Programma (tekst)",
+            "fr": "Programme (texte)",
+            "sv": "Program (text)",
+            "pl": "Program (tekst)"
+          },
+          "example": {
+            "en": "Comfort",
+            "de": "Komfort",
+            "nl": "Comfort",
+            "fr": "Confort",
+            "sv": "Komfort",
+            "pl": "Komfortowy"
+          }
         }
       ],
       "hint": {
-        "en": "The program is one of normal, reduced, comfort and eco.",
-        "de": "Das Programm ist normal, reduced, comfort oder eco.",
-        "nl": "Het programma is normal, reduced, comfort of eco.",
-        "fr": "Le programme est normal, reduced, comfort ou eco.",
-        "sv": "Programmet är normal, reduced, comfort eller eco.",
-        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco."
+        "en": "The program is one of normal, reduced, comfort and eco; Program (text) is the same in your language.",
+        "de": "Das Programm ist normal, reduced, comfort oder eco; Programm (Text) ist dasselbe in deiner Sprache.",
+        "nl": "Het programma is normal, reduced, comfort of eco; Programma (tekst) is hetzelfde in je taal.",
+        "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
+        "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
+        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
       }
     }
   ]

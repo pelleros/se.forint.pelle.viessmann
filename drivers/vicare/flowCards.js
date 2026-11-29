@@ -268,6 +268,7 @@ const FLOW_ACTIONS = {
 // as `titleToken`)
 /** @type {Record<string, FlowCardMapping>} */
 const FLOW_TRIGGERS = {
+  // Fired by featureUpdates.js → showValue with the tokens `mode` and `modeText` (its title)
   HEATING_MODE_CHANGED: {
     id: 'heating-mode-changed',
     capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
@@ -294,6 +295,7 @@ const FLOW_TRIGGERS = {
     capability: 'thermostat_mode.heatingProgram',
     kind: 'valueChanged',
     token: 'program',
+    titleToken: 'programText',
   },
   CIRCULATION_PUMP_STARTED: {
     id: 'circulation-pump-started',
@@ -384,10 +386,10 @@ const CIRCUIT_FLOW_CARDS = {
   },
   triggers: {
     OPERATING_MODE_CHANGED: {
-      id: 'circuit-operating-mode-changed', capability: OPERATING_MODE, kind: 'valueChanged', token: 'mode',
+      id: 'circuit-operating-mode-changed', capability: OPERATING_MODE, kind: 'valueChanged', token: 'mode', titleToken: 'modeText',
     },
     PROGRAM_CHANGED: {
-      id: 'circuit-program-changed', capability: PROGRAM, kind: 'valueChanged', token: 'program',
+      id: 'circuit-program-changed', capability: PROGRAM, kind: 'valueChanged', token: 'program', titleToken: 'programText',
     },
   },
 };

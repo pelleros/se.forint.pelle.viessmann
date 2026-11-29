@@ -18,7 +18,7 @@ const {
 } = require('../flowCards');
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const {
-  CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction,
+  CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction, valueTitle,
 } = require('../flowHandlers');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
@@ -257,11 +257,11 @@ describe('triggers from polled values', () => {
     expect(cards['trigger/circulation-pump-stopped'].trigger).not.toHaveBeenCalled();
   });
 
-  test('the operating mode trigger of 1.0.16 still fires with its mode token', async () => {
+  test('the operating mode trigger of 1.0.16 still fires with its mode token, and the mode\'s title too', async () => {
     const { device, cards } = await polledHeatPump();
     await device.onFeaturesUpdated(clone(HEAT_PUMP), false);
     await device.onFeaturesUpdated(withProperty(HEAT_PUMP, MODE, 'value', 'standby'), false);
-    expect(cards['trigger/heating-mode-changed'].trigger).toHaveBeenCalledWith(device, { mode: 'standby' }, {});
+    expect(cards['trigger/heating-mode-changed'].trigger).toHaveBeenCalledWith(device, { mode: 'standby', modeText: 'Standby' }, {});
   });
 });
 
@@ -367,8 +367,12 @@ describe('fireValueTriggers', () => {
     // Options of the device come first (an enum whose values the device sets)
     const withOptions = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'defrost', title: { sv: 'Egen titel' } }] }) };
     expect(TRIGGERS.valueChanged('defrost', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, withOptions).stateText).toBe('Egen titel');
-    // Other cards keep one token
-    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, device)).toEqual({ program: 'comfort' });
+    // A program's title comes from the device's options
+    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfort' } }] }) };
+    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfort' });
+    // No value has no title; cards without a title token keep one token
+    expect(valueTitle(device, 'measure_operating_state', null)).toBe('');
+    expect(TRIGGERS.valueChanged(1.6, 1.5, FLOW_TRIGGERS.SYSTEM_PRESSURE_CHANGED, device)).toEqual({ pressure: 1.6 });
   });
 });
 

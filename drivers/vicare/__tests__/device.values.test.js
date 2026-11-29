@@ -170,7 +170,7 @@ describe('values of features that are no longer reported', () => {
     const mode = feature(HEAT_PUMP, PATHS.HEATING_CIRCUIT_0_MODE).properties.value.value;
     expect(device.getCapabilityValue('thermostat_mode.heating')).toBe(mode);
     expect(modeChanged.trigger).toHaveBeenCalledTimes(1);
-    expect(modeChanged.trigger).toHaveBeenCalledWith(device, { mode }, {});
+    expect(modeChanged.trigger).toHaveBeenCalledWith(device, { mode, modeText: 'Hot water and heating' }, {});
   });
 
   test('a cleared value is written and logged once', async () => {

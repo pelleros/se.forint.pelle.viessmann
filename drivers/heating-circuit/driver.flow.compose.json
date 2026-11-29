@@ -27,15 +27,35 @@
           "example": {
             "en": "forcedNormal"
           }
+        },
+        {
+          "name": "modeText",
+          "type": "string",
+          "title": {
+            "en": "Operating mode (text)",
+            "de": "Betriebsart (Text)",
+            "nl": "Bedrijfsmodus (tekst)",
+            "fr": "Mode de fonctionnement (texte)",
+            "sv": "Driftläge (text)",
+            "pl": "Tryb pracy (tekst)"
+          },
+          "example": {
+            "en": "Forced normal",
+            "de": "Erzwungen normal",
+            "nl": "Geforceerd normaal",
+            "fr": "Normal forcé",
+            "sv": "Tvingad normal",
+            "pl": "Wymuszony normalny"
+          }
         }
       ],
       "hint": {
-        "en": "The mode is given by its id, for example heating, standby, forcedNormal or forcedReduced.",
-        "de": "Die Betriebsart wird als Kennung angegeben, zum Beispiel heating, standby, forcedNormal oder forcedReduced.",
-        "nl": "De modus wordt als code gegeven, bijvoorbeeld heating, standby, forcedNormal of forcedReduced.",
-        "fr": "Le mode est donné par son identifiant, par exemple heating, standby, forcedNormal ou forcedReduced.",
-        "sv": "Läget anges med sitt id, till exempel heating, standby, forcedNormal eller forcedReduced.",
-        "pl": "Tryb jest podawany jako identyfikator, na przykład heating, standby, forcedNormal lub forcedReduced."
+        "en": "The mode is given by its id, for example heating, standby, forcedNormal or forcedReduced; Operating mode (text) is the same in your language.",
+        "de": "Die Betriebsart wird als Kennung angegeben, zum Beispiel heating, standby, forcedNormal oder forcedReduced; Betriebsart (Text) ist dieselbe in deiner Sprache.",
+        "nl": "De modus wordt als code gegeven, bijvoorbeeld heating, standby, forcedNormal of forcedReduced; Bedrijfsmodus (tekst) is dezelfde in je taal.",
+        "fr": "Le mode est donné par son identifiant, par exemple heating, standby, forcedNormal ou forcedReduced ; Mode de fonctionnement (texte) est le même dans votre langue.",
+        "sv": "Läget anges med sitt id, till exempel heating, standby, forcedNormal eller forcedReduced; Driftläge (text) är detsamma på ditt språk.",
+        "pl": "Tryb jest podawany jako identyfikator, na przykład heating, standby, forcedNormal lub forcedReduced; Tryb pracy (tekst) to ten sam tryb w twoim języku."
       }
     },
     {
@@ -65,15 +85,35 @@
           "example": {
             "en": "comfort"
           }
+        },
+        {
+          "name": "programText",
+          "type": "string",
+          "title": {
+            "en": "Program (text)",
+            "de": "Programm (Text)",
+            "nl": "Programma (tekst)",
+            "fr": "Programme (texte)",
+            "sv": "Program (text)",
+            "pl": "Program (tekst)"
+          },
+          "example": {
+            "en": "Comfort",
+            "de": "Komfort",
+            "nl": "Comfort",
+            "fr": "Confort",
+            "sv": "Komfort",
+            "pl": "Komfortowy"
+          }
         }
       ],
       "hint": {
-        "en": "The program is one of normal, reduced, comfort and eco.",
-        "de": "Das Programm ist normal, reduced, comfort oder eco.",
-        "nl": "Het programma is normal, reduced, comfort of eco.",
-        "fr": "Le programme est normal, reduced, comfort ou eco.",
-        "sv": "Programmet är normal, reduced, comfort eller eco.",
-        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco."
+        "en": "The program is one of normal, reduced, comfort and eco; Program (text) is the same in your language.",
+        "de": "Das Programm ist normal, reduced, comfort oder eco; Programm (Text) ist dasselbe in deiner Sprache.",
+        "nl": "Het programma is normal, reduced, comfort of eco; Programma (tekst) is hetzelfde in je taal.",
+        "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
+        "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
+        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
       }
     }
   ],

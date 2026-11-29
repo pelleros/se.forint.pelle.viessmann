@@ -41,6 +41,10 @@ describe.each(drivers)('the pairing views of %s', (driver) => {
     if (view.navigation && view.navigation.prev) expect(ids).toContain(view.navigation.prev);
   });
 
+  it.each(customViews.map((view) => [view.id]))('%s keeps no text on one line', (id) => {
+    expect(viewSource(driver, id)).not.toMatch(/white-space:\s*nowrap/);
+  });
+
   it('keeps Homey\'s button on its templates', () => {
     for (const view of pair.filter((entry) => entry.template && entry.template !== 'add_devices')) {
       expect(ids).toContain(view.navigation.next);
@@ -50,4 +54,13 @@ describe.each(drivers)('the pairing views of %s', (driver) => {
   it('repairs with the Viessmann login alone', () => {
     expect(repair).toEqual([{ id: 'login_oauth2', template: 'login_oauth2' }]);
   });
+});
+
+test('the report link on pair_check wraps instead of being cut at the window\'s edge', () => {
+  // A long text on one of Homey's buttons, which keep their text on one line with an ellipsis
+  const rule = viewSource('vicare', 'pair_check').match(/#reportLink\s*\{([^}]*)\}/)[1];
+  expect(rule).toMatch(/white-space:\s*normal;/);
+  expect(rule).toMatch(/overflow-wrap:\s*anywhere;/);
+  expect(rule).toMatch(/text-overflow:\s*clip;/);
+  expect(rule).toMatch(/height:\s*auto;/);
 });

@@ -25,6 +25,22 @@
   .pair-check-report { margin-top: 24px; }
   .pair-check-report textarea { width: 100%; font-family: monospace; font-size: 11px; }
   .pair-check-buttons { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  /* The report link is a long text on a transparent button: Homey's buttons keep their text on one
+     line and cut it at the window's edge, so it wraps instead, in narrow and wide windows */
+  .pair-check-report #reportLink {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 0;
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
 </style>
 
 <p class="homey-form-hint" id="status"></p>

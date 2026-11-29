@@ -7,7 +7,8 @@
  *
  * The dev twin's OAuth client in fixture mode (`npm run homey:twin -- <command> --fixture <name>`,
  * see docs/TESTING.md). It answers from one bundled fixture instead of the Viessmann API: any
- * user name and password log in, the installation and features come from the fixture, and
+ * login is accepted (the twin's own login view sends made-up credentials, scripts/devTwin.js), the
+ * installation and features come from the fixture, and
  * commands change the fixture's values locally. Nothing reaches Viessmann, so no account and no
  * API quota are needed.
  *

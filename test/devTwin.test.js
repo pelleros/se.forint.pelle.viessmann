@@ -11,7 +11,7 @@ const vm = require('vm');
 const {
   APP_ID, TWIN_ID, TWIN_NAME, FIXTURE_TWIN_ID, FIXTURE_TWIN_NAME, FIXTURE_DIR, FIXTURE_MARKER, DEFAULT_POLL_MINUTES, UsageError,
   parseArgs, patchPollInterval, patchPollIntervals, patchManifest, isTwinManifest, isInside, readActiveHomey,
-  installFixtureMode, patchLoginViews, patchLoginViewTargets,
+  installFixtureMode, patchLoginViews, patchLoginViewTargets, fixtureLoginView, viewAfterLogin, FIXTURE_LOGIN_VIEW, FIXTURE_RELOGIN_VIEW,
 } = require('../scripts/devTwin');
 const { findFixtureDevice } = require('./helpers/fixtureDevices');
 
@@ -251,7 +251,7 @@ describe('fixture mode', () => {
     return dir;
   }
 
-  it('bundles the client and the fixture, wraps app.js and switches to the credentials login', () => {
+  it('bundles the client and the fixture, wraps app.js and switches to the twin\'s own login views', () => {
     const dir = exportedApp();
     const originalApp = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
     const fixture = findFixtureDevice('vitodens_200_e3');
@@ -267,23 +267,70 @@ describe('fixture mode', () => {
     const bundled = JSON.parse(fs.readFileSync(path.join(dir, FIXTURE_DIR, 'fixture.json'), 'utf8'));
     expect(bundled).toEqual({ name: 'vitodens_200_e3', installations: fixture.installations, features: fixture.features });
     const driverCompose = JSON.parse(fs.readFileSync(path.join(dir, 'drivers/vicare/driver.compose.json'), 'utf8'));
-    expect(driverCompose.pair.find((view) => view.template === 'login_credentials')).toEqual({
-      id: 'login_credentials', template: 'login_credentials', navigation: { next: 'pair_check' },
-    });
-    expect(driverCompose.repair).toEqual([{ id: 'login_credentials', template: 'login_credentials' }]);
-    expect(driverCompose.pair.map((view) => view.id)).toEqual(['client_id', 'login_credentials', 'pair_check', 'list_devices', 'add_devices']);
-    // The Client ID view leads to the credentials login (the twin saves a Client ID of its own)
+    // Custom views without navigation.next (a button of Homey's would skip the login), and never
+    // Homey's login_credentials template, which no longer opens on current Homey apps
+    expect(driverCompose.pair.find((view) => view.id === FIXTURE_LOGIN_VIEW)).toEqual({ id: FIXTURE_LOGIN_VIEW });
+    expect(driverCompose.repair).toEqual([{ id: FIXTURE_RELOGIN_VIEW }]);
+    expect(driverCompose.pair.map((view) => view.id)).toEqual(['client_id', FIXTURE_LOGIN_VIEW, 'pair_check', 'list_devices', 'add_devices']);
+    expect(JSON.stringify(driverCompose)).not.toMatch(/login_oauth2|login_credentials/);
+    // The Client ID view leads to the twin's login (the twin saves a Client ID of its own), which
+    // goes on to the view that followed the Viessmann login
     const clientIdView = fs.readFileSync(path.join(dir, 'drivers/vicare/pair/client_id.html'), 'utf8');
-    expect(clientIdView).toContain('Homey.showView("login_credentials")');
+    expect(clientIdView).toContain(`Homey.showView("${FIXTURE_LOGIN_VIEW}")`);
     expect(clientIdView).not.toContain('login_oauth2');
+    const loginView = fs.readFileSync(path.join(dir, `drivers/vicare/pair/${FIXTURE_LOGIN_VIEW}.html`), 'utf8');
+    expect(loginView).toBe(fixtureLoginView('pair_check'));
+    expect(loginView).toContain(FIXTURE_MARKER);
+    for (const folder of ['pair', 'repair']) {
+      expect(fs.readFileSync(path.join(dir, `drivers/vicare/${folder}/${FIXTURE_RELOGIN_VIEW}.html`), 'utf8')).toBe(fixtureLoginView(null));
+    }
     expect(fs.readFileSync(path.join(dir, 'drivers/hot-water/pair/client_id.html'), 'utf8')).not.toContain('login_oauth2');
     expect(fs.readFileSync(path.join(dir, 'drivers/vicare/pair/pair_check.html'), 'utf8'))
       .toBe(fs.readFileSync(path.join(REPO_ROOT, 'drivers/vicare/pair/pair_check.html'), 'utf8'));
-    expect(JSON.stringify(driverCompose)).not.toContain('login_oauth2');
-    // The extra devices' drivers too
+    // The extra devices' drivers too: their login goes on to the device list
     const extraCompose = JSON.parse(fs.readFileSync(path.join(dir, 'drivers/hot-water/driver.compose.json'), 'utf8'));
-    expect(extraCompose.pair.map((view) => view.id)).toEqual(['intro', 'client_id', 'login_credentials', 'list_devices', 'add_devices']);
-    expect(JSON.stringify(extraCompose)).not.toContain('login_oauth2');
+    expect(extraCompose.pair.map((view) => view.id)).toEqual(['intro', 'client_id', FIXTURE_LOGIN_VIEW, 'list_devices', 'add_devices']);
+    expect(JSON.stringify(extraCompose)).not.toMatch(/login_oauth2|login_credentials/);
+    expect(fs.readFileSync(path.join(dir, `drivers/hot-water/pair/${FIXTURE_LOGIN_VIEW}.html`), 'utf8')).toBe(fixtureLoginView('list_devices'));
+  });
+
+  // Runs a login view's script with a stand-in for Homey's frontend object
+  async function runLoginView(html, emit) {
+    const script = html.match(/<script type="text\/javascript">([\s\S]*?)<\/script>/)[1];
+    const status = { textContent: '' };
+    const homey = { emit: jest.fn(emit), showView: jest.fn(), done: jest.fn() };
+    // eslint-disable-next-line no-new-func
+    new Function('Homey', 'document', script)(homey, { getElementById: () => status });
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    return { homey, status };
+  }
+
+  it('the login views log in to the fixture, then go on (pairing) or close (Repair)', async () => {
+    const pairing = await runLoginView(fixtureLoginView('pair_check'), async () => true);
+    expect(pairing.homey.emit).toHaveBeenCalledWith('login', { username: 'fixture', password: 'fixture' });
+    expect(pairing.homey.showView).toHaveBeenCalledWith('pair_check');
+    expect(pairing.homey.done).not.toHaveBeenCalled();
+
+    const repair = await runLoginView(fixtureLoginView(null), async () => true);
+    expect(repair.homey.done).toHaveBeenCalled();
+    expect(repair.homey.showView).not.toHaveBeenCalled();
+
+    const failed = await runLoginView(fixtureLoginView('pair_check'), async () => {
+      throw new Error('no client');
+    });
+    expect(failed.homey.showView).not.toHaveBeenCalled();
+    expect(failed.status.textContent).toBe('Fixture mode: the login failed: no client');
+    const refused = await runLoginView(fixtureLoginView('pair_check'), async () => false);
+    expect(refused.homey.showView).not.toHaveBeenCalled();
+    expect(refused.status.textContent).toMatch(/refused the login/);
+    // Only the frontend calls every Homey app has
+    expect(fixtureLoginView('x').match(/Homey\.\w+/g).sort()).toEqual(['Homey.done', 'Homey.emit', 'Homey.showView']);
+  });
+
+  it('knows the view after the Viessmann login', () => {
+    expect(viewAfterLogin({ pair: [{ id: 'login_oauth2', template: 'login_oauth2', navigation: { next: 'pair_check' } }] })).toBe('pair_check');
+    expect(viewAfterLogin({ pair: [{ id: 'list_devices', template: 'list_devices' }] })).toBeNull();
+    expect(viewAfterLogin({})).toBeNull();
   });
 
   it('refuses a ref whose app does not use ViessmannOAuth2Client', () => {
@@ -297,9 +344,9 @@ describe('fixture mode', () => {
       .toEqual({ pair: [{ id: 'list_devices', template: 'list_devices' }], repair: [] });
   });
 
-  it('points a custom view\'s own way on to the credentials login, and only that', () => {
+  it('points a custom view\'s own way on to the twin\'s login, and only that', () => {
     expect(patchLoginViewTargets('Homey.showView("login_oauth2"); Homey.showView(\'login_oauth2\');'))
-      .toBe('Homey.showView("login_credentials"); Homey.showView(\'login_credentials\');');
+      .toBe('Homey.showView("fixture_login"); Homey.showView(\'fixture_login\');');
     expect(patchLoginViewTargets('Homey.showView("list_devices"); var id = "login_oauth2";'))
       .toBe('Homey.showView("list_devices"); var id = "login_oauth2";');
   });

@@ -91,6 +91,21 @@ function optionsPath(capabilityName, storedFeatures) {
 }
 
 /**
+ * A capability's options as Homey has them, or null when Homey does not give them (a capability
+ * added without options may have none to give, and reading them can throw).
+ * @param {any} device
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function capabilityOptionsOf(device, capabilityName) {
+  try {
+    return device.getCapabilityOptions(capabilityName) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
  * Whether a capability shows the unit a response gives (Viessmann's consumption of yesterday:
  * gas in m³ or kWh, set by each poll, deviceMonitor.js) rather than its configured one.
  * @param {string} capabilityName
@@ -118,21 +133,6 @@ async function updateCapabilityOptions(device) {
     } catch (error) {
       device.error(`Could not update the options of ${capabilityName}:`, error);
     }
-  }
-}
-
-/**
- * A capability's options as Homey has them, or null when Homey does not give them (a capability
- * added without options may have none to give, and reading them can throw).
- * @param {any} device
- * @param {string} capabilityName
- * @returns {Record<string, any> | null}
- */
-function capabilityOptionsOf(device, capabilityName) {
-  try {
-    return device.getCapabilityOptions(capabilityName) || null;
-  } catch (error) {
-    return null;
   }
 }
 

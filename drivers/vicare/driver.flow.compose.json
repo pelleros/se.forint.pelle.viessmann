@@ -755,6 +755,56 @@
       }
     },
     {
+      "id": "device-operating-mode-is",
+      "title": {
+        "en": "Operating mode !{{is|is not}} …",
+        "de": "Betriebsart !{{ist|ist nicht}} …",
+        "nl": "Bedrijfsmodus !{{is|is niet}} …",
+        "fr": "Le mode de fonctionnement !{{est|n'est pas}} …",
+        "sv": "Driftläget !{{är|är inte}} …",
+        "pl": "Tryb pracy !{{to|to nie}} …"
+      },
+      "titleFormatted": {
+        "en": "Operating mode !{{is|is not}} [[mode]]",
+        "de": "Betriebsart !{{ist|ist nicht}} [[mode]]",
+        "nl": "Bedrijfsmodus !{{is|is niet}} [[mode]]",
+        "fr": "Le mode de fonctionnement !{{est|n'est pas}} [[mode]]",
+        "sv": "Driftläget !{{är|är inte}} [[mode]]",
+        "pl": "Tryb pracy !{{to|to nie}} [[mode]]"
+      },
+      "$filter": "capabilities=thermostat_mode.heating",
+      "args": [
+        {
+          "name": "mode",
+          "type": "autocomplete",
+          "title": {
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
+          },
+          "placeholder": {
+            "en": "Choose a mode",
+            "de": "Modus wählen",
+            "nl": "Kies een modus",
+            "fr": "Choisir un mode",
+            "sv": "Välj ett läge",
+            "pl": "Wybierz tryb"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Uses the last update from Viessmann, which can be a few minutes old.",
+        "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
+        "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
+        "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
+      }
+    },
+    {
       "id": "device-program-is",
       "title": {
         "en": "Program !{{is|is not}} …",

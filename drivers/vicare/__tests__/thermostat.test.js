@@ -441,6 +441,23 @@ describe('operating modes per device', () => {
     expect((await heatPump.listeners['set-device-operating-mode:mode']('', { device: heatPump.device })).map((mode) => mode.id))
       .toEqual(['dhw', 'dhwAndHeating', 'standby']);
   });
+
+  test('"Operating mode is …" offers the device\'s own modes and answers from its operating mode, read-only', async () => {
+    const { device, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });
+    expect(await listeners['device-operating-mode-is:mode']('', { device })).toEqual([
+      { id: 'dhw', name: 'Varmvatten' },
+      { id: 'dhwAndHeating', name: 'Varmvatten och värme' },
+      { id: 'standby', name: 'Standby' },
+    ]);
+    const now = device.getCapabilityValue('thermostat_mode.heating');
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: now, name: now } })).toBe(true);
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: 'standby', name: 'Standby' } })).toBe(now === 'standby');
+    await expect(listeners['device-operating-mode-is']({ device, mode: 'standby' })).rejects.toThrow(en.flow.choose_from_list);
+    expect(commandsSent(device)).toEqual([]);
+    // A mode set through the action answers at once
+    await listeners['set-device-operating-mode']({ device, mode: { id: 'standby', name: 'Standby' } });
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: 'standby', name: 'Standby' } })).toBe(true);
+  });
 });
 
 describe('program cards of the device', () => {

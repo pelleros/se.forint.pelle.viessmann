@@ -202,6 +202,13 @@
           }
         }
       },
+      "device-operating-mode-is": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          }
+        }
+      },
       "device-program-is": {
         "args": {
           "program": {

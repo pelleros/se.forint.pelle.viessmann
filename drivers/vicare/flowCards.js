@@ -119,6 +119,13 @@ const FLOW_CONDITIONS = {
     kind: 'equals',
     argument: 'program',
   },
+  // The device's own operating modes, as the circuit's card and the action offer them
+  DEVICE_OPERATING_MODE_IS: {
+    id: 'device-operating-mode-is',
+    capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
+    kind: 'chooseValue',
+    argument: 'mode',
+  },
   DEVICE_PROGRAM_IS: {
     id: 'device-program-is',
     capability: 'thermostat_mode.heatingProgram',

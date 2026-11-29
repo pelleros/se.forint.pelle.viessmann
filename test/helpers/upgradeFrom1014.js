@@ -162,6 +162,8 @@ async function upgradeFrom1014({
   };
 
   await device.onOAuth2Init();
+  // Init does not wait for the first poll
+  await device._firstPoll;
   return {
     driver, device, store, data, capabilitiesBefore, pollingKey: data.id,
   };

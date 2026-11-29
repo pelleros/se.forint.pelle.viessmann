@@ -150,7 +150,9 @@ class ExtraDevice extends OAuth2Device {
     await this.setUpCapabilities({ always: true });
     this.registerListeners();
     if (this._uninitialized) return;
-    await this.joinPoll();
+    // Joins the shared poll without waiting for it, as the ViCare device does: the device is in the
+    // poll before this returns (stopUpdates leaves it), and a first poll of its own runs on its own
+    this._firstPoll = this.joinPoll();
   }
 
   async onOAuth2Uninit() {

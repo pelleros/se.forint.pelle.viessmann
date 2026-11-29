@@ -56,6 +56,7 @@ async function pairAndStart(name) {
   device.oAuth2Client = client;
   device.homey = { __: (key) => key };
   await device.onOAuth2Init();
+  await device._firstPoll;
   await driver._stopPolling(device.getPollingKey());
   jest.restoreAllMocks();
   return {

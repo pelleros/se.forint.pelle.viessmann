@@ -38,7 +38,7 @@ const filters = (client) => client.getFeatures.mock.calls.map(([request]) => req
 // The ViCare device of a fixture, on the same Homey and polled by the ViCare driver. `onInit`:
 // started as Homey starts a device, the library's part first (the login's client from
 // `setup.homey.app`); otherwise onOAuth2Init with `client`
-async function addMainDevice(setup, fixture, client, { onInit = false } = {}) {
+async function addMainDevice(setup, fixture, client, { onInit = false, waitForPoll = true } = {}) {
   const { features } = findFixtureDevice(fixture);
   const device = new ViessmannDevice();
   device.driver = setup.vicare;
@@ -63,6 +63,8 @@ async function addMainDevice(setup, fixture, client, { onInit = false } = {}) {
     device.oAuth2Client = client;
     await device.onOAuth2Init();
   }
+  // Init does not wait for the first poll
+  if (waitForPoll) await device._firstPoll;
   return device;
 }
 
@@ -209,6 +211,87 @@ describe('devices added and deleted on a login that other devices share', () => 
     expect(counts(client)).toEqual({ save: 1, destroy: 1, expired: 1 });
     expect(main.error).not.toHaveBeenCalled();
     expect(poller(setup)).toBeUndefined();
+  });
+});
+
+describe('a device starts without waiting for Viessmann', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+  const { features } = findFixtureDevice(FIXTURE);
+  // A client whose next request is answered only when the test says so
+  const slowClient = () => {
+    const client = fixtureClient(features);
+    let answer;
+    client.getFeatures.mockImplementationOnce(() => new Promise((resolve) => {
+      answer = resolve;
+    }));
+    return { client, answer: () => answer(clone(features)) };
+  };
+
+  test('the ViCare device is started before its first poll is answered, and gets its values from it', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const main = await addMainDevice(setup, FIXTURE, client, { waitForPoll: false });
+    // Started, in the poll, and the request is out: the values come with the answer
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main]);
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(main.getCapabilityValue('target_temperature')).toBeNull();
+
+    answer();
+    await main._firstPoll;
+    expect(main.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(main.getAvailable()).toBe(true);
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('deleted during its first poll, the ViCare device stops polling and the late answer is dropped', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const main = await addMainDevice(setup, FIXTURE, client, { waitForPoll: false });
+    const onFeaturesUpdated = jest.spyOn(main, 'onFeaturesUpdated');
+
+    const deleted = main.onOAuth2Deleted();
+    expect(poller(setup)).toBeUndefined();
+    answer();
+    await Promise.all([deleted, main._firstPoll]);
+    expect(onFeaturesUpdated).not.toHaveBeenCalled();
+    expect(main.getCapabilityValue('target_temperature')).toBeNull();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([]);
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('a first poll that cannot start is logged, and the device is started anyway', async () => {
+    const setup = extraHomey();
+    const failure = new Error('cannot start');
+    setup.vicare._startPolling = jest.fn(async () => {
+      throw failure;
+    });
+    const main = await addMainDevice(setup, FIXTURE, fixtureClient(features), { waitForPoll: false });
+    await expect(main._firstPoll).resolves.toBeUndefined();
+    expect(main.error).toHaveBeenCalledWith('Could not start polling:', failure);
+  });
+
+  test('an extra device that starts the poll is started before the poll is answered; deleted meanwhile, it leaves it', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const entry = entries('circuit', FIXTURE)[1];
+    const circuit = await addExtraDevice(setup, 'circuit', entry, client, { waitForPoll: false });
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([circuit]);
+    expect(circuit.getCapabilityValue('target_temperature')).toBeNull();
+    answer();
+    await circuit._firstPoll;
+    expect(circuit.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+
+    const second = slowClient();
+    const late = await addExtraDevice(extraHomey(), 'circuit', entry, second.client, { waitForPoll: false });
+    const onSharedFeatures = jest.spyOn(late, 'onSharedFeatures');
+    const deleted = late.onOAuth2Deleted();
+    second.answer();
+    await Promise.all([deleted, late._firstPoll]);
+    expect(late.pollHost()._devicePollers.get(KEY)).toBeUndefined();
+    expect(onSharedFeatures).not.toHaveBeenCalled();
+    expect(late.getCapabilityValue('target_temperature')).toBeNull();
   });
 });
 

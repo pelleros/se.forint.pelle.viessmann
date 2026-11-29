@@ -92,6 +92,8 @@ async function pairFixture({ features, identity }) {
   };
   device.homey = { __: (key) => key };
   await device.onOAuth2Init();
+  // Init does not wait for the first poll
+  await device._firstPoll;
   await driver._stopPolling(device.getPollingKey());
   return device;
 }

@@ -183,6 +183,7 @@ describe('a failing upgrade refresh', () => {
     const { driver, device } = createDevice({ getFeatures: failingRefresh });
 
     await expect(device.onOAuth2Init()).resolves.toBeUndefined();
+    await device._firstPoll;
 
     expect(device.error).toHaveBeenCalledWith(expect.stringContaining('retrying on the next start'), expect.any(Error));
     // Unchanged, apart from the keys 2.0.0 adds without reading the API
@@ -361,6 +362,7 @@ describe('switching the heating circuit while the device polls', () => {
     });
     driver.homey = { setTimeout, clearTimeout, error: jest.fn() };
     await device.onOAuth2Init();
+    await device._firstPoll;
     return { driver, device, poller: driver._devicePollers.get(POLLING_KEY) };
   }
 

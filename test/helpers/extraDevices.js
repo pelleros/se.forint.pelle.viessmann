@@ -90,8 +90,11 @@ function extraHomey() {
  * @param {{ sessionId?: string }} [options]
  */
 // `onInit`: started as Homey starts a device, the library's part first (the login's client from
-// `setup.homey.app`); otherwise onOAuth2Init with `client`
-async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session-1', prepare, onInit = false } = {}) {
+// `setup.homey.app`); otherwise onOAuth2Init with `client`. `waitForPoll: false` returns when the
+// device has started, without waiting for a first poll it makes
+async function addExtraDevice(setup, kind, entry, client, {
+  sessionId = 'session-1', prepare, onInit = false, waitForPoll = true,
+} = {}) {
   const { Device } = extraClasses()[kind];
   const device = new Device();
   device.driver = setup.extra[kind];
@@ -111,6 +114,8 @@ async function addExtraDevice(setup, kind, entry, client, { sessionId = 'session
   // A test's changes to the device before it starts, e.g. how Homey behaves
   if (prepare) prepare(device);
   await (onInit ? device.onInit() : device.onOAuth2Init());
+  // Init does not wait for the first poll
+  if (waitForPoll) await device._firstPoll;
   return device;
 }
 

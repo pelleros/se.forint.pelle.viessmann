@@ -305,6 +305,7 @@ async function upgrade(scenario, { refreshFails = false } = {}) {
   };
 
   await device.onOAuth2Init();
+  await device._firstPoll;
   return {
     driver, device, store, data, capabilitiesBefore, pollingKey: data.id,
   };

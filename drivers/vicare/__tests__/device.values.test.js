@@ -112,6 +112,7 @@ describe('buffer temperature', () => {
 
     try {
       await device.onOAuth2Init();
+      await device._firstPoll;
     } finally {
       jest.restoreAllMocks();
     }

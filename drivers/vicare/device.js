@@ -109,7 +109,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     if (this._uninitialized) return;
     // Temporary changes from Flows that still have to be undone (boost.js)
     boostsOf(this).resume();
-    await this.driver._startPolling(this, this.getPollingKey());
+    // The first poll runs on its own: adding a device or starting the app does not wait for
+    // Viessmann. Its poller is registered before this returns, so stopUpdates stops it (and drops
+    // its result) at any moment; a failure is logged and the poller's backoff applies
+    this._firstPoll = this.driver._startPolling(this, this.getPollingKey())
+      .catch((error) => this.error('Could not start polling:', error));
     this.getMonitor().scheduleEventLog();
   }
 

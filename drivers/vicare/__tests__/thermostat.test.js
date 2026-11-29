@@ -83,6 +83,7 @@ async function pairedDevice(name, { language = 'en', change } = {}) {
   // As on Homey: the app's manifest holds its own capabilities (the operating state's titles)
   device.homey = { __: translate, i18n: { getLanguage: () => language }, manifest: APP_MANIFEST };
   await device.onOAuth2Init();
+  await device._firstPoll;
   await driver._stopPolling(device.getPollingKey());
   return {
     driver, device, cards, listeners, dump,

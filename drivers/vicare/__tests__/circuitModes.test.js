@@ -427,6 +427,7 @@ describe('program commands follow the program running', () => {
     main.oAuth2Client = client;
     setup.vicare.getDevices = () => [main];
     await main.onOAuth2Init();
+    await main._firstPoll;
 
     // Circuit 2 as an earlier pairing stored it: no program but the normal one
     const entry = clone(extraEntries('circuit', source, dump, { t, version: APP_VERSION })[1]);

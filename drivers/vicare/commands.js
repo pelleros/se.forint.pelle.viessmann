@@ -41,6 +41,7 @@ const { resolveCircuitPath } = require('./heatingCircuit');
 const { translate } = require('../../lib/errorMessages');
 const { takeAccountWrite } = require('./writeQuota');
 const { userError, userErrorFrom, isUserError } = require('./userErrors');
+const { noteCommand } = require('./writeLog');
 
 const MINUTE = 60 * 1000;
 // Viessmann's data can lag behind a write: command metadata read less than this long after a
@@ -202,6 +203,8 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
   }
   // Sent although the metadata says it cannot run now, because the metadata may be out of date
   const doubted = device._commands?.[path]?.[command]?.isExecutable === false;
+  // For the log line of a write from Homey (writeLog.js)
+  const markSent = noteCommand(path, command, parameters);
   try {
     const result = await device.oAuth2Client.executeCommand({
       installationId: device._installationId,
@@ -222,6 +225,7 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
     }
     throw commandError(device, error);
   }
+  markSent();
   writesOf(device).set(writeKey(device), Date.now());
   const monitor = device.getMonitor?.();
   for (const [capabilityName, value] of Object.entries(confirm)) monitor?.rememberWrite(capabilityName, value);

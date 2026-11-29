@@ -34,6 +34,7 @@ const { hasRoleTags } = require('./roles');
 const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
+const { loggedWrite, logUnchanged } = require('./writeLog');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
@@ -227,12 +228,13 @@ async function registerCapabilityListeners(device) {
         device.log(`Capability ${capabilityName} not found, skipping listener registration`);
         continue;
       }
+      // One log line per write (writeLog.js)
       device.registerCapabilityListener(capabilityName, async (/** @type {any} */ value) => {
-        if (process.env.DEBUG) {
-          device.log(`${capabilityName}:`, value);
+        if (value === device.getCapabilityValue(capabilityName)) {
+          logUnchanged(device, capabilityName, value);
+          return;
         }
-        if (value === device.getCapabilityValue(capabilityName)) return;
-        await device.writeCapability(capabilityName, value);
+        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value));
       });
       device._listeners.push(capabilityName);
     } catch (err) {

@@ -45,6 +45,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
+const { loggedWrite, logUnchanged } = require('./writeLog');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
@@ -283,13 +284,17 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
-  // A listener per writable capability; a value that equals the current one sends nothing
+  // A listener per writable capability; a value that equals the current one sends nothing. One
+  // log line per write (writeLog.js)
   registerListeners() {
     for (const name of this.getCapabilities()) {
       if (this._listeners.includes(name) || !profiles.writableCapability(this.kind, this.extraContext(), name)) continue;
       this.registerCapabilityListener(name, async (value) => {
-        if (sameValue(value, this.getCapabilityValue(name))) return;
-        await this.writeCapability(name, value);
+        if (sameValue(value, this.getCapabilityValue(name))) {
+          logUnchanged(this, name, value);
+          return;
+        }
+        await loggedWrite(this, name, value, () => this.writeCapability(name, value));
       });
       this._listeners.push(name);
     }

@@ -753,6 +753,65 @@ describe('a write shows at once on every device of the same Viessmann device', (
     await poller(setup).start();
     expect(main.getCapabilityValue('target_temperature')).toBe(before);
   });
+
+  // The device's lines of writes from Homey (writeLog.js)
+  const writeLines = (device) => device.log.mock.calls.map(([line]) => line).filter((line) => typeof line === 'string' && line.startsWith('[write]'));
+
+  test('one log line per write from Homey: what was asked and what was sent, or why nothing was', async () => {
+    const {
+      client, main, circuitOne, hotWater,
+    } = await family('vitocal_222');
+    for (const device of [main, circuitOne, hotWater]) device.log.mockClear();
+
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw']);
+    // The sibling that shows it logs no write of its own
+    expect(writeLines(main)).toEqual([]);
+
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    await main.__listeners.get('thermostat_mode.heating')('dhwAndHeating');
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw', '[write] thermostat_mode off: unchanged, nothing sent']);
+    expect(writeLines(main)).toEqual(['[write] thermostat_mode.heating dhwAndHeating → setMode dhwAndHeating']);
+
+    // A mode the heating system already has, while the device showed none: nothing sent
+    circuitOne.__values.set('thermostat_mode', null);
+    client.executeCommand.mockClear();
+    await circuitOne.__listeners.get('thermostat_mode')('heat');
+    expect(client.executeCommand).not.toHaveBeenCalled();
+    expect(writeLines(circuitOne).pop()).toBe('[write] thermostat_mode heat: already in effect, nothing sent');
+
+    await hotWater.__listeners.get('target_temperature')(48);
+    expect(writeLines(hotWater)).toEqual(['[write] target_temperature 48 → setTargetTemperature 48']);
+
+    // No ids in the lines
+    const logged = JSON.stringify([main, circuitOne, hotWater].flatMap(writeLines));
+    expect(logged).not.toContain(String(IDS.installationId));
+    expect(logged).not.toContain(IDS.gatewaySerial);
+  });
+
+  test('a failed or refused write logs what was tried and why; the error reaches the user as before', async () => {
+    const { client, circuitOne } = await family('vitocal_222');
+    circuitOne.log.mockClear();
+    client.executeCommand.mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error', body: {} }));
+    await expect(circuitOne.__listeners.get('thermostat_mode')('off')).rejects.toThrow(t('flow.command_failed_temporarily'));
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw failed (command_failed_temporarily)']);
+
+    // Refused before anything is sent: a value the circuit cannot take
+    await expect(circuitOne.__listeners.get('target_temperature')(99)).rejects.toThrow();
+    expect(writeLines(circuitOne).pop()).toMatch(/^\[write\] target_temperature 99: nothing sent \(.+\)$/);
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+  });
+
+  test('writes at the same time keep their own commands in their lines', async () => {
+    const { main, circuitOne, hotWater } = await family('vitocal_222');
+    for (const device of [main, circuitOne, hotWater]) device.log.mockClear();
+    await Promise.all([
+      circuitOne.__listeners.get('target_temperature')(22),
+      hotWater.__listeners.get('target_temperature')(47),
+    ]);
+    expect(writeLines(circuitOne)).toEqual(['[write] target_temperature 22 → setTemperature 22']);
+    expect(writeLines(hotWater)).toEqual(['[write] target_temperature 47 → setTargetTemperature 47']);
+  });
 });
 
 describe('rooms', () => {

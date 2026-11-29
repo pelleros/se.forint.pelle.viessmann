@@ -438,3 +438,106 @@ describe('ViessmannDriver polling after the device is deleted', () => {
     expectNoIdsLogged(driver);
   });
 });
+
+describe('Repair while extra devices share the poll', () => {
+  const SESSION = 'session-1';
+  const OTHER_KEY = '123456-0000000000000000-1';
+
+  beforeEach(() => {
+    jest.spyOn(Math, 'random').mockReturnValue(REGULAR);
+  });
+
+  const withSession = (device, sessionId = SESSION) => Object.assign(device, {
+    getStoreValue: jest.fn((key) => (key === 'OAuth2SessionId' ? sessionId : undefined)),
+  });
+  const createFollower = (sessionId = SESSION) => withSession({
+    pollPaths: jest.fn(() => []),
+    onSharedFeatures: jest.fn(async () => true),
+  }, sessionId);
+
+  // The main device polls with its follower, then the login expires and the poll backs off
+  async function failingSharedPoll(driver, main, follower) {
+    const nextPoll = await startPolling(driver, main);
+    await driver.follow(DEVICE_KEY, follower);
+    main.getFeatures.mockRejectedValue(apiError({ status: 401 }));
+    await nextPoll();
+    await nextPoll();
+    await nextPoll();
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+    expect(poller.failures).toBe(3);
+    expect(main.setUnavailable).toHaveBeenLastCalledWith(REPAIR);
+    return poller;
+  }
+
+  test('a repaired ViCare device polls at once with the new login, not after the backoff', async () => {
+    const driver = createDriver();
+    const main = withSession(createPolledDevice());
+    const follower = createFollower();
+    const poller = await failingSharedPoll(driver, main, follower);
+    const calls = main.getFeatures.mock.calls.length;
+    const handed = follower.onSharedFeatures.mock.calls.length;
+
+    // Repair: the library uninitialises the device and initialises it again with the new token
+    await driver._stopPolling(DEVICE_KEY);
+    expect(driver._devicePollers.get(DEVICE_KEY)).toBe(poller);
+    main.getFeatures.mockResolvedValue({ data: [] });
+    await driver._startPolling(main, DEVICE_KEY);
+
+    expect(main.getFeatures).toHaveBeenCalledTimes(calls + 1);
+    expect(main.setAvailable).toHaveBeenCalled();
+    expect(follower.onSharedFeatures).toHaveBeenCalledTimes(handed + 1);
+    expect(poller.failures).toBe(0);
+    expect(pollTimers(driver).pop().ms).toBe(POLL_INTERVAL);
+  });
+
+  test('a repaired extra device does the same, and so do the other failed polls of the login only', async () => {
+    const driver = createDriver();
+    const main = withSession(createPolledDevice());
+    const follower = createFollower();
+    const poller = await failingSharedPoll(driver, main, follower);
+    // Another Viessmann device of the same login, and one of another login, both failing
+    const sameLogin = createFollower();
+    const otherLogin = createFollower('session-2');
+    const sameKey = OTHER_KEY;
+    const otherKey = '654321-0000000000000000-0';
+    const failing = (followerDevice) => Object.assign(followerDevice, {
+      getFeatures: jest.fn().mockRejectedValue(apiError({ status: 401 })),
+    });
+    await driver.follow(sameKey, failing(sameLogin));
+    await driver.follow(otherKey, failing(otherLogin));
+    expect(driver._devicePollers.get(sameKey).failures).toBe(1);
+    expect(driver._devicePollers.get(otherKey).failures).toBe(1);
+
+    main.getFeatures.mockResolvedValue({ data: [] });
+    sameLogin.getFeatures.mockResolvedValue({ data: [] });
+    otherLogin.getFeatures.mockResolvedValue({ data: [] });
+    await driver.unfollow(DEVICE_KEY, follower);
+    await driver.follow(DEVICE_KEY, follower);
+
+    expect(poller.failures).toBe(0);
+    expect(driver._devicePollers.get(sameKey).failures).toBe(0);
+    expect(sameLogin.getFeatures).toHaveBeenCalledTimes(2);
+    expect(driver._devicePollers.get(otherKey).failures).toBe(1);
+    expect(otherLogin.getFeatures).toHaveBeenCalledTimes(1);
+  });
+
+  test('a Retry-After the API sent still stands after Repair', async () => {
+    const driver = createDriver();
+    const main = withSession(createPolledDevice());
+    const follower = createFollower();
+    const nextPoll = await startPolling(driver, main);
+    await driver.follow(DEVICE_KEY, follower);
+    main.getFeatures.mockRejectedValue(apiError({ status: 429, headers: new Map([['retry-after', '3600']]) }));
+    await nextPoll();
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+    expect(poller.retryAt).toBeGreaterThan(Date.now());
+    const calls = main.getFeatures.mock.calls.length;
+
+    await driver._stopPolling(DEVICE_KEY);
+    await driver._startPolling(main, DEVICE_KEY);
+
+    expect(main.getFeatures).toHaveBeenCalledTimes(calls);
+    expect(poller.failures).toBe(0);
+    expect(pollTimers(driver).pop().ms).toBeGreaterThan(55 * 60 * 1000);
+  });
+});

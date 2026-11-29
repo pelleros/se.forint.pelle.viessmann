@@ -224,12 +224,30 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     target.main = device;
     const existing = this._devicePollers.get(deviceKey);
     if (existing) {
+      // Started again on a poll that failed (Repair, while extra devices kept the poll): the new
+      // login is tried now, not after the old login's backoff
+      if (existing.failures > 0) await this._retryFailedPolls(device);
       // Polled only for extra devices so far: the device gets its values now, not an interval later
-      if (takesOver) await existing.pollNow();
+      else if (takesOver) await existing.pollNow();
       else existing.schedule();
       return;
     }
     await this._startPoller(deviceKey);
+  }
+
+  // The polls of the login of a device that started again (Repair gives the login's client a new
+  // token) and that failed are made now instead of after their backoff; a wait the API asked for
+  // (Retry-After) still stands
+  async _retryFailedPolls(device) {
+    const sessionId = device.getStoreValue?.('OAuth2SessionId');
+    for (const [deviceKey, poller] of [...this._devicePollers]) {
+      if (!(poller.failures > 0)) continue;
+      const target = this._pollTargets.get(deviceKey);
+      const devices = [target?.main, ...(target?.followers || [])].filter(Boolean);
+      if (devices.includes(device) || devices.some((other) => other.getStoreValue?.('OAuth2SessionId') === sessionId)) {
+        await poller.retryNow();
+      }
+    }
   }
 
   // An extra device shares the poll of its Viessmann device: the poll starts when it is the first
@@ -245,7 +263,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       return;
     }
     const used = target.lastResponse ? await this._handTo(follower, target.lastResponse) : false;
-    if (!used) poller.pollSoon(JOIN_POLL_DELAY);
+    // Joined again on a poll that failed (Repair of an extra device): as for the ViCare device
+    if (poller.failures > 0) await this._retryFailedPolls(follower);
+    else if (!used) poller.pollSoon(JOIN_POLL_DELAY);
   }
 
   // The Homey devices that share a poll (the main device and the extra devices of a polling

@@ -37,6 +37,10 @@ step and takes about five minutes; the app walks you through it when you add you
 6. **Log in** with your ViCare account. Homey then shows what it found in your account; continue
    and pick your heating system from the list.
 
+If the login does not work, for example because the client's name was pasted instead of its Client
+ID, the next time you add a device Homey shows the Client ID step again with the saved value filled
+in. Correct it there, or continue to try again; once a login has worked, the step is skipped.
+
 To change the Client ID later, for example for a new client, enter it in the app's settings
 (More > Apps > Viessmann ViCare), then open each device and choose Repair so it logs in with the
 new Client ID.

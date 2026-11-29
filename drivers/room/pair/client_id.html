@@ -17,8 +17,9 @@
  along with se.forint.pelle.viessmann project.  If not, see <http://www.gnu.org/licenses/>.
 
 -->
-<!-- Asks for the Viessmann Client ID when none is saved, then continues to the Viessmann login.
-     With a saved Client ID it continues right away. The view's own button is its only way on (the
+<!-- Asks for the Viessmann Client ID, then continues to the Viessmann login. With a Client ID that
+     is known to work it continues right away; a saved one that no login has worked with yet is
+     filled in, to correct or confirm. The view's own button is its only way on (the
      manifest gives it no navigation.next, so Homey adds no button that would skip saving). -->
 <style>
   .client-id-steps { margin: 0 0 16px; padding-left: 20px; }
@@ -33,6 +34,7 @@
 
 <div id="clientIdForm" style="display: none;">
   <p class="homey-form-hint" id="intro"></p>
+  <p class="homey-form-hint" id="notVerified" style="display: none;"></p>
   <ol class="client-id-steps">
     <li>
       <span id="stepPortal"></span><br />
@@ -62,7 +64,7 @@
       document.getElementById(id).textContent = Homey.__(key);
     }
 
-    function showForm(redirectUri) {
+    function showForm(result) {
       Homey.setTitle(Homey.__("pair.client_id.title"));
       text("intro", "pair.client_id.intro");
       text("stepPortal", "settings.steps.portal");
@@ -73,7 +75,13 @@
       text("stepClientId", "pair.client_id.step");
       text("clientIdLabel", "settings.client_id_label");
       text("save", "pair.client_id.continue");
-      document.getElementById("redirectUri").value = redirectUri;
+      document.getElementById("redirectUri").value = result.redirectUri;
+      if (result.saved) {
+        // Saved, but no login has worked with it yet: show it, to correct or confirm
+        text("notVerified", "pair.client_id.not_verified");
+        document.getElementById("notVerified").style.display = "block";
+        document.getElementById("clientId").value = result.clientId;
+      }
       document.getElementById("clientIdForm").style.display = "block";
     }
 
@@ -130,8 +138,8 @@
 
     Homey.emit("get_client_id")
       .then(function (result) {
-        if (result.saved) return Homey.showView("login_oauth2");
-        showForm(result.redirectUri);
+        if (result.verified) return Homey.showView("login_oauth2");
+        showForm(result);
       })
       .catch(function (err) {
         Homey.alert(err && err.message ? err.message : String(err));

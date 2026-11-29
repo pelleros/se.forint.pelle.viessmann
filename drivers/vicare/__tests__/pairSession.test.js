@@ -51,7 +51,7 @@ function fakeSocket() {
 }
 
 async function startPairing({
-  devices = [HEATING], clientId = 'abcdef0123456789', failFeatures, response = installations(devices),
+  devices = [HEATING], clientId = 'abcdef0123456789', verifiedClientId, savedLogins = {}, failFeatures, response = installations(devices),
 } = {}) {
   const client = {
     getInstallations: jest.fn(async () => clone(response)),
@@ -62,12 +62,12 @@ async function startPairing({
   };
   OAuth2Driver.prototype.onPair = sdkOnPair(client);
   const driver = new Driver();
-  const settings = new Map(clientId ? [['clientId', clientId]] : []);
+  const settings = new Map([['clientId', clientId], ['verifiedClientId', verifiedClientId]].filter(([, value]) => value));
   driver.homey = {
     ...driver.homey,
     manifest: { version: '2.0.0' },
     settings: { get: (key) => settings.get(key), set: jest.fn((key, value) => settings.set(key, value)) },
-    app: { getConfig: () => ({ redirectUrl: 'https://callback.athom.com/oauth2/callback' }) },
+    app: { getConfig: () => ({ redirectUrl: 'https://callback.athom.com/oauth2/callback' }), getSavedOAuth2Sessions: () => savedLogins },
   };
   driver.on = jest.fn();
   driver.once = jest.fn();
@@ -125,11 +125,105 @@ describe('device names', () => {
 });
 
 describe('Client ID view', () => {
-  test('says whether a Client ID is saved, with the redirect URI to enter', async () => {
-    const saved = await startPairing();
-    await expect(saved.socket.call('get_client_id')).resolves.toEqual({ saved: true, redirectUri: 'https://callback.athom.com/oauth2/callback' });
-    const missing = await startPairing({ clientId: null });
-    await expect(missing.socket.call('get_client_id')).resolves.toMatchObject({ saved: false });
+  const REDIRECT_URI = 'https://callback.athom.com/oauth2/callback';
+  // A saved login, as homey-oauth2app keeps it once a device has been added (also by 1.0.x)
+  const SAVED_LOGIN = { 'session-1': { configId: 'default', title: 'Viessmann', token: { access_token: 'a' } } };
+
+  test('without a saved Client ID it asks, with the redirect URI to enter', async () => {
+    const { socket } = await startPairing({ clientId: null });
+    await expect(socket.call('get_client_id')).resolves.toEqual({
+      saved: false, verified: false, clientId: '', redirectUri: REDIRECT_URI,
+    });
+  });
+
+  test('a saved Client ID that no login has worked with (a wrong one) is asked for again, filled in', async () => {
+    // For example the client's name instead of its Client ID: the login failed, and saved nothing
+    const { socket } = await startPairing({ clientId: 'HomeyClient' });
+    await expect(socket.call('get_client_id')).resolves.toEqual({
+      saved: true, verified: false, clientId: 'HomeyClient', redirectUri: REDIRECT_URI,
+    });
+  });
+
+  test('a Client ID a login has worked with goes straight on to the login', async () => {
+    const { socket } = await startPairing({ clientId: 'abcdef0123456789', verifiedClientId: 'abcdef0123456789' });
+    await expect(socket.call('get_client_id')).resolves.toMatchObject({ saved: true, verified: true });
+  });
+
+  test('with a saved login (devices added before, also with 1.0.x) it goes straight on: pairing uses that login', async () => {
+    const { socket } = await startPairing({ clientId: 'abcdef0123456789', savedLogins: SAVED_LOGIN });
+    await expect(socket.call('get_client_id')).resolves.toMatchObject({ saved: true, verified: true });
+    // Also when adding an add-on device after a working login
+    const extra = await startPairing({ clientId: 'abcdef0123456789', verifiedClientId: 'abcdef0123456789', savedLogins: SAVED_LOGIN });
+    await expect(extra.socket.call('get_client_id')).resolves.toMatchObject({ verified: true });
+  });
+
+  test('a Client ID changed after a working login is asked for again, filled in', async () => {
+    const { socket } = await startPairing({ clientId: 'changed0123456789', verifiedClientId: 'abcdef0123456789' });
+    await expect(socket.call('get_client_id')).resolves.toEqual({
+      saved: true, verified: false, clientId: 'changed0123456789', redirectUri: REDIRECT_URI,
+    });
+  });
+
+  test('saving the same or a corrected Client ID does not count as a working login', async () => {
+    const { socket, settings } = await startPairing({ clientId: 'wrong0123456789' });
+    await socket.call('save_client_id', 'right0123456789');
+    expect(settings.get('verifiedClientId')).toBeUndefined();
+    await expect(socket.call('get_client_id')).resolves.toMatchObject({ verified: false, clientId: 'right0123456789' });
+  });
+
+  // Runs the view's script with a stand-in for Homey and the page
+  async function runView(answer) {
+    // eslint-disable-next-line global-require
+    const html = require('fs').readFileSync(require('path').join(__dirname, '../pair/client_id.html'), 'utf8');
+    const script = html.match(/<script type="text\/javascript">([\s\S]*?)<\/script>/)[1];
+    const elements = new Map();
+    const element = (id) => {
+      if (!elements.has(id)) {
+        elements.set(id, {
+          id, textContent: '', value: '', style: {}, classList: { add: jest.fn() }, addEventListener: jest.fn(),
+        });
+      }
+      return elements.get(id);
+    };
+    const homey = {
+      __: (key) => `<${key}>`, setTitle: jest.fn(), emit: jest.fn(async () => answer), showView: jest.fn(), alert: jest.fn(),
+    };
+    const window = { matchMedia: () => ({ matches: false }) };
+    // eslint-disable-next-line no-new-func
+    new Function('Homey', 'document', 'window', script)(homey, { getElementById: element }, window);
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    return { homey, element };
+  }
+
+  test('the view goes straight on to the login only with a Client ID known to work', async () => {
+    const verified = await runView({
+      saved: true, verified: true, clientId: 'abcdef0123456789', redirectUri: REDIRECT_URI,
+    });
+    expect(verified.homey.emit).toHaveBeenCalledWith('get_client_id');
+    expect(verified.homey.showView).toHaveBeenCalledWith('login_oauth2');
+    expect(verified.element('clientIdForm').style.display).toBeUndefined();
+  });
+
+  test('the view fills in a saved Client ID that no login has worked with, and says so', async () => {
+    const { homey, element } = await runView({
+      saved: true, verified: false, clientId: 'HomeyClient', redirectUri: REDIRECT_URI,
+    });
+    expect(homey.showView).not.toHaveBeenCalled();
+    expect(element('clientIdForm').style.display).toBe('block');
+    expect(element('clientId').value).toBe('HomeyClient');
+    expect(element('notVerified').textContent).toBe('<pair.client_id.not_verified>');
+    expect(element('notVerified').style.display).toBe('block');
+    expect(element('redirectUri').value).toBe(REDIRECT_URI);
+  });
+
+  test('the view asks with an empty field when no Client ID is saved', async () => {
+    const { homey, element } = await runView({
+      saved: false, verified: false, clientId: '', redirectUri: REDIRECT_URI,
+    });
+    expect(homey.showView).not.toHaveBeenCalled();
+    expect(element('clientIdForm').style.display).toBe('block');
+    expect(element('clientId').value).toBe('');
+    expect(element('notVerified').style.display).toBeUndefined();
   });
 
   test('saves a plausible Client ID and refuses anything else', async () => {

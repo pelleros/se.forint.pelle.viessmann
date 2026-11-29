@@ -88,6 +88,7 @@
       "intro": "Viessmanns kostnadsfria API-plan kräver ett eget Client ID. Det tar ungefär fem minuter och behövs bara en gång:",
       "step": "Spara klienten i portalen, kopiera dess Client ID och klistra in det nedan.",
       "continue": "Spara och logga in hos Viessmann",
+      "not_verified": "Ingen inloggning med det här Client ID:t har lyckats än. Kontrollera att det är Client ID:t från portalen och inte klientens namn, och logga in igen.",
       "invalid": "Det här ser inte ut som ett Client ID. Kopiera det från klienten i Viessmanns utvecklarportal; det innehåller inga mellanslag."
     },
     "check": {

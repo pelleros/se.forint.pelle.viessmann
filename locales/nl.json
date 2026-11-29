@@ -88,6 +88,7 @@
       "intro": "Het gratis API-abonnement van Viessmann heeft een eigen Client ID nodig. Het duurt ongeveer vijf minuten en hoeft maar één keer:",
       "step": "Sla de client op in het portaal, kopieer de Client ID en plak die hieronder.",
       "continue": "Opslaan en inloggen bij Viessmann",
+      "not_verified": "Met deze Client ID is nog geen inlog gelukt. Controleer of het de Client ID uit het portaal is en niet de naam van de client, en log opnieuw in.",
       "invalid": "Dit lijkt geen Client ID. Kopieer hem uit de client in het Viessmann-ontwikkelaarsportaal; hij bevat geen spaties."
     },
     "check": {

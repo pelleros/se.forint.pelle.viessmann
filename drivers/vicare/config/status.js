@@ -153,25 +153,33 @@ const FEATURES = {
           sv: 'Sortera värden',
           pl: 'Sortuj wartości',
         },
+        // A clear warning: the history of a removed value is kept by Homey as tests show, not as
+        // Homey promises
         desc: {
           en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
-            + 'with its settings and last value. Insights history and Flows are kept.'
-            + ' If the tile stops showing a value, choose it again in the device\'s settings.',
+            + 'with its settings and last value. Use with care: Homey does not promise to keep the history of a value that is removed; '
+            + 'in tests, Insights history and Flows were kept. Afterwards, choose the tile\'s value again in the device\'s settings, '
+            + 'and restart the Matter Bridge if you use it.',
           de: 'Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und mit seinen Einstellungen '
-            + 'und seinem letzten Wert wieder hinzugefügt wird. Insights-Verlauf und Flows bleiben erhalten.'
-            + ' Wenn die Kachel keinen Wert mehr zeigt, wähle ihn in den Geräteeinstellungen erneut aus.',
+            + 'und seinem letzten Wert wieder hinzugefügt wird. Mit Vorsicht verwenden: Homey sichert nicht zu, den Verlauf eines entfernten '
+            + 'Werts zu behalten; in Tests blieben Insights-Verlauf und Flows erhalten. Wähle danach den Wert der Kachel in den '
+            + 'Geräteeinstellungen erneut aus und starte die Matter Bridge neu, falls du sie nutzt.',
           nl: 'Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en met haar '
-            + 'instellingen en laatste waarde opnieuw toe te voegen. De Insights-geschiedenis en Flows blijven behouden.'
-            + ' Toont de tegel geen waarde meer, kies die dan opnieuw in de instellingen van het apparaat.',
+            + 'instellingen en laatste waarde opnieuw toe te voegen. Gebruik dit voorzichtig: Homey belooft niet de geschiedenis van een '
+            + 'verwijderde waarde te bewaren; in tests bleven de Insights-geschiedenis en Flows behouden. Kies daarna de waarde van de tegel '
+            + 'opnieuw in de instellingen van het apparaat, en herstart de Matter Bridge als je die gebruikt.',
           fr: 'Range les valeurs dans l\'ordre d\'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée '
-            + 'avec ses réglages et sa dernière valeur. L\'historique Insights et les Flows sont conservés.'
-            + ' Si la vignette n\'affiche plus de valeur, choisissez-la à nouveau dans les réglages de l\'appareil.',
+            + 'avec ses réglages et sa dernière valeur. À utiliser avec précaution : Homey ne garantit pas de conserver l\'historique d\'une '
+            + 'valeur supprimée ; lors des tests, l\'historique Insights et les Flows ont été conservés. Ensuite, choisissez à nouveau la '
+            + 'valeur de la vignette dans les réglages de l\'appareil, et redémarrez Matter Bridge si vous l\'utilisez.',
           sv: 'Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen med sina '
-            + 'inställningar och sitt senaste värde. Insights-historik och flöden finns kvar.'
-            + ' Om rutan slutar visa ett värde, välj det igen i enhetens inställningar.',
+            + 'inställningar och sitt senaste värde. Använd med försiktighet: Homey lovar inte att behålla historiken för ett värde som tas '
+            + 'bort; i tester fanns Insights-historik och flöden kvar. Välj sedan rutans värde igen i enhetens inställningar, och starta om '
+            + 'Matter Bridge om du använder den.',
           pl: 'Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie '
-            + 'ze swoimi ustawieniami i ostatnią wartością. Historia Insights i Flow zostają zachowane.'
-            + ' Jeśli kafelek przestanie pokazywać wartość, wybierz ją ponownie w ustawieniach urządzenia.',
+            + 'ze swoimi ustawieniami i ostatnią wartością. Używaj ostrożnie: Homey nie gwarantuje zachowania historii usuniętej wartości; '
+            + 'w testach historia Insights i Flow zostały zachowane. Potem wybierz ponownie wartość kafelka w ustawieniach urządzenia '
+            + 'i uruchom ponownie Matter Bridge, jeśli z niego korzystasz.',
         },
       },
     }],

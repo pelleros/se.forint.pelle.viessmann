@@ -931,8 +931,9 @@ describe('Config funktioner', () => {
               title: { en: 'Sort values' },
               desc: {
                 en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
-                  + 'with its settings and last value. Insights history and Flows are kept.'
-                  + ' If the tile stops showing a value, choose it again in the device\'s settings.',
+                  + 'with its settings and last value. Use with care: Homey does not promise to keep the history of a value that is removed; '
+                  + 'in tests, Insights history and Flows were kept. Afterwards, choose the tile\'s value again in the device\'s settings, '
+                  + 'and restart the Matter Bridge if you use it.',
               },
             },
           },

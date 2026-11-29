@@ -381,12 +381,12 @@ describe('hot water mode and hysteresis', () => {
     const { device, listeners } = await pairedDevice('pyvicare/Vitocal250A', { language: 'de' });
     expect(device.getCapabilityOptions('thermostat_mode.hotWater').values.map((value) => value.id))
       .toEqual(['efficientWithMinComfort', 'efficient', 'off']);
-    expect(await listeners['set-hot-water-mode:mode']('eff', { device })).toEqual([
+    expect(await listeners['set-device-hot-water-mode:mode']('eff', { device })).toEqual([
       { id: 'efficientWithMinComfort', name: 'Effizient, min. Komfort' },
       { id: 'efficient', name: 'Effizient' },
     ]);
 
-    await listeners['set-hot-water-mode']({ device, mode: { id: 'off', name: 'Aus' } });
+    await listeners['set-device-hot-water-mode']({ device, mode: { id: 'off', name: 'Aus' } });
     expect(commandsSent(device)).toEqual([[PATHS.HOT_WATER_MODE, 'setMode', { mode: 'off' }]]);
   });
 

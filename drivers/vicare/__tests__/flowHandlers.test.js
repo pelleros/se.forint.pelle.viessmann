@@ -102,7 +102,7 @@ describe('registration', () => {
     expect(cards['condition/feature-value-is'].autocomplete.arg).toBe('feature');
     // A kind that several cards share takes the argument from the card's mapping
     expect(cards['action/set-device-operating-mode'].autocomplete.arg).toBe('mode');
-    expect(cards['action/set-hot-water-mode'].autocomplete.arg).toBe('mode');
+    expect(cards['action/set-device-hot-water-mode'].autocomplete.arg).toBe('mode');
     for (const { id } of Object.values(FLOW_TRIGGERS)) expect(cards[`trigger/${id}`]).toBeDefined();
     expect(driver.getValueTriggers('measure_pump_active.circuit0').map(({ mapping }) => mapping.id))
       .toEqual(['circulation-pump-started', 'circulation-pump-stopped']);

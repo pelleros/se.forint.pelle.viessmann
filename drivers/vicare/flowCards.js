@@ -262,7 +262,7 @@ const FLOW_ACTIONS = {
     kind: 'endHoliday',
   },
   SET_HOT_WATER_MODE: {
-    id: 'set-hot-water-mode',
+    id: 'set-device-hot-water-mode',
     capability: capabilityOf(PATHS.HOT_WATER_MODE),
     kind: 'chooseValue',
     argument: 'mode',

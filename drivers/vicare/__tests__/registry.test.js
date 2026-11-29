@@ -208,6 +208,20 @@ describe('flow card registry', () => {
     );
   });
 
+  test('no flow card has an id that is listed as unusable, and each of those has a note', () => {
+    const unusable = Object.entries(registry.unusableFlowCardIds);
+    expect(unusable.length).toBeGreaterThan(0);
+    expectNone(
+      unusable.filter(([, note]) => typeof note !== 'string' || note.trim() === '').map(([id]) => id),
+      `Unusable flow card ids need a note in ${REGISTRY_FILE}:`,
+    );
+    const ids = Object.values(FLOW_COMPOSES).flatMap((compose) => Object.values(compose).flat().map((card) => card.id));
+    expectNone(
+      ids.filter((id) => Object.prototype.hasOwnProperty.call(registry.unusableFlowCardIds, id)),
+      `These flow card ids are listed in "unusableFlowCardIds" in ${REGISTRY_FILE} and may not be used:`,
+    );
+  });
+
   test('flow card ids are unique across the drivers (Homey knows them app-wide)', () => {
     const ids = Object.values(FLOW_COMPOSES).flatMap((compose) => Object.values(compose).flat().map((card) => card.id));
     expectNone(ids.filter((id, index) => ids.indexOf(id) !== index), 'These flow card ids are used more than once:');

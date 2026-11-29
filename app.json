@@ -3662,7 +3662,7 @@
         }
       },
       {
-        "id": "set-hot-water-mode",
+        "id": "set-device-hot-water-mode",
         "title": {
           "en": "Set hot water mode",
           "de": "Warmwassermodus setzen",

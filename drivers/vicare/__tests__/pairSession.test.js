@@ -51,7 +51,7 @@ function fakeSocket() {
 }
 
 async function startPairing({
-  devices = [HEATING], clientId = 'abcdef0123456789', verifiedClientId, savedLogins = {}, failFeatures, response = installations(devices),
+  devices = [HEATING], clientId = 'abcdef0123456789', verifiedClientId, savedLogins = {}, checkClientId, failFeatures, response = installations(devices),
 } = {}) {
   const client = {
     getInstallations: jest.fn(async () => clone(response)),
@@ -67,7 +67,16 @@ async function startPairing({
     ...driver.homey,
     manifest: { version: '2.0.0' },
     settings: { get: (key) => settings.get(key), set: jest.fn((key, value) => settings.set(key, value)) },
-    app: { getConfig: () => ({ redirectUrl: 'https://callback.athom.com/oauth2/callback' }), getSavedOAuth2Sessions: () => savedLogins },
+    app: {
+      // The app's OAuth configuration: the client class (with its Client ID check) and the login's URLs
+      getConfig: () => ({
+        redirectUrl: 'https://callback.athom.com/oauth2/callback',
+        authorizationUrl: 'https://login.example/authorize',
+        scopes: ['IoT', 'User', 'offline_access'],
+        client: checkClientId ? { checkClientId } : undefined,
+      }),
+      getSavedOAuth2Sessions: () => savedLogins,
+    },
   };
   driver.on = jest.fn();
   driver.once = jest.fn();
@@ -224,6 +233,60 @@ describe('Client ID view', () => {
     expect(element('clientIdForm').style.display).toBe('block');
     expect(element('clientId').value).toBe('');
     expect(element('notVerified').style.display).toBeUndefined();
+  });
+
+  test('a Client ID Viessmann does not know is not saved, with a message that says what to check', async () => {
+    const checkClientId = jest.fn(async () => 'unknown_client');
+    const { socket, settings, driver } = await startPairing({ clientId: 'abcdef0123456789', checkClientId });
+    await expect(socket.call('save_client_id', ' HomeyClient ')).rejects.toThrow('Viessmann does not know this Client ID');
+    expect(settings.get('clientId')).toBe('abcdef0123456789');
+    // Asked with the trimmed Client ID and the login's own parameters
+    expect(checkClientId).toHaveBeenCalledWith('HomeyClient', {
+      redirectUri: 'https://callback.athom.com/oauth2/callback', authorizationUrl: 'https://login.example/authorize', scopes: ['IoT', 'User', 'offline_access'],
+    });
+    expect(driver.log).toHaveBeenCalledWith('Client ID check:', 'unknown_client');
+    // The log has the result, never the Client ID
+    expect(JSON.stringify(driver.log.mock.calls)).not.toContain('HomeyClient');
+  });
+
+  test('a client without Homey\'s redirect URI is not saved, with the URI to add', async () => {
+    const { socket, settings } = await startPairing({ clientId: null, checkClientId: async () => 'redirect_uri' });
+    await expect(socket.call('save_client_id', '0123456789abcdef')).rejects.toThrow(/Add https:\/\/callback\.athom\.com\/oauth2\/callback to the client/);
+    expect(settings.has('clientId')).toBe(false);
+  });
+
+  test('a Client ID the check does not refuse is saved, also when the check fails', async () => {
+    const ok = await startPairing({ clientId: null, checkClientId: async () => 'ok' });
+    await expect(ok.socket.call('save_client_id', '0123456789abcdef')).resolves.toBe(true);
+    expect(ok.settings.get('clientId')).toBe('0123456789abcdef');
+
+    const failing = await startPairing({
+      clientId: null,
+      checkClientId: async () => {
+        throw new Error('unexpected');
+      },
+    });
+    await expect(failing.socket.call('save_client_id', '0123456789abcdef')).resolves.toBe(true);
+    expect(failing.settings.get('clientId')).toBe('0123456789abcdef');
+    expect(failing.driver.error).toHaveBeenCalledWith('Could not check the Client ID:', expect.any(Error));
+  });
+
+  test('a refused Client ID stays in the field, with the message shown and the button usable again', async () => {
+    const { homey, element } = await runView({
+      saved: true, verified: false, clientId: 'HomeyClient', redirectUri: REDIRECT_URI,
+    });
+    homey.emit.mockImplementation(async (event) => {
+      if (event === 'save_client_id') throw new Error('Viessmann does not know this Client ID.');
+      return undefined;
+    });
+    const click = element('save').addEventListener.mock.calls.find(([event]) => event === 'click')[1];
+    click();
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    expect(homey.emit).toHaveBeenCalledWith('save_client_id', 'HomeyClient');
+    expect(homey.alert).toHaveBeenCalledWith('Viessmann does not know this Client ID.');
+    expect(homey.showView).not.toHaveBeenCalled();
+    expect(element('clientId').value).toBe('HomeyClient');
+    expect(element('save').disabled).toBe(false);
   });
 
   test('saves a plausible Client ID and refuses anything else', async () => {

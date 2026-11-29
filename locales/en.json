@@ -94,6 +94,8 @@
         "step": "Save the client in the portal, copy its Client ID and paste it below.",
         "continue": "Save and log in to Viessmann",
         "not_verified": "No login with this Client ID has worked yet. Check that it is the Client ID from the portal, not the client's name, and log in again.",
+        "unknown": "Viessmann does not know this Client ID. Check that you copied the client's Client ID from the portal, not its name.",
+        "redirect_uri": "The redirect URI is missing from this client. Add __uri__ to the client in the Viessmann developer portal, save it, and try again.",
         "invalid": "This does not look like a Client ID. Copy it from the client in the Viessmann developer portal; it has no spaces."
       },
       "check": {

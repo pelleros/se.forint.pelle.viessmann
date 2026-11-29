@@ -90,6 +90,8 @@
       "step": "Speichere den Client im Portal, kopiere seine Client ID und füge sie unten ein.",
       "continue": "Speichern und bei Viessmann anmelden",
       "not_verified": "Mit dieser Client ID hat noch keine Anmeldung geklappt. Prüfe, ob es die Client ID aus dem Portal ist und nicht der Name des Clients, und melde dich erneut an.",
+      "unknown": "Viessmann kennt diese Client ID nicht. Prüfe, ob du die Client ID des Clients aus dem Portal kopiert hast und nicht seinen Namen.",
+      "redirect_uri": "Diesem Client fehlt die Redirect URI. Füge __uri__ im Viessmann-Entwicklerportal zum Client hinzu, speichere ihn und versuche es erneut.",
       "invalid": "Das sieht nicht wie eine Client ID aus. Kopiere sie aus dem Client im Viessmann-Entwicklerportal; sie enthält keine Leerzeichen."
     },
     "check": {

@@ -2,7 +2,7 @@
   "settings": {
     "title": "Viessmann-ontwikkelaarsaccount",
     "subtitle": "Viessmann Client ID",
-    "bodytext": "Met het gratis API-abonnement van Viessmann heeft elke gebruiker een eigen Client ID nodig. Dat kost ongeveer vijf minuten:",
+    "bodytext": "Met het gratis API-abonnement van Viessmann heeft elke gebruiker een eigen Client ID nodig. Homey vraagt erom wanneer je je eerste apparaat toevoegt; hier kun je hem later wijzigen. Aanmaken kost ongeveer vijf minuten:",
     "steps": {
       "portal": "Open het Viessmann-ontwikkelaarsportaal en log in met je ViCare-account (hetzelfde e-mailadres en wachtwoord als in de ViCare-app):",
       "client": "Voeg een nieuwe client toe en geef hem een naam, bijvoorbeeld Homey. Viessmann staat maar één client per account toe: heb je er al een (bijvoorbeeld voor Home Assistant), gebruik die dan en voeg de redirect URI uit stap 4 eraan toe.",
@@ -27,7 +27,7 @@
       },
       "no_devices": {
         "title": "Inloggen lukt, maar er worden geen apparaten gevonden of er verschijnt een onbekende fout",
-        "fix": "Controleer of je verwarming in de ViCare-app staat en online is. Zorg dat de Client ID hierboven was opgeslagen voordat je begon met het toevoegen van het apparaat. Heb je hem net pas opgeslagen of gewijzigd? Sluit dan het venster voor het toevoegen van apparaten en begin opnieuw."
+        "fix": "Controleer of je verwarming in de ViCare-app staat en online is. Heb je de Client ID hierboven opgeslagen of gewijzigd terwijl het venster voor het toevoegen van apparaten open was? Sluit dat venster dan en begin opnieuw."
       },
       "no_oauth2_client": {
         "title": "\"No OAuth2 Client Found\" bij het maken van het rapport",
@@ -73,7 +73,6 @@
     }
   },
   "pair": {
-    "no_client_id": "Er is nog geen Viessmann Client ID opgeslagen. Open de instellingen van de app Viessmann ViCare, maak daar volgens de stappen een Client ID aan, sla hem op en voeg het apparaat daarna opnieuw toe.",
     "api_limit": "De limiet van de Viessmann-API is bereikt. Probeer het na __time__ opnieuw.",
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; probeer het later opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
     "no_installations": "Er is geen verwarming gevonden voor dit Viessmann-account. Controleer in de ViCare-app dat je verwarming is ingesteld voor het account waarmee je bent ingelogd.",

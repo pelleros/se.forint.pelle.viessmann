@@ -2,7 +2,7 @@
     "settings": {
       "title": "Viessmann developer account",
       "subtitle": "Viessmann Client ID",
-      "bodytext": "Viessmann's free API plan requires every user to create their own Client ID. It takes about five minutes:",
+      "bodytext": "Viessmann's free API plan requires every user to create their own Client ID. Homey asks for it when you add your first device; here you can change it later. Creating one takes about five minutes:",
       "steps": {
         "portal": "Open the Viessmann developer portal and sign in with your ViCare account (the same email address and password as in the ViCare app):",
         "client": "Add a new client and give it a name, for example Homey. Viessmann allows only one client per account: if you already have one (for example for Home Assistant), use it and add the redirect URI from step 4 to it.",
@@ -27,7 +27,7 @@
         },
         "no_devices": {
           "title": "Login works, but no devices are found or an unknown error appears",
-          "fix": "Check that your heating system shows up and is online in the ViCare app. Make sure the Client ID above was saved before you started adding the device. If you saved or changed it just now, close the window for adding devices and start again."
+          "fix": "Check that your heating system shows up and is online in the ViCare app. If you saved or changed the Client ID above while the window for adding devices was open, close that window and start again."
         },
         "no_oauth2_client": {
           "title": "\"No OAuth2 Client Found\" when preparing the report",
@@ -77,7 +77,6 @@
       "too_many_calls": "With this setting, this Viessmann account would need about __calls__ API calls a day for updates. Viessmann allows about 1,450 a day and the app keeps a few for other requests, so at most __limit__ are possible. Choose a longer interval here or on another device, or turn the event log off."
     },
     "pair": {
-      "no_client_id": "No Viessmann Client ID has been saved yet. Open the settings of the Viessmann ViCare app, follow the steps there to create and save a Client ID, then add the device again.",
       "api_limit": "The Viessmann API limit has been reached. Try again after __time__.",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; try again later. If it lasts, contact Viessmann's developer support.",
       "no_installations": "No heating system was found for this Viessmann account. Check in the ViCare app that your heating system is set up for the account you logged in with.",

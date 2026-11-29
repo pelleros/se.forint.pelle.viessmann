@@ -8,7 +8,7 @@ A Homey Pro app that integrates Viessmann heating systems (heat pumps, gas boile
 
 - **App ID:** `se.forint.pelle.viessmann`, Homey Apps SDK v3, `platforms: ["local"]`. Drivers: `vicare` (the ViCare device), and the extra devices' `heating-circuit`, `hot-water` and `room`.
 - **Runtime:** Node.js 22 (`compatibility: >=13.5.0`; Homey runs apps on Node 22 from Homey 12.9).
-- **Auth:** OAuth2 with PKCE (a new code verifier per login) via `homey-oauth2app`. Every user registers their own Client ID on the Viessmann developer portal and enters it in the app settings.
+- **Auth:** OAuth2 with PKCE (a new code verifier per login) via `homey-oauth2app`. Every user registers their own Client ID on the Viessmann developer portal and enters it while adding the first device (the pairing view `client_id`) or in the app settings.
 
 The design choice that shapes everything: **there is one device type for every Viessmann product.** A device gets its capabilities at runtime from the features its installation reports, instead of having a fixed capability list per product. The extra devices follow the same rule within their part (a heating circuit, the hot water, a room).
 
@@ -310,7 +310,7 @@ Homey also generates threshold triggers for number capabilities (e.g. "Hot water
 
 ## OAuth client (`lib/ViessmannOAuth2Client.js`)
 
-- `CLIENT_ID` comes from `homey.settings.get('clientId')`; pairing fails with `pair.no_client_id` when it is missing.
+- `CLIENT_ID` comes from `homey.settings.get('clientId')`; when it is missing, pairing asks for it first (the `client_id` view, see *Pairing*).
 - PKCE: every login (pairing or Repair) gets a new code verifier (`onHandleAuthorizationURL`); its S256 `code_challenge` goes on the authorization URL, and the verifier on the token request of that login, once (`onGetTokenByCode`; a second exchange needs a new login). Refreshing the token of an existing session needs no verifier.
 - HTTP: API and token requests use Node 22's global fetch through `lib/http.js` instead of homey-oauth2app's node-fetch 2, whose handling of keep-alive connections reported "Premature close" for complete responses. The client overrides homey-oauth2app's `_executeRequest` only to swap fetch (and to await a token refresh in progress before it builds a request). A failure without a response is a `FetchError` with node-fetch's `type` (`request-timeout`, `body-timeout`, `system`, `invalid-json`) and no URL in its message.
 - `onHandleNotOK` returns errors from `lib/apiError.js` (`onIsRateLimited` lets a 429 through to it, so its body is read): `Viessmann HTTP <status>: <description> — <details>`, where the details are Viessmann's `errorType`/`message` or the IdP's `error`/`error_description`. From `extendedPayload`, which can contain IDs, only a short reason code (`reason`, e.g. `GATEWAY_OFFLINE`) and a 429's `limitReset` are read; tokens are redacted. Errors carry `status`, `apiCode`, `apiReason`, `requestId` and, for 429, `retryAfterMs` (the later of `Retry-After` and `limitReset`). `apiErrorState()` classifies the error states above. A 401 that is still there after the SDK refreshed the token keeps its status.

@@ -2,7 +2,7 @@
   "settings": {
     "title": "Viessmann-Entwicklerkonto",
     "subtitle": "Viessmann Client ID",
-    "bodytext": "Mit dem kostenlosen API-Tarif von Viessmann braucht jeder Nutzer eine eigene Client ID. Das dauert etwa fünf Minuten:",
+    "bodytext": "Mit dem kostenlosen API-Tarif von Viessmann braucht jeder Nutzer eine eigene Client ID. Homey fragt beim Hinzufügen deines ersten Geräts danach; hier kannst du sie später ändern. Das Anlegen dauert etwa fünf Minuten:",
     "steps": {
       "portal": "Öffne das Viessmann-Entwicklerportal und melde dich mit deinem ViCare-Konto an (dieselbe E-Mail-Adresse und dasselbe Passwort wie in der ViCare-App):",
       "client": "Lege einen neuen Client an und gib ihm einen Namen, zum Beispiel Homey. Viessmann erlaubt nur einen Client pro Konto: Hast du schon einen (zum Beispiel für Home Assistant), nimm diesen und füge ihm die Redirect URI aus Schritt 4 hinzu.",
@@ -27,7 +27,7 @@
       },
       "no_devices": {
         "title": "Die Anmeldung klappt, aber es werden keine Geräte gefunden oder ein unbekannter Fehler erscheint",
-        "fix": "Prüfe, ob deine Heizung in der ViCare-App erscheint und online ist. Achte darauf, dass die Client ID oben gespeichert war, bevor du mit dem Hinzufügen des Geräts begonnen hast. Wenn du sie gerade erst gespeichert oder geändert hast, schließe das Fenster zum Hinzufügen von Geräten und beginne noch einmal."
+        "fix": "Prüfe, ob deine Heizung in der ViCare-App erscheint und online ist. Wenn du die Client ID oben gespeichert oder geändert hast, während das Fenster zum Hinzufügen von Geräten offen war, schließe es und beginne noch einmal."
       },
       "no_oauth2_client": {
         "title": "„No OAuth2 Client Found“ beim Erstellen des Berichts",
@@ -73,7 +73,6 @@
     }
   },
   "pair": {
-    "no_client_id": "Es ist noch keine Viessmann Client ID gespeichert. Öffne die Einstellungen der App Viessmann ViCare, lege dort wie beschrieben eine Client ID an, speichere sie und füge das Gerät dann erneut hinzu.",
     "api_limit": "Das Limit der Viessmann-API ist erreicht. Versuche es nach __time__ Uhr erneut.",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; versuche es später erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
     "no_installations": "Für dieses Viessmann-Konto wurde keine Heizung gefunden. Prüfe in der ViCare-App, dass deine Heizung für das Konto eingerichtet ist, mit dem du dich angemeldet hast.",

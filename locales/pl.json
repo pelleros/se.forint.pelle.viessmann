@@ -2,7 +2,7 @@
   "settings": {
     "title": "Konto deweloperskie Viessmann",
     "subtitle": "Viessmann Client ID",
-    "bodytext": "Bezpłatny plan API Viessmann wymaga, aby każdy użytkownik utworzył własny Client ID. Zajmuje to około pięciu minut:",
+    "bodytext": "Bezpłatny plan API Viessmann wymaga, aby każdy użytkownik utworzył własny Client ID. Homey poprosi o niego przy dodawaniu pierwszego urządzenia; tutaj możesz go później zmienić. Utworzenie go zajmuje około pięciu minut:",
     "steps": {
       "portal": "Otwórz portal dla deweloperów Viessmann i zaloguj się kontem ViCare (tym samym adresem e-mail i hasłem co w aplikacji ViCare):",
       "client": "Dodaj nowego klienta i nadaj mu nazwę, na przykład Homey. Viessmann pozwala na tylko jednego klienta na konto: jeśli już go masz (na przykład dla Home Assistant), użyj go i dodaj do niego adres przekierowania z kroku 4.",
@@ -27,7 +27,7 @@
       },
       "no_devices": {
         "title": "Logowanie działa, ale nie znaleziono urządzeń albo pojawia się nieznany błąd",
-        "fix": "Sprawdź, czy twoja instalacja grzewcza jest widoczna i online w aplikacji ViCare. Upewnij się, że powyższy Client ID został zapisany przed rozpoczęciem dodawania urządzenia. Jeśli został zapisany lub zmieniony przed chwilą, zamknij okno dodawania urządzeń i zacznij od nowa."
+        "fix": "Sprawdź, czy twoja instalacja grzewcza jest widoczna i online w aplikacji ViCare. Jeśli powyższy Client ID został zapisany lub zmieniony, gdy okno dodawania urządzeń było otwarte, zamknij je i zacznij od nowa."
       },
       "no_oauth2_client": {
         "title": "„No OAuth2 Client Found” przy przygotowywaniu raportu",
@@ -77,7 +77,6 @@
     "too_many_calls": "Przy tym ustawieniu to konto Viessmann potrzebowałoby na aktualizacje około __calls__ wywołań API dziennie. Viessmann pozwala na około 1450 dziennie, a aplikacja zostawia kilka na inne zapytania, więc możliwe jest najwyżej __limit__. Wybierz dłuższy odstęp tutaj lub na innym urządzeniu albo wyłącz dziennik zdarzeń."
   },
   "pair": {
-    "no_client_id": "Nie zapisano jeszcze Viessmann Client ID. Otwórz ustawienia aplikacji Viessmann ViCare, wykonaj podane tam kroki, aby utworzyć i zapisać Client ID, a potem dodaj urządzenie ponownie.",
     "api_limit": "Osiągnięto limit API Viessmann. Spróbuj ponownie po __time__.",
     "package_not_paid": "Viessmann odmawia dostępu do danych tego konta. Często jest to chwilowy problem po stronie Viessmann; spróbuj ponownie później. Jeśli to się utrzymuje, skontaktuj się z pomocą dla deweloperów Viessmann.",
     "no_installations": "Nie znaleziono instalacji grzewczej dla tego konta Viessmann. Sprawdź w aplikacji ViCare, czy twoja instalacja grzewcza jest skonfigurowana na koncie użytym do logowania.",

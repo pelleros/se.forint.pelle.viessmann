@@ -44,7 +44,7 @@ Viessmann's free plan allows about 1,450 API calls per day per user. The app mak
 
 1. Install the Homey CLI (`npm install --global homey`), log in with `homey login` and select your Homey with `homey select`. The twin script never logs in or changes the selection; it shows which Homey is selected before it installs anything. If an install fails with "Missing File" right after `homey login`, run it once more before looking further: that happened once and the repeated install worked.
 2. The twin needs a Client ID. If the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com/) lets you add a second client, create one for the twin as for the real app (a name such as "Homey dev twin", Google reCAPTCHA **off**, redirect URI `https://callback.athom.com/oauth2/callback`): it keeps the twin's tokens apart from the real app's. The free "Developer Portal Basic" package shows no way to add a second client; then use the real app's Client ID. The twin logs in on its own and gets its own tokens, and the API quota is shared either way (see above). After the twin's first login, check that the real app's device keeps updating.
-3. After the first install of the twin, open *ViCare (dev)* in the Homey app (*More* > *Apps*), go to its settings and enter the Client ID. App settings survive reinstalls over the same app ID; they are only lost when the twin is uninstalled (or installed with `--clean`).
+3. The twin asks for the Client ID when you add its first device. An older version (such as the App Store version in the upgrade test) does not: open *ViCare (dev)* in the Homey app (*More* > *Apps*), go to its settings and enter it there. App settings survive reinstalls over the same app ID; they are only lost when the twin is uninstalled (or installed with `--clean`).
 
 ## Upgrade test
 
@@ -91,7 +91,7 @@ Checks that a new user can pair with the release candidate.
 
    For live logs during pairing, use `run` instead (`npm run homey:twin -- run --ref <release-candidate>`, add `-- --remote` to run it on the Homey instead of in Docker), keeping in mind that the twin and its devices are uninstalled when `run` stops.
 3. Check that the device gets capabilities that match its type (heat pump, boiler, fuel cell), that values arrive after the first poll, that the operating modes are the device's own, that commands and Flow cards work and that Repair works, as in the upgrade test.
-4. Also try the errors a new user meets: pairing without a Client ID in the twin's settings, and with a wrong one.
+4. Also try what a new user meets: pairing without a saved Client ID (the twin asks for it), and with a wrong one.
 
 ## Fixture mode
 

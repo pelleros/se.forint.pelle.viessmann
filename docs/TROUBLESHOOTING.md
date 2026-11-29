@@ -16,30 +16,30 @@ Guides: [Google Home and voice](GOOGLE-HOME.md) · [Flow examples](FLOW-EXAMPLES
 ## Setup
 
 Viessmann's free API plan requires every user to create their own Client ID. This is a one-time
-step and takes about five minutes.
+step and takes about five minutes; the app walks you through it when you add your first device.
 
 1. **Install the app** on your Homey Pro.
-2. **Open the Viessmann developer portal**, <https://app.developer.viessmann-climatesolutions.com/>,
+2. **Add a device:** add a new device in Homey and choose Viessmann ViCare. The first time, Homey
+   asks for a Client ID and shows the steps below, with the redirect URI to copy.
+3. **Open the Viessmann developer portal**, <https://app.developer.viessmann-climatesolutions.com/>,
    and sign in with your ViCare account (the same email address and password as in the ViCare app).
-3. **Add a new client:**
+4. **Add a new client:**
    - Name: anything, for example `Homey`.
    - Google reCAPTCHA: **off**. Logging in from Homey does not work while it is on.
    - Redirect URI: exactly `https://callback.athom.com/oauth2/callback`, with no extra spaces,
-     slashes or characters. The app's settings page has a copy button for it.
+     slashes or characters. Homey shows it with a copy button.
 
    Viessmann allows only one client per account. If you already have one, for example for Home
    Assistant or ioBroker, use that client instead: add the redirect URI above to it (a client can
    have several) and check that reCAPTCHA is off. Homey then shares the
    [daily API limit](#viessmann-api-limits) of about 1,450 calls with that integration.
-4. **Copy the Client ID** of the client.
-5. **Add a device:** add a new device in Homey and choose Viessmann ViCare. If no Client ID is
-   saved yet, Homey asks for it first, with the redirect URI to copy; paste the Client ID there.
-   (You can also save it beforehand in the app's settings: More > Apps > Viessmann ViCare.)
+5. **Copy the Client ID** of the client and paste it in Homey.
 6. **Log in** with your ViCare account. Homey then shows what it found in your account; continue
    and pick your heating system from the list.
 
-Save the Client ID before you start adding a device. If you change it later, open each device and
-choose Repair so it logs in with the new Client ID.
+To change the Client ID later, for example for a new client, enter it in the app's settings
+(More > Apps > Viessmann ViCare), then open each device and choose Repair so it logs in with the
+new Client ID.
 
 ### Optional extra devices
 
@@ -77,7 +77,7 @@ Home Assistant or ioBroker, the portal does not let you add another. Sometimes t
 tile also fails to load for a while.
 
 **Fix:** use the client you already have and add Homey's redirect URI to it, as described in
-[setup](#setup) step 3. If the "Your clients" tile does not load, try again later.
+[setup](#setup) step 4. If the "Your clients" tile does not load, try again later.
 
 ### "Invalid redirection URI" on the Viessmann login page
 
@@ -90,12 +90,12 @@ start adding the device again.
 
 ### "No Viessmann Client ID has been saved yet" when adding a device
 
-Older versions say "Viessmann Client ID is not configured".
+Versions before 2.0 say this (older ones "Viessmann Client ID is not configured").
 
 **Cause:** the app has no Client ID.
 
-**Fix:** follow the [setup](#setup) steps, save the Client ID in the app's settings, then add the
-device again.
+**Fix:** update the app: adding a device then asks for the Client ID on the way. Or follow the
+[setup](#setup) steps, save the Client ID in the app's settings, and add the device again.
 
 ### Login works, but no devices are found or an unknown error appears
 

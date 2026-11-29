@@ -22,6 +22,7 @@ const {
 } = require('../flowHandlers');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
+const APP_MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../app.json'), 'utf8'));
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const HEAT_PUMP = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'vitocal_222_features.json'), 'utf8'));
 const HEAT_PUMP_ROLES = ['type:heating;integrated', 'type:dhw;integrated', 'type:heatpump'];
@@ -222,6 +223,7 @@ describe('triggers from polled values', () => {
     const after = device.getCapabilityValue('measure_status_text');
     expect(after).not.toBe(before);
     expect(seen).toEqual([['defrost', after]]);
+    expect(cards['trigger/operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'defrost', stateText: expect.any(String) }, {});
   });
 
   test('after a gap (value cleared) the first value again is no change', async () => {
@@ -334,12 +336,26 @@ describe('fireValueTriggers', () => {
     await expect(fireValueTriggers({ driver: {} }, 'x', 1, 2)).resolves.toBeUndefined();
   });
 
-  test('valueChanged gives the new value as the card\'s token', async () => {
+  test('valueChanged gives the new value as the card\'s token, and the operating state its title in Homey\'s language too', async () => {
     const card = { trigger: jest.fn(async () => {}) };
-    const device = { error: jest.fn(), driver: { getValueTriggers: () => [{ card, mapping: FLOW_TRIGGERS.OPERATING_STATE_CHANGED }] } };
+    const device = {
+      error: jest.fn(),
+      driver: { getValueTriggers: () => [{ card, mapping: FLOW_TRIGGERS.OPERATING_STATE_CHANGED }] },
+      // The titles of the app's own capabilities are in its manifest
+      homey: { manifest: APP_MANIFEST },
+      homeyLanguage: () => 'sv',
+    };
     await fireValueTriggers(device, 'measure_operating_state', 'defrost', 'heating');
-    expect(card.trigger).toHaveBeenCalledWith(device, { state: 'defrost' }, {});
-    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED)).toEqual({ program: 'comfort' });
+    expect(card.trigger).toHaveBeenCalledWith(device, { state: 'defrost', stateText: 'Avfrostning' }, {});
+    // In English where Homey's language has no title, and the code where no title is known
+    expect(TRIGGERS.valueChanged('hotWater', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, { ...device, homeyLanguage: () => 'it' }))
+      .toEqual({ state: 'hotWater', stateText: 'Hot water' });
+    expect(TRIGGERS.valueChanged('unknown', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, {})).toEqual({ state: 'unknown', stateText: 'unknown' });
+    // Options of the device come first (an enum whose values the device sets)
+    const withOptions = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'defrost', title: { sv: 'Egen titel' } }] }) };
+    expect(TRIGGERS.valueChanged('defrost', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, withOptions).stateText).toBe('Egen titel');
+    // Other cards keep one token
+    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, device)).toEqual({ program: 'comfort' });
   });
 });
 

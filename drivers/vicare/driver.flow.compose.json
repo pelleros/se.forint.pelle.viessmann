@@ -2902,15 +2902,35 @@
           "example": {
             "en": "heating"
           }
+        },
+        {
+          "name": "stateText",
+          "type": "string",
+          "title": {
+            "en": "State (text)",
+            "de": "Zustand (Text)",
+            "nl": "Toestand (tekst)",
+            "fr": "État (texte)",
+            "sv": "Status (text)",
+            "pl": "Stan (tekst)"
+          },
+          "example": {
+            "en": "Heating",
+            "de": "Heizen",
+            "nl": "Verwarmen",
+            "fr": "Chauffage",
+            "sv": "Värmer",
+            "pl": "Grzanie"
+          }
         }
       ],
       "hint": {
-        "en": "The state is one of heating, hotWater, defrost, cooling and standby.",
-        "de": "Der Zustand ist heating, hotWater, defrost, cooling oder standby.",
-        "nl": "De toestand is heating, hotWater, defrost, cooling of standby.",
-        "fr": "L'état est heating, hotWater, defrost, cooling ou standby.",
-        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby.",
-        "pl": "Stan to jedna z wartości: heating, hotWater, defrost, cooling lub standby."
+        "en": "The state is one of heating, hotWater, defrost, cooling and standby; State (text) is the same in your language.",
+        "de": "Der Zustand ist heating, hotWater, defrost, cooling oder standby; Zustand (Text) ist derselbe in deiner Sprache.",
+        "nl": "De toestand is heating, hotWater, defrost, cooling of standby; Toestand (tekst) is dezelfde in je taal.",
+        "fr": "L'état est heating, hotWater, defrost, cooling ou standby ; État (texte) est le même dans votre langue.",
+        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby; Status (text) är densamma på ditt språk.",
+        "pl": "Stan to jedna z wartości: heating, hotWater, defrost, cooling lub standby; Stan (tekst) to ten sam stan w twoim języku."
       }
     },
     {

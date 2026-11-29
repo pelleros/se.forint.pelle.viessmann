@@ -140,13 +140,38 @@ const CONDITIONS = {
   },
 };
 
-/** @type {Record<string, (value: any, previous: any, mapping: FlowCardMapping) => Record<string, any> | null>} */
+/**
+ * The title of an enum capability's value in Homey's language: from the device's options of the
+ * capability, else from the capability's definition in the app's manifest; the value itself when
+ * neither has it.
+ * @param {any} device
+ * @param {string} capabilityName
+ * @param {any} value
+ * @returns {string}
+ */
+function valueTitle(device, capabilityName, value) {
+  let values;
+  try {
+    values = device.getCapabilityOptions(capabilityName)?.values;
+  } catch (error) {
+    // no options
+  }
+  if (!Array.isArray(values) || values.length === 0) values = device.homey?.manifest?.capabilities?.[capabilityName.split('.')[0]]?.values;
+  const entry = Array.isArray(values) ? values.find((/** @type {{ id: string }} */ candidate) => candidate.id === value) : undefined;
+  const language = device.homeyLanguage?.() || 'en';
+  return entry?.title?.[language] || entry?.title?.en || String(value);
+}
+
+/** @type {Record<string, (value: any, previous: any, mapping: FlowCardMapping, device: any) => Record<string, any> | null>} */
 const TRIGGERS = {
   turnedOn: (value) => (value === true ? {} : null),
   turnedOff: (value) => (value === false ? {} : null),
   changed: (value) => ({ temperature: value }),
-  // The new value as the card's `token`
-  valueChanged: (value, previous, mapping) => ({ [/** @type {string} */ (mapping.token)]: value }),
+  // The new value as the card's `token`, and its title in Homey's language as its `titleToken`
+  valueChanged: (value, previous, mapping, device) => ({
+    [/** @type {string} */ (mapping.token)]: value,
+    ...(mapping.titleToken ? { [mapping.titleToken]: valueTitle(device, /** @type {string} */ (mapping.capability), value) } : {}),
+  }),
 };
 
 /** @type {Record<string, (args: CardArgs, mapping: FlowCardMapping) => Promise<any>>} */
@@ -255,7 +280,7 @@ async function fireValueTriggers(device, capabilityName, value, previous) {
   const triggers = device.driver?.getValueTriggers?.(capabilityName) || [];
   for (const { card, mapping } of triggers) {
     try {
-      const tokens = handlerFor(TRIGGERS, mapping)(value, previous, mapping);
+      const tokens = handlerFor(TRIGGERS, mapping)(value, previous, mapping, device);
       if (tokens) await card.trigger(device, tokens, {});
     } catch (error) {
       device.error(`Could not run the trigger ${mapping.id}:`, error);

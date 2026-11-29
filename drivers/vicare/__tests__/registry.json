@@ -521,7 +521,8 @@
       "operating-state-changed": {
         "args": {},
         "tokens": {
-          "state": "string"
+          "state": "string",
+          "stateText": "string"
         }
       },
       "heating-program-changed": {

@@ -20,6 +20,7 @@ const { featureMapper } = require('../featureMapper');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 const en = require('../../../locales/en.json');
+const APP_MANIFEST = require('../../../app.json');
 const { WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 
 const { PATHS } = config;
@@ -79,7 +80,8 @@ async function pairedDevice(name, { language = 'en', change } = {}) {
     getFeatures: jest.fn(async ({ filter }) => respond(dump, filter)),
     executeCommand: jest.fn(async () => ({ data: { success: true } })),
   };
-  device.homey = { __: translate, i18n: { getLanguage: () => language } };
+  // As on Homey: the app's manifest holds its own capabilities (the operating state's titles)
+  device.homey = { __: translate, i18n: { getLanguage: () => language }, manifest: APP_MANIFEST };
   await device.onOAuth2Init();
   await driver._stopPolling(device.getPollingKey());
   return {
@@ -489,7 +491,7 @@ describe('heating now, operating state and status text', () => {
     await device.setCapabilityValueIfPossible('measure_heating_active', false);
     await device.setCapabilityValueIfPossible('measure_operating_state', 'standby');
     expect(cards['heating-stopped'].trigger).toHaveBeenCalledTimes(1);
-    expect(cards['operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'standby' }, {});
+    expect(cards['operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'standby', stateText: 'Standby' }, {});
     await device.setCapabilityValueIfPossible('measure_heating_active', true);
     expect(cards['heating-started'].trigger).toHaveBeenCalledTimes(1);
     expect(cards['heating-stopped'].trigger).toHaveBeenCalledTimes(1);

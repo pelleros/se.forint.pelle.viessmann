@@ -45,6 +45,8 @@ const { PATHS, getCapability } = require('./config');
  * @property {boolean} [choosable] an action's autocomplete offers only the values the device can
  *   be set to now (a derived capability's `choices`), not every value it can show
  * @property {string} [token] the token that carries the new value (trigger kind `valueChanged`)
+ * @property {string} [titleToken] a second token with the new value's title in Homey's language
+ *   (trigger kind `valueChanged`; the title of the capability's enum value)
  * @property {boolean} [event] a trigger the app fires for an event (with its own tokens),
  *   not for a change of the capability's value; the capability is the card's $filter
  */
@@ -263,7 +265,8 @@ const FLOW_ACTIONS = {
 // Triggers fire when their capability changes (device.setCapabilityValueIfPossible). Cards
 // with a kind fire only on a change from a known value (see flowHandlers.js): `turnedOn` and
 // `turnedOff` on booleans, `changed` with the new value as the `temperature` token,
-// `valueChanged` with the new value as the mapping's `token`
+// `valueChanged` with the new value as the mapping's `token` (and its title in Homey's language
+// as `titleToken`)
 /** @type {Record<string, FlowCardMapping>} */
 const FLOW_TRIGGERS = {
   HEATING_MODE_CHANGED: {
@@ -285,6 +288,7 @@ const FLOW_TRIGGERS = {
     capability: 'measure_operating_state',
     kind: 'valueChanged',
     token: 'state',
+    titleToken: 'stateText',
   },
   HEATING_PROGRAM_CHANGED: {
     id: 'heating-program-changed',

@@ -42,6 +42,7 @@ const { resolveCircuitPath, normalizeCircuitFeatures } = require('./heatingCircu
 const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
 const { takeWrite } = require('./writeLimits');
+const { withWrittenValues } = require('./derivedCapabilities');
 
 const COMPLETE_READ_MAX_AGE_MS = 60 * 60 * 1000;
 const DEFAULT_MAX_AGE_MS = 3 * 60 * 1000;
@@ -83,6 +84,22 @@ function recordFeatures(device, response, { complete = false, now = Date.now() }
     if (feature && typeof feature.feature === 'string') cache.features.set(feature.feature, { feature, at: now });
   }
   if (complete) cache.completeAt = now;
+}
+
+/**
+ * Puts the property values of a successful write into the remembered features (each keeps the
+ * time it was heard of), so that what is derived from them later, also after a write of another
+ * value, follows the write until the next poll or read replaces them.
+ * @param {{ _featureCache?: FeatureCache }} device
+ * @param {{ path: string, propertyPath: string, value: any }[]} writes
+ */
+function recordWrittenValues(device, writes) {
+  const cache = device._featureCache;
+  if (!cache || writes.length === 0) return;
+  const paths = new Set(writes.map((write) => write.path));
+  const entries = [...cache.features.values()].filter(({ feature }) => paths.has(feature.feature));
+  const updated = withWrittenValues(entries.map(({ feature }) => feature), writes);
+  entries.forEach(({ feature, at }, index) => cache.features.set(feature.feature, { feature: /** @type {Feature} */ (updated[index]), at }));
 }
 
 /**
@@ -319,6 +336,7 @@ async function runCommand(device, choice, parametersText) {
 module.exports = {
   COMPLETE_READ_MAX_AGE_MS,
   recordFeatures,
+  recordWrittenValues,
   knownFeatures,
   completeFeatures,
   valueChoices,

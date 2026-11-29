@@ -788,6 +788,25 @@ describe('a write shows at once on every device of the same Viessmann device', (
     expect(listened).toEqual(['thermostat_mode', 'thermostat_mode.heating']);
   });
 
+  test('a later write through another device does not show the mode before again', async () => {
+    const {
+      main, circuitOne, hotWater,
+    } = await family('vitocal_222');
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    main.setCapabilityValue.mockClear();
+    circuitOne.setCapabilityValue.mockClear();
+    // Before the next poll, the hot water set point is changed through the hot water device
+    await hotWater.__listeners.get('target_temperature')(52);
+    expect(main.getCapabilityValue('target_temperature.hotWater')).toBe(52);
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('off');
+    expect(main.getCapabilityValue('thermostat_mode.heating')).toBe('dhw');
+    expect(circuitOne.getCapabilityValue('thermostat_mode')).toBe('off');
+    // No mode changed back and forth (each change fires the mode triggers)
+    const modes = (device) => device.setCapabilityValue.mock.calls.filter(([name]) => name.startsWith('thermostat_mode'));
+    expect(modes(main)).toEqual([]);
+    expect(modes(circuitOne)).toEqual([]);
+  });
+
   test('the program, hot water set points and the one-time charge', async () => {
     const { main, circuitOne, hotWater } = await family();
     // A heating system that lets the app switch on comfort now

@@ -42,8 +42,7 @@ const { FEATURES, PATHS } = require('./config');
 const { featureMapper } = require('./featureMapper');
 const { sendCommands, sendCapabilityValue } = require('./commands');
 const { userError, userErrorFrom } = require('./userErrors');
-const { knownFeatures } = require('./featureCards');
-const { withWrittenValues } = require('./derivedCapabilities');
+const { knownFeatures, recordWrittenValues } = require('./featureCards');
 
 /** @typedef {import('./config/types').CapabilityConfig} CapabilityConfig */
 
@@ -142,8 +141,9 @@ function writtenProperty(capabilityName, value, storedFeatures) {
 /**
  * Shows written values on the device at once: the capabilities written, then every derived
  * capability as the next poll will derive it, from the features the device last heard of with
- * the written values in place (no API call). Derived capabilities that were written themselves
- * keep their written value.
+ * the written values in place (no API call). The written values stay in those features
+ * (recordWrittenValues), so that a later write of another value derives from them too, until the
+ * next poll. Derived capabilities that were written themselves keep their written value.
  * @param {WriteDevice} device
  * @param {Record<string, any>} values capability name → value written
  */
@@ -156,7 +156,8 @@ async function showWrittenValues(device, values) {
     if (write) writes.push(write);
   }
   if (writes.length === 0) return;
-  const readings = device.readCapabilityValues({ data: withWrittenValues(knownFeatures(device), writes) });
+  recordWrittenValues(device, writes);
+  const readings = device.readCapabilityValues({ data: knownFeatures(device) });
   for (const { capabilityName } of featureMapper.DERIVED) {
     const value = readings.get(capabilityName)?.value;
     if (value !== undefined && !(capabilityName in values)) await device.setCapabilityValueIfPossible(capabilityName, value);

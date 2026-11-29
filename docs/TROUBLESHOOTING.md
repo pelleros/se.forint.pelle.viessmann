@@ -83,6 +83,19 @@ tile also fails to load for a while.
 **Fix:** use the client you already have and add Homey's redirect URI to it, as described in
 [setup](#setup) step 4. If the "Your clients" tile does not load, try again later.
 
+### "Viessmann does not know this Client ID" when adding a device
+
+Older versions show Viessmann's own answer on the login page instead:
+`{"error":"invalid_request","error_description":"Client not registered."}`.
+
+**Cause:** Viessmann has no client with the Client ID you entered. Usually the client's name (for
+example `Homey`) was copied instead of its Client ID, or part of the Client ID is missing.
+
+**Fix:** open your client in the [developer portal](https://app.developer.viessmann-climatesolutions.com/),
+copy its Client ID (a long string of letters and digits, not the name you gave the client) and paste
+it in the field, replacing what is there. Then continue. If you closed the window, add the device
+again: Homey shows the Client ID step again until a login has worked.
+
 ### "Invalid redirection URI" on the Viessmann login page
 
 **Cause:** the redirect URI in your Viessmann client does not match the one Homey uses. Even one
@@ -91,6 +104,9 @@ extra character (a space, a trailing slash, `http` instead of `https`) is enough
 **Fix:** open your client in the developer portal, set the redirect URI to exactly
 `https://callback.athom.com/oauth2/callback` (copy it from the app's settings page), save, and
 start adding the device again.
+
+When Viessmann reports this before the login opens, adding a device says "The redirect URI is
+missing from this client" instead, with the URI to add. Add it to the client, save, and continue.
 
 ### "No Viessmann Client ID has been saved yet" when adding a device
 

@@ -311,12 +311,25 @@ class PairSession {
   }
 
   /**
-   * Saves a plausible Client ID (no spaces, a sensible length).
+   * Saves a plausible Client ID (no spaces, a sensible length) that Viessmann does not refuse:
+   * the OAuth client's checkClientId asks Viessmann first, so that a wrong one gets a message here
+   * instead of Viessmann's error page in Homey's login. An unclear answer saves it.
    * @param {unknown} value
    */
-  saveClientId(value) {
+  async saveClientId(value) {
     const clientId = typeof value === 'string' ? value.trim() : '';
     if (!CLIENT_ID_PATTERN.test(clientId)) throw new Error(this.t('pair.client_id.invalid'));
+    const config = this.homey.app?.getConfig?.() || {};
+    const redirectUri = config.redirectUrl || DEFAULT_REDIRECT_URI;
+    let result = 'ok';
+    try {
+      result = (await config.client?.checkClientId?.(clientId, { redirectUri, authorizationUrl: config.authorizationUrl, scopes: config.scopes })) || 'ok';
+    } catch (error) {
+      this.driver.error('Could not check the Client ID:', error);
+    }
+    this.driver.log('Client ID check:', result);
+    if (result === 'unknown_client') throw new Error(this.t('pair.client_id.unknown'));
+    if (result === 'redirect_uri') throw new Error(this.t('pair.client_id.redirect_uri', { uri: redirectUri }));
     this.homey.settings.set('clientId', clientId);
     return true;
   }

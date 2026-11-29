@@ -75,6 +75,11 @@ function createFixtureClient(BaseClient, fixture) {
       this.log(`Fixture mode: answering from fixture "${fixture.name}", nothing is sent to Viessmann`);
     }
 
+    // The fixture twin's Client ID is a placeholder Viessmann does not know: no check
+    static async checkClientId() {
+      return 'ok';
+    }
+
     // A fixture login works with any Client ID: like a real login, it marks the saved one as
     // working, so that adding a device skips the Client ID step afterwards (older refs lack this)
     async onGetTokenByCredentials() {

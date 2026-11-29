@@ -82,6 +82,9 @@ test('a fixture login marks the saved Client ID as working, like a real login; o
   await client.onGetTokenByCode({ code: 'any' });
   expect(client.rememberVerifiedClientId.mock.calls).toEqual([['fixture-mode'], ['fixture-mode']]);
 
+  // Its placeholder Client ID is not checked with Viessmann
+  await expect(client.constructor.checkClientId('fixture-mode', { redirectUri: 'x' })).resolves.toBe('ok');
+
   const { client: older } = fixtureClient('vitodens_200_e3');
   older.homey = homey;
   await expect(older.onGetTokenByCredentials({ username: 'x', password: 'y' })).resolves.toMatchObject({ access_token: 'fixture-mode' });

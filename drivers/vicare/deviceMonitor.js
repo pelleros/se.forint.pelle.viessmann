@@ -43,6 +43,7 @@ const { FEATURES } = require('./config');
 const { translate, timeZoneOf, readErrorMessage } = require('../../lib/errorMessages');
 const { planFor, moveCapabilities, STEP_PAUSE } = require('./capabilitySort');
 const { maskText } = require('../../lib/logPrivacy');
+const { fireAfterPoll } = require('./pollTriggers');
 
 /** @typedef {import('./featureMapper').FeaturesResponse} FeaturesResponse */
 
@@ -296,7 +297,8 @@ class DeviceMonitor {
    * @param {Record<string, unknown>} [state]
    */
   async trigger(id, tokens, state = tokens) {
-    await this.safely(`trigger ${id}`, () => this.device.driver?.triggerEvent?.(id, this.device, tokens, state));
+    // During a poll, after all of its values (pollTriggers.js)
+    await fireAfterPoll(() => this.safely(`trigger ${id}`, () => this.device.driver?.triggerEvent?.(id, this.device, tokens, state)));
   }
 
   /** @param {string} excerpt */

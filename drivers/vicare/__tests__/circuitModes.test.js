@@ -194,6 +194,24 @@ describe('cards of the heating circuit driver', () => {
     await cards['action/set-circuit-operating-mode'].run({ device: first, mode: { id: 'standby', name: 'Standby' } });
     expect(modeChanged).toHaveBeenLastCalledWith(first, { mode: 'standby' }, {});
   });
+
+  test('a poll fires a circuit\'s triggers after all of its values: the Flow reads the new mode and program', async () => {
+    const {
+      cards, dump, poll, devices: [, second],
+    } = await twoCircuits(TWO_CIRCUITS);
+    const seen = [];
+    const record = (card) => cards[`trigger/${card}`].trigger.mockImplementation(async (device) => {
+      seen.push([card, { ...modes(device), program: device.getCapabilityValue('thermostat_mode.heatingProgram') }]);
+    });
+    record('circuit-operating-mode-changed');
+    record('circuit-program-changed');
+    setValue(dump, 'heating.circuits.1.operating.modes.active', 'value', 'standby');
+    setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'comfortHeating');
+    await poll();
+    const after = { thermostat_mode: 'off', 'thermostat_mode.heating': 'standby', program: 'comfort' };
+    expect(seen).toEqual([['circuit-operating-mode-changed', after], ['circuit-program-changed', after]]);
+    expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+  });
 });
 
 describe('writes per circuit', () => {

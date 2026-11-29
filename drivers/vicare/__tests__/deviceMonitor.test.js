@@ -97,6 +97,14 @@ describe('faults', () => {
     expect(device.unsetWarning).toHaveBeenCalledTimes(1);
   });
 
+  test('the fault trigger fires after the poll\'s values: its Flow sees the problem alarm on', async () => {
+    const { device } = await createDevice();
+    const seen = [];
+    device.driver.triggerEvent.mockImplementation(async (id) => seen.push([id, device.getCapabilityValue('alarm_problem')]));
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(seen).toEqual([['fault-reported', true]]);
+  });
+
   test('a fault already reported before a restart is not reported again', async () => {
     const { device, events } = await createDevice();
     device.__store.knownMessages = { faults: ['F.160'], logbook: null };

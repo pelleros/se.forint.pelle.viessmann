@@ -210,6 +210,20 @@ describe('triggers from polled values', () => {
     expect(cards['trigger/hot-water-temperature-changed'].trigger).not.toHaveBeenCalled();
   });
 
+  test('a trigger fires after all of the poll\'s values: its Flow reads the poll\'s status text with the new state', async () => {
+    const { device, cards } = await polledHeatPump();
+    await device.onFeaturesUpdated(clone(HEAT_PUMP), false);
+    const before = device.getCapabilityValue('measure_status_text');
+    const seen = [];
+    cards['trigger/operating-state-changed'].trigger.mockImplementation(async () => {
+      seen.push([device.getCapabilityValue('measure_operating_state'), device.getCapabilityValue('measure_status_text')]);
+    });
+    await device.onFeaturesUpdated(withProperty(HEAT_PUMP, 'heating.compressors.0', 'phase', 'defrost'), false);
+    const after = device.getCapabilityValue('measure_status_text');
+    expect(after).not.toBe(before);
+    expect(seen).toEqual([['defrost', after]]);
+  });
+
   test('after a gap (value cleared) the first value again is no change', async () => {
     const { device, cards } = await polledHeatPump();
     await device.onFeaturesUpdated(clone(HEAT_PUMP), false);

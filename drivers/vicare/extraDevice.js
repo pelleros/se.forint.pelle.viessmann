@@ -46,6 +46,7 @@ const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
 const { loggedWrite, logUnchanged } = require('./writeLog');
+const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
@@ -387,6 +388,12 @@ class ExtraDevice extends OAuth2Device {
   */
   async onSharedFeatures(rawResponse) {
     if (this._uninitialized) return false;
+    // The poll's triggers fire after all of its values (pollTriggers.js)
+    return applyingPoll(() => this.applySharedFeatures(rawResponse),
+      (error) => this.error('Could not run a trigger of the poll:', error));
+  }
+
+  async applySharedFeatures(rawResponse) {
     try {
       const response = profiles.responseFor(this.kind, this.extraContext(), rawResponse);
       if (!response) return false;
@@ -449,7 +456,8 @@ class ExtraDevice extends OAuth2Device {
       const previous = this.getCapabilityValue(name);
       if (previous === value) return;
       await this.setValueWithOptions(name, value);
-      await fireValueTriggers(this, name, value, previous);
+      // During a poll, after all of its values (pollTriggers.js)
+      await fireAfterPoll(() => fireValueTriggers(this, name, value, previous));
     } catch (error) {
       this.error(`Failed to set capability ${name}:`, error);
     }

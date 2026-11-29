@@ -15,6 +15,7 @@ const ViessmannDevice = require('../device');
 const { FEATURES } = require('../config');
 const { GROUPS, isGroupSetting, enabledGroups } = require('../optionalGroups');
 const { featureMapper } = require('../featureMapper');
+const { readDeviceMetadata } = require('../deviceMetadata');
 const driverCompose = require('../driver.compose.json');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
@@ -127,6 +128,49 @@ describe('a device', () => {
     await device.onSettings({ newSettings: { heatingCircuit: 'auto', diagnosticValues: false }, changedKeys: ['diagnosticValues'] });
     expect(device.getCapabilities()).toEqual(before);
     expect(device.removeCapability.mock.calls.map(([id]) => id).sort()).toEqual([...DIAGNOSTIC_ON_HEAT_PUMP].sort());
+  });
+
+  test('turning a group on or off keeps the device\'s own operating modes and a unit a poll gave', async () => {
+    // A Vitocal 200 has its own modes (dhwAndHeatingCooling), a gas boiler its consumption in kWh
+    const fromFixture = async (name) => {
+      const device = new ViessmannDevice();
+      device.driver = { getTriggerCard: jest.fn(() => null) };
+      const metadata = readDeviceMetadata(fixture(name));
+      device._roles = [];
+      device._features = metadata.features;
+      device._constraints = metadata.constraints;
+      device._operatingModes = metadata.operatingModes;
+      device.__settings = { heatingCircuit: 'auto' };
+      device.oAuth2Client = { getFeatures: jest.fn() };
+      await device.initializeCapabilities();
+      await device.updateCapabilityOptions();
+      await device.initializeOperatingModes();
+      return device;
+    };
+    const toggle = async (device) => {
+      await device.onSettings({ newSettings: { heatingCircuit: 'auto', diagnosticValues: true }, changedKeys: ['diagnosticValues'] });
+      await device.onSettings({ newSettings: { heatingCircuit: 'auto', diagnosticValues: false }, changedKeys: ['diagnosticValues'] });
+    };
+
+    const heatPumpDevice = await fromFixture('pyvicare/Vitocal200.json');
+    const modes = () => heatPumpDevice.getCapabilityOptions('thermostat_mode.heating').values.map((mode) => mode.id);
+    const own = modes();
+    expect(own).toContain('dhwAndHeatingCooling');
+    expect(own).not.toContain('dhwAndHeating');
+    await toggle(heatPumpDevice);
+    expect(modes()).toEqual(own);
+
+    const boiler = await fromFixture('vitodens_200_e3_features.json');
+    const GAS = 'measure_gas_yesterday.total';
+    expect(boiler.hasCapability(GAS)).toBe(true);
+    // A poll reported the gas in kWh (deviceMonitor.setUnits)
+    await boiler.setCapabilityOptions(GAS, { ...boiler.getCapabilityOptions(GAS), units: 'kWh' });
+    await toggle(boiler);
+    expect(boiler.getCapabilityOptions(GAS).units).toBe('kWh');
+    // A capability whose unit is configured gets it again
+    await boiler.setCapabilityOptions('measure_temperature.outside', { ...boiler.getCapabilityOptions('measure_temperature.outside'), units: 'K' });
+    await boiler.updateCapabilityOptions();
+    expect(boiler.getCapabilityOptions('measure_temperature.outside').units).toBe('°C');
   });
 
   test('other settings leave the groups alone', async () => {

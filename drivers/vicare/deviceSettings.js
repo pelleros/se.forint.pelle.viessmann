@@ -91,6 +91,8 @@ async function applyEnabledGroups(device, groups) {
   device._enabledGroups = groups;
   await device.initializeCapabilities();
   await device.updateCapabilityOptions();
+  // The configured options offer the generic modes: back to the device's own (as on every start)
+  await device.initializeOperatingModes();
   await device.registerCapabilityListeners();
 }
 

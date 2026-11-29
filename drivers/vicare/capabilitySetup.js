@@ -91,8 +91,19 @@ function optionsPath(capabilityName, storedFeatures) {
 }
 
 /**
+ * Whether a capability shows the unit a response gives (Viessmann's consumption of yesterday:
+ * gas in m³ or kWh, set by each poll, deviceMonitor.js) rather than its configured one.
+ * @param {string} capabilityName
+ * @returns {boolean}
+ */
+function takesResponseUnits(capabilityName) {
+  return featureMapper.capabilityByName(capabilityName)?.computed === 'consumptionYesterday';
+}
+
+/**
  * Sets every capability's options again, from the config and the API's limits, so that devices
- * that already have a capability get changed options without a new pairing.
+ * that already have a capability get changed options without a new pairing. A unit a response
+ * gave (takesResponseUnits) stays as Homey shows it.
  * @param {any} device the ViessmannDevice
  */
 async function updateCapabilityOptions(device) {
@@ -101,7 +112,9 @@ async function updateCapabilityOptions(device) {
     const path = optionsPath(capabilityName, device._features);
     if (!path) continue;
     try {
-      await device.setCapabilityOptions(capabilityName, featureMapper.optionsFor(capabilityName, path, device._constraints, context));
+      const options = featureMapper.optionsFor(capabilityName, path, device._constraints, context);
+      const shownUnits = takesResponseUnits(capabilityName) ? capabilityOptionsOf(device, capabilityName)?.units : undefined;
+      await device.setCapabilityOptions(capabilityName, typeof shownUnits === 'string' ? { ...options, units: shownUnits } : options);
     } catch (error) {
       device.error(`Could not update the options of ${capabilityName}:`, error);
     }

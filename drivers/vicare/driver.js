@@ -38,6 +38,7 @@ const { FEATURES, PATHS } = require('./config');
 const { FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS } = require('./flowCards');
 const { registerFlowCards, valueTriggerCards } = require('./flowHandlers');
 const { readDeviceMetadata } = require('./deviceMetadata');
+const { pairedCapabilities } = require('./capabilitySetup');
 const { pollErrorMessage, translate } = require('../../lib/errorMessages');
 const { retryDelay } = require('../../lib/apiError');
 const {
@@ -426,7 +427,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
           throw featureReadError(error, gateway, device);
         }
         const name = deviceName(device, devices.map((paired) => paired.name), (key) => translate(this.homey, key));
-        devices.push(pairedDevice(gateway, device, metadata, { name, version }));
+        const paired = pairedDevice(gateway, device, metadata, { name, version });
+        // Homey creates the capabilities with the device, in one step (capabilitySetup.js)
+        devices.push({ ...paired, ...pairedCapabilities(paired.store) });
       }
 
       return devices;

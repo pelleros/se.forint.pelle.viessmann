@@ -72,7 +72,7 @@ const COUNTER = CAPABILITY_TEMPLATES.counter;
 
 /**
  * The device's electrical power in W, from its own reading (kW or W in the response).
- * @param {string} title
+ * @param {Translated} title
  * @returns {CapabilityConfig}
  */
 const powerCapability = (title) => ({
@@ -80,9 +80,7 @@ const powerCapability = (title) => ({
   propertyPath: 'value.value',
   computed: 'power',
   capabilityOptions: {
-    title: {
-      en: title, de: 'Leistungsaufnahme', nl: 'Opgenomen vermogen', fr: 'Puissance consommée', sv: 'Effektförbrukning', pl: 'Pobór mocy',
-    },
+    title,
     units: 'W',
     decimals: 0,
     ...LOGGED,
@@ -420,13 +418,23 @@ const FEATURES = {
     capabilities: createFuelCellStatisticsCapabilities(),
   },
   // Homey Energy shows the device from its measure_power. The inverter's output is the second
-  // choice, on devices that report no consumption of their own
+  // choice, on devices that report no consumption of their own: the compressor's power only, which
+  // its title says
   [PATHS.POWER_CONSUMPTION]: {
-    capabilities: [powerCapability('Power consumption')],
+    capabilities: [powerCapability({
+      en: 'Power consumption', de: 'Leistungsaufnahme', nl: 'Opgenomen vermogen', fr: 'Puissance consommée', sv: 'Effektförbrukning', pl: 'Pobór mocy',
+    })],
   },
   [PATHS.INVERTER_POWER]: {
     fallbackFor: PATHS.POWER_CONSUMPTION,
-    capabilities: [powerCapability('Power consumption')],
+    capabilities: [powerCapability({
+      en: 'Power consumption (compressor)',
+      de: 'Leistungsaufnahme (Verdichter)',
+      nl: 'Opgenomen vermogen (compressor)',
+      fr: 'Puissance consommée (compresseur)',
+      sv: 'Effektförbrukning (kompressor)',
+      pl: 'Pobór mocy (sprężarka)',
+    })],
   },
   [PATHS.ELECTRICITY_TOTAL]: {
     capabilities: [yesterdayCapability('measure_electricity_yesterday.total', {

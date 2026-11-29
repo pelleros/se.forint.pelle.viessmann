@@ -974,12 +974,9 @@ describe('Config funktioner', () => {
             propertyPath: 'value.value',
             computed: 'power',
             capabilityOptions: {
+              // The compressor's power only
               title: {
-                en: 'Power consumption',
-                de: 'Leistungsaufnahme',
-                nl: 'Opgenomen vermogen',
-                fr: 'Puissance consommée',
-                sv: 'Effektförbrukning',
+                en: 'Power consumption (compressor)',
               },
               units: 'W',
               decimals: 0,

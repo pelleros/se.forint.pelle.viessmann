@@ -228,7 +228,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - System pressure
-- Power consumption
+- Power consumption (compressor)
 - Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
@@ -637,7 +637,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating circulation pump
 - Hot water circulation pump
 - System pressure
-- Power consumption
+- Power consumption (compressor)
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
@@ -853,7 +853,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Heating rod starts
 - Heating circulation pump
 - System pressure
-- Power consumption
+- Power consumption (compressor)
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)

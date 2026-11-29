@@ -1332,7 +1332,9 @@
         "button.refreshFeatures",
         "button.sortCapabilities"
       ],
-      "options": {},
+      "options": {
+        "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
+      },
       "flowCards": [
         "condition/compressor-is-running",
         "condition/system-pressure-is",
@@ -2124,7 +2126,8 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
+        "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2590,7 +2593,8 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
+        "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
       },
       "flowCards": [
         "condition/compressor-is-running",

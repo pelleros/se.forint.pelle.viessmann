@@ -276,6 +276,13 @@ describe('a value shown twice', () => {
   });
 });
 
+test('a fallback path can title its value differently: the inverter\'s output is the compressor\'s power only', () => {
+  expect(featureMapper.optionsFor('measure_power', config.PATHS.POWER_CONSUMPTION, undefined).title.en).toBe('Power consumption');
+  expect(featureMapper.optionsFor('measure_power', config.PATHS.INVERTER_POWER, undefined).title).toMatchObject({
+    en: 'Power consumption (compressor)', de: 'Leistungsaufnahme (Verdichter)',
+  });
+});
+
 describe('the standard thermostat only for a room set point', () => {
   const NORMAL = config.PATHS.HEATING_CIRCUIT_0_TARGET;
   const NORMAL_E3 = config.PATHS.HEATING_CIRCUIT_0_TARGET_E3;

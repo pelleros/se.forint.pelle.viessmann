@@ -265,7 +265,8 @@ class FeatureMapper {
   }
 
   /**
-   * The options a device sets on a capability fed by `path`: the configured options, with the
+   * The options a device sets on a capability fed by `path`: the configured options (of that
+   * path, else of the first path that has the capability), with the
    * temperature limits the API reports for the path's command (`temperature` or
    * `targetTemperature`) as min, max and step, or else the limits of the capability's own
    * command parameter. An enum capability with `enumParameter` offers only the values the
@@ -281,11 +282,12 @@ class FeatureMapper {
    * @returns {Record<string, any>}
    */
   optionsFor(capabilityName, path, constraints, context = {}) {
-    const options = { ...this.configuredOptions(capabilityName) };
     const derived = this.derivedByName(capabilityName);
-    if (derived) return { ...options, ...derived.options?.(context) };
+    if (derived) return { ...this.configuredOptions(capabilityName), ...derived.options?.(context) };
 
+    // The path's own options (a fallback path can title the value differently), else the first
     const capability = this.FEATURES[path]?.capabilities.find((cap) => cap.capabilityName === capabilityName);
+    const options = { ...(capability?.capabilityOptions || this.configuredOptions(capabilityName)) };
     const limits = numericLimits(capability, constraints?.[path], context.commandMetadata?.[path]);
     if (limits) Object.assign(options, { min: limits.min, max: limits.max, step: limits.stepping || options.step || 1 });
     const accepted = capability?.enumParameter && constraints?.[path]?.[capability.enumParameter]?.enum;

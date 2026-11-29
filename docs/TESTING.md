@@ -91,7 +91,7 @@ Checks that a new user can pair with the release candidate.
 
    For live logs during pairing, use `run` instead (`npm run homey:twin -- run --ref <release-candidate>`, add `-- --remote` to run it on the Homey instead of in Docker), keeping in mind that the twin and its devices are uninstalled when `run` stops.
 3. Check that the device gets capabilities that match its type (heat pump, boiler, fuel cell), that values arrive after the first poll, that the operating modes are the device's own, that commands and Flow cards work and that Repair works, as in the upgrade test.
-4. Also try what a new user meets: pairing without a saved Client ID (the twin asks for it), and with a wrong one.
+4. Also try what a new user meets: pairing without a saved Client ID (the twin asks for it), and with a wrong one: after its login fails, adding a device asks again with the wrong one filled in, and once corrected and logged in, the step is skipped.
 
 ## Fixture mode
 
@@ -108,7 +108,7 @@ npm run homey:twin -- install --fixture vitodens_200_e3
 ```
 
 - **Names:** our fixtures by their file name without `_features.json` (`vitocal_222`, `vitodens_200_e3`, `vitovalor_pt2`, …) and PyViCare's as `pyvicare/<file name>` (`pyvicare/Vitocal250A_TwoCircuits`). An unknown name lists them all; the capability matrix (`drivers/vicare/__tests__/capabilityMatrix.json`) shows what each one gets.
-- **Pairing and Repair** log in to the fixture by themselves instead of the Viessmann login: a short "Fixture mode: logging in…" view, then pairing goes on to the next view and Repair closes. The twin lists the fixture's installation (PyViCare responses get a made-up one with one heating device). Homey's own user name and password view (the `login_credentials` template) is not used: on current Homey apps it no longer opens, and pairing hung on a white page with a spinner.
+- **Pairing and Repair** log in to the fixture by themselves instead of the Viessmann login: a short "Fixture mode: logging in…" view, then pairing goes on to the next view and Repair closes. Before the first fixture login, pairing shows the Client ID step with the fixture twin's placeholder `fixture-mode` filled in (no login has worked with it yet); continue. A fixture login marks the saved Client ID as working, like a real login. The twin lists the fixture's installation (PyViCare responses get a made-up one with one heating device). Homey's own user name and password view (the `login_credentials` template) is not used: on current Homey apps it no longer opens, and pairing hung on a white page with a spinner.
 - **Polls** return the fixture's features, with fresh timestamps. **Commands** (from the device, Flows or voice) change the fixture's values in the twin, so the next poll shows them; a command the fixture does not offer is refused. Values do not change otherwise. Restarting the twin starts again from the fixture.
 - The fixture and the fixture client come from this checkout (`test/fixtures/`, `scripts/fixtureTwin/`), the app code from `--ref`. That also works for older refs: install `--ref <old version> --fixture <name>`, pair, then install the release candidate with the same `--fixture` to test the upgrade of an installation type you don't have.
 - To try another fixture, remove the fixture twin's devices (or the fixture twin) first: devices keep the identity of the installation they were paired from.

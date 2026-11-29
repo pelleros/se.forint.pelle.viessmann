@@ -73,6 +73,20 @@ test('any user name and password log in, and the token refreshes locally', async
   await expect(client.onGetTokenByCode({ code: 'any' })).resolves.toMatchObject({ access_token: 'fixture-mode' });
 });
 
+test('a fixture login marks the saved Client ID as working, like a real login; older refs have no such method', async () => {
+  const homey = { settings: { get: (key) => ({ clientId: 'fixture-mode' })[key] } };
+  const { client } = fixtureClient('vitodens_200_e3');
+  client.homey = homey;
+  client.rememberVerifiedClientId = jest.fn();
+  await client.onGetTokenByCredentials({ username: 'x', password: 'y' });
+  await client.onGetTokenByCode({ code: 'any' });
+  expect(client.rememberVerifiedClientId.mock.calls).toEqual([['fixture-mode'], ['fixture-mode']]);
+
+  const { client: older } = fixtureClient('vitodens_200_e3');
+  older.homey = homey;
+  await expect(older.onGetTokenByCredentials({ username: 'x', password: 'y' })).resolves.toMatchObject({ access_token: 'fixture-mode' });
+});
+
 test('features are answered like the API: filtered, without disabled features, with fresh timestamps', async () => {
   const { fixture, client } = fixtureClient('vitocal_222');
   const disabled = fixture.features.data.find((feature) => feature.isEnabled === false);

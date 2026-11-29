@@ -89,6 +89,7 @@
       "intro": "L'offre API gratuite de Viessmann nécessite votre propre Client ID. Cela prend environ cinq minutes, une seule fois :",
       "step": "Enregistrez le client dans le portail, copiez son Client ID et collez-le ci-dessous.",
       "continue": "Enregistrer et se connecter à Viessmann",
+      "not_verified": "Aucune connexion n'a encore réussi avec ce Client ID. Vérifiez qu'il s'agit bien du Client ID du portail et non du nom du client, puis reconnectez-vous.",
       "invalid": "Cela ne ressemble pas à un Client ID. Copiez-le depuis le client dans le portail développeur Viessmann ; il ne contient pas d'espaces."
     },
     "check": {

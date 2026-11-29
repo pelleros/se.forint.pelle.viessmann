@@ -75,12 +75,16 @@ function createFixtureClient(BaseClient, fixture) {
       this.log(`Fixture mode: answering from fixture "${fixture.name}", nothing is sent to Viessmann`);
     }
 
+    // A fixture login works with any Client ID: like a real login, it marks the saved one as
+    // working, so that adding a device skips the Client ID step afterwards (older refs lack this)
     async onGetTokenByCredentials() {
       this._token = token();
+      this.rememberVerifiedClientId?.(this.homey?.settings?.get('clientId'));
       return this.getToken();
     }
 
     async onGetTokenByCode() {
+      this.rememberVerifiedClientId?.(this.homey?.settings?.get('clientId'));
       return token();
     }
 

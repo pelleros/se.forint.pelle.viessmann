@@ -93,6 +93,7 @@
       "intro": "Bezpłatny plan API Viessmann wymaga własnego Client ID. Zajmuje to około pięciu minut i robisz to tylko raz:",
       "step": "Zapisz klienta w portalu, skopiuj jego Client ID i wklej go poniżej.",
       "continue": "Zapisz i zaloguj się do Viessmann",
+      "not_verified": "Żadne logowanie z tym Client ID jeszcze się nie udało. Sprawdź, czy to Client ID z portalu, a nie nazwa klienta, i zaloguj się ponownie.",
       "invalid": "To nie wygląda na Client ID. Skopiuj go z klienta w portalu dla deweloperów Viessmann; nie zawiera spacji."
     },
     "check": {

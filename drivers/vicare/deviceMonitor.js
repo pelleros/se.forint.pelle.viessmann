@@ -76,7 +76,7 @@ class DeviceMonitor {
     /** @type {Map<string, { wanted: unknown, actual: unknown, at: number, restore?: boolean }>} */
     this.writeProblems = new Map();
     this.problem = { faults: /** @type {string[]} */ ([]), frozenSince: /** @type {number | null} */ (null) };
-    /** @type {string | undefined} */
+    /** @type {string | undefined} the warning the device shows; undefined: not known (after a start) */
     this.warning = undefined;
     /** @type {{ lastUpdateAt: number | null, lastError: { message: string, at: number } | null }} */
     this.health = { lastUpdateAt: null, lastError: null };
@@ -294,10 +294,12 @@ class DeviceMonitor {
     }
     const writes = [...this.writeProblems].map(([name, { wanted, actual, restore }]) => this.writeProblem(name, wanted, actual, restore));
     const warning = warningText(this.homey, { faults, frozenSince, writes });
-    if (warning === (this.warning ?? '')) return;
-    this.warning = warning;
+    // Unknown after a start (Homey keeps a warning across restarts): set or cleared once then. A
+    // call that fails is tried again on the next poll
+    if (warning === this.warning) return;
     if (warning) await this.device.setWarning?.(warning);
     else await this.device.unsetWarning?.();
+    this.warning = warning;
   }
 
   deviceName() {

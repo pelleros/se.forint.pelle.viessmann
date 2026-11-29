@@ -136,6 +136,28 @@ test('values that stop updating set the alarm and a warning with advice', async 
   expect(device.unsetWarning).toHaveBeenCalled();
 });
 
+describe('the device\'s warning after a start', () => {
+  test('a warning Homey kept from before the start is cleared by the first poll without a problem', async () => {
+    const { device } = await createDevice();
+    await device.onFeaturesUpdated({ data: [temperature(45)] });
+    expect(device.unsetWarning).toHaveBeenCalledTimes(1);
+    // Only once: later polls without a problem call nothing
+    await device.onFeaturesUpdated({ data: [temperature(46)] });
+    expect(device.unsetWarning).toHaveBeenCalledTimes(1);
+    expect(device.setWarning).not.toHaveBeenCalled();
+  });
+
+  test('a warning Homey refused to set is set again on the next poll', async () => {
+    const { device } = await createDevice();
+    device.setWarning.mockRejectedValueOnce(new Error('device_not_found'));
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.4')] }).catch(() => {});
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.4')] });
+    expect(device.setWarning).toHaveBeenCalledTimes(2);
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.4')] });
+    expect(device.setWarning).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('writes', () => {
   test('a write two polls in a row do not show is told to the user once; a later match clears it', async () => {
     const { device } = await createDevice();

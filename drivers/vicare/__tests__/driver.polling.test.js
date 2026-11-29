@@ -233,6 +233,16 @@ describe('ViessmannDriver polling errors', () => {
     expect(device.setUnavailable.mock.calls[0][0]).not.toMatch(/Repair|Authentication failed/);
   });
 
+  test('a device made unavailable gets no power figure meanwhile', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.clearPower = jest.fn(async () => {});
+    device.getFeatures.mockRejectedValue(apiError({ status: 401 }));
+    await startPolling(driver, device);
+    expect(device.setUnavailable).toHaveBeenCalledWith(REPAIR);
+    expect(device.clearPower).toHaveBeenCalledTimes(1);
+  });
+
   test('other errors only make the device unavailable after three failures in a row', async () => {
     const driver = createDriver();
     const device = createPolledDevice();

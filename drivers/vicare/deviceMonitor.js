@@ -59,6 +59,11 @@ const WRITE_MESSAGE_DURATION = 6 * 60 * MINUTE;
 const EVENT_TRIGGER_WINDOW = 2;
 // At most this many event triggers per read
 const MAX_EVENT_TRIGGERS = 20;
+// The power now (the device's own reading): unknown while the values are frozen or the device is
+// unavailable, so that Homey Energy does not count a figure that no longer holds
+const POWER_CAPABILITIES = Object.values(FEATURES).flatMap((feature) => feature.capabilities)
+  .filter((capability) => capability.computed === 'power').map((capability) => capability.capabilityName)
+  .filter((name, index, all) => all.indexOf(name) === index);
 
 class DeviceMonitor {
 
@@ -152,8 +157,21 @@ class DeviceMonitor {
     const now = Date.now();
     this.health.lastUpdateAt = now;
     if (!response.data.some((feature) => FEATURES[feature.feature])) return;
-    await this.safely('computed values', () => this.applyComputedValues(response, now, triggers));
-    await this.safely('status', () => this.applyStatus(response, now, triggers));
+    const frozenSince = this.frozen.update(response, now);
+    await this.safely('computed values', () => this.applyComputedValues(response, now, triggers, frozenSince !== null));
+    await this.safely('status', () => this.applyStatus(response, now, triggers, frozenSince));
+  }
+
+  /**
+   * The power now (measure_power, measure_heat_output) becomes unknown: the values are frozen or
+   * the device is unavailable, and Homey Energy must not go on counting the last figure.
+   */
+  async clearPower() {
+    for (const name of POWER_CAPABILITIES) {
+      if (this.device.hasCapability(name) && this.device.getCapabilityValue(name) !== null) {
+        await this.safely('power', () => this.device.setCapabilityValueIfPossible(name, null, { trigger: false }));
+      }
+    }
   }
 
   /**
@@ -181,15 +199,16 @@ class DeviceMonitor {
    * @param {FeaturesResponse} response
    * @param {number} now
    * @param {boolean} triggers
+   * @param {boolean} [frozen] the values are frozen: the power now is unknown
    */
-  async applyComputedValues(response, now, triggers) {
+  async applyComputedValues(response, now, triggers, frozen = false) {
     // The poll interval sets how long a gap around midnight may be (dailyCounters.js)
     const pollInterval = this.device.driver?._calculatePollInterval?.(this.device);
     const { values, countersChanged } = this.computed.read(response, this.device.getRoles(), { now, timeZone: timeZoneOf(this.homey), pollInterval });
     for (const [name, { value, units }] of values) {
       if (!this.device.hasCapability(name)) continue;
       if (units) await this.setUnits(name, units);
-      await this.device.setCapabilityValueIfPossible(name, value, { trigger: triggers });
+      await this.device.setCapabilityValueIfPossible(name, frozen && POWER_CAPABILITIES.includes(name) ? null : value, { trigger: triggers });
     }
     if (countersChanged) await this.device.setStoreValue('dailyCounters', this.computed.dailyCounters);
   }
@@ -224,11 +243,12 @@ class DeviceMonitor {
    * @param {FeaturesResponse} response
    * @param {number} now
    * @param {boolean} triggers
+   * @param {number | null} [frozenSince] since when the values are frozen (frozenValues.js)
    */
-  async applyStatus(response, now, triggers) {
+  async applyStatus(response, now, triggers, frozenSince = this.frozen.update(response, now)) {
     const log = this.faultLog.read(response);
     if (log.changed) await this.saveKnownMessages();
-    this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince: this.frozen.update(response, now) };
+    this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince };
     if (triggers) {
       for (const fault of log.newFaults) {
         await this.trigger('fault-reported', { code: fault.code, priority: fault.priority || '' });

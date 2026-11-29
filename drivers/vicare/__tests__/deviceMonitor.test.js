@@ -136,6 +136,32 @@ test('values that stop updating set the alarm and a warning with advice', async 
   expect(device.unsetWarning).toHaveBeenCalled();
 });
 
+describe('the power now', () => {
+  const power = (watts, timestamp = '2026-11-26T10:59:00.000Z') => ({
+    feature: PATHS.POWER_CONSUMPTION, isEnabled: true, timestamp, properties: { value: { value: watts, unit: 'watt' } },
+  });
+
+  test('is unknown while the values are frozen, so that Homey Energy does not count it on', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP, PATHS.POWER_CONSUMPTION]);
+    await device.onFeaturesUpdated({ data: [temperature(45), power(1500)] });
+    expect(device.getCapabilityValue('measure_power')).toBe(1500);
+    jest.setSystemTime(NOW + FROZEN_AFTER);
+    await device.onFeaturesUpdated({ data: [temperature(45), power(1500)] });
+    expect(device.getCapabilityValue('alarm_problem')).toBe(true);
+    expect(device.getCapabilityValue('measure_power')).toBeNull();
+    // New values again: the power is shown again
+    await device.onFeaturesUpdated({ data: [temperature(46, '2026-11-26T17:00:00.000Z'), power(1200, '2026-11-26T17:00:00.000Z')] });
+    expect(device.getCapabilityValue('measure_power')).toBe(1200);
+  });
+
+  test('is unknown while the device is unavailable', async () => {
+    const { device } = await createDevice([PATHS.HOT_WATER_TEMP, PATHS.POWER_CONSUMPTION]);
+    await device.onFeaturesUpdated({ data: [temperature(45), power(1500)] });
+    await device.clearPower();
+    expect(device.getCapabilityValue('measure_power')).toBeNull();
+  });
+});
+
 describe('the device\'s warning after a start', () => {
   test('a warning Homey kept from before the start is cleared by the first poll without a problem', async () => {
     const { device } = await createDevice();

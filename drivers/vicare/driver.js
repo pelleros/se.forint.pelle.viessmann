@@ -295,7 +295,10 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
         for (const device of [target?.main, ...(target?.followers || [])]) {
           if (!device) continue;
           device.recordPollError?.(error);
-          if (message) await this._setDeviceAvailability(device, deviceKey, false, message);
+          if (!message) continue;
+          await this._setDeviceAvailability(device, deviceKey, false, message);
+          // The power now is unknown while the device is unavailable (deviceMonitor.js)
+          await device.clearPower?.();
         }
       },
     });

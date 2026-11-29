@@ -281,6 +281,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return showValue(this, capabilityName, value, options);
   }
 
+  // Made unavailable by a poll error: the power now is unknown (deviceMonitor.js)
+  async clearPower() {
+    await this.getMonitor().clearPower();
+  }
+
   // A failed poll, for the health on the settings page
   recordPollError(error) {
     this.getMonitor().onPollError(error);

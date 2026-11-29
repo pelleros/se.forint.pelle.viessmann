@@ -45,3 +45,15 @@ test('the matrix has circuits, hot water and rooms', () => {
   const kinds = Object.values(matrix.devices).flatMap((entry) => Object.keys(entry));
   expect(new Set(kinds)).toEqual(new Set(['circuit', 'hotWater', 'room']));
 });
+
+test('a heating circuit whose set point is the boiler\'s water temperature is listed without a set point', () => {
+  for (const name of ['pyvicare/Vitodens050W', 'pyvicare/Vitodens100W', 'pyvicare/Vitodens_100_BHC_0421']) {
+    const [circuit] = matrix.devices[name].circuit;
+    expect(circuit.capabilities).not.toContain('target_temperature');
+    expect(circuit.capabilities).toContain('thermostat_mode');
+  }
+  const withSetPoint = Object.values(matrix.devices).flatMap((entry) => entry.circuit || [])
+    .filter((circuit) => circuit.capabilities.includes('target_temperature'));
+  expect(withSetPoint.length).toBeGreaterThan(30);
+  for (const circuit of withSetPoint) expect(circuit.options.target_temperature.max).toBeLessThanOrEqual(37);
+});

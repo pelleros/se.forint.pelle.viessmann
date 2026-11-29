@@ -53,3 +53,29 @@ test('option differences list changed and missing keys only', () => {
   expect(optionDifferences({ a: 1, b: 2 }, { a: 1, b: 2 })).toBeUndefined();
   expect(optionDifferences({ a: 1, b: 3, c: 4 }, { a: 1, b: 2, d: 5 })).toEqual({ b: 3, c: 4, d: null });
 });
+
+// Boilers whose normal program sets the boiler's water temperature (no heating curve, no room
+// sensor, limits up to 80–82 °C): no standard thermostat, and the heating set point stays shown
+const WATER_SET_POINT_FIXTURES = ['pyvicare/Vitodens050W', 'pyvicare/Vitodens100W', 'pyvicare/Vitodens_100_BHC_0421'];
+
+test('a boiler whose set point is the water temperature gets no standard thermostat', () => {
+  for (const name of WATER_SET_POINT_FIXTURES) {
+    const entry = matrix.devices[name];
+    expect(entry).toBeDefined();
+    expect(entry.capabilities).not.toContain('target_temperature');
+    expect(entry.capabilities).toContain('target_temperature.heating');
+    expect(entry.options['target_temperature.heating'].uiComponent).toBe('thermostat');
+  }
+});
+
+test('every other device with a heating set point gets the standard thermostat, up to 37 °C', () => {
+  const others = Object.entries(matrix.devices)
+    .filter(([name, entry]) => !WATER_SET_POINT_FIXTURES.includes(name) && entry.capabilities.includes('target_temperature.heating'));
+  expect(others.length).toBeGreaterThan(30);
+  for (const [, entry] of others) {
+    expect(entry.capabilities).toContain('target_temperature');
+    const max = entry.options.target_temperature?.max ?? matrix.configuredOptions.target_temperature.max;
+    expect(max).toBeLessThanOrEqual(37);
+    expect(entry.options['target_temperature.heating']?.uiComponent).toBeNull();
+  }
+});

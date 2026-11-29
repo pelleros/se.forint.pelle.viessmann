@@ -63,6 +63,20 @@ test('one thermostat per enabled heating circuit, named after the circuit', () =
   expect(second.store.features.some((path) => path.includes('Cooling') || path.includes('summerEco'))).toBe(false);
 });
 
+test('a circuit gets a set point only where it is a room set point, and keeps the features that decide it', () => {
+  const [weatherCompensated] = entriesOf('circuit', 'pyvicare/Vitocal250A');
+  expect(weatherCompensated.store.features).toContain('heating.circuits.0.heating.curve');
+  // Stored to decide on the set point only: no limits or commands of its own
+  expect(weatherCompensated.store.constraints).not.toHaveProperty(['heating.circuits.0.heating.curve']);
+  expect(weatherCompensated.capabilities).toContain('target_temperature');
+
+  // The boiler's water temperature (20–82 °C, no heating curve, no room sensor): heat/off, the
+  // operating mode and the program, without a set point
+  const [constantTemperature] = entriesOf('circuit', 'pyvicare/Vitodens050W', sourceOf('0', 'Vitodens050W'));
+  expect(constantTemperature.capabilities).toEqual(['thermostat_mode', 'thermostat_mode.heating', 'thermostat_mode.heatingProgram']);
+  expect(constantTemperature.capabilitiesOptions).not.toHaveProperty('target_temperature');
+});
+
 test('a device with only its second circuit (API index 1) gets a thermostat for it, named circuit 2', () => {
   expect(entriesOf('circuit', 'pyvicare/Vitocal200S-with-Vitovent300W').map((entry) => [entry.name, entry.data.id]))
     .toEqual([['Heating circuit 2', '900001-9999000000000001-0-circuit-1']]);

@@ -77,7 +77,7 @@ function sortPlan(current, target) {
  */
 function planFor(device) {
   const current = device.getCapabilities();
-  const produced = featureMapper.capabilitiesFor(device._features || [], device.getRoles(), device.getEnabledGroups())
+  const produced = featureMapper.capabilitiesFor(device._features || [], device.getRoles(), device.getEnabledGroups(), device._constraints)
     .map(({ capability }) => capability.capabilityName);
   const target = targetOrder(current, produced);
   return { current, target, plan: sortPlan(current, target) };

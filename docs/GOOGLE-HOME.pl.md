@@ -78,6 +78,9 @@ zobacz [Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (po angielsku
 - Programy (komfortowy, eko, zredukowany), program wakacyjny i własne tryby pracy urządzenia są w Homey: w
   urządzeniu *ViCare* lub w jego kartach Flow, na przykład we Flow uruchamianym przez rutynę Google
   Home.
+- Kocioł, który bez krzywej grzewczej i bez czujnika temperatury pomieszczenia grzeje do ustawionej
+  temperatury wody, nie ma wymaganej temperatury pomieszczenia. Google Home może włączać i wyłączać
+  jego ogrzewanie; temperaturę wody ustawiasz w Homey (*Termostat ogrzewania* w urządzeniu *ViCare*).
 - Pomieszczenia Smart Climate są tylko do odczytu i przeznaczone dla Homey (Insights, Flow).
 - Zmiany z Google Home docierają do instalacji grzewczej w ciągu kilku sekund; wartości w Google Home
   podążają za regularnymi aktualizacjami aplikacji, co kilka minut.

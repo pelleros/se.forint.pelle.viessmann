@@ -92,8 +92,8 @@ describe('Config funktioner', () => {
             max: 30,
             step: 1,
             preventInsights: true,
-            uiComponent: null,
           },
+          mirroredBy: 'target_temperature',
         }, {
           capabilityName: 'target_temperature',
           propertyPath: 'temperature.value',
@@ -722,6 +722,7 @@ describe('Config funktioner', () => {
             preventInsights: false,
             preventTag: false,
           },
+          mirroredBy: 'measure_temperature',
         }],
       },
       // The heating set point on newer devices: the same capabilities as the normal program
@@ -1163,6 +1164,7 @@ describe('Config funktioner', () => {
 
             // Testa propertyPath
             expect(actualCapability.propertyPath).toBe(expectedCapability.propertyPath);
+            expect(actualCapability.mirroredBy).toBe(expectedCapability.mirroredBy);
             expect(actualCapability.computed).toBe(expectedCapability.computed);
 
             // Testa command om det finns

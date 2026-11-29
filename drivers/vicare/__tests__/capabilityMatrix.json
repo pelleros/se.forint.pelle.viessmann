@@ -89,7 +89,7 @@
     "measure_temperature.supply": {"title":{"en":"Primary supply temperature","de":"Vorlauf Primärkreis","nl":"Aanvoer primair circuit","fr":"Départ primaire","sv":"Framledning primärkrets","pl":"Zasilanie obiegu pierwotnego"},"units":"°C","decimals":1,"preventInsights":false,"preventTag":true},
     "target_hysteresis.hotWater": {"title":{"en":"Hot water hysteresis","de":"Warmwasser-Hysterese","nl":"Warmwaterhysterese","fr":"Hystérésis eau chaude","sv":"Varmvattenhysteres","pl":"Histereza cwu"},"units":"K","decimals":1,"min":1,"max":10,"step":0.5,"preventInsights":true},
     "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
-    "target_temperature.heating": {"title":{"en":"Heating thermostat","de":"Heizungsthermostat","nl":"Thermostaat verwarming","fr":"Thermostat chauffage","sv":"Värmetermostat","pl":"Termostat ogrzewania"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1,"uiComponent":null},
+    "target_temperature.heating": {"title":{"en":"Heating thermostat","de":"Heizungsthermostat","nl":"Thermostaat verwarming","fr":"Thermostat chauffage","sv":"Värmetermostat","pl":"Termostat ogrzewania"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
     "target_temperature.heatingComfort": {"title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowa"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
     "target_temperature.heatingReduced": {"title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowana"},"units":"°C","preventInsights":true,"min":10,"max":30,"step":1},
     "target_temperature.hotWater": {"title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Cwu"},"units":"°C","preventInsights":true,"min":10,"max":60,"step":1},
@@ -146,7 +146,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -249,7 +250,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -352,7 +354,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "measure_temperature.circuit0_room": {"uiComponent":null},
@@ -461,7 +463,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -565,7 +567,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
@@ -677,7 +679,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -777,7 +779,7 @@
         "target_temperature": {"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"max":37},
+        "target_temperature.heating": {"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":1,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -909,7 +911,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -1050,6 +1052,7 @@
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null},
         "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
@@ -1153,7 +1156,7 @@
         "thermostat_mode": {"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"cool","title":{"en":"Cool","de":"Kühlen","nl":"Koelen","fr":"Refroidissement","sv":"Kyla","pl":"Chłodzenie"}},{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"cooling","title":{"en":"Cooling","de":"Kühlen","nl":"Koelen","fr":"Refroidissement","sv":"Kyla","pl":"Chłodzenie"}},{"id":"heatingCooling","title":{"en":"Heating and cooling","de":"Heizen und Kühlen","nl":"Verwarmen en koelen","fr":"Chauffage et refroidissement","sv":"Värme och kyla","pl":"Ogrzewanie i chłodzenie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":24},
+        "target_temperature.heating": {"min":3,"max":24,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":22},
         "target_temperature.heatingReduced": {"min":3,"max":26},
         "thermostat_mode.hotWater": {"values":[{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}]}
@@ -1252,6 +1255,7 @@
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null},
         "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
@@ -1397,7 +1401,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -1497,7 +1501,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -1597,7 +1602,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -1693,7 +1699,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -1782,7 +1789,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}]}
@@ -1881,6 +1888,7 @@
         "thermostat_mode": {"values":[{"id":"auto","title":{"en":"Auto","de":"Automatisch","nl":"Automatisch","fr":"Automatique","sv":"Auto","pl":"Automatyczny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"dhwAndHeatingCooling","title":{"en":"Hot water, heating and cooling","de":"Warmwasser, Heizen und Kühlen","nl":"Warm water, verwarmen en koelen","fr":"Eau chaude, chauffage et refroidissement","sv":"Varmvatten, värme och kyla","pl":"Ogrzewanie, chłodzenie i cwu"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null},
         "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
@@ -1993,7 +2001,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2113,7 +2121,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2236,7 +2244,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2357,7 +2365,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2467,7 +2475,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2579,7 +2587,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -2762,7 +2770,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2870,6 +2879,7 @@
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null},
         "measure_temperature.circuit0_room": {"uiComponent":null}
       },
       "flowCards": [
@@ -2970,7 +2980,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -3077,7 +3088,8 @@
       ],
       "options": {
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
-        "thermostat_mode.heatingProgram": {"setable":true}
+        "thermostat_mode.heatingProgram": {"setable":true},
+        "target_temperature.heating": {"uiComponent":null}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -3231,7 +3243,6 @@
     "pyvicare/Vitodens050W": {
       "circuit": "0",
       "capabilities": [
-        "target_temperature",
         "thermostat_mode",
         "thermostat_mode.heating",
         "thermostat_mode.heatingProgram",
@@ -3260,10 +3271,9 @@
         "button.sortCapabilities"
       ],
       "options": {
-        "target_temperature": {"min":20,"max":82},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"setable":false},
-        "target_temperature.heating": {"min":20,"max":82},
+        "target_temperature.heating": {"min":20,"max":82,"uiComponent":"thermostat"},
         "target_temperature.hotWater": {"min":30},
         "thermostat_mode.hotWater": {"values":[{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
@@ -3368,7 +3378,6 @@
     "pyvicare/Vitodens100W": {
       "circuit": "0",
       "capabilities": [
-        "target_temperature",
         "thermostat_mode",
         "thermostat_mode.heating",
         "thermostat_mode.heatingProgram",
@@ -3398,10 +3407,9 @@
         "button.sortCapabilities"
       ],
       "options": {
-        "target_temperature": {"min":2,"max":80},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"setable":false},
-        "target_temperature.heating": {"min":2,"max":80},
+        "target_temperature.heating": {"min":2,"max":80,"uiComponent":"thermostat"},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
@@ -3477,7 +3485,7 @@
         "target_temperature": {"min":8,"step":0.5},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":8,"step":0.5},
+        "target_temperature.heating": {"min":8,"step":0.5,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":8,"step":0.5},
         "target_temperature.heatingReduced": {"min":8,"step":0.5},
         "target_temperature.hotWater": {"min":30,"max":67},
@@ -3547,7 +3555,7 @@
         "target_temperature": {"min":8,"step":0.5},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":8,"step":0.5},
+        "target_temperature.heating": {"min":8,"step":0.5,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":8,"step":0.5},
         "target_temperature.heatingReduced": {"min":8,"step":0.5},
         "target_temperature.hotWater": {"min":30},
@@ -3627,7 +3635,7 @@
       "options": {
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -3727,7 +3735,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "measure_gas_yesterday.total": {"units":"kWh"},
@@ -3825,7 +3833,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -3928,7 +3936,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -4029,7 +4037,7 @@
       "options": {
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -4128,7 +4136,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -4230,7 +4238,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
@@ -4335,7 +4343,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "target_temperature.hotWater": {"max":90}
@@ -4439,7 +4447,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -4491,7 +4499,6 @@
     "pyvicare/Vitodens_100_BHC_0421": {
       "circuit": "0",
       "capabilities": [
-        "target_temperature",
         "thermostat_mode",
         "thermostat_mode.heating",
         "thermostat_mode.heatingProgram",
@@ -4520,10 +4527,9 @@
         "button.sortCapabilities"
       ],
       "options": {
-        "target_temperature": {"min":20,"max":82},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"setable":false},
-        "target_temperature.heating": {"min":20,"max":82},
+        "target_temperature.heating": {"min":20,"max":82,"uiComponent":"thermostat"},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
@@ -4605,7 +4611,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}}]},
         "thermostat_mode.heatingProgram": {"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "measure_temperature.circuit0_room": {"uiComponent":null}
@@ -4700,7 +4706,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"forcedNormal","title":{"en":"Forced normal","de":"Erzwungen normal","nl":"Geforceerd normaal","fr":"Normal forcé","sv":"Tvingad normal","pl":"Wymuszony normalny"}},{"id":"forcedReduced","title":{"en":"Forced reduced","de":"Erzwungen reduziert","nl":"Geforceerd verlaagd","fr":"Réduit forcé","sv":"Tvingad sänkt","pl":"Wymuszony zredukowany"}}]},
         "thermostat_mode.heatingProgram": {"setable":true},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37}
       },
@@ -4850,7 +4856,7 @@
         "target_temperature": {"min":3,"max":37},
         "thermostat_mode.heating": {"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}]},
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}}],"setable":false},
-        "target_temperature.heating": {"min":3,"max":37},
+        "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
         "thermostat_mode.hotWater": {"values":[{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}

@@ -35,6 +35,17 @@
  * @property {string} [mirroredBy] a capability that shows the same value (a standard capability
  *   of 2.0.0): on a device that has it, this one is hidden from the device view
  *   (`uiComponent: null`) and stays for Flows, tags and Insights
+ * @property {(metadata: StoredMetadata) => (boolean | undefined)} [available] an extra
+ *   condition for having the capability, on what the device stores: true adds it, false leaves
+ *   it out (and takes it from a device that has it), undefined (cannot tell yet, e.g. no limits
+ *   are stored) adds it to no device and takes it from none
+ */
+
+/**
+ * What a device stores about its Viessmann device that a capability's `available` reads.
+ * @typedef {object} StoredMetadata
+ * @property {string[]} features stored feature paths (circuit-normalized)
+ * @property {Record<string, Record<string, any>>} [constraints] per feature: parameter → constraints
  */
 
 /**

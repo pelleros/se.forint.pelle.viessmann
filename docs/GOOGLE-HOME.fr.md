@@ -77,6 +77,9 @@ ligne, voir [Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (en angl
 - Les programmes (confort, éco, réduit), le programme vacances et les modes de fonctionnement
   propres à votre appareil se trouvent dans Homey : dans l'appareil *ViCare* ou ses cartes Flow, par
   exemple dans un Flow lancé par une routine Google Home.
+- Une chaudière qui chauffe à une température d'eau réglée, sans courbe de chauffe ni sonde
+  d'ambiance, n'a pas de consigne d'ambiance. Google Home peut allumer et éteindre son chauffage ;
+  vous réglez la température de l'eau dans Homey (*Thermostat chauffage* dans l'appareil *ViCare*).
 - Les pièces Smart Climate sont en lecture seule et destinées à Homey (Insights, Flows).
 - Les modifications faites dans Google Home arrivent à votre chauffage en quelques secondes ; les
   valeurs dans Google Home suivent les mises à jour régulières de l'app, toutes les quelques minutes.

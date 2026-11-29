@@ -60,13 +60,13 @@ async function initializeCapabilities(device) {
     && (!hasRoleTags(device._roles) || featureMapper.hasRequiredRole(path, roles));
 
   for (const existingCap of device.getCapabilities()) {
-    if (!featureMapper.isProduced(existingCap, device._features, keepAllowed)) {
+    if (!featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints)) {
       await device.removeCapability(existingCap);
       device.log(`Removed capability: ${existingCap}`);
     }
   }
 
-  for (const { path, capability: { capabilityName } } of featureMapper.capabilitiesFor(device._features, roles, groups)) {
+  for (const { path, capability: { capabilityName } } of featureMapper.capabilitiesFor(device._features, roles, groups, device._constraints)) {
     if (device.hasCapability(capabilityName)) continue;
     try {
       await device.setCapabilityOptions(capabilityName, featureMapper.optionsFor(capabilityName, path, device._constraints, device.deviceContext()));

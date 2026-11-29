@@ -38,10 +38,10 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 48 | 1 heating circuit, hot water |
 | [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 38 | 1 heating circuit |
 | [Boiler with solar thermal](#boiler-with-solar-thermal) | 40 | 45 | 1 heating circuit, hot water |
-| [Vitodens 050-W](#vitodens-050-w) | 26 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 26 | 32 | 1 heating circuit, hot water |
+| [Vitodens 050-W](#vitodens-050-w) | 25 | 32 | 1 heating circuit, hot water |
+| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 25 | 32 | 1 heating circuit, hot water |
 | [Vitodens 100-NA](#vitodens-100-na) | 25 | 24 | hot water |
-| [Vitodens 100-W](#vitodens-100-w) | 27 | 34 | 1 heating circuit, hot water |
+| [Vitodens 100-W](#vitodens-100-w) | 26 | 34 | 1 heating circuit, hot water |
 | [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 28 | 1 heating circuit, hot water |
 | [Vitodens 111-W](#vitodens-111-w) | 24 | 26 | 1 heating circuit, hot water |
 | [Vitodens 200 (2016)](#vitodens-200-2016) | 39 | 47 | 1 heating circuit, hot water |
@@ -1190,11 +1190,10 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 050-W
 
-- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
-- Heating thermostat ¹
+- Heating thermostat
 - Hot water
 - Hot water mode: Comfort, Eco, Off
 - Hot water temperature
@@ -1221,11 +1220,10 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100 (BHC)
 
-- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
-- Heating thermostat ¹
+- Heating thermostat
 - Hot water
 - Hot water mode: Balanced, Off
 - Hot water temperature
@@ -1286,11 +1284,10 @@ Optional extra devices: hot water.
 
 ### Vitodens 100-W
 
-- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
-- Heating thermostat ¹
+- Heating thermostat
 - Hot water
 - Hot water mode: Balanced, Off
 - Hot water temperature

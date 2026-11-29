@@ -75,6 +75,9 @@ Bridge nicht oder bleiben Geräte offline, siehe
 - Programme (Komfort, Eco, Reduziert), das Urlaubsprogramm und die eigenen Betriebsarten deines
   Geräts findest du in Homey: im Gerät *ViCare* oder in seinen Flow-Karten, zum Beispiel in einem
   Flow, den eine Google-Home-Routine startet.
+- Ein Kessel, der ohne Heizkennlinie und ohne Raumtemperaturfühler auf eine eingestellte
+  Wassertemperatur heizt, hat keine Raum-Solltemperatur. Google Home kann seine Heizung ein- und
+  ausschalten; die Wassertemperatur stellst du in Homey ein (*Heizungsthermostat* im Gerät *ViCare*).
 - Smart-Climate-Räume sind nur lesbar und für Homey gedacht (Insights, Flows).
 - Änderungen aus Google Home erreichen deine Heizung innerhalb von Sekunden; die Werte in Google Home
   folgen den regelmäßigen Aktualisierungen der App, alle paar Minuten.

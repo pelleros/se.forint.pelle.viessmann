@@ -39,6 +39,7 @@
 // are a Viessmann device of their own (e.g. RoomControl-1) and are read here.
 
 const { PATHS } = require('./config');
+const { ROOM_SET_POINT_FEATURES, isRoomSetPoint } = require('./config/thermostat');
 const { STANDARD_MODES, standardModesFor } = require('./config/modes');
 const { PROGRAMS, programsFor } = require('./config/program');
 const {
@@ -78,6 +79,8 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  * @property {{ path: string, propertyPath: string }[]} [reads] read directly instead (rooms):
  *   the first path with a value
  * @property {(context: ExtraContext) => boolean} [available] an extra condition for having it
+ * @property {string[]} [conditionPaths] stored feature paths that `available` reads besides
+ *   `paths`: stored when the device is added, never polled
  * @property {(context: ExtraContext) => Record<string, any>} options its capability options
  * @property {boolean} [writable]
  */
@@ -227,10 +230,13 @@ function operatingModeValues(context) {
 const CONFIGURED = {
   circuit: [
     {
+      // Only a room set point, as on the ViCare device (isRoomSetPoint)
       name: 'target_temperature',
       source: 'target_temperature',
       paths: [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_TARGET_E3],
+      conditionPaths: ROOM_SET_POINT_FEATURES,
       writable: true,
+      available: (context) => isRoomSetPoint({ features: context.features || [], constraints: context.constraints }) === true,
       options: (context) => ({ ...sourceOptions('target_temperature', context), ...history(context) }),
     },
     {

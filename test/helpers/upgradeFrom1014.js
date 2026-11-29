@@ -91,7 +91,7 @@ const PATHS_1014 = Object.freeze([
 // features when the device reports no role tag); 1.0.14 checked the stored roles as they are.
 // `storedRolesOnly` is 1.0.14: it had no computed capabilities and none that every device gets.
 // With `derived`, the derived capabilities (2.0.0) whose source is stored and allowed are added.
-function capabilitiesFor({ features, roles }, featurePaths = Object.values(PATHS), { storedRolesOnly = false, derived = true } = {}) {
+function capabilitiesFor({ features, roles, constraints }, featurePaths = Object.values(PATHS), { storedRolesOnly = false, derived = true } = {}) {
   const allowed = storedRolesOnly ? roles : effectiveRoles(roles, inferRoles(features));
   const passes = (featurePath) => {
     const { requireRole, group } = FEATURES[featurePath];
@@ -104,6 +104,8 @@ function capabilitiesFor({ features, roles }, featurePaths = Object.values(PATHS
     // Optional groups (diagnostic values) are off until the user turns them on
     if (available && !group && (!requireRole || allowed.includes(requireRole))) {
       getAllCapabilities(featurePath).filter((capability) => !(storedRolesOnly && capability.computed))
+        // A capability's own condition on the stored features and constraints (2.0.0)
+        .filter((capability) => storedRolesOnly || !capability.available || capability.available({ features, constraints }) === true)
         .forEach((capability) => capabilities.add(capability.capabilityName));
     }
   }

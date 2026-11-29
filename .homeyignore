@@ -4,6 +4,8 @@
 
 # Local raw API dumps from real installations (never committed either)
 /documentation/
+# Local troubleshooting data (reports, logs; never committed either)
+/troubleshooting/
 
 # Development and test files
 /test/

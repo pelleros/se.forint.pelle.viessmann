@@ -43,11 +43,13 @@ describe('checkPackage', () => {
       'scripts/devTwin.js': 'x',
       'package-lock.json': '{}',
       'documentation/dump.json': '{}',
+      'troubleshooting/report.txt': 'x',
       'tsconfig.check.json': '{}',
       'types/homey-oauth2app.d.ts': 'x',
     });
     const { problems } = checkPackage(dir);
-    expect(problems).toHaveLength(9);
+    expect(problems).toHaveLength(10);
+    expect(problems.join('\n')).toMatch(/troubleshooting\/report\.txt/);
     expect(problems.join('\n')).toMatch(/test\/fixtures\/a_features\.json/);
     expect(problems.join('\n')).toMatch(/package-lock\.json/);
     expect(problems.join('\n')).toMatch(/documentation\/dump\.json/);

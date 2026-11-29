@@ -26,6 +26,9 @@
   .client-id-link { display: inline-block; margin-top: 4px; word-break: break-all; }
   .client-id-copy { display: flex; gap: 10px; margin-top: 6px; }
   .client-id-copy input { flex-grow: 1; min-width: 0; font-family: monospace; }
+  /* Room below the button, so the field and the button can scroll above a phone's keyboard */
+  .client-id-keyboard-room { padding-bottom: 75vh; }
+  #clientIdGroup { scroll-margin-top: 16px; }
 </style>
 
 <div id="clientIdForm" style="display: none;">
@@ -46,7 +49,7 @@
     </li>
     <li id="stepClientId"></li>
   </ol>
-  <div class="homey-form-group">
+  <div class="homey-form-group" id="clientIdGroup">
     <label class="homey-form-label" for="clientId" id="clientIdLabel"></label>
     <input class="homey-form-input" id="clientId" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
   </div>
@@ -94,6 +97,25 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(copied, bySelection);
       else bySelection();
     });
+
+    // On a phone the pair view does not scroll the focused field above the on-screen keyboard, and
+    // the field and the button come last. On focus, give the form room below the button and bring
+    // the label, field and button to the top, which the keyboard does not cover even where the view
+    // is not told about it. The room stays when the field loses focus: taking it away as Save is
+    // tapped could move the button under the finger
+    var clientIdInput = document.getElementById("clientId");
+    var touchScreen = !window.matchMedia || window.matchMedia("(pointer: coarse)").matches;
+    function showClientIdField() {
+      if (document.activeElement === clientIdInput) document.getElementById("clientIdGroup").scrollIntoView({ block: "start" });
+    }
+    if (touchScreen) {
+      clientIdInput.addEventListener("focus", function () {
+        document.getElementById("clientIdForm").classList.add("client-id-keyboard-room");
+        setTimeout(showClientIdField, 300);
+      });
+      // Again when the view changes size with the keyboard (older phones have no visualViewport)
+      (window.visualViewport || window).addEventListener("resize", showClientIdField);
+    }
 
     document.getElementById("save").addEventListener("click", function () {
       var button = document.getElementById("save");

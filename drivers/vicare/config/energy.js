@@ -64,6 +64,8 @@ const PATHS = {
   SPF_HEATING: 'heating.spf.heating',
   SPF_DHW: 'heating.spf.dhw',
   HEATING_ROD_STATS: 'heating.heatingRod.statistics',
+  COMPRESSOR_LOAD_CLASSES: 'heating.compressors.0.statistics.load',
+  HEATING_ROD_RUNTIME: 'heating.heatingRod.runtime',
 };
 
 // Values that new capabilities log in Insights and offer as Flow tags
@@ -219,6 +221,47 @@ const HEATING_ROD_STATISTICS = [
     },
   },
 ];
+
+// The compressor's hours per load class, in the diagnostic group, as reported: never added up or
+// compared with the compressor's runtime
+const LOAD_CLASS_TITLES = {
+  en: 'Compressor runtime load class',
+  de: 'Verdichter Laufzeit Lastklasse',
+  nl: 'Looptijd compressor belastingsklasse',
+  fr: 'Durée de marche compresseur classe de charge',
+  sv: 'Kompressor drifttid lastklass',
+  pl: 'Godziny pracy sprężarki klasa obciążenia',
+};
+const LOAD_CLASSES = ['One', 'Two', 'Three', 'Four', 'Five'].map((word, index) => ({
+  capabilityName: `measure_compressor_number.compressorHoursLoadClass${index + 1}`,
+  propertyPath: `hoursLoadClass${word}.value`,
+  capabilityOptions: {
+    title: Object.fromEntries(Object.entries(LOAD_CLASS_TITLES).map(([language, title]) => [language, `${title} ${index + 1}`])),
+    ...HOURS_COUNTER,
+    ...COUNTER,
+  },
+}));
+
+// The heating rod's runtime per stage, in the diagnostic group: reported in seconds, shown in hours
+const HEATING_ROD_STAGE_TITLES = {
+  en: 'Heating rod runtime stage',
+  de: 'Heizstab Laufzeit Stufe',
+  nl: 'Looptijd elektrisch element trap',
+  fr: 'Durée de marche résistance électrique étage',
+  sv: 'Elpatron drifttid steg',
+  pl: 'Godziny pracy grzałki elektrycznej stopień',
+};
+const HEATING_ROD_STAGES = ['One', 'Two'].map((word, index) => ({
+  capabilityName: `measure_heatingrod_number.heatingRodHoursStage${index + 1}`,
+  propertyPath: `level${word}.value`,
+  computed: 'hoursFromSeconds',
+  capabilityOptions: {
+    title: Object.fromEntries(Object.entries(HEATING_ROD_STAGE_TITLES).map(([language, title]) => [language, `${title} ${index + 1}`])),
+    ...HOURS_COUNTER,
+    decimals: 1,
+    ...COUNTER,
+  },
+}));
 
 /**
  * Viessmann's figure for yesterday's consumption, from the day values of a consumption feature.
@@ -400,6 +443,15 @@ const FEATURES = {
   },
   [PATHS.HEATING_ROD_STATS]: {
     capabilities: HEATING_ROD_STATISTICS,
+  },
+  [PATHS.COMPRESSOR_LOAD_CLASSES]: {
+    requireRole: 'type:heatpump',
+    group: 'diagnostic',
+    capabilities: LOAD_CLASSES,
+  },
+  [PATHS.HEATING_ROD_RUNTIME]: {
+    group: 'diagnostic',
+    capabilities: HEATING_ROD_STAGES,
   },
   [PATHS.BURNER_STATS]: {
     capabilities: [

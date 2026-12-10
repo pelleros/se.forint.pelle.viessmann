@@ -48,7 +48,9 @@ const { updateDailyCounter, startsInLastHour, localDate } = require('./dailyCoun
 const MINUTE = 60 * 1000;
 const DAILY_KINDS = Object.freeze(['startsToday', 'startsYesterday', 'runtimePerStartYesterday']);
 // The `computed` kinds this module computes (others, such as alarm_problem, are deviceMonitor.js's)
-const VALUE_KINDS = Object.freeze(['power', 'consumptionYesterday', ...DAILY_KINDS, 'startsLastHour']);
+const VALUE_KINDS = Object.freeze(['power', 'consumptionYesterday', ...DAILY_KINDS, 'startsLastHour', 'hoursFromSeconds']);
+// Units of a counter of time, as reported, in hours
+const HOURS_PER_UNIT = Object.freeze({ seconds: 1 / 3600, hour: 1, hours: 1 });
 
 const POWER_FACTORS = Object.freeze({ kilowatt: 1000, watt: 1 });
 const ENERGY_UNITS = Object.freeze({
@@ -181,7 +183,7 @@ class ComputedValues {
     /** @type {ComputedValue} */
     let result = { value: null };
     for (const { path, feature } of sources) {
-      result = this.compute(name, /** @type {string} */ (capability.computed), path, feature.properties || {}, context);
+      result = this.compute(name, /** @type {string} */ (capability.computed), path, feature.properties || {}, context, capability.propertyPath);
       if (result.value !== null) break;
     }
     return result;
@@ -194,10 +196,17 @@ class ComputedValues {
    * @param {string} path
    * @param {Record<string, any>} properties
    * @param {Context} context
+   * @param {string} [propertyPath] the capability's property (`<name>.value`)
    * @returns {ComputedValue}
    */
-  compute(name, kind, path, properties, { now, timeZone, pollInterval }) {
+  compute(name, kind, path, properties, { now, timeZone, pollInterval }, propertyPath = '') {
     if (kind === 'power') return { value: powerInWatts(properties) ?? null };
+    if (kind === 'hoursFromSeconds') {
+      // A time counter in hours from its reported unit (seconds or hours); another unit: empty
+      const property = properties[propertyPath.split('.')[0]];
+      const factor = HOURS_PER_UNIT[property?.unit];
+      return { value: isNumber(property?.value) && factor !== undefined ? round(property.value * factor, 1) : null };
+    }
     if (kind === 'consumptionYesterday') {
       // Without a time zone the day is unknown, but the unit is not
       const consumption = yesterdayConsumption(properties, now, timeZone || 'UTC');

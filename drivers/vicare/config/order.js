@@ -163,6 +163,9 @@ const CAPABILITIES = Object.freeze([
   'measure_fuelcell_number*',
   // 6. Pumps and pressure
   'measure_pump_active*',
+  'measure_pressure.system',
+  'measure_pressure.refrigerantHigh',
+  'measure_pressure.refrigerantLow',
   'measure_pressure*',
   // 7. Energy and efficiency of the whole heating system: power, heat output, consumption, COP,
   //    SCOP, SPF

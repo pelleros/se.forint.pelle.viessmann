@@ -22,15 +22,51 @@
 
 'use strict';
 
-// Pressure: the water pressure of the heating system (gas boilers and fuel cells report it).
-// Viessmann reports it in bar; it is shown in bar, as in the ViCare app, on Homey's
+// Pressure: the water pressure of the heating system (gas boilers and fuel cells report it) and,
+// in the diagnostic group, a heat pump's refrigerant pressure on the high and the low side.
+// Viessmann reports them in bar; they are shown in bar, as in the ViCare app, on Homey's
 // measure_pressure (normally in mbar) with its unit set to bar. The app sets no limit of its
 // own: users choose theirs in the Flow condition.
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
   SYSTEM_PRESSURE: 'heating.sensors.pressure.supply',
+  REFRIGERANT_HIGH_PRESSURE: 'heating.compressors.0.sensors.pressure.outlet',
+  REFRIGERANT_LOW_PRESSURE: 'heating.compressors.0.sensors.pressure.inlet',
+  // Older names of the two, read only where the others give no value
+  REFRIGERANT_HIGH_PRESSURE_OLD: 'heating.sensors.pressure.hotGas',
+  REFRIGERANT_LOW_PRESSURE_OLD: 'heating.sensors.pressure.suctionGas',
 };
+
+/**
+ * A refrigerant pressure in bar, one decimal.
+ * @param {string} side `High` or `Low`
+ * @param {import('./types').Translated} title
+ * @returns {import('./types').CapabilityConfig}
+ */
+const refrigerantPressure = (side, title) => ({
+  capabilityName: `measure_pressure.refrigerant${side}`,
+  propertyPath: 'value.value',
+  capabilityOptions: {
+    title, units: 'bar', decimals: 1, preventInsights: false, preventTag: true,
+  },
+});
+const HIGH_PRESSURE = refrigerantPressure('High', {
+  en: 'Refrigerant high pressure',
+  de: 'Kältemittel Hochdruck',
+  nl: 'Koudemiddel hoge druk',
+  fr: 'Fluide frigorigène haute pression',
+  sv: 'Köldmedium högtryck',
+  pl: 'Czynnik chłodniczy wysokie ciśnienie',
+});
+const LOW_PRESSURE = refrigerantPressure('Low', {
+  en: 'Refrigerant low pressure',
+  de: 'Kältemittel Niederdruck',
+  nl: 'Koudemiddel lage druk',
+  fr: 'Fluide frigorigène basse pression',
+  sv: 'Köldmedium lågtryck',
+  pl: 'Czynnik chłodniczy niskie ciśnienie',
+});
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {
@@ -53,6 +89,14 @@ const FEATURES = {
         preventTag: false,
       },
     }],
+  },
+  [PATHS.REFRIGERANT_HIGH_PRESSURE]: { requireRole: 'type:heatpump', group: 'diagnostic', capabilities: [HIGH_PRESSURE] },
+  [PATHS.REFRIGERANT_HIGH_PRESSURE_OLD]: {
+    requireRole: 'type:heatpump', group: 'diagnostic', fallbackFor: PATHS.REFRIGERANT_HIGH_PRESSURE, capabilities: [HIGH_PRESSURE],
+  },
+  [PATHS.REFRIGERANT_LOW_PRESSURE]: { requireRole: 'type:heatpump', group: 'diagnostic', capabilities: [LOW_PRESSURE] },
+  [PATHS.REFRIGERANT_LOW_PRESSURE_OLD]: {
+    requireRole: 'type:heatpump', group: 'diagnostic', fallbackFor: PATHS.REFRIGERANT_LOW_PRESSURE, capabilities: [LOW_PRESSURE],
   },
 };
 

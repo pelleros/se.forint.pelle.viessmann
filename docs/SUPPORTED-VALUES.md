@@ -231,7 +231,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Power consumption (compressor)
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
 ### Vitocal 200-S
 
@@ -313,7 +313,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits.
 
@@ -447,7 +447,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -649,7 +649,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -707,7 +707,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits, hot water.
 
@@ -766,7 +766,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits, hot water.
 
@@ -865,7 +865,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -954,7 +954,7 @@ Optional extra devices: hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1049,7 +1049,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits, hot water.
 

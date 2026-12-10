@@ -29,6 +29,15 @@ const DIAGNOSTIC_ON_HEAT_PUMP = [
   'measure_temperature.compressorInlet',
   'measure_temperature.compressorOutlet',
   'measure_temperature.compressorAmbient',
+  'measure_compressor_number.compressorHoursLoadClass1',
+  'measure_compressor_number.compressorHoursLoadClass2',
+  'measure_compressor_number.compressorHoursLoadClass3',
+  'measure_compressor_number.compressorHoursLoadClass4',
+  'measure_compressor_number.compressorHoursLoadClass5',
+  'measure_heatingrod_number.heatingRodHoursStage1',
+  'measure_heatingrod_number.heatingRodHoursStage2',
+  'measure_pressure.refrigerantHigh',
+  'measure_pressure.refrigerantLow',
 ];
 
 // Every capability released up to 1.0.16: these are never put in a group

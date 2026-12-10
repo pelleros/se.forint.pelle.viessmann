@@ -20,6 +20,11 @@
     "measure_burner_number.burnerStartsYesterday": {"title":{"en":"Starts yesterday (burner)","de":"Starts gestern (Brenner)","nl":"Starts gisteren (brander)","fr":"Démarrages hier (brûleur)","sv":"Starter i går (brännare)","pl":"Starty wczoraj (palnik)"},"units":{"en":"starts","de":"Starts","nl":"starts","fr":"démarrages","sv":"starter","pl":"uruch."},"decimals":0,"preventInsights":false,"preventTag":false},
     "measure_compressor_active": {"title":{"en":"Compressor running","de":"Verdichter läuft","nl":"Compressor draait","fr":"Compresseur en marche","sv":"Kompressor igång","pl":"Sprężarka pracuje"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Compressor started","de":"Verdichter gestartet","nl":"Compressor gestart","fr":"Compresseur démarré","sv":"Kompressorn startade","pl":"Sprężarka uruchomiona"},"insightsTitleFalse":{"en":"Compressor stopped","de":"Verdichter gestoppt","nl":"Compressor gestopt","fr":"Compresseur arrêté","sv":"Kompressorn stannade","pl":"Sprężarka zatrzymana"}},
     "measure_compressor_number.compressorHours": {"title":{"en":"Compressor runtime","de":"Verdichter Laufzeit","nl":"Looptijd compressor","fr":"Durée de marche compresseur","sv":"Kompressor drifttid","pl":"Godziny pracy sprężarki"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_compressor_number.compressorHoursLoadClass1": {"title":{"en":"Compressor runtime load class 1","de":"Verdichter Laufzeit Lastklasse 1","nl":"Looptijd compressor belastingsklasse 1","fr":"Durée de marche compresseur classe de charge 1","sv":"Kompressor drifttid lastklass 1","pl":"Godziny pracy sprężarki klasa obciążenia 1"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_compressor_number.compressorHoursLoadClass2": {"title":{"en":"Compressor runtime load class 2","de":"Verdichter Laufzeit Lastklasse 2","nl":"Looptijd compressor belastingsklasse 2","fr":"Durée de marche compresseur classe de charge 2","sv":"Kompressor drifttid lastklass 2","pl":"Godziny pracy sprężarki klasa obciążenia 2"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_compressor_number.compressorHoursLoadClass3": {"title":{"en":"Compressor runtime load class 3","de":"Verdichter Laufzeit Lastklasse 3","nl":"Looptijd compressor belastingsklasse 3","fr":"Durée de marche compresseur classe de charge 3","sv":"Kompressor drifttid lastklass 3","pl":"Godziny pracy sprężarki klasa obciążenia 3"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_compressor_number.compressorHoursLoadClass4": {"title":{"en":"Compressor runtime load class 4","de":"Verdichter Laufzeit Lastklasse 4","nl":"Looptijd compressor belastingsklasse 4","fr":"Durée de marche compresseur classe de charge 4","sv":"Kompressor drifttid lastklass 4","pl":"Godziny pracy sprężarki klasa obciążenia 4"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_compressor_number.compressorHoursLoadClass5": {"title":{"en":"Compressor runtime load class 5","de":"Verdichter Laufzeit Lastklasse 5","nl":"Looptijd compressor belastingsklasse 5","fr":"Durée de marche compresseur classe de charge 5","sv":"Kompressor drifttid lastklass 5","pl":"Godziny pracy sprężarki klasa obciążenia 5"},"units":"h","preventInsights":false,"preventTag":true},
     "measure_compressor_number.compressorModulation": {"title":{"en":"Compressor load","de":"Verdichter Auslastung","nl":"Belasting compressor","fr":"Charge compresseur","sv":"Kompressorlast","pl":"Obciążenie sprężarki"},"units":"%","preventInsights":false,"preventTag":true},
     "measure_compressor_number.compressorRuntimePerStartYesterday": {"title":{"en":"Run time per start yesterday (compressor)","de":"Laufzeit pro Start gestern (Verdichter)","nl":"Looptijd per start gisteren (compressor)","fr":"Durée de marche par démarrage hier (compresseur)","sv":"Gångtid per start i går (kompressor)","pl":"Czas pracy na start wczoraj (sprężarka)"},"units":"min","decimals":0,"preventInsights":false,"preventTag":false},
     "measure_compressor_number.compressorStarts": {"title":{"en":"Compressor starts","de":"Verdichter Starts","nl":"Starts compressor","fr":"Démarrages compresseur","sv":"Kompressor starter","pl":"Starty sprężarki"},"units":{"en":"starts","de":"Starts","nl":"starts","fr":"démarrages","sv":"starter","pl":"uruch."},"decimals":0,"preventInsights":false,"preventTag":true},
@@ -47,10 +52,14 @@
     "measure_heating_active": {"title":{"en":"Heating now","de":"Heizt gerade","nl":"Verwarmt nu","fr":"Chauffe en ce moment","sv":"Värmer nu","pl":"Teraz grzeje"},"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Heating started","de":"Heizen gestartet","nl":"Verwarmen gestart","fr":"Chauffage démarré","sv":"Uppvärmningen startade","pl":"Grzanie rozpoczęte"},"insightsTitleFalse":{"en":"Heating stopped","de":"Heizen gestoppt","nl":"Verwarmen gestopt","fr":"Chauffage arrêté","sv":"Uppvärmningen stannade","pl":"Grzanie zakończone"},"preventInsights":false,"preventTag":false},
     "measure_heatingrod_active": {"title":{"en":"Heating rod running","de":"Heizstab in Betrieb","nl":"Elektrisch element actief","fr":"Résistance électrique en marche","sv":"Elpatron igång","pl":"Grzałka elektryczna pracuje"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Heating rod started","de":"Heizstab gestartet","nl":"Elektrisch element gestart","fr":"Résistance électrique démarrée","sv":"Elpatronen startade","pl":"Grzałka elektryczna uruchomiona"},"insightsTitleFalse":{"en":"Heating rod stopped","de":"Heizstab gestoppt","nl":"Elektrisch element gestopt","fr":"Résistance électrique arrêtée","sv":"Elpatronen stannade","pl":"Grzałka elektryczna zatrzymana"}},
     "measure_heatingrod_number.heatingRodHours": {"title":{"en":"Heating rod runtime","de":"Heizstab Laufzeit","nl":"Looptijd elektrisch element","fr":"Durée de marche résistance électrique","sv":"Elpatron drifttid","pl":"Godziny pracy grzałki elektrycznej"},"units":"h","preventInsights":false,"preventTag":true},
+    "measure_heatingrod_number.heatingRodHoursStage1": {"title":{"en":"Heating rod runtime stage 1","de":"Heizstab Laufzeit Stufe 1","nl":"Looptijd elektrisch element trap 1","fr":"Durée de marche résistance électrique étage 1","sv":"Elpatron drifttid steg 1","pl":"Godziny pracy grzałki elektrycznej stopień 1"},"units":"h","decimals":1,"preventInsights":false,"preventTag":true},
+    "measure_heatingrod_number.heatingRodHoursStage2": {"title":{"en":"Heating rod runtime stage 2","de":"Heizstab Laufzeit Stufe 2","nl":"Looptijd elektrisch element trap 2","fr":"Durée de marche résistance électrique étage 2","sv":"Elpatron drifttid steg 2","pl":"Godziny pracy grzałki elektrycznej stopień 2"},"units":"h","decimals":1,"preventInsights":false,"preventTag":true},
     "measure_heatingrod_number.heatingRodStarts": {"title":{"en":"Heating rod starts","de":"Heizstab Starts","nl":"Starts elektrisch element","fr":"Démarrages résistance électrique","sv":"Elpatron starter","pl":"Starty grzałki elektrycznej"},"units":{"en":"starts","de":"Starts","nl":"starts","fr":"démarrages","sv":"starter","pl":"uruch."},"decimals":0,"preventInsights":false,"preventTag":true},
     "measure_holiday_active": {"title":{"en":"Holiday program","de":"Urlaubsprogramm","nl":"Vakantieprogramma","fr":"Programme vacances","sv":"Semesterprogram","pl":"Program wakacyjny"},"titleTrue":{"en":"Active","de":"Aktiv","nl":"Actief","fr":"Actif","sv":"Aktivt","pl":"Aktywny"},"titleFalse":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"},"insightsTitleTrue":{"en":"Holiday program started","de":"Urlaubsprogramm gestartet","nl":"Vakantieprogramma gestart","fr":"Programme vacances démarré","sv":"Semesterprogrammet startade","pl":"Program wakacyjny rozpoczęty"},"insightsTitleFalse":{"en":"Holiday program ended","de":"Urlaubsprogramm beendet","nl":"Vakantieprogramma beëindigd","fr":"Programme vacances terminé","sv":"Semesterprogrammet slutade","pl":"Program wakacyjny zakończony"},"preventInsights":false,"preventTag":false},
     "measure_operating_state": {"title":{"en":"Operating state","de":"Betriebszustand","nl":"Bedrijfstoestand","fr":"État de fonctionnement","sv":"Driftstatus","pl":"Stan pracy"},"preventInsights":true},
     "measure_power": {"title":{"en":"Power consumption","de":"Leistungsaufnahme","nl":"Opgenomen vermogen","fr":"Puissance consommée","sv":"Effektförbrukning","pl":"Pobór mocy"},"units":"W","decimals":0,"preventInsights":false,"preventTag":false},
+    "measure_pressure.refrigerantHigh": {"title":{"en":"Refrigerant high pressure","de":"Kältemittel Hochdruck","nl":"Koudemiddel hoge druk","fr":"Fluide frigorigène haute pression","sv":"Köldmedium högtryck","pl":"Czynnik chłodniczy wysokie ciśnienie"},"units":"bar","decimals":1,"preventInsights":false,"preventTag":true},
+    "measure_pressure.refrigerantLow": {"title":{"en":"Refrigerant low pressure","de":"Kältemittel Niederdruck","nl":"Koudemiddel lage druk","fr":"Fluide frigorigène basse pression","sv":"Köldmedium lågtryck","pl":"Czynnik chłodniczy niskie ciśnienie"},"units":"bar","decimals":1,"preventInsights":false,"preventTag":true},
     "measure_pressure.system": {"title":{"en":"System pressure","de":"Anlagendruck","nl":"Installatiedruk","fr":"Pression de l'installation","sv":"Systemtryck","pl":"Ciśnienie w instalacji"},"units":"bar","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_pump_active.circuit0": {"title":{"en":"Heating circulation pump","de":"Heizkreispumpe","nl":"Verwarmingspomp","fr":"Circulateur chauffage","sv":"Värmekretspump","pl":"Pompa obiegu grzewczego"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Heating circulation pump started","de":"Heizkreispumpe gestartet","nl":"Circulatiepomp verwarming gestart","fr":"Circulateur chauffage démarré","sv":"Cirkulationspump värme startade","pl":"Pompa obiegu grzewczego uruchomiona"},"insightsTitleFalse":{"en":"Heating circulation pump stopped","de":"Heizkreispumpe gestoppt","nl":"Circulatiepomp verwarming gestopt","fr":"Circulateur chauffage arrêté","sv":"Cirkulationspump värme stannade","pl":"Pompa obiegu grzewczego zatrzymana"}},
     "measure_pump_active.circuit0Secondary": {"title":{"en":"Secondary heating pump","de":"Sekundärpumpe Heizkreis","nl":"Secundaire pomp verwarming","fr":"Pompe secondaire chauffage","sv":"Sekundärpump värme","pl":"Pompa wtórna obiegu grzewczego"},"preventInsights":false,"preventTag":true,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Secondary heating pump started","de":"Sekundärpumpe Heizkreis gestartet","nl":"Secundaire pomp verwarming gestart","fr":"Pompe secondaire chauffage démarrée","sv":"Sekundärpump värme startade","pl":"Pompa wtórna obiegu grzewczego uruchomiona"},"insightsTitleFalse":{"en":"Secondary heating pump stopped","de":"Sekundärpumpe Heizkreis gestoppt","nl":"Secundaire pomp verwarming gestopt","fr":"Pompe secondaire chauffage arrêtée","sv":"Sekundärpump värme stannade","pl":"Pompa wtórna obiegu grzewczego zatrzymana"}},
@@ -303,7 +312,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "vitodens_200_2016": {
@@ -1354,7 +1363,7 @@
         "trigger/operating-state-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal200A_SystemController": {
@@ -1743,7 +1752,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal200S_E8NEV": {
@@ -2184,7 +2193,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal250A_NoiseReduction": {
@@ -2304,7 +2313,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal250A_TwoCircuits": {
@@ -2428,7 +2437,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal252": {
@@ -2648,7 +2657,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal262A_T2H-R290": {
@@ -2829,7 +2838,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal333G-with-Vitovent300F": {
@@ -2936,7 +2945,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal333G": {

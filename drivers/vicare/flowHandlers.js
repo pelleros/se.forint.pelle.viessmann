@@ -54,7 +54,8 @@ const holiday = require('./holiday');
 /** @typedef {import('./flowCards').FlowCardMapping} FlowCardMapping */
 /** @typedef {Record<string, any> & { device: any }} CardArgs */
 
-// The errors of the limits on writes: the device's hourly limits for Flow cards and the account's
+// The errors of the limits on writes: the device's hourly limits for Flow cards (writeLimits.js)
+// and the account's limits on bursts and on the calls the day's updates need (writeQuota.js)
 const LIMIT_REFUSALS = Object.freeze(['rate_limited', 'write_burst', 'write_quota_reserved']);
 const REFUSAL_NOTICE_INTERVAL = 60 * 60 * 1000;
 

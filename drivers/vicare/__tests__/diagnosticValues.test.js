@@ -4,11 +4,14 @@
 
 // Diagnostic values of a heat pump (the optional group "diagnostic"): the compressor's hours per
 // load class as reported, the refrigerant pressures in bar (older datapoint names as a second
-// source) and the heating rod's runtime per stage in hours.
+// source), the heating rod's runtime per stage in hours and the primary circuit speed in %.
 
+const fs = require('fs');
+const path = require('path');
 const { featureMapper } = require('../featureMapper');
 const { ComputedValues } = require('../computedValues');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const HEAT_PUMP_ROLES = ['type:heating;integrated', 'type:dhw;integrated', 'type:heatpump'];
@@ -18,6 +21,8 @@ const INLET = 'heating.compressors.0.sensors.pressure.inlet';
 const HOT_GAS = 'heating.sensors.pressure.hotGas';
 const SUCTION_GAS = 'heating.sensors.pressure.suctionGas';
 const RUNTIME = 'heating.heatingRod.runtime';
+const ROTATION = 'heating.primaryCircuit.sensors.rotation';
+const SPEED = 'measure_speed_number.primaryCircuit';
 
 const vitocal = () => clone(findFixtureDevice('vitocal_222').features);
 const feature = (dump, name) => dump.data.find((entry) => entry.feature === name);
@@ -65,10 +70,27 @@ test('the heating rod\'s runtime per stage in hours, from a counter in seconds',
   expect(stage(dump, 1)).toBeNull();
 });
 
+test('the primary circuit speed in %, as reported; its own base logs Insights in % in every language', () => {
+  const dump = vitocal();
+  const rotation = feature(dump, ROTATION).properties.value;
+  expect(rotation.unit).toBe('percent');
+  expect(values(dump).get(SPEED).value).toBe(rotation.value);
+  expect(featureMapper.optionsFor(SPEED, ROTATION, undefined)).toMatchObject({ units: '%', decimals: 0, preventInsights: false });
+  const base = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../.homeycompose/capabilities/measure_speed_number.json'), 'utf8'));
+  expect(base.insights).toBe(true);
+  expect(Object.keys(base.units).sort()).toEqual([...APP_LANGUAGES].sort());
+  expect(new Set(Object.values(base.units))).toEqual(new Set(['%']));
+  // A heat pump's value only
+  const stored = dump.data.filter((entry) => entry.isEnabled).map((entry) => entry.feature);
+  const names = (roles) => featureMapper.capabilitiesFor(stored, roles, ['diagnostic']).map(({ capability }) => capability.capabilityName);
+  expect(names(HEAT_PUMP_ROLES)).toContain(SPEED);
+  expect(names(['type:boiler'])).not.toContain(SPEED);
+});
+
 test('they are diagnostic values, off unless the group is on', () => {
   const stored = vitocal().data.filter((entry) => entry.isEnabled).map((entry) => entry.feature);
   const names = (groups) => featureMapper.capabilitiesFor(stored, HEAT_PUMP_ROLES, groups).map(({ capability }) => capability.capabilityName);
-  const diagnostic = ['measure_compressor_number.compressorHoursLoadClass1', 'measure_heatingrod_number.heatingRodHoursStage1', 'measure_pressure.refrigerantHigh'];
+  const diagnostic = ['measure_compressor_number.compressorHoursLoadClass1', 'measure_heatingrod_number.heatingRodHoursStage1', 'measure_pressure.refrigerantHigh', SPEED];
   for (const name of diagnostic) {
     expect(names([])).not.toContain(name);
     expect(names(['diagnostic'])).toContain(name);

@@ -5040,6 +5040,30 @@
       "step": 1,
       "icon": "/assets/compressor.svg"
     },
+    "measure_speed_number": {
+      "type": "number",
+      "title": {
+        "en": "Speed",
+        "de": "Drehzahl",
+        "nl": "Toerental",
+        "fr": "Vitesse",
+        "sv": "Varvtal",
+        "pl": "Prędkość obrotowa"
+      },
+      "units": {
+        "en": "%",
+        "de": "%",
+        "nl": "%",
+        "fr": "%",
+        "sv": "%",
+        "pl": "%"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 0
+    },
     "measure_spf_number": {
       "type": "number",
       "title": {

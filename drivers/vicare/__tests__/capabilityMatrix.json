@@ -69,6 +69,7 @@
     "measure_scop_number.dhw": {"title":{"en":"SCOP hot water","de":"SCOP Warmwasser","nl":"SCOP warm water","fr":"SCOP eau chaude","sv":"SCOP varmvatten","pl":"SCOP dla cwu"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_scop_number.heating": {"title":{"en":"SCOP heating","de":"SCOP Heizen","nl":"SCOP verwarming","fr":"SCOP chauffage","sv":"SCOP värme","pl":"SCOP dla ogrzewania"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_scop_number.total": {"title":{"en":"SCOP total","de":"SCOP gesamt","nl":"SCOP totaal","fr":"SCOP total","sv":"SCOP totalt","pl":"SCOP"},"decimals":1,"preventInsights":false,"preventTag":false},
+    "measure_speed_number.primaryCircuit": {"title":{"en":"Primary circuit speed","de":"Drehzahl Primärkreis","nl":"Toerental primair circuit","fr":"Vitesse circuit primaire","sv":"Varvtal primärkrets","pl":"Prędkość obrotowa obiegu pierwotnego"},"units":"%","decimals":0,"preventInsights":false,"preventTag":true},
     "measure_spf_number.dhw": {"title":{"en":"SPF hot water","de":"JAZ Warmwasser","nl":"SPF warm water","fr":"SPF eau chaude","sv":"SPF varmvatten","pl":"SPF dla cwu"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_spf_number.heating": {"title":{"en":"SPF heating","de":"JAZ Heizen","nl":"SPF verwarming","fr":"SPF chauffage","sv":"SPF värme","pl":"SPF dla ogrzewania"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_spf_number.total": {"title":{"en":"SPF total","de":"JAZ gesamt","nl":"SPF totaal","fr":"SPF total","sv":"SPF totalt","pl":"SPF"},"decimals":1,"preventInsights":false,"preventTag":false},
@@ -312,7 +313,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_speed_number.primaryCircuit","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "vitodens_200_2016": {
@@ -1752,7 +1753,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_temperature.compressorAmbient","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_speed_number.primaryCircuit","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal200S_E8NEV": {
@@ -2838,7 +2839,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_speed_number.primaryCircuit","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal333G-with-Vitovent300F": {
@@ -2945,7 +2946,7 @@
         "trigger/heating-program-changed"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_compressor_number.compressorHoursLoadClass1","measure_compressor_number.compressorHoursLoadClass2","measure_compressor_number.compressorHoursLoadClass3","measure_compressor_number.compressorHoursLoadClass4","measure_compressor_number.compressorHoursLoadClass5","measure_heatingrod_number.heatingRodHoursStage1","measure_heatingrod_number.heatingRodHoursStage2","measure_speed_number.primaryCircuit","measure_pressure.refrigerantHigh","measure_pressure.refrigerantLow"]
       }
     },
     "pyvicare/Vitocal333G": {

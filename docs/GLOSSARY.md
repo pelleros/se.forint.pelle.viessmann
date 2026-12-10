@@ -41,6 +41,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | load class (of the compressor's runtime) | tile | Lastklasse | belastingsklasse | classe de charge | lastklass | klasa obciążenia |
 | refrigerant high / low pressure | tile | Kältemittel Hochdruck / Niederdruck | koudemiddel hoge / lage druk | fluide frigorigène haute / basse pression | köldmedium högtryck / lågtryck | czynnik chłodniczy wysokie / niskie ciśnienie |
 | stage (of the heating rod) | tile | Stufe | trap | étage | steg | stopień |
+| primary circuit speed (in %) | tile | Drehzahl Primärkreis | toerental primair circuit | vitesse circuit primaire | varvtal primärkrets | prędkość obrotowa obiegu pierwotnego |
 | defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
 | starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |
 | hysteresis | tile, Flow | Hysterese | hysterese | hystérésis | hysteres | histereza |

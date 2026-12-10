@@ -114,7 +114,8 @@
     "measure_heatingrod_number.heatingRodHoursStage1",
     "measure_heatingrod_number.heatingRodHoursStage2",
     "measure_pressure.refrigerantHigh",
-    "measure_pressure.refrigerantLow"
+    "measure_pressure.refrigerantLow",
+    "measure_speed_number.primaryCircuit"
   ],
   "retiredCapabilities": {
     "measure_something_active.compressor": "Renamed to measure_compressor_active in commit d9a0906 (v1.0.11). Users lost their compressor Insights history at the time.",

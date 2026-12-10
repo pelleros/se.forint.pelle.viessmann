@@ -161,8 +161,9 @@ const CAPABILITIES = Object.freeze([
   'measure_fuelcell_number.productionHours',
   'measure_fuelcell_number.productionStarts',
   'measure_fuelcell_number*',
-  // 6. Pumps and pressure
+  // 6. Pumps, the primary circuit's speed and pressure
   'measure_pump_active*',
+  'measure_speed_number*',
   'measure_pressure.system',
   'measure_pressure.refrigerantHigh',
   'measure_pressure.refrigerantLow',

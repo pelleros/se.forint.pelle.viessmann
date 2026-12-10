@@ -36,6 +36,7 @@ const DIAGNOSTIC_ON_HEAT_PUMP = [
   'measure_compressor_number.compressorHoursLoadClass5',
   'measure_heatingrod_number.heatingRodHoursStage1',
   'measure_heatingrod_number.heatingRodHoursStage2',
+  'measure_speed_number.primaryCircuit',
   'measure_pressure.refrigerantHigh',
   'measure_pressure.refrigerantLow',
 ];

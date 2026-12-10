@@ -313,7 +313,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits.
 
@@ -447,7 +447,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -954,7 +954,7 @@ Optional extra devices: hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1049,7 +1049,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP hot water (average)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Refrigerant high pressure, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
 Optional extra devices: 2 heating circuits, hot water.
 

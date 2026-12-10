@@ -23,7 +23,8 @@
 'use strict';
 
 // What the heat generator is doing right now: compressor, burner and heating rod running,
-// compressor load, burner modulation and the fuel cell's phase; and whether something is wrong: faults the heating
+// compressor load, burner modulation, the fuel cell's phase and, in the diagnostic group, the
+// heat pump's primary circuit speed; and whether something is wrong: faults the heating
 // system reports, its logbook, and the device's problem alarm and maintenance action.
 
 const {
@@ -38,6 +39,7 @@ const PATHS = {
   BURNER_MODULATION: 'heating.burners.0.modulation',
   HEATING_ROD: 'heating.heatingRod',
   FUEL_CELL_PHASE: 'fuelCell.operating.phase',
+  PRIMARY_CIRCUIT_SPEED: 'heating.primaryCircuit.sensors.rotation',
   // Read by faultLog.js: faults (alarm_problem, warning, trigger) and logbook entries (trigger)
   DEVICE_ERRORS: 'device.messages.errors.raw',
   FUEL_CELL_ERRORS: 'fuelCell.errors.raw',
@@ -83,6 +85,30 @@ const FEATURES = {
     capabilities: [createModulationCapability('burner', {
       en: 'Burner modulation', de: 'Brennermodulation', nl: 'Modulatie brander', fr: 'Modulation brûleur', sv: 'Brännarmodulering', pl: 'Modulacja palnika',
     })],
+  },
+  // In percent, on its own base so that Insights logs it in percent. The ID names no part, since
+  // the title may come to depend on the heat pump
+  [PATHS.PRIMARY_CIRCUIT_SPEED]: {
+    requireRole: 'type:heatpump',
+    group: 'diagnostic',
+    capabilities: [{
+      capabilityName: 'measure_speed_number.primaryCircuit',
+      propertyPath: 'value.value',
+      capabilityOptions: {
+        title: {
+          en: 'Primary circuit speed',
+          de: 'Drehzahl Primärkreis',
+          nl: 'Toerental primair circuit',
+          fr: 'Vitesse circuit primaire',
+          sv: 'Varvtal primärkrets',
+          pl: 'Prędkość obrotowa obiegu pierwotnego',
+        },
+        units: '%',
+        decimals: 0,
+        preventInsights: false,
+        preventTag: true,
+      },
+    }],
   },
   [PATHS.FUEL_CELL_PHASE]: {
     capabilities: [{

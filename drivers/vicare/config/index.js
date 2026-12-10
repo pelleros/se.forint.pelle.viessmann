@@ -30,7 +30,7 @@
 //                    and the standard thermostat (target, room temperature, mode)
 //   temperatures.js  temperature sensors outside the heating circuit
 //   circuits.js      readings of the heating circuit
-//   status.js        running states, load and modulation, fuel cell phase
+//   status.js        running states, load and modulation, fuel cell phase, primary circuit speed
 //   energy.js        coefficients of performance and statistics counters
 //   pumps.js         circulation pumps (and the on/off factory)
 //   hotWater.js      hot water charging

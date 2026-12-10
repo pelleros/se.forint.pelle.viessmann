@@ -17,6 +17,7 @@ const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
+const { ApiQuota } = require('../../../lib/apiQuota');
 const {
   CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction, valueTitle,
 } = require('../flowHandlers');
@@ -436,6 +437,89 @@ describe('the generic condition on any numeric value', () => {
     // The outside sensor reports its value (a number) and its status (text): only the number
     const choices = await AUTOCOMPLETE.compareFeature.choices(device, 'sensors temperature outside');
     expect(choices.map((choice) => choice.name)).toEqual(['heating.sensors.temperature.outside']);
+  });
+});
+
+describe('a write from a Flow card that a limit refuses', () => {
+  // eslint-disable-next-line global-require
+  const { userError } = require('../userErrors');
+  // eslint-disable-next-line global-require
+  const { WRITE_LIMITS } = require('../writeLimits');
+  const HOUR = 60 * 60 * 1000;
+  let now;
+  beforeEach(() => {
+    now = Date.parse('2026-12-10T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  const notified = (device) => device.homey.notifications.createNotification.mock.calls.map(([{ excerpt }]) => excerpt);
+  const refusingDevice = (name, error) => ({
+    getName: () => name,
+    homey: { notifications: { createNotification: jest.fn(async () => {}) } },
+    error: jest.fn(),
+    writeCapability: jest.fn(async () => {
+      throw error;
+    }),
+  });
+
+  test('still fails, and tells the user once an hour per device and limit, with the device\'s name first', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    const { run } = cards['action/set-hot-water-thermostat'];
+    const burst = userError(undefined, 'write_burst', { limit: 20, minutes: 4 });
+    const heatPump = refusingDevice('Heat pump', burst);
+
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(burst);
+    expect(notified(heatPump)).toEqual([`Heat pump: ${burst.message}`]);
+    now += HOUR - 1;
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(burst);
+    expect(notified(heatPump)).toHaveLength(1);
+    now += 1;
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(burst);
+    expect(notified(heatPump)).toHaveLength(2);
+
+    // Another limit, and another device, are told on their own
+    const quota = userError(undefined, 'write_quota_reserved', { left: 100, time: '00:00' });
+    heatPump.writeCapability.mockRejectedValueOnce(quota);
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(quota);
+    expect(notified(heatPump)).toHaveLength(3);
+    const boiler = refusingDevice('Boiler', burst);
+    await expect(run({ device: boiler, temperature: 50 })).rejects.toBe(burst);
+    expect(notified(boiler)).toEqual([`Boiler: ${burst.message}`]);
+  });
+
+  test('other errors tell nothing', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    const device = refusingDevice('Heat pump', userError(undefined, 'parameter_out_of_range', { parameter: 'temperature' }));
+    await expect(cards['action/set-hot-water-thermostat'].run({ device, temperature: 90 })).rejects.toThrow();
+    expect(notified(device)).toEqual([]);
+  });
+
+  test('a card with a kind: the hourly limit of the heating curve', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    const { device } = await polledFixtureDevice({ clock: { now } });
+    device.homey.notifications = { createNotification: jest.fn(async () => {}) };
+    device.getName = () => 'Heat pump';
+    const { run } = cards['action/set-heating-curve-shift'];
+    for (let i = 0; i < WRITE_LIMITS.heatingCurve; i++) await run({ device, shift: i % 2 ? -7 : -6 });
+    expect(notified(device)).toEqual([]);
+    await expect(run({ device, shift: -5 })).rejects.toMatchObject({ code: 'rate_limited' });
+    await expect(run({ device, shift: -5 })).rejects.toMatchObject({ code: 'rate_limited' });
+    expect(notified(device)).toEqual([expect.stringMatching(/^Heat pump: Too many changes in a short time/)]);
+  });
+
+  test('a write from the device view (a capability listener) tells nothing: the user sees the error there', async () => {
+    const { device } = await polledFixtureDevice({ clock: { now } });
+    device.homey.notifications = { createNotification: jest.fn(async () => {}) };
+    await device.registerCapabilityListeners();
+    const at = now;
+    for (let i = 0; i < 20; i++) ApiQuota.for(device.homey).writeWindow(undefined, () => at).take();
+    now += 5 * 60 * 1000;
+    await expect(device.__listeners.get('target_temperature.hotWater')(51)).rejects.toMatchObject({ code: 'write_burst' });
+    expect(notified(device)).toEqual([]);
   });
 });
 

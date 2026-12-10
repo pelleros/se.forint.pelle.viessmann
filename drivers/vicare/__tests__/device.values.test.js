@@ -161,17 +161,22 @@ describe('values of features that are no longer reported', () => {
     expect(modeChanged.trigger).not.toHaveBeenCalled();
   });
 
-  test('a value that comes back fires the trigger card again', async () => {
+  test('a value that comes back after a gap fires no trigger card; a later change does', async () => {
     const { device, modeChanged } = await deviceWith([PATHS.HEATING_CIRCUIT_0_MODE], { 'thermostat_mode.heating': 'dhwAndHeating' });
+    const modeFeature = feature(HEAT_PUMP, PATHS.HEATING_CIRCUIT_0_MODE);
     const data = HEAT_PUMP.data.filter((item) => item.feature !== PATHS.HEATING_CIRCUIT_0_MODE);
 
     await device.onFeaturesUpdated({ data }, false);
     await device.onFeaturesUpdated(HEAT_PUMP, false);
 
-    const mode = feature(HEAT_PUMP, PATHS.HEATING_CIRCUIT_0_MODE).properties.value.value;
-    expect(device.getCapabilityValue('thermostat_mode.heating')).toBe(mode);
+    // Like the value triggers: no change from a known value, so no "mode changed"
+    expect(device.getCapabilityValue('thermostat_mode.heating')).toBe(modeFeature.properties.value.value);
+    expect(modeChanged.trigger).not.toHaveBeenCalled();
+
+    const dhw = { ...modeFeature, properties: { value: { ...modeFeature.properties.value, value: 'dhw' } } };
+    await device.onFeaturesUpdated({ data: [...data, dhw] }, false);
     expect(modeChanged.trigger).toHaveBeenCalledTimes(1);
-    expect(modeChanged.trigger).toHaveBeenCalledWith(device, { mode, modeText: 'Hot water and heating' }, {});
+    expect(modeChanged.trigger).toHaveBeenCalledWith(device, { mode: 'dhw', modeText: 'Hot water' }, {});
   });
 
   test('a cleared value is written and logged once', async () => {

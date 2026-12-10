@@ -34,7 +34,7 @@
         "fix": "Rapporten på den här sidan använder inloggningen från en tillagd enhet. Lägg till en Viessmann ViCare-enhet först och försök sedan igen. När du lägger till en enhet kan rapporten också förberedas direkt efter Viessmann-inloggningen, utan att någon enhet läggs till."
       },
       "reauth": {
-        "title": "Enheten är otillgänglig efter veckor eller månader (\"Authentication failed\" eller tappad anslutning)",
+        "title": "Enheten är otillgänglig efter veckor eller månader (\"Inloggningen misslyckades\" eller tappad anslutning)",
         "fix": "Korta driftstörningar hos Viessmann går över av sig själva. Om enheten förblir otillgänglig har din Viessmann-inloggning troligen gått ut, till exempel efter ett lösenordsbyte. Öppna enheten, gå till dess inställningar, välj Reparera och logga in med ditt ViCare-konto igen."
       },
       "report": "Kommer du inte vidare? Öppna appen Viessmann ViCare i Homey, skicka en diagnostikrapport och beskriv kort vad du gjorde och vad som hände."
@@ -56,7 +56,8 @@
       "last_update": "Senaste uppdatering: __time__",
       "no_update": "Ingen lyckad uppdatering sedan appen startade.",
       "last_error": "Senaste fel (__time__): __message__",
-      "no_devices": "Inga enheter tillagda än."
+      "no_devices": "Inga enheter tillagda än.",
+      "over_plan": "Fler uppdateringar är planerade än kontot räcker till: ungefär __planned__ API-anrop per dag, högst __limit__. Ändringar från Homey kan nekas senare under dagen. Välj ett längre uppdateringsintervall i en enhets inställningar, eller stäng av en händelselogg."
     },
     "report": {
       "title": "Rapport till utvecklaren",
@@ -132,6 +133,7 @@
     }
   },
   "errors": {
+    "repair": "Inloggningen misslyckades, öppna enheten och välj Reparera",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",
@@ -147,6 +149,9 @@
     "frozen": "Viessmann har inte skickat några nya värden sedan __time__. Det brukar hjälpa att starta om värmesystemets internetmodul: dra ur Vitoconnect en minut, eller stäng av och slå på värmesystemet om modulen är inbyggd.",
     "write_not_applied": "Värmesystemet tog inte emot ändringen: __capability__ är __actual__ i stället för __wanted__.",
     "write_not_applied_set_point": "Värmesystemet tog inte emot ändringen: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
+    "restore_failed": "En tillfällig ändring kunde inte återställas: __capability__ är __actual__ i stället för __wanted__.",
+    "restore_failed_set_point": "En tillfällig ändring kunde inte återställas: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
+    "plan_exceeded": "__device__ har lagts till: enheterna på det här Viessmann-kontot planerar nu ungefär __calls__ API-anrop per dag för uppdateringar, fler än de __limit__ som kontot räcker till. Ändringar från Homey kan nekas senare under dagen. Välj ett längre uppdateringsintervall i en enhets inställningar.",
     "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. Försök igen om __minutes__ minuter.",
     "refresh_done": "__device__: Viessmann-funktionerna har lästs in igen. Det finns inga nya värden.",
     "refresh_done_new": "__device__: Viessmann-funktionerna har lästs in igen. Nya värden: __count__.",

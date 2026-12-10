@@ -39,6 +39,10 @@
 //
 // Every handler also gets the card's mapping (flowCards.js), for kinds that several cards share.
 // The extra devices' drivers register their own cards with the same tables (extraDriver.js).
+//
+// An action refused by a limit on writes (writeLimits.js, writeQuota.js) also tells the user in a
+// notification (withRefusalNotice), at most once an hour per device and limit: a card's error only
+// shows in the Flow's history. The card still fails with the error.
 
 const heatingCurve = require('./heatingCurve');
 const { boostsOf } = require('./boost');
@@ -49,6 +53,56 @@ const holiday = require('./holiday');
 
 /** @typedef {import('./flowCards').FlowCardMapping} FlowCardMapping */
 /** @typedef {Record<string, any> & { device: any }} CardArgs */
+
+// The errors of the limits on writes: the device's hourly limits for Flow cards (writeLimits.js)
+// and the account's limits on bursts and on the calls the day's updates need (writeQuota.js)
+const LIMIT_REFUSALS = Object.freeze(['rate_limited', 'write_burst', 'write_quota_reserved']);
+const REFUSAL_NOTICE_INTERVAL = 60 * 60 * 1000;
+
+/**
+ * Tells the user in a notification, with the device's name first, that a limit refused a write
+ * from a Flow card: the error's own text, at most once per REFUSAL_NOTICE_INTERVAL per device and
+ * kind of refusal (kept in memory). Other errors tell nothing. Never throws.
+ * @param {any} device
+ * @param {unknown} error
+ * @param {number} [now]
+ */
+async function noticeRefusal(device, error, now = Date.now()) {
+  const code = /** @type {any} */ (error)?.code;
+  if (!device || !LIMIT_REFUSALS.includes(code)) return;
+  if (!(device._refusalNotices instanceof Map)) device._refusalNotices = new Map();
+  const last = device._refusalNotices.get(code);
+  if (last !== undefined && now - last < REFUSAL_NOTICE_INTERVAL) return;
+  device._refusalNotices.set(code, now);
+  try {
+    let name = 'Viessmann';
+    try {
+      name = device.getName?.() || name;
+    } catch (nameError) {
+      // the default name
+    }
+    await device.homey?.notifications?.createNotification?.({ excerpt: `${name}: ${/** @type {Error} */ (error).message}` });
+  } catch (notifyError) {
+    device.error?.('Could not send a notification:', notifyError);
+  }
+}
+
+/**
+ * Runs an action card's write; a refusal by a limit is also told in a notification
+ * (noticeRefusal), and the card fails with the error as before.
+ * @template T
+ * @param {any} device
+ * @param {() => Promise<T>} run
+ * @returns {Promise<T>}
+ */
+async function withRefusalNotice(device, run) {
+  try {
+    return await run();
+  } catch (error) {
+    await noticeRefusal(device, error);
+    throw error;
+  }
+}
 
 /**
  * The card's capability value; throws a translated error while it is unknown.
@@ -326,7 +380,7 @@ function registerPlainFlowCards(driver, { conditions, actions }) {
       card.registerRunListener(async (/** @type {CardArgs} */ args) => {
         const { device, ...actionArgs } = args;
         const value = actionArgs[Object.keys(actionArgs)[0]]; // the value of the first argument
-        return device.writeCapability(action.capability, value);
+        return withRefusalNotice(device, () => device.writeCapability(action.capability, value));
       });
     } catch (error) {
       driver.error(`Failed to register action ${action.id}:`, error);
@@ -353,7 +407,7 @@ function registerFlowCardsWithKind(driver, { conditions, actions }) {
   for (const action of actions.filter((mapping) => mapping.kind)) {
     try {
       const card = driver.homey.flow.getActionCard(action.id);
-      card.registerRunListener(async (/** @type {CardArgs} */ args) => runAction(args, action));
+      card.registerRunListener(async (/** @type {CardArgs} */ args) => withRefusalNotice(args.device, () => runAction(args, action)));
       registerAutocomplete(card, action);
     } catch (error) {
       driver.error(`Failed to register action ${action.id}:`, error);
@@ -373,6 +427,9 @@ function registerFlowCards(driver, cards) {
 }
 
 module.exports = {
+  noticeRefusal,
+  withRefusalNotice,
+  REFUSAL_NOTICE_INTERVAL,
   CONDITIONS,
   TRIGGERS,
   ACTIONS,

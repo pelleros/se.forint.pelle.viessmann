@@ -26,12 +26,14 @@
 // shift and the slope together, so a card that changes one of them sends the current value of
 // the other (from the read-back capabilities in config/circuits.js). The command's limits come
 // from the device's command metadata; a value outside them is refused before anything is sent.
-// Writes are limited per device (writeLimits.js), and a write that changes nothing is skipped.
+// Writes are limited per device (writeLimits.js), and a write that changes nothing is skipped
+// while the curve shown is current (a poll or a write in the last minute, echoGuard.js).
 
 const { PATHS } = require('./config');
 const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
 const { takeWrite } = require('./writeLimits');
+const { shownIsCurrent, noteWritten } = require('./echoGuard');
 
 const CURVE_PATH = PATHS.HEATING_CIRCUIT_0_CURVE;
 const SHIFT = 'measure_curve_number.circuit0Shift';
@@ -41,6 +43,7 @@ const SLOPE = 'measure_curve_number.circuit0Slope';
  * @typedef {import('./commands').CommandDevice & import('./userErrors').MessageDevice & {
  *   getCapabilityValue: (name: string) => any,
  *   setCapabilityValueIfPossible: (name: string, value: any, options?: { trigger?: boolean }) => Promise<void>,
+ *   _writtenAt?: Map<string, number>,
  * }} CurveDevice
  */
 
@@ -82,8 +85,9 @@ function currentCurve(device) {
 }
 
 /**
- * Sets the shift and/or the slope. Returns false when the curve already has these values (then
- * nothing is sent or counted). `limited: false` is for restoring a temporary change.
+ * Sets the shift and/or the slope. Returns false when the curve already has these values and the
+ * curve shown is current (then nothing is sent or counted); when it may be behind the heating
+ * system, they are sent. `limited: false` is for restoring a temporary change.
  * @param {CurveDevice} device
  * @param {{ shift?: number, slope?: number }} values
  * @param {{ limited?: boolean }} [options]
@@ -95,7 +99,7 @@ async function writeCurve(device, { shift, slope }, { limited = true } = {}) {
     slope: roundToStep(slope ?? current.slope, curveConstraints(device, 'slope')),
     shift: roundToStep(shift ?? current.shift, curveConstraints(device, 'shift')),
   };
-  if (next.shift === current.shift && next.slope === current.slope) return false;
+  if (next.shift === current.shift && next.slope === current.slope && shownIsCurrent(device, [SHIFT, SLOPE])) return false;
   // Refused values do not use up a write
   checkFeatureCommand(device, CURVE_PATH, 'setCurve', next);
   if (limited) takeWrite(device, 'heatingCurve');
@@ -104,6 +108,7 @@ async function writeCurve(device, { shift, slope }, { limited = true } = {}) {
   // Shown right away; the next poll shows what the controller really has
   await device.setCapabilityValueIfPossible(SHIFT, next.shift);
   await device.setCapabilityValueIfPossible(SLOPE, next.slope);
+  noteWritten(device, [SHIFT, SLOPE]);
   return true;
 }
 

@@ -78,6 +78,9 @@ kiest. Vindt de Google Home-app de bridge niet, of blijven apparaten offline, zi
 - Programma's (comfort, eco, verlaagd), het vakantieprogramma en de eigen bedrijfsmodi van je
   apparaat vind je in Homey: in het apparaat *ViCare* of in zijn Flow-kaarten, bijvoorbeeld in een
   Flow die een Google Home-routine start.
+- Een ketel die zonder stooklijn en zonder kamervoeler naar een ingestelde watertemperatuur stookt,
+  heeft geen gewenste kamertemperatuur. Google Home kan de verwarming aan- en uitzetten; de
+  watertemperatuur stel je in Homey in (*Thermostaat verwarming* in het apparaat *ViCare*).
 - Smart Climate-ruimtes zijn alleen-lezen en bedoeld voor Homey (Insights, Flows).
 - Wijzigingen vanuit Google Home bereiken je verwarming binnen enkele seconden; de waarden in Google
   Home volgen de regelmatige updates van de app, om de paar minuten.

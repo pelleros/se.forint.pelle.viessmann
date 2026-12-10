@@ -56,7 +56,8 @@
         "last_update": "Last update: __time__",
         "no_update": "No successful update since the app started.",
         "last_error": "Last error (__time__): __message__",
-        "no_devices": "No devices added yet."
+        "no_devices": "No devices added yet.",
+        "over_plan": "More updates are planned than this account can spare: about __planned__ API calls a day, at most __limit__. Changes from Homey can be refused later in the day. Choose a longer update interval in a device's settings, or turn an event log off."
       },
       "report": {
         "title": "Report for the developer",
@@ -136,6 +137,7 @@
       }
     },
     "errors": {
+      "repair": "Authentication failed, open the device and choose Repair",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; the app tries again every hour. If it lasts, contact Viessmann's developer support.",
       "gateway_offline": "The Viessmann gateway is offline. Check that it has power and an internet connection.",
       "api_limit": "Viessmann API limit reached, updates resume at __time__.",
@@ -147,6 +149,9 @@
       "frozen": "Viessmann has sent no new values since __time__. Restarting the internet module of the heating system usually helps: unplug the Vitoconnect for a minute, or switch the heating system off and on again if the module is built in.",
       "write_not_applied": "The heating system did not take the change: __capability__ is __actual__ instead of __wanted__.",
       "write_not_applied_set_point": "The heating system did not take the change: the set point \"__capability__\" is __actual__ instead of __wanted__.",
+      "restore_failed": "A temporary change could not be undone: __capability__ is __actual__ instead of __wanted__.",
+      "restore_failed_set_point": "A temporary change could not be undone: the set point \"__capability__\" is __actual__ instead of __wanted__.",
+      "plan_exceeded": "__device__ was added: the devices of this Viessmann account now plan about __calls__ API calls a day for updates, more than the __limit__ it can spare. Changes from Homey can be refused later in the day. Choose a longer update interval in a device's settings.",
       "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes.",
       "refresh_done": "__device__: the Viessmann features have been read again. There are no new values.",
       "refresh_done_new": "__device__: the Viessmann features have been read again. New values: __count__.",

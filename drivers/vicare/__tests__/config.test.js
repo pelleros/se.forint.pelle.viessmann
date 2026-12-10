@@ -92,8 +92,8 @@ describe('Config funktioner', () => {
             max: 30,
             step: 1,
             preventInsights: true,
-            uiComponent: null,
           },
+          mirroredBy: 'target_temperature',
         }, {
           capabilityName: 'target_temperature',
           propertyPath: 'temperature.value',
@@ -722,6 +722,7 @@ describe('Config funktioner', () => {
             preventInsights: false,
             preventTag: false,
           },
+          mirroredBy: 'measure_temperature',
         }],
       },
       // The heating set point on newer devices: the same capabilities as the normal program
@@ -913,11 +914,21 @@ describe('Config funktioner', () => {
                 sv: 'Läs in Viessmann-funktioner igen',
               },
               desc: {
-                en: 'Reads the datapoints of your heating system from Viessmann again and adds values it reports now. Nothing is removed. Uses a few API calls.',
-                de: 'Liest die Datenpunkte deiner Heizung erneut von Viessmann und ergänzt Werte, die sie jetzt meldet. Es wird nichts entfernt. Verbraucht einige API-Aufrufe.',
-                nl: 'Leest de datapunten van je verwarming opnieuw bij Viessmann in en voegt waarden toe die ze nu meldt. Er wordt niets verwijderd. Gebruikt enkele API-aanroepen.',
-                fr: 'Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu\'il signale maintenant. Rien n\'est supprimé. Utilise quelques appels API.',
-                sv: 'Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.',
+                en: 'The app looks for new datapoints now and then by itself. This does it right away: reads all datapoints of your heating '
+                  + 'system from Viessmann and adds values for any that are new, for example after an update or a new accessory. Nothing is '
+                  + 'removed. Uses one API call.',
+                de: 'Die App sucht von selbst ab und zu nach neuen Datenpunkten. Dies tut es sofort: liest alle Datenpunkte deiner Heizung '
+                  + 'von Viessmann ein und ergänzt Werte für neu hinzugekommene, zum Beispiel nach einem Update oder einem neuen Zubehör. Es '
+                  + 'wird nichts entfernt. Verbraucht einen API-Aufruf.',
+                nl: 'De app zoekt zelf af en toe naar nieuwe datapunten. Dit doet het meteen: leest alle datapunten van je verwarming bij '
+                  + 'Viessmann in en voegt waarden toe voor datapunten die nieuw zijn, bijvoorbeeld na een update of een nieuw accessoire. Er '
+                  + 'wordt niets verwijderd. Gebruikt één API-aanroep.',
+                fr: 'L\'application cherche d\'elle-même de temps en temps de nouveaux points de données. Cette action le fait tout de suite '
+                  + ': elle relit chez Viessmann tous les points de données de votre chauffage et ajoute des valeurs pour ceux qui sont '
+                  + 'nouveaux, par exemple après une mise à jour ou un nouvel accessoire. Rien n\'est supprimé. Utilise un appel API.',
+                sv: 'Appen letar själv efter nya datapunkter då och då. Det här gör det direkt: läser in alla värmesystemets datapunkter från '
+                  + 'Viessmann och lägger till värden för sådana som tillkommit, till exempel efter en uppdatering eller ett nytt tillbehör. '
+                  + 'Inget tas bort. Använder ett API-anrop.',
               },
             },
           },
@@ -930,8 +941,9 @@ describe('Config funktioner', () => {
               title: { en: 'Sort values' },
               desc: {
                 en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
-                  + 'with its settings and last value. Insights history and Flows are kept.'
-                  + ' If the tile stops showing a value, choose it again in the device\'s settings.',
+                  + 'with its settings and last value. Use with care: Homey does not promise to keep the history of a value that is removed; '
+                  + 'in tests, Insights history and Flows were kept. Afterwards, choose the tile\'s value again in the device\'s settings, '
+                  + 'and restart the Matter Bridge if you use it.',
               },
             },
           },
@@ -973,12 +985,9 @@ describe('Config funktioner', () => {
             propertyPath: 'value.value',
             computed: 'power',
             capabilityOptions: {
+              // The compressor's power only
               title: {
-                en: 'Power consumption',
-                de: 'Leistungsaufnahme',
-                nl: 'Opgenomen vermogen',
-                fr: 'Puissance consommée',
-                sv: 'Effektförbrukning',
+                en: 'Power consumption (compressor)',
               },
               units: 'W',
               decimals: 0,
@@ -1163,6 +1172,7 @@ describe('Config funktioner', () => {
 
             // Testa propertyPath
             expect(actualCapability.propertyPath).toBe(expectedCapability.propertyPath);
+            expect(actualCapability.mirroredBy).toBe(expectedCapability.mirroredBy);
             expect(actualCapability.computed).toBe(expectedCapability.computed);
 
             // Testa command om det finns

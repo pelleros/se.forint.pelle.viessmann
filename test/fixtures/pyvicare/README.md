@@ -55,7 +55,9 @@ unchanged; only identifiers, timestamps, host names and formatting were changed,
    `9999000000000001`, ..., zigbee device ids `zigbee-fa4e000000000001`, circuit names
    `Heating circuit N`), set every timestamp to `2000-01-01T00:00:00.000Z`, moved URIs from
    `api.viessmann.com` to `api.viessmann-climatesolutions.com` and re-indented the JSON with two
-   spaces.
+   spaces. A later rule of the anonymizer replaced the names a user gives that were still in the
+   files (leak sensors, zigbee devices, photovoltaic strings) with `Leak sensor N`, `Device` and
+   `String N`; the hardware addresses there were already masked and stayed.
 
 ## Tests
 

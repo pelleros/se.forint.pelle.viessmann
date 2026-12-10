@@ -37,13 +37,14 @@
 // extra devices) show the written values the same way at once (showOnSharingDevices), values of a
 // heating circuit only on the devices of that circuit; without this they would show the old value
 // until the next poll. Only a successful write is shown, and showing it sends nothing.
+// A write shown is noted for the listeners' echo check (echoGuard.js).
 
 const { FEATURES, PATHS } = require('./config');
 const { featureMapper } = require('./featureMapper');
 const { sendCommands, sendCapabilityValue } = require('./commands');
 const { userError, userErrorFrom } = require('./userErrors');
-const { knownFeatures } = require('./featureCards');
-const { withWrittenValues } = require('./derivedCapabilities');
+const { knownFeatures, recordWrittenValues } = require('./featureCards');
+const { noteWritten, shownIsCurrent } = require('./echoGuard');
 
 /** @typedef {import('./config/types').CapabilityConfig} CapabilityConfig */
 
@@ -59,6 +60,7 @@ const { withWrittenValues } = require('./derivedCapabilities');
  *   setCapabilityValueIfPossible: (capabilityName: string, value: any) => Promise<void>,
  *   readCapabilityValues: (response: { data: any[] }) => Map<string, { value: any, gone: boolean }>,
  *   _featureCache?: any,
+ *   _writtenAt?: Map<string, number>,
  *   _uninitialized?: boolean,
  *   sharingDevices?: () => WriteDevice[],
  * }} WriteDevice
@@ -142,8 +144,9 @@ function writtenProperty(capabilityName, value, storedFeatures) {
 /**
  * Shows written values on the device at once: the capabilities written, then every derived
  * capability as the next poll will derive it, from the features the device last heard of with
- * the written values in place (no API call). Derived capabilities that were written themselves
- * keep their written value.
+ * the written values in place (no API call). The written values stay in those features
+ * (recordWrittenValues), so that a later write of another value derives from them too, until the
+ * next poll. Derived capabilities that were written themselves keep their written value.
  * @param {WriteDevice} device
  * @param {Record<string, any>} values capability name → value written
  */
@@ -155,11 +158,16 @@ async function showWrittenValues(device, values) {
     const write = writtenProperty(name, value, device._features);
     if (write) writes.push(write);
   }
+  noteWritten(device, Object.keys(values));
   if (writes.length === 0) return;
-  const readings = device.readCapabilityValues({ data: withWrittenValues(knownFeatures(device), writes) });
+  recordWrittenValues(device, writes);
+  const readings = device.readCapabilityValues({ data: knownFeatures(device) });
   for (const { capabilityName } of featureMapper.DERIVED) {
     const value = readings.get(capabilityName)?.value;
-    if (value !== undefined && !(capabilityName in values)) await device.setCapabilityValueIfPossible(capabilityName, value);
+    if (value !== undefined && !(capabilityName in values)) {
+      await device.setCapabilityValueIfPossible(capabilityName, value);
+      noteWritten(device, [capabilityName]);
+    }
   }
 }
 
@@ -199,14 +207,18 @@ async function executeCommand(device, path, capability, value, { restoring = fal
 }
 
 /**
- * Writes `value` to a capability of the device. Throws for a capability that cannot be changed,
- * and the user's text for a value the device cannot take.
+ * Writes `value` to a capability of the device, from a capability listener or a Flow action.
+ * Throws for a capability that cannot be changed, and the user's text for a value the device
+ * cannot take. `shownMayBeBehind` (by default: no poll or write showed the capability's value
+ * in the last minute, echoGuard.js): a derived write that would find the value in effect sends
+ * it again.
  * @param {WriteDevice} device
  * @param {string} capabilityName
  * @param {any} value
+ * @param {{ shownMayBeBehind?: boolean }} [options]
  * @returns {Promise<boolean>}
  */
-async function writeCapability(device, capabilityName, value) {
+async function writeCapability(device, capabilityName, value, { shownMayBeBehind = !shownIsCurrent(device, [capabilityName]) } = {}) {
   const derived = featureMapper.derivedByName(capabilityName);
   if (!derived?.write) {
     const target = featureMapper.commandTarget(capabilityName, device._features);
@@ -215,7 +227,7 @@ async function writeCapability(device, capabilityName, value) {
   }
   let plan;
   try {
-    plan = derived.write(value, device.deviceContext());
+    plan = derived.write(value, { ...device.deviceContext(), shownMayBeBehind });
   } catch (error) {
     throw userErrorFrom(device, error);
   }
@@ -229,5 +241,12 @@ async function writeCapability(device, capabilityName, value) {
 }
 
 module.exports = {
-  capabilitiesShowing, writtenProperty, showWrittenValues, showOnSharingDevices, onHeatingCircuit, writeCapability, executeCommand, checkOperatingMode,
+  capabilitiesShowing,
+  writtenProperty,
+  showWrittenValues,
+  showOnSharingDevices,
+  onHeatingCircuit,
+  writeCapability,
+  executeCommand,
+  checkOperatingMode,
 };

@@ -54,10 +54,18 @@ function checkUri(uri, at, problems) {
 
 function checkFeature(feature, at, problems) {
   const value = feature.properties?.value?.value;
-  if (feature.feature.endsWith('.serial') && value !== '' && !FAKE_PATTERNS.serial.test(String(value))) {
+  if (/\.(serial|etn)$/.test(feature.feature) && value !== '' && !FAKE_PATTERNS.serial.test(String(value))) {
     problems.push(`${at}.properties.value.value: ${feature.feature} is not a fake serial (${mask(value)})`);
   }
+  if (/^(water\.leakDetection\.sensors\.leakage\.\d+\.id|device\.zigbee\.parent\.id)$/.test(feature.feature) && typeof value === 'string'
+    && !/^[0#*X:.-]*$/.test(value) && !FAKE_PATTERNS.hardwareAddress.test(value)) {
+    problems.push(`${at}.properties.value.value: ${feature.feature} is not a masked or fake hardware address (${mask(value)})`);
+  }
   const name = feature.properties?.name?.value;
+  const userNamed = /^(water\.leakDetection\.sensors\.leakage\.\d+\.name|device\.name|photovoltaic\.string\.\d+)$/.test(feature.feature);
+  if (userNamed && typeof name === 'string' && name !== '' && !FAKE_PATTERNS.name.test(name)) {
+    problems.push(`${at}.properties.name.value: a name the user gives is not anonymized (${mask(name)})`);
+  }
   if (/^heating\.circuits\.\d+(\.name)?$/.test(feature.feature) && typeof name === 'string' && name !== '' && !FAKE_PATTERNS.circuitName.test(name)) {
     problems.push(`${at}.properties.name.value: circuit name is not anonymized (${mask(name)})`);
   }

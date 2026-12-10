@@ -46,7 +46,8 @@ test('after a switch, only per-circuit capabilities the new circuit does not rep
 test('poll settings that plan too many calls are refused before anything else changes', async () => {
   const device = {
     homey: {},
-    driver: { plannedCallsPerDay: jest.fn(() => 5000), _startPolling: jest.fn() },
+    // 1,200 a day now, 5,000 with the new settings
+    driver: { plannedCallsPerDay: jest.fn((sessionId, changed) => (changed ? 5000 : 1200)), _startPolling: jest.fn() },
     getStoreValue: () => 'session',
     getFeatures: jest.fn(),
     applyEnabledGroups: jest.fn(),

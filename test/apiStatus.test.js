@@ -73,6 +73,8 @@ describe('Web API', () => {
     const health = await api.getHealth({ homey });
     expect(health).toEqual({
       limit: 1450,
+      // The settings page marks an account that plans more than this
+      plannedLimit: 1400,
       resetsAt: expect.stringMatching(/T00:00:00\.000Z$/),
       accounts: [{
         account: 1, usedToday: 0, plannedPerDay: 336, devices: 1,

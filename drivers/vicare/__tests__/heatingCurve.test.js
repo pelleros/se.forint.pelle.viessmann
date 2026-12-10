@@ -63,12 +63,23 @@ test('a write to the device\'s other heating circuit goes to that circuit', asyn
   expect(sent(device)[0].feature).toBe('heating.circuits.1.heating.curve');
 });
 
-test('a value the curve already has is not sent and not counted', async () => {
+test('a value the curve already has is not sent and not counted while the curve shown is current', async () => {
   const { device } = await polledFixtureDevice();
   await expect(heatingCurve.writeCurve(device, { shift: -8, slope: 0.9 })).resolves.toBe(false);
   await expect(heatingCurve.adjustShift(device, 0)).resolves.toBe(false);
   expect(sent(device)).toEqual([]);
   expect(device._writeLimiters).toBeUndefined();
+});
+
+test('the same values are sent when the curve shown may be behind the heating system', async () => {
+  const { device } = await polledFixtureDevice();
+  // The last poll was five minutes ago: the curve may have been changed in the ViCare app
+  now += 5 * 60 * 1000;
+  await expect(heatingCurve.writeCurve(device, { shift: -8 })).resolves.toBe(true);
+  expect(sent(device)).toEqual([expect.objectContaining({ command: 'setCurve', body: { slope: 0.9, shift: -8 } })]);
+  // Just written: the same again sends nothing
+  await expect(heatingCurve.writeCurve(device, { shift: -8 })).resolves.toBe(false);
+  expect(sent(device)).toHaveLength(1);
 });
 
 test('a value outside the device\'s limits is refused before anything is sent or counted', async () => {

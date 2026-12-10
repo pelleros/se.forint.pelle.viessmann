@@ -59,6 +59,11 @@ const WRITE_MESSAGE_DURATION = 6 * 60 * MINUTE;
 const EVENT_TRIGGER_WINDOW = 2;
 // At most this many event triggers per read
 const MAX_EVENT_TRIGGERS = 20;
+// The power now (the device's own reading): unknown while the values are frozen or the device is
+// unavailable, so that Homey Energy does not count a figure that no longer holds
+const POWER_CAPABILITIES = Object.values(FEATURES).flatMap((feature) => feature.capabilities)
+  .filter((capability) => capability.computed === 'power').map((capability) => capability.capabilityName)
+  .filter((name, index, all) => all.indexOf(name) === index);
 
 class DeviceMonitor {
 
@@ -73,10 +78,10 @@ class DeviceMonitor {
     this.eventPosition = eventPositionFrom(known?.events);
     this.frozen = new FrozenValues();
     this.writes = new WriteChecks();
-    /** @type {Map<string, { wanted: unknown, actual: unknown, at: number }>} */
+    /** @type {Map<string, { wanted: unknown, actual: unknown, at: number, restore?: boolean }>} */
     this.writeProblems = new Map();
     this.problem = { faults: /** @type {string[]} */ ([]), frozenSince: /** @type {number | null} */ (null) };
-    /** @type {string | undefined} */
+    /** @type {string | undefined} the warning the device shows; undefined: not known (after a start) */
     this.warning = undefined;
     /** @type {{ lastUpdateAt: number | null, lastError: { message: string, at: number } | null }} */
     this.health = { lastUpdateAt: null, lastError: null };
@@ -152,8 +157,21 @@ class DeviceMonitor {
     const now = Date.now();
     this.health.lastUpdateAt = now;
     if (!response.data.some((feature) => FEATURES[feature.feature])) return;
-    await this.safely('computed values', () => this.applyComputedValues(response, now, triggers));
-    await this.safely('status', () => this.applyStatus(response, now, triggers));
+    const frozenSince = this.frozen.update(response, now);
+    await this.safely('computed values', () => this.applyComputedValues(response, now, triggers, frozenSince !== null));
+    await this.safely('status', () => this.applyStatus(response, now, triggers, frozenSince));
+  }
+
+  /**
+   * The power now (measure_power, measure_heat_output) becomes unknown: the values are frozen or
+   * the device is unavailable, and Homey Energy must not go on counting the last figure.
+   */
+  async clearPower() {
+    for (const name of POWER_CAPABILITIES) {
+      if (this.device.hasCapability(name) && this.device.getCapabilityValue(name) !== null) {
+        await this.safely('power', () => this.device.setCapabilityValueIfPossible(name, null, { trigger: false }));
+      }
+    }
   }
 
   /**
@@ -181,15 +199,16 @@ class DeviceMonitor {
    * @param {FeaturesResponse} response
    * @param {number} now
    * @param {boolean} triggers
+   * @param {boolean} [frozen] the values are frozen: the power now is unknown
    */
-  async applyComputedValues(response, now, triggers) {
+  async applyComputedValues(response, now, triggers, frozen = false) {
     // The poll interval sets how long a gap around midnight may be (dailyCounters.js)
     const pollInterval = this.device.driver?._calculatePollInterval?.(this.device);
     const { values, countersChanged } = this.computed.read(response, this.device.getRoles(), { now, timeZone: timeZoneOf(this.homey), pollInterval });
     for (const [name, { value, units }] of values) {
       if (!this.device.hasCapability(name)) continue;
       if (units) await this.setUnits(name, units);
-      await this.device.setCapabilityValueIfPossible(name, value, { trigger: triggers });
+      await this.device.setCapabilityValueIfPossible(name, frozen && POWER_CAPABILITIES.includes(name) ? null : value, { trigger: triggers });
     }
     if (countersChanged) await this.device.setStoreValue('dailyCounters', this.computed.dailyCounters);
   }
@@ -205,14 +224,31 @@ class DeviceMonitor {
   }
 
   /**
+   * A temporary change from a Flow that could not be undone (boost.js): the user gets a
+   * notification, and the device's warning says so until a poll shows the wanted value, a write
+   * replaces it or WRITE_MESSAGE_DURATION has passed, as for a write that did not take.
+   * @param {string} capabilityName
+   * @param {unknown} wanted
+   * @param {unknown} actual
+   */
+  async restoreFailed(capabilityName, wanted, actual) {
+    this.writeProblems.set(capabilityName, {
+      wanted, actual, at: Date.now(), restore: true,
+    });
+    await this.notify(writeMessage(this.homey, this.writeProblem(capabilityName, wanted, actual, true)));
+    await this.safely('warning', () => this.applyProblem());
+  }
+
+  /**
    * @param {FeaturesResponse} response
    * @param {number} now
    * @param {boolean} triggers
+   * @param {number | null} [frozenSince] since when the values are frozen (frozenValues.js)
    */
-  async applyStatus(response, now, triggers) {
+  async applyStatus(response, now, triggers, frozenSince = this.frozen.update(response, now)) {
     const log = this.faultLog.read(response);
     if (log.changed) await this.saveKnownMessages();
-    this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince: this.frozen.update(response, now) };
+    this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince };
     if (triggers) {
       for (const fault of log.newFaults) {
         await this.trigger('fault-reported', { code: fault.code, priority: fault.priority || '' });
@@ -230,17 +266,19 @@ class DeviceMonitor {
 
   /**
    * Checks remembered writes against the values of a poll, as the capabilities show them.
+   * Frozen values say nothing about a write: by default the device's own (applyStatus has just
+   * updated the problem).
    * @param {FeaturesResponse} response
    * @param {number} now
+   * @param {{ frozen?: boolean }} [options]
    */
-  async checkWrites(response, now) {
+  async checkWrites(response, now, { frozen = this.problem.frozenSince !== null } = {}) {
     const readings = featureMapper.readValues(response, this.device.getRoles());
     const reported = (/** @type {string} */ name) => {
       const value = readings.get(name)?.value;
       return value === undefined || value === null ? value : featureMapper.displayValue(name, value);
     };
-    // Frozen values say nothing about a write (applyStatus has just updated the problem)
-    const { rejected, confirmed } = this.writes.check(reported, now, { frozen: this.problem.frozenSince !== null });
+    const { rejected, confirmed } = this.writes.check(reported, now, { frozen });
     for (const name of confirmed) this.writeProblems.delete(name);
     for (const { capabilityName, wanted, actual } of rejected) {
       this.writeProblems.set(capabilityName, { wanted, actual, at: now });
@@ -255,9 +293,10 @@ class DeviceMonitor {
    * @param {string} capabilityName
    * @param {unknown} wanted
    * @param {unknown} actual
+   * @param {boolean} [restore] a temporary change that could not be undone
    * @returns {import('./statusMessages').WriteProblem}
    */
-  writeProblem(capabilityName, wanted, actual) {
+  writeProblem(capabilityName, wanted, actual, restore = false) {
     let options = {};
     try {
       options = this.device.getCapabilityOptions(capabilityName) || {};
@@ -265,7 +304,7 @@ class DeviceMonitor {
       // no options
     }
     return {
-      capabilityName, options, wanted, actual,
+      capabilityName, options, wanted, actual, restore,
     };
   }
 
@@ -275,12 +314,14 @@ class DeviceMonitor {
     if (this.device.hasCapability(PROBLEM_CAPABILITY)) {
       await this.device.setCapabilityValueIfPossible(PROBLEM_CAPABILITY, faults.length > 0 || frozenSince !== null);
     }
-    const writes = [...this.writeProblems].map(([name, { wanted, actual }]) => this.writeProblem(name, wanted, actual));
+    const writes = [...this.writeProblems].map(([name, { wanted, actual, restore }]) => this.writeProblem(name, wanted, actual, restore));
     const warning = warningText(this.homey, { faults, frozenSince, writes });
-    if (warning === (this.warning ?? '')) return;
-    this.warning = warning;
+    // Unknown after a start (Homey keeps a warning across restarts): set or cleared once then. A
+    // call that fails is tried again on the next poll
+    if (warning === this.warning) return;
     if (warning) await this.device.setWarning?.(warning);
     else await this.device.unsetWarning?.();
+    this.warning = warning;
   }
 
   deviceName() {
@@ -326,11 +367,14 @@ class DeviceMonitor {
     this.eventTimer = null;
   }
 
-  // Reads the new entries of the installation's event log and fires their triggers
+  // Reads the new entries of the installation's event log and fires their triggers. Not while the
+  // device is unavailable, or its poller waits after failed polls or for a Retry-After: the read
+  // would fail as the polls do, and use calls (and the login) the updates wait for
   async readEventLog() {
     await this.safely('event log', async () => {
       const minutes = eventLogMinutes(this.device.getPollSetting?.('eventLog'));
       if (!minutes) return;
+      if (this.device.getAvailable?.() === false || this.device.driver?._pollerWaiting?.(this.device.getPollingKey?.())) return;
       const now = Date.now();
       const position = startPosition(this.eventPosition, now - minutes * MINUTE);
       const response = await this.device.oAuth2Client.getEventsHistory({

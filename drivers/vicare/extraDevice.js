@@ -40,11 +40,13 @@ const { OAuth2Device } = require('homey-oauth2app');
 const { featureMapper } = require('./featureMapper');
 const capabilityWrites = require('./capabilityWrites');
 const { recordFeatures } = require('./featureCards');
+const { warnWhenOverPlan } = require('./deviceSettings');
 const { markSeen, setAvailabilitySafely } = require('./featureUpdates');
 const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
+const { isEcho, shownIsCurrent } = require('./echoGuard');
 const { loggedWrite, logUnchanged } = require('./writeLog');
 const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
@@ -59,17 +61,23 @@ const POLL_DRIVER = 'vicare';
 const JOIN_RETRY = 30 * 1000;
 
 /**
- * What an extra device does with a poll beyond its values: only checking that its writes took.
- * Faults, values that stopped updating and computed values are shown by the ViCare device.
+ * What an extra device does with a poll beyond its values: only checking that its writes took,
+ * not while the values are frozen (told from the whole poll, as on the ViCare device). Faults,
+ * values that stopped updating and computed values are shown by the ViCare device.
  */
 class ExtraDeviceMonitor extends DeviceMonitor {
 
-  /** @param {any} response the device's part of the response */
-  async onResponse(response) {
+  /**
+   * @param {any} response the device's part of the response
+   * @param {any} [polled] the whole response of the shared poll
+   */
+  async onResponse(response, polled = response) {
     const now = Date.now();
     this.health.lastUpdateAt = now;
+    const data = Array.isArray(polled?.data) ? polled.data : response.data;
+    const frozen = this.frozen.update({ data }, now) !== null;
     await this.safely('write checks', async () => {
-      await this.checkWrites(response, now);
+      await this.checkWrites(response, now, { frozen });
       await this.applyProblem();
     });
   }
@@ -157,6 +165,11 @@ class ExtraDevice extends OAuth2Device {
 
   async onOAuth2Uninit() {
     await this.stopUpdates();
+  }
+
+  // Added by the user: a notification when the account now plans more API calls than it can spare
+  async onOAuth2Added() {
+    await warnWhenOverPlan(this);
   }
 
   async onOAuth2Deleted() {
@@ -287,13 +300,14 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
-  // A listener per writable capability; a value that equals the current one sends nothing. One
-  // log line per write (writeLog.js)
+  // A listener per writable capability; a value that equals the current one, while that one is
+  // current, sends nothing (echoGuard.js). One log line per write (writeLog.js)
   registerListeners() {
     for (const name of this.getCapabilities()) {
-      if (this._listeners.includes(name) || !profiles.writableCapability(this.kind, this.extraContext(), name)) continue;
+      const writable = profiles.writableCapability(this.kind, this.extraContext(), name);
+      if (this._listeners.includes(name) || !writable) continue;
       this.registerCapabilityListener(name, async (value) => {
-        if (sameValue(value, this.getCapabilityValue(name))) {
+        if (isEcho(this, name, value, { writtenName: writable.source })) {
           logUnchanged(this, name, value);
           return;
         }
@@ -416,7 +430,7 @@ class ExtraDevice extends OAuth2Device {
         else if (gone && this.getCapabilityValue(name) !== null) await this.showValue(name, null);
       }
       await this.rememberHotWaterMode();
-      await this.getMonitor().onResponse(response);
+      await this.getMonitor().onResponse(response, rawResponse);
     } catch (error) {
       this.error('Could not apply a poll:', error);
       await setAvailabilitySafely(this, false, error instanceof Error ? error.message : String(error));
@@ -500,10 +514,13 @@ class ExtraDevice extends OAuth2Device {
   /* Writes: the same path as the ViCare device's (capabilityWrites.js) */
 
   // Writes a value of the device through the configured capability it shows
-  async writeCapability(name, value) {
+  // From a capability listener or a Flow action. The value shown may be behind the heating system
+  // when no poll or write showed it in the last minute (echoGuard.js)
+  async writeCapability(name, value, options = {}) {
     const context = this.extraContext();
     const capability = profiles.writableCapability(this.kind, context, name);
     if (!capability) throw new Error(`${name} cannot be changed`);
+    const { shownMayBeBehind = !shownIsCurrent(this, [capability.source || name]) } = options;
     let sourceValue = value;
     if (capability.toSource) {
       try {
@@ -511,6 +528,7 @@ class ExtraDevice extends OAuth2Device {
           current: this._readings.get(capability.source || '')?.value,
           lastOnMode: this.getStoreValue('lastHotWaterMode'),
           context,
+          shownMayBeBehind,
         });
       } catch (error) {
         throw userErrorFrom(this, error);
@@ -520,8 +538,11 @@ class ExtraDevice extends OAuth2Device {
         await this.showValue(name, value);
         return true;
       }
+      // Hot water switched off: "heat" brings back the mode it has now, also one chosen since the
+      // last poll (written values show in the readings)
+      if (sourceValue === profiles.HOT_WATER_OFF) await this.rememberHotWaterMode();
     }
-    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue);
+    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue, { shownMayBeBehind });
   }
 
   /*

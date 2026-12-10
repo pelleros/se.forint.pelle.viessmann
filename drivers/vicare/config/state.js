@@ -28,6 +28,7 @@
 // device reports; when they are missing, the value is left empty.
 
 const { PATHS: STATUS_PATHS } = require('./status');
+const { PATHS: THERMOSTAT_PATHS } = require('./thermostat');
 const { RUNNING_STATE_TEXTS } = require('./templates');
 const { PATHS: TEMPERATURE_PATHS } = require('./temperatures');
 
@@ -141,18 +142,35 @@ function heatingNow(read) {
 }
 
 /**
- * Hot water while heating and the cylinder is being charged (where the device reports it;
- * otherwise heating), defrost and cooling from the compressor's phase, else standby.
+ * Whether the device heats hot water now (while it heats): the cylinder is being charged, or, on
+ * a device that does not report charging at all (not in this response, not stored), a one-time
+ * charge runs while the burner does and no compressor.
  * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} context
+ * @returns {boolean}
+ */
+function heatingHotWater(read, context) {
+  if (read(HOT_WATER_CHARGING, 'active.value') === true) return true;
+  if (context.reports?.(HOT_WATER_CHARGING) || context.features?.includes(HOT_WATER_CHARGING)) return false;
+  // A running one-time charge on a boiler that doesn't report charging
+  const { compressor, burner } = runningStates(read);
+  return burner === true && compressor !== true && read(THERMOSTAT_PATHS.HOT_WATER_CHARGE, 'active.value') === true;
+}
+
+/**
+ * Hot water while heating it (heatingHotWater; otherwise heating), defrost and cooling from the
+ * compressor's phase, else standby.
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} [context]
  * @returns {string | undefined}
  */
-function operatingState(read) {
+function operatingState(read, context = {}) {
   const { compressor, phase } = runningStates(read);
   const heating = heatingNow(read);
   if (heating === undefined) return undefined;
   if (DEFROST_PHASES.includes(String(phase))) return 'defrost';
   if (phase === 'cooling' && compressor) return 'cooling';
-  if (heating) return read(HOT_WATER_CHARGING, 'active.value') === true ? 'hotWater' : 'heating';
+  if (heating) return heatingHotWater(read, context) ? 'hotWater' : 'heating';
   return 'standby';
 }
 
@@ -167,7 +185,7 @@ function statusText(read, context) {
   /** @param {string} name */
   const reading = (name) => context.readings?.get(name)?.value;
   const parts = [];
-  const state = operatingState(read);
+  const state = operatingState(read, context);
   if (state) parts.push(translate(STATES[state], language));
   const {
     compressor, burner, heatingRod, fuelCell,

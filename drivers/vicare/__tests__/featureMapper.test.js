@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('../config');
+const { isRoomSetPoint } = require('../config/thermostat');
 const {
   FeatureMapper, featureMapper, readPropertyValue, isConnected, mergeOperatingModes,
 } = require('../featureMapper');
@@ -272,6 +273,59 @@ describe('a value shown twice', () => {
     expect(options([ROOM]).uiComponent).toBe('sensor');
     // Without the device's capabilities nothing is decided
     expect(featureMapper.optionsFor(ROOM, config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, undefined, {})).not.toHaveProperty('uiComponent');
+  });
+});
+
+test('a fallback path can title its value differently: the inverter\'s output is the compressor\'s power only', () => {
+  expect(featureMapper.optionsFor('measure_power', config.PATHS.POWER_CONSUMPTION, undefined).title.en).toBe('Power consumption');
+  expect(featureMapper.optionsFor('measure_power', config.PATHS.INVERTER_POWER, undefined).title).toMatchObject({
+    en: 'Power consumption (compressor)', de: 'Leistungsaufnahme (Verdichter)',
+  });
+});
+
+describe('the standard thermostat only for a room set point', () => {
+  const NORMAL = config.PATHS.HEATING_CIRCUIT_0_TARGET;
+  const NORMAL_E3 = config.PATHS.HEATING_CIRCUIT_0_TARGET_E3;
+  const CURVE = config.PATHS.HEATING_CIRCUIT_0_CURVE;
+  const ROOM = config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE;
+  const limits = (path, max) => ({ [path]: { targetTemperature: { min: 3, max, stepping: 1 } } });
+  const names = (features, constraints) => featureMapper.capabilitiesFor(features, [], [], constraints)
+    .map(({ capability }) => capability.capabilityName);
+  const produced = (features, constraints) => featureMapper.isProduced('target_temperature', features, () => true, constraints);
+
+  test('a heating curve or a room sensor makes it a room set point, whatever its limits', () => {
+    expect(isRoomSetPoint({ features: [NORMAL, CURVE], constraints: limits(NORMAL, 82) })).toBe(true);
+    expect(isRoomSetPoint({ features: [NORMAL, ROOM], constraints: undefined })).toBe(true);
+  });
+
+  test('without either, the maximum decides: room temperatures up to 37 °C', () => {
+    expect(isRoomSetPoint({ features: [NORMAL], constraints: limits(NORMAL, 37) })).toBe(true);
+    expect(isRoomSetPoint({ features: [NORMAL], constraints: limits(NORMAL, 38) })).toBe(false);
+    expect(isRoomSetPoint({ features: [NORMAL_E3], constraints: limits(NORMAL_E3, 82) })).toBe(false);
+    // Limits of a program the device does not store count for nothing
+    expect(isRoomSetPoint({ features: [NORMAL], constraints: limits(NORMAL_E3, 30) })).toBeUndefined();
+    expect(isRoomSetPoint({ features: [NORMAL], constraints: {} })).toBeUndefined();
+  });
+
+  test('the heating set point always; the standard thermostat only where it is a room set point', () => {
+    expect(names([NORMAL], limits(NORMAL, 30))).toEqual(expect.arrayContaining(['target_temperature', 'target_temperature.heating']));
+    expect(names([NORMAL], limits(NORMAL, 82))).toContain('target_temperature.heating');
+    expect(names([NORMAL], limits(NORMAL, 82))).not.toContain('target_temperature');
+    expect(names([NORMAL, CURVE], limits(NORMAL, 82))).toContain('target_temperature');
+  });
+
+  test('unknown limits add it to no device and take it from none', () => {
+    expect(names([NORMAL], undefined)).not.toContain('target_temperature');
+    expect(produced([NORMAL], undefined)).toBe(true);
+    expect(produced([NORMAL], limits(NORMAL, 30))).toBe(true);
+    expect(produced([NORMAL], limits(NORMAL, 82))).toBe(false);
+    expect(produced([], limits(NORMAL, 30))).toBe(false);
+  });
+
+  test('the heating set point is shown where the device has no standard thermostat, as a thermostat', () => {
+    const options = (capabilities) => featureMapper.optionsFor('target_temperature.heating', NORMAL, limits(NORMAL, 82), { capabilities });
+    expect(options(['target_temperature', 'target_temperature.heating']).uiComponent).toBeNull();
+    expect(options(['target_temperature.heating'])).toMatchObject({ uiComponent: 'thermostat', min: 3, max: 82 });
   });
 });
 

@@ -73,6 +73,9 @@ you choose it. If the Google Home app can't find the bridge, or devices stay off
 - Programs (comfort, eco, reduced), the holiday program and your device's own operating modes are
   in Homey: use the *ViCare* device or its Flow cards, for example in a Flow that a Google Home
   routine starts.
+- A boiler that heats to a water temperature you set, without a heating curve or a room sensor,
+  has no room set point. Google Home can switch its heating on and off; you set the water
+  temperature in Homey (*Heating thermostat* on the *ViCare* device).
 - Smart Climate rooms are read-only and are meant for Homey (Insights, Flows).
 - Changes from Google Home reach your heating system within seconds; the values in Google Home follow
   the app's regular updates, every few minutes.

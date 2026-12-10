@@ -29,12 +29,14 @@ const { translate, formatDateTime } = require('../../lib/errorMessages');
 const { featureMapper } = require('./featureMapper');
 
 /**
- * A write the heating system did not take.
+ * A write the heating system did not take, or (`restore`) a temporary change from a Flow that
+ * could not be undone (boost.js).
  * @typedef {object} WriteProblem
  * @property {string} capabilityName
  * @property {Record<string, any>} options the capability's options on the device (units, values)
  * @property {unknown} wanted
  * @property {unknown} actual
+ * @property {boolean} [restore]
  */
 
 /**
@@ -58,6 +60,7 @@ function language(homey) {
  * @returns {string}
  */
 function describeValue(options, value, lang) {
+  if (value === null || value === undefined) return '–';
   const mode = Array.isArray(options.values) ? options.values.find((item) => item.id === value) : undefined;
   if (mode) return mode.title?.[lang] || mode.title?.en || String(value);
   const units = typeof options.units === 'string' ? options.units : options.units?.[lang] || options.units?.en;
@@ -76,18 +79,20 @@ function capabilityTitle(capabilityName, lang) {
 }
 
 /**
- * The message for a write that did not take. A set point says that it is one: its short title
- * ("Hot water", "Room") alone would read as a temperature measured.
+ * The message for a write that did not take, or a temporary change that could not be undone. A
+ * set point says that it is one: its short title ("Hot water", "Room") alone would read as a
+ * temperature measured.
  * @param {any} homey
  * @param {WriteProblem} problem
  * @returns {string}
  */
 function writeMessage(homey, {
-  capabilityName, options, wanted, actual,
+  capabilityName, options, wanted, actual, restore = false,
 }) {
   const lang = language(homey);
   const setPoint = capabilityName.split('.')[0] === 'target_temperature';
-  return translate(homey, setPoint ? 'status.write_not_applied_set_point' : 'status.write_not_applied', {
+  const key = restore ? 'status.restore_failed' : 'status.write_not_applied';
+  return translate(homey, setPoint ? `${key}_set_point` : key, {
     capability: capabilityTitle(capabilityName, lang),
     wanted: describeValue(options, wanted, lang),
     actual: describeValue(options, actual, lang),

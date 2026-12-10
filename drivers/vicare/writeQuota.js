@@ -26,15 +26,15 @@
 // per Viessmann login (OAuth session), shared by all the account's devices (lib/apiQuota.js). A
 // write is refused only when
 // - after it, the calls left today (until 00:00 UTC) would no longer cover the updates planned
-//   for the account's devices until then (pollPlan.js, pro rata), so that the updates keep
-//   running; or
+//   for the account's devices until then (pollPlan.js, pro rata, at most PLANNED_LIMIT a day: a
+//   plan that cannot fit would refuse every write all day), so that the updates keep running; or
 // - the account has sent WRITE_BURST_LIMIT writes in the last 10 minutes.
 // Normal use comes nowhere near either. Undoing a temporary change (boost.js) is never refused.
 // commands.js runs this for every write, after the command has passed its own checks; the
 // per-device hourly limits for Flow cards are in writeLimits.js.
 
 const {
-  ApiQuota, DAILY_LIMIT, WRITE_BURST_LIMIT, nextReset,
+  ApiQuota, DAILY_LIMIT, PLANNED_LIMIT, WRITE_BURST_LIMIT, nextReset,
 } = require('../../lib/apiQuota');
 const { formatDateTime } = require('../../lib/errorMessages');
 const { userError } = require('./userErrors');
@@ -58,7 +58,8 @@ function plannedUntilReset(plannedPerDay, now) {
 }
 
 /**
- * Why the account cannot spare a call for a write now, or null when it can.
+ * Why the account cannot spare a call for a write now, or null when it can. A plan of more than
+ * PLANNED_LIMIT calls a day counts as PLANNED_LIMIT.
  * @param {object} account
  * @param {number} account.usedToday the account's calls today (UTC)
  * @param {number} account.plannedPerDay the calls a day planned for its updates
@@ -70,7 +71,8 @@ function writeRefusal({
   usedToday, plannedPerDay, burstWaitMs, now,
 }) {
   const left = Math.max(0, DAILY_LIMIT - usedToday);
-  if (left - 1 < plannedUntilReset(plannedPerDay, now)) return { reason: 'quota', left, resetsAt: nextReset(now) };
+  const reserved = plannedUntilReset(Math.min(plannedPerDay, PLANNED_LIMIT), now);
+  if (left - 1 < reserved) return { reason: 'quota', left, resetsAt: nextReset(now) };
   if (burstWaitMs > 0) return { reason: 'burst', waitMs: burstWaitMs };
   return null;
 }

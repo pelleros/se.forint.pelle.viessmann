@@ -131,8 +131,9 @@ const standardModesFor = (operatingModes) => {
 
 /**
  * The command that sets the standard mode `value` on a device: the first Viessmann mode of
- * `write` the device has. A mode that already stands for the value stays (no command). Throws
- * an error with code `mode_not_available` when the device has no such mode.
+ * `write` the device has. A mode that already stands for the value stays (no command; sent again
+ * when the mode shown may be behind the heating system, `context.shownMayBeBehind`). Throws an
+ * error with code `mode_not_available` when the device has no such mode.
  * @param {string} value
  * @param {import('./types').DeviceContext} context
  * @param {string} modePath the feature path of the circuit's operating mode
@@ -142,7 +143,13 @@ function standardModeWrite(value, context, modePath) {
   const standard = STANDARD_MODES.find((mode) => mode.id === value);
   if (!standard) throw new Error(`Unknown thermostat mode: ${value}`);
   const current = context.currentValue?.('thermostat_mode.heating');
-  if (typeof current === 'string' && standard.read.includes(current)) return { commands: [], values: { thermostat_mode: value } };
+  if (typeof current === 'string' && standard.read.includes(current)) {
+    if (!context.shownMayBeBehind) return { commands: [], values: { thermostat_mode: value } };
+    return {
+      commands: [{ path: modePath, command: 'setMode', parameters: { mode: current } }],
+      values: { thermostat_mode: value, 'thermostat_mode.heating': current },
+    };
+  }
   const ids = (context.operatingModes || []).map((mode) => mode.id);
   const mode = ids.length === 0 ? standard.write[0] : standard.write.find((id) => ids.includes(id));
   if (!mode) throw Object.assign(new Error(`This device has no operating mode for "${value}"`), { code: 'mode_not_available' });

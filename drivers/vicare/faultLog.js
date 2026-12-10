@@ -124,7 +124,8 @@ class FaultLog {
 
   /**
    * Reads a successful response: the active faults, the ones that are new, the new logbook entries
-   * (oldest first; the first logbook seen is history) and whether the state should be stored.
+   * (oldest first; the first logbook seen is history, and an empty one is a position before any
+   * entry, so that its first entry is new) and whether the state should be stored.
    * @param {FeaturesResponse} response
    * @returns {{ faults: Fault[], newFaults: Fault[], logbook: LogbookEntry[], changed: boolean }}
    */
@@ -139,12 +140,16 @@ class FaultLog {
       this.state.faults = faults.map((fault) => fault.code);
       this.faults = faults;
     }
-    const entries = readLogbook(response) || [];
+    const reported = readLogbook(response);
+    const entries = reported || [];
     const seen = this.state.logbook;
     const logbook = entriesAfter(entries, seen, (entry) => entry.timestamp, logbookKey);
     this.state.logbook = logbook.position;
+    // An empty logbook seen for the first time: every entry after it is new
+    const emptySeen = !seen && reported !== undefined && entries.length === 0;
+    if (emptySeen) this.state.logbook = { at: '', keys: [] };
     return {
-      faults: this.faults, newFaults, logbook: seen ? logbook.fresh : [], changed: changed || logbook.changed,
+      faults: this.faults, newFaults, logbook: seen ? logbook.fresh : [], changed: changed || logbook.changed || emptySeen,
     };
   }
 

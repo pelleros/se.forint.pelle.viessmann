@@ -547,6 +547,56 @@ describe('writes', () => {
     expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('25 °C'));
   });
 
+  test('"heat" while Homey shows heat is sent when the mode shown may be behind the heating system', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { client, device } = await circuitOne();
+    const listener = device.__listeners.get('thermostat_mode');
+    // Just polled: Google repeating the mode costs nothing
+    await listener('heat');
+    expect(client.executeCommand).not.toHaveBeenCalled();
+    // Five minutes later the heating may have been switched off in the ViCare app
+    now += 5 * MINUTE;
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenCalledWith(expect.objectContaining({
+      feature: 'heating.circuits.1.operating.modes.active', command: 'setMode', body: { mode: 'heating' },
+    }));
+    // ...and repeated right after that write, nothing is sent again
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+  });
+
+  test('a Flow card on the circuit asking for the program shown follows the same rule', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { client, device } = await circuitOne();
+    const shown = device.getCapabilityValue('thermostat_mode.heatingProgram');
+    expect(['normal', 'reduced']).toContain(shown);
+    // Just polled: nothing to do, no error
+    await device.writeCapability('thermostat_mode.heatingProgram', shown);
+    // Later the program may have changed in the ViCare app: which one to end cannot be told
+    now += 5 * MINUTE;
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', shown)).rejects.toThrow();
+    expect(client.executeCommand).not.toHaveBeenCalled();
+  });
+
+  test('a write is not judged while the values are frozen', async () => {
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const { setup, device } = await circuitOne();
+    // The fixture's timestamps never move: after six hours of polls the values count as frozen
+    await poller(setup).start();
+    now += 6 * 60 * MINUTE;
+    await poller(setup).start();
+    await device.__listeners.get('target_temperature')(25);
+    now += 2 * MINUTE;
+    await poller(setup).start();
+    now += 2 * MINUTE;
+    await poller(setup).start();
+    expect(setup.homey.notifications.createNotification).not.toHaveBeenCalled();
+    expect(device.setWarning).not.toHaveBeenCalled();
+  });
+
   test('the one-time charge as a toggle and the second set point it heats to', async () => {
     const setup = extraHomey();
     const { features } = findFixtureDevice('vitocal_222');
@@ -719,6 +769,19 @@ describe('writes', () => {
     }));
     expect(device.getCapabilityValue('target_temperature')).toBe(50);
   });
+
+  test('heat brings back the mode chosen since the last poll, not the polled one', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal151A').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'pyvicare/Vitocal151A')[0], client);
+    expect(device.getStoreValue('lastHotWaterMode')).toBe('eco');
+    // Another mode chosen on the ViCare device shows here at once (capabilityWrites.showOnSharingDevices)
+    await device.showWrittenValues({ 'thermostat_mode.hotWater': 'comfort' });
+    const listener = device.__listeners.get('thermostat_mode');
+    await listener('off');
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({ body: { mode: 'comfort' } }));
+  });
 });
 
 describe('a write shows at once on every device of the same Viessmann device', () => {
@@ -786,6 +849,25 @@ describe('a write shows at once on every device of the same Viessmann device', (
     expect(main.getCapabilityValue('thermostat_mode')).toBe('heat');
     expect(client.executeCommand).toHaveBeenCalledTimes(2);
     expect(listened).toEqual(['thermostat_mode', 'thermostat_mode.heating']);
+  });
+
+  test('a later write through another device does not show the mode before again', async () => {
+    const {
+      main, circuitOne, hotWater,
+    } = await family('vitocal_222');
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    main.setCapabilityValue.mockClear();
+    circuitOne.setCapabilityValue.mockClear();
+    // Before the next poll, the hot water set point is changed through the hot water device
+    await hotWater.__listeners.get('target_temperature')(52);
+    expect(main.getCapabilityValue('target_temperature.hotWater')).toBe(52);
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('off');
+    expect(main.getCapabilityValue('thermostat_mode.heating')).toBe('dhw');
+    expect(circuitOne.getCapabilityValue('thermostat_mode')).toBe('off');
+    // No mode changed back and forth (each change fires the mode triggers)
+    const modes = (device) => device.setCapabilityValue.mock.calls.filter(([name]) => name.startsWith('thermostat_mode'));
+    expect(modes(main)).toEqual([]);
+    expect(modes(circuitOne)).toEqual([]);
   });
 
   test('the program, hot water set points and the one-time charge', async () => {

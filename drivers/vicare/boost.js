@@ -33,26 +33,36 @@
 // sent, so a restart of Homey or the app does not lose it: on start, every pending restore is
 // scheduled again (one that is due runs shortly after the first poll). A restore only undoes
 // the boost's own change: when the value was changed in the meantime (by the user, a Flow or
-// the controller), it is left as it is. A new boost of the same kind while one runs keeps the
-// original previous value and extends the end time. A restore that fails is retried every few
-// minutes for a day.
+// the controller), it is left as it is. A new boost of the same kind while one is in effect keeps
+// the original previous value and extends the end time; once the value was changed in the
+// meantime, a new boost starts from the value as it is. A boost whose write may have taken effect
+// (Viessmann failed on its side, or no answer) keeps its restore. A curve shift is restored on the
+// heating circuit it was made on: a circuit change restores it first. A restore that fails is
+// retried with a growing delay (and after a Retry-After) while Viessmann may still take it, for a
+// day from the first failure; one it refuses, or one that fails for a day, is given up with a
+// notification and the device's warning.
 //
 // A charge ends by itself, and another one can start later (by the controller, the user or a
 // Flow), so the charge boost stops only the charge it started itself and has seen running ever
 // since: the device reports every change of the charge (valueChanged), and once it is seen
 // ended, the restore is done and a later charge is never touched. After a restart that cannot be
 // told any more, so a stored charge restore then lets the charge end by itself. A charge that
-// already runs when the card runs is not this boost's either.
+// already runs when the card runs is not this boost's either. A start that may have taken effect
+// without an answer counts as this boost's charge; only one Viessmann refused does not.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
-const { userError } = require('./userErrors');
+const { userError, isUserError } = require('./userErrors');
 const { takeWrite } = require('./writeLimits');
+const { WRITE_CHECK_AFTER } = require('./writeChecks');
+const { shownIsCurrent } = require('./echoGuard');
 const heatingCurve = require('./heatingCurve');
 
 const STORE_KEY = 'boostRestores';
 const MINUTE = 60 * 1000;
+// A failed restore is tried again after RETRY_MS, doubling up to MAX_RETRY_MS, for GIVE_UP_MS
 const RETRY_MS = 5 * MINUTE;
+const MAX_RETRY_MS = 60 * MINUTE;
 const GIVE_UP_MS = 24 * 60 * MINUTE;
 // After a start, wait for the first poll before restoring, so the comparison uses current values
 const STARTUP_DELAY_MS = 2 * MINUTE;
@@ -61,9 +71,57 @@ const HOT_WATER_TARGET = 'target_temperature.hotWater';
 const HOT_WATER_CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
 
 /**
- * @typedef {{ previous?: number, boosted?: number, until: number }} Restore
+ * A pending restore: the value before the boost and the boosted value, when the boost ends, the
+ * heating circuit of a curve shift, and since when (and how often) restoring has failed.
+ * @typedef {{ previous?: number, boosted?: number, until: number, circuit?: string,
+ *   failedSince?: number, attempts?: number }} Restore
  * @typedef {Record<string, Restore>} Restores
  */
+
+// Errors of a command that Viessmann will not take later either: not a valid command for the
+// device (lib/commandValidation.js)
+const INVALID_COMMAND = new Set([
+  'command_not_supported', 'parameter_missing', 'parameter_wrong_type', 'parameter_value_not_supported',
+  'parameter_out_of_range', 'parameter_step', 'parameter_length',
+]);
+
+/**
+ * Whether a failed write may still have been carried out: Viessmann failed on its side (HTTP
+ * 5xx) or did not answer. Not when it was refused, or refused before it was sent. Pure.
+ * @param {any} error
+ * @returns {boolean}
+ */
+function mayHaveTakenEffect(error) {
+  const status = error?.status;
+  if (typeof status === 'number') return status >= 500;
+  return !isUserError(error);
+}
+
+/**
+ * Whether a restore that failed with this error is worth trying again: not when Viessmann
+ * refused it (HTTP 4xx, except a login that needs Repair, a timeout and too many requests) or
+ * it is no valid command for the device. Pure.
+ * @param {any} error
+ * @returns {boolean}
+ */
+function worthRetrying(error) {
+  if (INVALID_COMMAND.has(error?.code)) return false;
+  if (error?.authenticationFailed || error?.cause?.authenticationFailed) return true;
+  const status = error?.status;
+  return !(typeof status === 'number' && status >= 400 && status < 500 && ![401, 408, 429].includes(status));
+}
+
+/**
+ * The wait before the next try of a failed restore: doubling from RETRY_MS up to MAX_RETRY_MS,
+ * and at least the Retry-After of the error. Pure.
+ * @param {number} attempts failed tries so far
+ * @param {any} error
+ * @returns {number}
+ */
+function retryDelay(attempts, error) {
+  const backoff = Math.min(MAX_RETRY_MS, RETRY_MS * (2 ** Math.max(0, attempts - 1)));
+  return Math.max(backoff, Number(error?.retryAfterMs) || 0);
+}
 
 /**
  * @typedef {import('./heatingCurve').CurveDevice & {
@@ -73,6 +131,7 @@ const HOT_WATER_CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
  *   log: (...args: any[]) => void,
  *   homey: { setTimeout: (fn: () => void, ms: number) => any, clearTimeout: (timer: any) => void,
  *     __?: (key: string, tags?: Record<string, any>) => any },
+ *   _heatingCircuitId?: unknown,
  * }} BoostDevice
  */
 
@@ -113,6 +172,10 @@ const UNDO = {
     }
   },
   async curveShift(device, restore) {
+    if (restore.circuit !== undefined && String(restore.circuit) !== String(device._heatingCircuitId)) {
+      device.log('The heating curve shift was changed on another heating circuit, leaving it as it is');
+      return;
+    }
     const { shift } = heatingCurve.currentCurve(device);
     if (shift !== restore.boosted || typeof restore.previous !== 'number') {
       device.log('Heating curve shift was changed in the meantime, leaving it as it is');
@@ -128,6 +191,15 @@ const UNDO = {
       await writeCapability(device, HOT_WATER_CHARGE, 'deactivate', { restoring: true });
     }
   },
+};
+
+// The capability, the value a restore wanted and the value it has, for the user's message when
+// a restore is given up
+/** @type {Record<string, (device: BoostDevice, restore: Restore) => { capabilityName: string, wanted: any }>} */
+const RESTORED = {
+  hotWater: (device, restore) => ({ capabilityName: HOT_WATER_TARGET, wanted: restore.previous }),
+  curveShift: (device, restore) => ({ capabilityName: heatingCurve.SHIFT, wanted: restore.previous }),
+  hotWaterCharge: () => ({ capabilityName: HOT_WATER_CHARGE, wanted: 'deactivate' }),
 };
 
 class BoostController {
@@ -148,6 +220,8 @@ class BoostController {
     // In memory only: after a restart nothing is owned (see the charge above)
     /** @type {Set<string>} */
     this.owned = new Set();
+    // When this boost started a charge: a poll right after it may not show it yet
+    this.chargeStartedAt = -Infinity;
   }
 
   /** @returns {Restores} */
@@ -181,11 +255,14 @@ class BoostController {
   async boostHotWater(temperature, minutes) {
     return this.exclusive(async () => {
       const current = this.device.getCapabilityValue(HOT_WATER_TARGET);
-      const running = this.restores().hotWater;
+      // A boost still in effect is extended; after a change in the meantime this one starts anew
+      const stored = this.restores().hotWater;
+      const running = stored && current === stored.boosted ? stored : undefined;
       const previous = running ? running.previous : current;
       if (typeof previous !== 'number' || typeof current !== 'number') throw userError(this.device, 'value_unknown');
       const write = capabilityWrite(HOT_WATER_TARGET, temperature);
-      const changes = current !== temperature;
+      // The target shown may be behind the heating system: then it is sent (and restores nothing)
+      const changes = current !== temperature || !shownIsCurrent(this.device, [HOT_WATER_TARGET]);
       if (changes) {
         checkFeatureCommand(this.device, write.path, write.command, write.parameters);
         takeWrite(this.device, 'hotWaterBoost', this.now);
@@ -204,11 +281,17 @@ class BoostController {
   async boostCurveShift(change, minutes) {
     return this.exclusive(async () => {
       const { shift: current } = heatingCurve.currentCurve(this.device);
-      const running = this.restores().curveShift;
+      const circuit = String(this.device._heatingCircuitId ?? '0');
+      // A boost still in effect (on this circuit) is extended; otherwise this one starts anew
+      const stored = this.restores().curveShift;
+      const running = stored && current === stored.boosted && (stored.circuit === undefined || stored.circuit === circuit)
+        && typeof stored.previous === 'number' ? stored : undefined;
       const previous = running?.previous ?? current;
       const boosted = heatingCurve.roundToStep(previous + change, this.device._commands?.[heatingCurve.CURVE_PATH]
         ?.setCurve?.params?.shift?.constraints);
-      await this.start('curveShift', { previous, boosted, until: this.endTime(running, minutes) }, async () => {
+      await this.start('curveShift', {
+        previous, boosted, until: this.endTime(running, minutes), circuit,
+      }, async () => {
         await heatingCurve.writeCurve(this.device, { shift: boosted });
       });
     });
@@ -223,7 +306,9 @@ class BoostController {
       const running = this.restores().hotWaterCharge;
       const active = this.device.getCapabilityValue(HOT_WATER_CHARGE) === 'activate';
       if (active && !this.owned.has('hotWaterCharge')) {
-        // Someone else's charge: it ends by itself, and this boost will not stop it
+        // Someone else's charge: it ends by itself, and this boost will not stop it. Also when the
+        // value shown is not current: starting one over a charge that may still run would make
+        // this boost stop a charge it did not start
         this.device.log('A one-time charge is already running; leaving it as it is');
         return;
       }
@@ -233,20 +318,38 @@ class BoostController {
         takeWrite(this.device, 'hotWaterCharge', this.now);
       }
       await this.start('hotWaterCharge', { until: this.endTime(running, minutes) }, async () => {
-        if (!active) await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+        if (active) return; // This boost's own charge (see above): only the end time moves
+        // The charge is this boost's from before the write: one that may have taken effect
+        // without an answer keeps the restore (start), and the charge it may have started must
+        // then be stopped too. Only a write that certainly did not go through gives it back
+        const ownedBefore = this.owned.has('hotWaterCharge');
+        const startedBefore = this.chargeStartedAt;
         this.owned.add('hotWaterCharge');
+        this.chargeStartedAt = this.now();
+        try {
+          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+        } catch (error) {
+          if (!mayHaveTakenEffect(error)) {
+            if (!ownedBefore) this.owned.delete('hotWaterCharge');
+            this.chargeStartedAt = startedBefore;
+          }
+          throw error;
+        }
+        this.chargeStartedAt = this.now();
       });
     });
   }
 
   /**
    * Called by the device for every change of a capability value. A charge seen ended after
-   * this boost started it ends the charge boost: there is nothing left to stop.
+   * this boost started it ends the charge boost: there is nothing left to stop. A poll within
+   * WRITE_CHECK_AFTER of starting the charge may not show it yet, and counts for nothing.
    * @param {string} capabilityName
    * @param {any} value as the capability shows it
    */
   async valueChanged(capabilityName, value) {
     if (capabilityName !== HOT_WATER_CHARGE || value === 'activate' || !this.restores().hotWaterCharge) return;
+    if (this.now() - this.chargeStartedAt < WRITE_CHECK_AFTER) return;
     this.owned.delete('hotWaterCharge');
     try {
       await this.drop('hotWaterCharge');
@@ -270,6 +373,21 @@ class BoostController {
         }
       }
       if (errors.length > 0) throw errors[0];
+    });
+  }
+
+  /**
+   * Restores the boosts of the heating circuit (the curve shift) right away, before the device
+   * changes its heating circuit. A restore that fails is logged and stays for its circuit.
+   */
+  async endCircuitBoosts() {
+    return this.exclusive(async () => {
+      if (!this.restores().curveShift) return;
+      try {
+        await this.runRestore('curveShift');
+      } catch (error) {
+        // Logged by runRestore; the restore is never written to another circuit
+      }
     });
   }
 
@@ -300,7 +418,9 @@ class BoostController {
 
   /**
    * Stores the restore, applies the change and schedules the restore. When the change fails,
-   * the store goes back to what it was.
+   * the store goes back to what it was; except when the change may still have taken effect
+   * (mayHaveTakenEffect): then the restore stays scheduled (it writes nothing when the boost
+   * never took effect).
    * @param {string} kind
    * @param {Restore} restore
    * @param {() => Promise<void>} apply
@@ -311,6 +431,11 @@ class BoostController {
     try {
       await apply();
     } catch (error) {
+      if (mayHaveTakenEffect(error)) {
+        this.device.log(`The temporary change (${kind}) may have taken effect; its restore stays scheduled`);
+        this.schedule(kind, restore.until);
+        throw error;
+      }
       const restores = this.restores();
       if (before) restores[kind] = before;
       else delete restores[kind];
@@ -341,7 +466,8 @@ class BoostController {
   }
 
   /**
-   * Restores one kind; on failure, schedules a retry (or gives up after a day) and throws.
+   * Restores one kind; on failure, schedules a retry (retryDelay) and throws. A restore that
+   * Viessmann refused, or that failed for GIVE_UP_MS from its first failure, is given up.
    * @param {string} kind
    */
   async runRestore(kind) {
@@ -351,13 +477,38 @@ class BoostController {
     } catch (error) {
       this.device.error(`Could not restore after the temporary change (${kind}):`, error);
       const restore = this.restores()[kind];
-      if (restore && this.now() - restore.until > GIVE_UP_MS) {
-        this.device.error(`Giving up restoring ${kind}`);
-        await this.drop(kind);
-      } else if (restore) {
-        this.schedule(kind, this.now() + RETRY_MS);
+      if (!restore) throw error;
+      const now = this.now();
+      const failedSince = restore.failedSince ?? now;
+      const attempts = (restore.attempts || 0) + 1;
+      if (!worthRetrying(error) || now - failedSince >= GIVE_UP_MS) {
+        await this.giveUp(kind, restore);
+      } else {
+        await this.save({ ...this.restores(), [kind]: { ...restore, failedSince, attempts } });
+        this.schedule(kind, now + retryDelay(attempts, error));
       }
       throw error;
+    }
+  }
+
+  /**
+   * Forgets a restore that will not be done, and tells the user: a notification, and the
+   * device's warning (deviceMonitor.js).
+   * @param {string} kind
+   * @param {Restore} restore
+   */
+  async giveUp(kind, restore) {
+    this.device.error(`Giving up restoring ${kind}`);
+    await this.drop(kind);
+    const shown = RESTORED[kind]?.(this.device, restore);
+    if (!shown) return;
+    try {
+      const actual = this.device.getCapabilityValue(shown.capabilityName);
+      // The ViCare device's monitor (deviceMonitor.js)
+      const monitor = /** @type {any} */ (this.device).getMonitor?.();
+      await monitor?.restoreFailed?.(shown.capabilityName, shown.wanted, actual);
+    } catch (error) {
+      this.device.error('Could not tell about the restore given up:', error);
     }
   }
 
@@ -395,5 +546,5 @@ function boostsOf(device) {
 }
 
 module.exports = {
-  BoostController, boostsOf, STORE_KEY, RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
+  BoostController, boostsOf, mayHaveTakenEffect, worthRetrying, retryDelay, STORE_KEY, RETRY_MS, MAX_RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
 };

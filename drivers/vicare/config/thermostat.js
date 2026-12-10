@@ -46,8 +46,31 @@ const PATHS = {
   HEATING_CIRCUIT_0_TARGET_E3: 'heating.circuits.0.operating.programs.normalHeating',
 };
 
+// The highest maximum a room set point has; a set point that can go higher is a water temperature
+const ROOM_SET_POINT_MAX = 37;
+// Stored features of the heating circuit that make the normal program's set point a room set point
+const ROOM_SET_POINT_FEATURES = [CIRCUIT_PATHS.HEATING_CIRCUIT_0_CURVE, CIRCUIT_PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE];
+
+/**
+ * Whether the normal program's set point is a room set point, which Homey's standard thermostat
+ * (`target_temperature`) needs: the heating circuit has a heating curve or a room sensor, or the
+ * set point's maximum is at most ROOM_SET_POINT_MAX. Without a heating curve and a room sensor,
+ * a set point that can go higher is the boiler's water temperature. Undefined when neither is
+ * stored and the set point's limits are unknown.
+ * @param {import('./types').StoredMetadata} metadata
+ * @returns {boolean | undefined}
+ */
+function isRoomSetPoint({ features, constraints }) {
+  if (ROOM_SET_POINT_FEATURES.some((path) => features.includes(path))) return true;
+  const max = [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_TARGET_E3]
+    .filter((path) => features.includes(path))
+    .map((path) => constraints?.[path]?.targetTemperature?.max ?? constraints?.[path]?.temperature?.max)
+    .find((limit) => Number.isFinite(limit));
+  return max === undefined ? undefined : max <= ROOM_SET_POINT_MAX;
+}
+
 // The heating set point: the temperature of the normal program, as `target_temperature.heating`
-// and as the standard thermostat's `target_temperature`
+// and, where it is a room set point, as the standard thermostat's `target_temperature`
 const HEATING_TARGET = createThermostatCapability('heating', {
   en: 'Heating thermostat', de: 'Heizungsthermostat', nl: 'Thermostaat verwarming', fr: 'Thermostat chauffage', sv: 'Värmetermostat', pl: 'Termostat ogrzewania',
 }, {
@@ -64,16 +87,14 @@ const HEATING_TARGET = createThermostatCapability('heating', {
 const HEATING_TARGETS = [
   {
     ...HEATING_TARGET,
-    capabilityOptions: {
-      ...HEATING_TARGET.capabilityOptions,
-      // Not shown on the device: the standard thermostat below is its control there. It stays
-      // for Flows and the existing Flow cards
-      uiComponent: null,
-    },
+    // Not shown on a device that has the standard thermostat below: that is its control there.
+    // It stays for Flows and the existing Flow cards
+    mirroredBy: 'target_temperature',
   },
   {
     ...HEATING_TARGET,
     capabilityName: 'target_temperature',
+    available: isRoomSetPoint,
     capabilityOptions: {
       ...HEATING_TARGET.capabilityOptions,
       title: {
@@ -259,4 +280,6 @@ const DERIVED = [
   },
 ];
 
-module.exports = { PATHS, FEATURES, DERIVED };
+module.exports = {
+  PATHS, FEATURES, DERIVED, ROOM_SET_POINT_FEATURES, isRoomSetPoint,
+};

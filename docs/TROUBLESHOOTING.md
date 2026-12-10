@@ -282,7 +282,10 @@ device itself). The problems people run into most:
 ## Energy values
 
 Heat pumps that measure their own electricity use show their power, and Homey Energy shows them
-like any other device; Homey calculates the kWh from that power. The values "Electricity
+like any other device; Homey calculates the kWh from that power. Heat pumps that report only the
+power of their compressor show "Power consumption (compressor)": the heating rod, the pumps, the
+fan and the electronics are not in it, so Homey Energy shows less than the heat pump uses, most
+of all while the heating rod runs. The values "Electricity
 yesterday" and "Gas yesterday" are Viessmann's own figures for the previous day, in the unit your
 heating system reports, and they are the ones to compare with the ViCare app. They stay empty when
 Viessmann has no complete figure for yesterday. For your own sums per hour, day or month, use an

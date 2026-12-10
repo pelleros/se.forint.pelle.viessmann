@@ -40,7 +40,8 @@ Requirements: Node.js 22 and the Homey CLI (`npm install --global homey`).
 | `npm run homey:validate` | `homey app validate --level publish`. |
 | `npm run homey:run` | Run the app on your Homey (`homey app run`). Extra arguments go to the Homey CLI, e.g. `npm run homey:run -- --remote`. |
 | `npm run homey:install` | Install the app on your Homey (`homey app install`). |
-| `npm run homey:publish` | Publish the app (`homey app publish`). |
+| `npm run homey:check` | What CI checks, on a clean install: `npm ci --ignore-scripts`, lint, type check, tests with coverage, `homey app validate --level publish`, then `homey app build` and `scripts/checkPackage.js` on the package. |
+| `npm run homey:publish` | Publish the app (`homey app publish`), only after `homey:check` passed: the Homey CLI packs the local `node_modules`, so they are installed from the lockfile first. |
 | `npm run homey:twin` | Build or install the dev twin, also from a fixture without a Viessmann account; see [docs/TESTING.md](docs/TESTING.md). |
 | `npm run fixtures` | Regenerate `test/fixtures/` from the raw dumps in `documentation/json-example-files/` (maintainer only). |
 

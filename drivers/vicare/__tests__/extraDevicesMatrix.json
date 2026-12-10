@@ -915,14 +915,13 @@
         {
           "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
-          "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
+          "capabilities": ["thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":false,"min":20,"max":82,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
           },
-          "values": {"target_temperature":20,"thermostat_mode":"off","thermostat_mode.heating":"standby","thermostat_mode.heatingProgram":null}
+          "values": {"thermostat_mode":"off","thermostat_mode.heating":"standby","thermostat_mode.heatingProgram":null}
         }
       ],
       "hotWater": [
@@ -960,14 +959,13 @@
         {
           "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
-          "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
+          "capabilities": ["thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":false,"min":2,"max":80,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
           },
-          "values": {"target_temperature":50,"thermostat_mode":"heat","thermostat_mode.heating":"heating","thermostat_mode.heatingProgram":"normal"}
+          "values": {"thermostat_mode":"heat","thermostat_mode.heating":"heating","thermostat_mode.heatingProgram":"normal"}
         }
       ],
       "hotWater": [
@@ -1348,14 +1346,13 @@
         {
           "name": "Heating circuit 1",
           "id": "900001-9999000000000001-0-circuit-0",
-          "capabilities": ["target_temperature","thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
+          "capabilities": ["thermostat_mode","thermostat_mode.heating","thermostat_mode.heatingProgram"],
           "options": {
-            "target_temperature": {"title":{"en":"Room","de":"Raum","nl":"Kamer","fr":"Ambiance","sv":"Rum","pl":"Pomieszczenie"},"units":"°C","preventInsights":false,"min":20,"max":82,"step":1},
             "thermostat_mode": {"title":{"en":"Thermostat mode","de":"Thermostatmodus","nl":"Thermostaatmodus","fr":"Mode du thermostat","sv":"Termostatläge","pl":"Tryb termostatu"},"values":[{"id":"heat","title":{"en":"Heat","de":"Heizen","nl":"Verwarmen","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"uiComponent":null,"preventInsights":true},
             "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
             "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}}],"preventInsights":true,"setable":false}
           },
-          "values": {"target_temperature":40,"thermostat_mode":"off","thermostat_mode.heating":"standby","thermostat_mode.heatingProgram":null}
+          "values": {"thermostat_mode":"off","thermostat_mode.heating":"standby","thermostat_mode.heatingProgram":null}
         }
       ],
       "hotWater": [

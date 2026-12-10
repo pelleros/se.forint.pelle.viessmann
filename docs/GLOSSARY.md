@@ -38,6 +38,10 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | buffer cylinder | tile | Pufferspeicher | buffervat | ballon tampon | bufferttank | zasobnik buforowy |
 | system pressure (water pressure of the heating system) | tile, Flow | Anlagendruck | installatiedruk ¹ | pression de l'installation ¹ | systemtryck | ciśnienie w instalacji ¹ |
 | frost protection | tile | Frostschutz | vorstbeveiliging | protection antigel | frostskydd | zabezpieczenie przed zamrożeniem |
+| load class (of the compressor's runtime) | tile | Lastklasse | belastingsklasse | classe de charge | lastklass | klasa obciążenia |
+| refrigerant high / low pressure | tile | Kältemittel Hochdruck / Niederdruck | koudemiddel hoge / lage druk | fluide frigorigène haute / basse pression | köldmedium högtryck / lågtryck | czynnik chłodniczy wysokie / niskie ciśnienie |
+| stage (of the heating rod) | tile | Stufe | trap | étage | steg | stopień |
+| primary circuit speed (in %) | tile | Drehzahl Primärkreis | toerental primair circuit | vitesse circuit primaire | varvtal primärkrets | prędkość obrotowa obiegu pierwotnego |
 | defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
 | starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |
 | hysteresis | tile, Flow | Hysterese | hysterese | hystérésis | hysteres | histereza |

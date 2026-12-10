@@ -30,11 +30,13 @@
 // turned on or off, when the heating circuit changes and after the maintenance action. The
 // mapping itself is in featureMapper.js; this module applies it to a device.
 
-const { hasRoleTags } = require('./roles');
+const { hasRoleTags, effectiveRoles, inferRoles } = require('./roles');
+const { enabledGroups } = require('./optionalGroups');
 const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
 const { loggedWrite, logUnchanged } = require('./writeLog');
+const { isEcho } = require('./echoGuard');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
@@ -60,13 +62,13 @@ async function initializeCapabilities(device) {
     && (!hasRoleTags(device._roles) || featureMapper.hasRequiredRole(path, roles));
 
   for (const existingCap of device.getCapabilities()) {
-    if (!featureMapper.isProduced(existingCap, device._features, keepAllowed)) {
+    if (!featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints)) {
       await device.removeCapability(existingCap);
       device.log(`Removed capability: ${existingCap}`);
     }
   }
 
-  for (const { path, capability: { capabilityName } } of featureMapper.capabilitiesFor(device._features, roles, groups)) {
+  for (const { path, capability: { capabilityName } } of featureMapper.capabilitiesFor(device._features, roles, groups, device._constraints)) {
     if (device.hasCapability(capabilityName)) continue;
     try {
       await device.setCapabilityOptions(capabilityName, featureMapper.optionsFor(capabilityName, path, device._constraints, device.deviceContext()));
@@ -91,24 +93,6 @@ function optionsPath(capabilityName, storedFeatures) {
 }
 
 /**
- * Sets every capability's options again, from the config and the API's limits, so that devices
- * that already have a capability get changed options without a new pairing.
- * @param {any} device the ViessmannDevice
- */
-async function updateCapabilityOptions(device) {
-  const context = device.deviceContext();
-  for (const capabilityName of device.getCapabilities()) {
-    const path = optionsPath(capabilityName, device._features);
-    if (!path) continue;
-    try {
-      await device.setCapabilityOptions(capabilityName, featureMapper.optionsFor(capabilityName, path, device._constraints, context));
-    } catch (error) {
-      device.error(`Could not update the options of ${capabilityName}:`, error);
-    }
-  }
-}
-
-/**
  * A capability's options as Homey has them, or null when Homey does not give them (a capability
  * added without options may have none to give, and reading them can throw).
  * @param {any} device
@@ -120,6 +104,105 @@ function capabilityOptionsOf(device, capabilityName) {
     return device.getCapabilityOptions(capabilityName) || null;
   } catch (error) {
     return null;
+  }
+}
+
+/**
+ * Whether a capability shows the unit a response gives (Viessmann's consumption of yesterday:
+ * gas in m³ or kWh, set by each poll, deviceMonitor.js) rather than its configured one.
+ * @param {string} capabilityName
+ * @returns {boolean}
+ */
+function takesResponseUnits(capabilityName) {
+  return featureMapper.capabilityByName(capabilityName)?.computed === 'consumptionYesterday';
+}
+
+/**
+ * Whether options Homey shows differ from the options wanted: in any key that is set (Homey may
+ * add keys of its own, which count for nothing). Without options from Homey, they differ. Pure.
+ * @param {Record<string, any> | null} shown
+ * @param {Record<string, any>} wanted
+ * @returns {boolean}
+ */
+function optionsDiffer(shown, wanted) {
+  if (!shown) return true;
+  return Object.keys(wanted).some((key) => JSON.stringify(shown[key]) !== JSON.stringify(wanted[key]));
+}
+
+/**
+ * The device's operating modes, with the translated titles of the modes the app knows.
+ * @param {unknown} operatingModes the stored operating modes
+ * @returns {ModeValue[]}
+ */
+function withModeTitles(operatingModes) {
+  return (Array.isArray(operatingModes) ? operatingModes : [])
+    .map((mode) => (MODE_TITLES[mode?.id] ? { id: mode.id, title: MODE_TITLES[mode.id] } : mode));
+}
+
+/**
+ * The values of the operating mode capability for a device: the values it offers that the device
+ * has (in their order), then the device's other modes, with the titles the app knows. Pure.
+ * @param {unknown} currentValues the values the capability offers
+ * @param {unknown} operatingModes the stored operating modes
+ * @returns {ModeValue[]}
+ */
+function operatingModeValues(currentValues, operatingModes) {
+  return mergeOperatingModes(Array.isArray(currentValues) ? currentValues : [], withModeTitles(operatingModes));
+}
+
+/**
+ * A capability's options on a device: the configured ones with the API's limits and the options
+ * that depend on the device (featureMapper.optionsFor), and for the operating mode the device's
+ * own modes (operatingModeValues). Undefined for a capability that no stored feature produces.
+ * Pure.
+ * @param {string} capabilityName
+ * @param {{ features?: string[], constraints?: Record<string, any>, operatingModes?: unknown }} stored
+ * @param {import('./config/types').DeviceContext} context
+ * @returns {Record<string, any> | undefined}
+ */
+function deviceOptions(capabilityName, stored, context) {
+  const path = optionsPath(capabilityName, stored.features);
+  if (!path) return undefined;
+  const options = featureMapper.optionsFor(capabilityName, path, stored.constraints, context);
+  if (capabilityName !== getCapability(PATHS.HEATING_CIRCUIT_0_MODE).capabilityName) return options;
+  if (withModeTitles(stored.operatingModes).length === 0) return options;
+  return { ...options, values: operatingModeValues(options.values, stored.operatingModes) };
+}
+
+/**
+ * The options a start gives a capability (deviceOptions, from the device's stored metadata), or
+ * null for a capability no stored feature produces. "Sort values" gives them to a capability
+ * whose options Homey does not give (capabilitySort.js).
+ * @param {any} device the ViessmannDevice
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function configuredOptions(device, capabilityName) {
+  const stored = { features: device._features, constraints: device._constraints, operatingModes: device._operatingModes };
+  return deviceOptions(capabilityName, stored, device.deviceContext()) || null;
+}
+
+/**
+ * Sets every capability's options again where they differ from what Homey has, from the config
+ * and the API's limits (deviceOptions), so that devices that already have a capability get
+ * changed options without a new pairing; an unchanged device sets none (each call costs Homey
+ * time). A unit a response gave (takesResponseUnits) stays as Homey shows it.
+ * @param {any} device the ViessmannDevice
+ */
+async function updateCapabilityOptions(device) {
+  const context = device.deviceContext();
+  const stored = { features: device._features, constraints: device._constraints, operatingModes: device._operatingModes };
+  for (const capabilityName of device.getCapabilities()) {
+    try {
+      const options = deviceOptions(capabilityName, stored, context);
+      if (!options) continue;
+      const shown = capabilityOptionsOf(device, capabilityName);
+      const shownUnits = takesResponseUnits(capabilityName) ? shown?.units : undefined;
+      const wanted = typeof shownUnits === 'string' ? { ...options, units: shownUnits } : options;
+      if (optionsDiffer(shown, wanted)) await device.setCapabilityOptions(capabilityName, wanted);
+    } catch (error) {
+      device.error(`Could not update the options of ${capabilityName}:`, error);
+    }
   }
 }
 
@@ -172,54 +255,25 @@ async function followCommandOptions(device) {
 }
 
 /**
- * The device's operating modes, with the translated titles of the modes the app knows.
- * @param {unknown} operatingModes the stored operating modes
- * @returns {ModeValue[]}
- */
-function withModeTitles(operatingModes) {
-  return (Array.isArray(operatingModes) ? operatingModes : [])
-    .map((mode) => (MODE_TITLES[mode?.id] ? { id: mode.id, title: MODE_TITLES[mode.id] } : mode));
-}
-
-/**
- * The options a start gives a capability: from the config and the API's limits
- * (updateCapabilityOptions), and for the operating mode the device's own modes
- * (initializeOperatingModes). Null for a capability no stored feature produces.
- * @param {any} device the ViessmannDevice
- * @param {string} capabilityName
- * @returns {Record<string, any> | null}
- */
-function configuredOptions(device, capabilityName) {
-  const path = optionsPath(capabilityName, device._features);
-  if (!path) return null;
-  const options = featureMapper.optionsFor(capabilityName, path, device._constraints, device.deviceContext());
-  const deviceModes = withModeTitles(device._operatingModes);
-  if (capabilityName !== getCapability(PATHS.HEATING_CIRCUIT_0_MODE).capabilityName || deviceModes.length === 0) return options;
-  return { ...options, values: mergeOperatingModes(Array.isArray(options.values) ? options.values : [], deviceModes) };
-}
-
-/**
- * Sets the values of the operating mode capability to the device's modes: the values it offers
- * that the device has (in their order), then the device's other modes. Without known device
- * modes the capability keeps what it offers. A failure is not that bad: the capability keeps
- * its values.
+ * Sets the values of the operating mode capability to the device's modes (operatingModeValues),
+ * where they differ. Without known device modes the capability keeps what it offers. A failure is
+ * not that bad: the capability keeps its values.
  * @param {any} device the ViessmannDevice
  */
 async function initializeOperatingModes(device) {
   try {
-    const deviceModes = withModeTitles(device._operatingModes);
-    if (deviceModes.length === 0) return;
+    if (withModeTitles(device._operatingModes).length === 0) return;
 
     const { capabilityName } = getCapability(PATHS.HEATING_CIRCUIT_0_MODE);
     if (!device.hasCapability(capabilityName)) return;
 
     const capabilityOptions = capabilityOptionsOf(device, capabilityName) || {};
-    const currentModes = Array.isArray(capabilityOptions.values) ? capabilityOptions.values : [];
-    const values = mergeOperatingModes(currentModes, deviceModes);
+    const values = operatingModeValues(capabilityOptions.values, device._operatingModes);
 
     if (process.env.DEBUG) {
       device.log('[ViessmannDevice::initializeOperatingModes] Operating modes:', values.map((mode) => mode.id));
     }
+    if (JSON.stringify(values) === JSON.stringify(capabilityOptions.values)) return;
     await device.setCapabilityOptions(capabilityName, { ...capabilityOptions, values });
   } catch (err) {
     if (process.env.DEBUG) {
@@ -229,8 +283,38 @@ async function initializeOperatingModes(device) {
 }
 
 /**
+ * The capabilities, in their order, and their options that a device paired with this store gets
+ * on its first start (initializeCapabilities, updateCapabilityOptions, initializeOperatingModes),
+ * for the device list: Homey then creates them with the device in one step, and the start has
+ * nothing left to add or set. Optional groups are off, as on a new device. Pure.
+ * @param {{ features?: string[], constraints?: Record<string, any>, operatingModes?: any[],
+ *   commandMetadata?: Record<string, any>, roles?: unknown }} store what pairing stores
+ * @returns {{ capabilities: string[], capabilitiesOptions: Record<string, Record<string, any>> }}
+ */
+function pairedCapabilities(store) {
+  const features = Array.isArray(store.features) ? store.features : [];
+  const roles = effectiveRoles(/** @type {any} */ (store.roles), inferRoles(features));
+  /** @type {string[]} */
+  const capabilities = [];
+  for (const { capability } of featureMapper.capabilitiesFor(features, roles, enabledGroups(() => undefined), store.constraints)) {
+    if (!capabilities.includes(capability.capabilityName)) capabilities.push(capability.capabilityName);
+  }
+  const context = {
+    features, operatingModes: Array.isArray(store.operatingModes) ? store.operatingModes : [], commandMetadata: store.commandMetadata, capabilities,
+  };
+  /** @type {Record<string, Record<string, any>>} */
+  const capabilitiesOptions = {};
+  for (const name of capabilities) {
+    const options = deviceOptions(name, { ...store, features }, context);
+    if (options) capabilitiesOptions[name] = options;
+  }
+  return { capabilities, capabilitiesOptions };
+}
+
+/**
  * Registers one listener per writable capability the device has (a command or a derived
- * `write`), once. A value that equals the current one sends nothing, so a Matter bridge or voice
+ * `write`), once. A value that equals the current one, while that one is current (a poll or a
+ * write less than a minute ago, echoGuard.js), sends nothing, so a Matter bridge or voice
  * assistant repeating the set point costs no API call. A capability the device does not have yet
  * gets its listener on a later run (e.g. after an extended poll found its feature).
  * @param {any} device the ViessmannDevice
@@ -247,7 +331,7 @@ async function registerCapabilityListeners(device) {
       }
       // One log line per write (writeLog.js)
       device.registerCapabilityListener(capabilityName, async (/** @type {any} */ value) => {
-        if (value === device.getCapabilityValue(capabilityName)) {
+        if (isEcho(device, capabilityName, value)) {
           logUnchanged(device, capabilityName, value);
           return;
         }
@@ -261,6 +345,8 @@ async function registerCapabilityListeners(device) {
 }
 
 module.exports = {
+  pairedCapabilities,
+  optionsDiffer,
   initializeCapabilities,
   updateCapabilityOptions,
   followCommandOptions,

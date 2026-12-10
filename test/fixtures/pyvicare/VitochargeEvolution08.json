@@ -1302,7 +1302,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "value": "B"
+          "value": "String 0"
         }
       },
       "timestamp": "2000-01-01T00:00:00.000Z",
@@ -1421,7 +1421,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "value": "A"
+          "value": "String 2"
         }
       },
       "timestamp": "2000-01-01T00:00:00.000Z",

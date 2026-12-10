@@ -72,6 +72,9 @@ test.each(Object.keys(EXPECTED))('pairing %s yields the same device names and da
     .find((candidate) => candidate.devices.some((device) => device.deviceType === 'heating'));
   expect(paired[0].store).toMatchObject({ installationId: gateway.installationId, gatewaySerial: gateway.serial, deviceId: '0' });
   expect(client.getFeatures).toHaveBeenCalledWith({ installationId: gateway.installationId, gatewaySerial: gateway.serial, deviceId: '0' });
+  // Homey creates the capabilities with the device, with their options (capabilitySetup.js)
+  expect(paired[0].capabilities.length).toBeGreaterThan(20);
+  expect(Object.keys(paired[0].capabilitiesOptions)).toEqual(paired[0].capabilities);
 });
 
 describe('with a realistic installations response', () => {

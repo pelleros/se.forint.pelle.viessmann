@@ -71,3 +71,77 @@ test('numbers have at most one decimal, with a decimal comma where the language 
   expect([formatNumber(20, 'sv'), formatNumber(20.04, 'en'), formatNumber(20.25, 'de'), formatNumber(7.5, undefined)])
     .toEqual(['20', '20', '20,3', '7.5']);
 });
+
+describe('a one-time charge on a boiler that does not report charging', () => {
+  // eslint-disable-next-line global-require
+  const { featureMapper } = require('../featureMapper');
+  // eslint-disable-next-line global-require
+  const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const ONE_TIME_CHARGE = PATHS.HOT_WATER_CHARGE;
+
+  // The states of a fixture's response, changed by `change`, for a device that stored `stored`
+  function states(name, change = () => {}, { stored } = {}) {
+    const { features, identity } = findFixtureDevice(name);
+    const response = clone(features);
+    change(response.data);
+    const feature = (path) => response.data.find((entry) => entry.feature === path);
+    const readings = featureMapper.readValues(response, identity.roles, {
+      language: 'en', features: stored ?? features.data.filter((entry) => entry.isEnabled).map((entry) => entry.feature),
+    });
+    return {
+      state: readings.get('measure_operating_state').value,
+      heating: readings.get('measure_heating_active').value,
+      text: readings.get('measure_status_text').value,
+      feature,
+    };
+  }
+  const setActive = (path, active) => (data) => {
+    data.find((entry) => entry.feature === path).properties.active.value = active;
+  };
+  const both = (...changes) => (data) => changes.forEach((change) => change(data));
+
+  test('the fixture is a running boiler without charging, a one-time charge and a compressor', () => {
+    const { feature } = states('pyvicare/Vitodens200W_B2HF');
+    expect(feature(HOT_WATER_CHARGING)).toBeUndefined();
+    expect(feature(PATHS.COMPRESSOR)).toBeUndefined();
+    expect(feature(PATHS.BURNER).properties.active.value).toBe(true);
+    expect(feature(ONE_TIME_CHARGE).properties.active.value).toBe(false);
+  });
+
+  test('no one-time charge: heating', () => {
+    expect(states('pyvicare/Vitodens200W_B2HF')).toMatchObject({ state: 'heating', heating: true });
+  });
+
+  test('a running one-time charge: hot water, with the status text of hot water charging', () => {
+    const { state, heating, text } = states('pyvicare/Vitodens200W_B2HF', setActive(ONE_TIME_CHARGE, true));
+    expect(state).toBe('hotWater');
+    expect(heating).toBe(true);
+    expect(text).toMatch(/^Hot water/);
+    expect(text).not.toMatch(/hot water \d/);
+  });
+
+  test('a one-time charge while the burner is off: not hot water', () => {
+    const { state, heating } = states('pyvicare/Vitodens200W_B2HF', both(setActive(ONE_TIME_CHARGE, true), setActive(PATHS.BURNER, false)));
+    expect(state).toBe('standby');
+    expect(heating).toBe(false);
+  });
+
+  test('a device that reports charging decides by it alone, also when charging is missing from one response', () => {
+    const withCharging = (data) => data.push({
+      feature: HOT_WATER_CHARGING, isEnabled: true, properties: { active: { type: 'boolean', value: false } }, commands: {},
+    });
+    expect(states('pyvicare/Vitodens200W_B2HF', both(withCharging, setActive(ONE_TIME_CHARGE, true))).state).toBe('heating');
+    const { features } = findFixtureDevice('pyvicare/Vitodens200W_B2HF');
+    const stored = [...features.data.filter((entry) => entry.isEnabled).map((entry) => entry.feature), HOT_WATER_CHARGING];
+    expect(states('pyvicare/Vitodens200W_B2HF', setActive(ONE_TIME_CHARGE, true), { stored }).state).toBe('heating');
+  });
+
+  test('a heat pump is unchanged by a one-time charge', () => {
+    for (const name of ['vitocal_222', 'pyvicare/Vitocal250A']) {
+      const before = states(name, setActive(ONE_TIME_CHARGE, false));
+      const after = states(name, setActive(ONE_TIME_CHARGE, true));
+      expect([name, after.state, after.heating]).toEqual([name, before.state, before.heating]);
+    }
+  });
+});

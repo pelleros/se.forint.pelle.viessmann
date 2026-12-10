@@ -22,6 +22,7 @@ const FORBIDDEN = [
   { pattern: /^test(\/|$)/, reason: 'tests and fixtures' },
   { pattern: /^docs(\/|$)/, reason: 'documentation' },
   { pattern: /^documentation(\/|$)/, reason: 'local API dumps' },
+  { pattern: /^troubleshooting(\/|$)/, reason: 'local troubleshooting data' },
   { pattern: /^scripts(\/|$)/, reason: 'development scripts' },
   { pattern: /^coverage(\/|$)/, reason: 'coverage report' },
   { pattern: /\.md$/i, reason: 'Markdown file' },

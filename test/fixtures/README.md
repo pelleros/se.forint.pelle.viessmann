@@ -23,9 +23,11 @@ Anonymized responses from the Viessmann IoT API, one set per installation type:
 All files were produced from real dumps by `scripts/anonymizeDump.js` (via
 `scripts/generateFixtures.js`), which uses the rules in `lib/anonymize.js` (the app anonymizes its
 troubleshooting data with the same rules, but with placeholders such as `anonymized-serial-1`). Installation ids, gateway, boiler, BMU, device and controller
-serials, material numbers, zigbee device ids, addresses, descriptions, building contact fields,
-service partner names and user-defined circuit names are replaced by obviously fake values
-(`900001`, `9999000000000001`, `zigbee-fa4e000000000001`, `anonymized`, `Heating circuit 0`, ...),
+serials, the devices' electronic traceability numbers (`device.etn`, replaced like a serial), material numbers, zigbee device ids, hardware addresses (leak
+sensors, a zigbee device's parent), addresses, descriptions, building contact fields, service partner
+names and the names a user gives (heating circuits, leak sensors, devices, photovoltaic strings) are
+replaced by obviously fake values (`900001`, `9999000000000001`, `zigbee-fa4e000000000001`,
+`fa4e000000000001`, `anonymized`, `Heating circuit 0`, `Leak sensor 0`, `Device`, `String 0`, ...),
 all timestamps are set to `2000-01-01T00:00:00.000Z` and URIs use
 `api.viessmann-climatesolutions.com`. Feature names, properties, commands and constraints are
 unchanged.

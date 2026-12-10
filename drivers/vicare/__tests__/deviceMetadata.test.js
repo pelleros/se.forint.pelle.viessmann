@@ -76,6 +76,51 @@ describe('merging a fresh read with the stored metadata', () => {
     expect(mergeMetadata({ features: ['a'] }, undefined)).toEqual({ features: ['a'], constraints: {}, operatingModes: undefined });
   });
 
+  test('a feature read without any commands keeps its stored limits and commands, on the same circuit', () => {
+    const HOT_WATER = 'heating.dhw.temperature.main';
+    const limits = { temperature: { min: 10, max: 60, stepping: 1 } };
+    const commands = { setTargetTemperature: { isExecutable: true, params: { temperature: { constraints: limits.temperature } } } };
+    const stored = {
+      features: [HOT_WATER], constraints: { [HOT_WATER]: limits }, commandMetadata: { [HOT_WATER]: commands }, heatingCircuitId: '0',
+    };
+    // Viessmann sends the feature with empty commands for a while
+    const emptied = {
+      features: [HOT_WATER], constraints: { [HOT_WATER]: {} }, commandMetadata: { [HOT_WATER]: {} }, heatingCircuitId: '0', operatingModes: [],
+    };
+    const merged = mergeMetadata(stored, emptied);
+    expect(merged.constraints[HOT_WATER]).toEqual(limits);
+    expect(merged.commandMetadata[HOT_WATER]).toEqual(commands);
+
+    // Limits it reports replace the stored ones
+    const changed = { temperature: { min: 10, max: 70, stepping: 1 } };
+    const reported = mergeMetadata(stored, {
+      ...emptied, constraints: { [HOT_WATER]: changed }, commandMetadata: { [HOT_WATER]: { setTargetTemperature: { params: { temperature: { constraints: changed.temperature } } } } },
+    });
+    expect(reported.constraints[HOT_WATER]).toEqual(changed);
+
+    // Another heating circuit's stored entries describe other features: not kept
+    const otherCircuit = mergeMetadata(stored, { ...emptied, heatingCircuitId: '1' });
+    expect(otherCircuit.constraints[HOT_WATER]).toEqual({});
+    expect(otherCircuit.commandMetadata[HOT_WATER]).toEqual({});
+  });
+
+  test('the maintenance action keeps them through a read without commands', async () => {
+    const HOT_WATER = 'heating.dhw.temperature.main';
+    const limits = { temperature: { min: 10, max: 60, stepping: 1 } };
+    const device = fakeDevice({
+      store: {
+        features: [HOT_WATER], constraints: { [HOT_WATER]: limits }, commandMetadata: { [HOT_WATER]: { setTargetTemperature: {} } }, heatingCircuitId: '0',
+      },
+    });
+    const fresh = readDeviceMetadata({
+      data: [{
+        feature: HOT_WATER, isEnabled: true, properties: { value: { value: 50 } }, commands: {},
+      }],
+    });
+    expect(fresh.constraints[HOT_WATER]).toEqual({});
+    expect(mergeWithStored(device, fresh).constraints[HOT_WATER]).toEqual(limits);
+  });
+
   test('the device merges with what its store holds', () => {
     const device = fakeDevice({ store: { features: ['a'], constraints: { a: {} }, operatingModes: [{ id: 'dhw' }] } });
     expect(mergeWithStored(device, { features: ['b'] })).toEqual({ features: ['a', 'b'], constraints: { a: {} }, operatingModes: [{ id: 'dhw' }] });
@@ -137,6 +182,20 @@ describe('features and roles found while polling', () => {
     expect(device.stored.features).toEqual(['a', 'b']);
     expect(device.initializeCapabilities).toHaveBeenCalled();
     expect(device.registerCapabilityListeners).toHaveBeenCalled();
+  });
+
+  test('stores the limits and commands of the features it finds, with the stored ones, for after a restart', async () => {
+    const HOT_WATER_2 = 'heating.dhw.temperature.temp2';
+    const limits = { temperature: { min: 10, max: 60, stepping: 1 } };
+    const commands = { setTargetTemperature: { isExecutable: true, params: { temperature: { type: 'number', constraints: limits.temperature } } } };
+    const device = fakeDevice({
+      features: ['a'], store: { features: ['a'], constraints: { a: { mode: { enum: ['x'] } } }, commandMetadata: { a: { setMode: {} } } },
+    });
+    await addNewFeatures(device, { data: [enabled('a'), { ...enabled(HOT_WATER_2, { value: { value: 50 } }), commands }] });
+    expect(device.stored.features).toEqual(['a', HOT_WATER_2]);
+    expect(device.stored.constraints).toEqual({ a: { mode: { enum: ['x'] } }, [HOT_WATER_2]: limits });
+    expect(device.stored.commandMetadata).toEqual({ a: { setMode: {} }, [HOT_WATER_2]: commands });
+    expect(device._constraints).toEqual(device.stored.constraints);
   });
 
   test('nothing new changes nothing; a failure is logged and keeps the device running', async () => {

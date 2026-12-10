@@ -34,7 +34,7 @@
         "fix": "Le rapport de cette page utilise la connexion d'un appareil déjà ajouté. Ajoutez d'abord un appareil Viessmann ViCare, puis réessayez. Pendant l'ajout d'un appareil, le rapport peut aussi être préparé juste après la connexion Viessmann, sans ajouter d'appareil."
       },
       "reauth": {
-        "title": "Appareil indisponible après des semaines ou des mois (« Authentication failed » ou connexion perdue)",
+        "title": "Appareil indisponible après des semaines ou des mois (« Échec de l'authentification » ou connexion perdue)",
         "fix": "Les courtes pannes chez Viessmann se résolvent d'elles-mêmes. Si l'appareil reste indisponible, votre connexion Viessmann a probablement expiré, par exemple après un changement de mot de passe. Ouvrez l'appareil, allez dans ses paramètres, choisissez Réparer et reconnectez-vous avec votre compte ViCare."
       },
       "report": "Le problème persiste ? Ouvrez l'app Viessmann ViCare dans Homey, envoyez un rapport de diagnostic et décrivez brièvement ce que vous avez fait et ce que vous avez vu."
@@ -56,7 +56,8 @@
       "last_update": "Dernière mise à jour : __time__",
       "no_update": "Aucune mise à jour réussie depuis le démarrage de l'application.",
       "last_error": "Dernière erreur (__time__) : __message__",
-      "no_devices": "Aucun appareil ajouté pour l'instant."
+      "no_devices": "Aucun appareil ajouté pour l'instant.",
+      "over_plan": "Plus de mises à jour sont prévues que ce compte n'en permet : environ __planned__ appels API par jour, __limit__ au maximum. Les modifications depuis Homey peuvent être refusées plus tard dans la journée. Choisissez un intervalle de mise à jour plus long dans les réglages d'un appareil, ou désactivez un journal des événements."
     },
     "report": {
       "title": "Rapport pour le développeur",
@@ -132,6 +133,7 @@
     }
   },
   "errors": {
+    "repair": "Échec de l'authentification, ouvrez l'appareil et choisissez Réparer",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; l'app réessaie toutes les heures. Si cela persiste, contactez le support développeurs de Viessmann.",
     "gateway_offline": "La passerelle Viessmann est hors ligne. Vérifiez qu'elle est alimentée et connectée à Internet.",
     "api_limit": "Limite de l'API Viessmann atteinte, les mises à jour reprennent à __time__.",
@@ -147,6 +149,9 @@
     "frozen": "Viessmann n'a envoyé aucune nouvelle valeur depuis __time__. Redémarrer le module internet du chauffage aide généralement : débranchez la Vitoconnect pendant une minute, ou éteignez et rallumez le chauffage si le module est intégré.",
     "write_not_applied": "Le chauffage n'a pas pris en compte la modification : __capability__ vaut __actual__ au lieu de __wanted__.",
     "write_not_applied_set_point": "Le chauffage n'a pas pris en compte la modification : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
+    "restore_failed": "Une modification temporaire n'a pas pu être annulée : __capability__ vaut __actual__ au lieu de __wanted__.",
+    "restore_failed_set_point": "Une modification temporaire n'a pas pu être annulée : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
+    "plan_exceeded": "__device__ a été ajouté : les appareils de ce compte Viessmann prévoient maintenant environ __calls__ appels API par jour pour les mises à jour, plus que les __limit__ que le compte permet. Les modifications depuis Homey peuvent être refusées plus tard dans la journée. Choisissez un intervalle de mise à jour plus long dans les réglages d'un appareil.",
     "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
     "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
     "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",

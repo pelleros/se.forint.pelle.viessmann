@@ -202,19 +202,24 @@ class FeatureMapper {
    * order of new devices (config/order.js; PATHS order within the same place). A capability
    * fed by several paths is listed once per path; a derived capability once, with its first
    * stored source. Features of an optional group count only when the group is in
-   * `enabledGroups`.
+   * `enabledGroups`. A capability with an `available` condition is listed only when the
+   * condition holds for the stored features and constraints.
    * @param {string[]} storedFeatures
    * @param {string[]} roles
    * @param {string[]} [enabledGroups]
+   * @param {Record<string, Record<string, any>>} [constraints] the stored constraints
    * @returns {{ path: string, capability: CapabilityConfig | DerivedCapabilityConfig }[]}
    */
-  capabilitiesFor(storedFeatures, roles, enabledGroups = []) {
+  capabilitiesFor(storedFeatures, roles, enabledGroups = [], constraints = undefined) {
     /** @type {{ path: string, capability: CapabilityConfig | DerivedCapabilityConfig }[]} */
     const result = [];
+    const metadata = { features: storedFeatures, constraints };
     for (const path of Object.values(this.PATHS)) {
       if (!this.hasRequiredRole(path, roles) || !this.isAvailable(path, storedFeatures)) continue;
       if (!this.isInEnabledGroup(path, enabledGroups)) continue;
-      for (const capability of this.FEATURES[path]?.capabilities || []) result.push({ path, capability });
+      for (const capability of this.FEATURES[path]?.capabilities || []) {
+        if (!capability.available || capability.available(metadata) === true) result.push({ path, capability });
+      }
     }
     for (const derived of this.DERIVED) {
       const path = derivedSource(derived, storedFeatures,
@@ -225,17 +230,22 @@ class FeatureMapper {
   }
 
   /**
-   * True when a stored feature that `allowPath` accepts still produces the capability.
+   * True when a stored feature that `allowPath` accepts still produces the capability. A
+   * capability whose `available` condition cannot tell yet (undefined) counts as produced, so
+   * that a device keeps it.
    * @param {string} capabilityName
    * @param {string[]} storedFeatures
    * @param {(path: string) => boolean} allowPath
+   * @param {Record<string, Record<string, any>>} [constraints] the stored constraints
    * @returns {boolean}
    */
-  isProduced(capabilityName, storedFeatures, allowPath) {
+  isProduced(capabilityName, storedFeatures, allowPath, constraints = undefined) {
     const derived = this.derivedByName(capabilityName);
     if (derived) return Boolean(derivedSource(derived, storedFeatures, allowPath));
+    const metadata = { features: storedFeatures, constraints };
     return Object.values(this.PATHS).some((path) => this.isAvailable(path, storedFeatures)
-      && (this.FEATURES[path]?.capabilities || []).some((capability) => capability.capabilityName === capabilityName)
+      && (this.FEATURES[path]?.capabilities || []).some((capability) => capability.capabilityName === capabilityName
+        && (!capability.available || capability.available(metadata) !== false))
       && allowPath(path));
   }
 
@@ -255,14 +265,16 @@ class FeatureMapper {
   }
 
   /**
-   * The options a device sets on a capability fed by `path`: the configured options, with the
+   * The options a device sets on a capability fed by `path`: the configured options (of that
+   * path, else of the first path that has the capability), with the
    * temperature limits the API reports for the path's command (`temperature` or
    * `targetTemperature`) as min, max and step, or else the limits of the capability's own
    * command parameter. An enum capability with `enumParameter` offers only the values the
    * command accepts (unknown ones with a title made from their id); a derived capability adds
    * the options that depend on the device. A capability `mirroredBy` another is hidden from the
-   * device view on a device that has that one, and shown on one without it (only decided when
-   * `context.capabilities` lists the device's capabilities).
+   * device view on a device that has that one, and shown on one without it (a set point as a
+   * thermostat, anything else as a sensor; only decided when `context.capabilities` lists the
+   * device's capabilities).
    * @param {string} capabilityName
    * @param {string} path
    * @param {Record<string, Record<string, any>> | undefined} constraints
@@ -270,17 +282,19 @@ class FeatureMapper {
    * @returns {Record<string, any>}
    */
   optionsFor(capabilityName, path, constraints, context = {}) {
-    const options = { ...this.configuredOptions(capabilityName) };
     const derived = this.derivedByName(capabilityName);
-    if (derived) return { ...options, ...derived.options?.(context) };
+    if (derived) return { ...this.configuredOptions(capabilityName), ...derived.options?.(context) };
 
+    // The path's own options (a fallback path can title the value differently), else the first
     const capability = this.FEATURES[path]?.capabilities.find((cap) => cap.capabilityName === capabilityName);
+    const options = { ...(capability?.capabilityOptions || this.configuredOptions(capabilityName)) };
     const limits = numericLimits(capability, constraints?.[path], context.commandMetadata?.[path]);
     if (limits) Object.assign(options, { min: limits.min, max: limits.max, step: limits.stepping || options.step || 1 });
     const accepted = capability?.enumParameter && constraints?.[path]?.[capability.enumParameter]?.enum;
     if (Array.isArray(accepted) && Array.isArray(options.values)) options.values = acceptedValues(options.values, accepted);
     if (capability?.mirroredBy && Array.isArray(context.capabilities)) {
-      options.uiComponent = context.capabilities.includes(capability.mirroredBy) ? null : 'sensor';
+      const shownAs = capabilityName.startsWith('target_temperature') ? 'thermostat' : 'sensor';
+      options.uiComponent = context.capabilities.includes(capability.mirroredBy) ? null : shownAs;
     }
     return options;
   }
@@ -386,7 +400,9 @@ class FeatureMapper {
     const connectedPath = (path) => this.hasRequiredRole(path, roles) && isConnected(reported.get(path));
     /** @type {import('./config/types').FeatureReader} */
     const read = (path, propertyPath) => (connectedPath(path) ? readPropertyValue(reported.get(path)?.properties, propertyPath) : undefined);
-    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context, absenceCounts });
+    // Whether the response lists a feature at all (enabled or not)
+    const reports = (/** @type {string} */ path) => reported.has(path);
+    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context: { ...context, reports }, absenceCounts });
   }
 
   /**

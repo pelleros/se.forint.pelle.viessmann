@@ -34,14 +34,29 @@ describe('reading a value', () => {
 
   test('another value is read from the API once and reused for 1.5 poll intervals', async () => {
     const { device } = await heatPump();
-    const rotation = choice('heating.primaryCircuit.sensors.rotation');
-    await expect(featureCards.readNumber(device, rotation)).resolves.toEqual({ number: 79 });
+    const overheat = choice('heating.evaporators.0.sensors.temperature.overheat');
+    await expect(featureCards.readNumber(device, overheat)).resolves.toEqual({ number: 5.4 });
     clock.now += 3 * MINUTE;
-    await featureCards.readNumber(device, rotation);
-    expect(apiReads(device)).toEqual(['heating.primaryCircuit.sensors.rotation']);
+    await featureCards.readNumber(device, overheat);
+    expect(apiReads(device)).toEqual(['heating.evaporators.0.sensors.temperature.overheat']);
     clock.now += 1;
-    await featureCards.readNumber(device, rotation);
+    await featureCards.readNumber(device, overheat);
     expect(apiReads(device)).toHaveLength(2);
+  });
+
+  test('reuses a value for 1.5 of the device\'s own update interval, not the automatic one', async () => {
+    const { device } = await heatPump();
+    // The automatic interval would be 2 minutes; this device updates every 30
+    device.driver._calculatePollInterval = jest.fn((polled) => (polled === device ? 30 * MINUTE : 2 * MINUTE));
+    const overheat = choice('heating.evaporators.0.sensors.temperature.overheat');
+    await featureCards.readNumber(device, overheat);
+    clock.now += 45 * MINUTE;
+    await featureCards.readNumber(device, overheat);
+    expect(apiReads(device)).toHaveLength(1);
+    clock.now += 1;
+    await featureCards.readNumber(device, overheat);
+    expect(apiReads(device)).toHaveLength(2);
+    expect(device.driver._calculatePollInterval).toHaveBeenCalledWith(device);
   });
 
   test('reads any property of a feature, also on the device\'s other heating circuit', async () => {
@@ -109,8 +124,8 @@ describe('choosing a value', () => {
     // A value read while a complete read runs waits for it instead of making its own call
     clock.now += 61 * MINUTE;
     const listing = featureCards.valueChoices(device, 'outside');
-    const rotation = featureCards.readNumber(device, choice('heating.primaryCircuit.sensors.rotation'));
-    await Promise.all([listing, rotation]);
+    const overheat = featureCards.readNumber(device, choice('heating.evaporators.0.sensors.temperature.overheat'));
+    await Promise.all([listing, overheat]);
     expect(apiReads(device)).toEqual(['all', 'all']);
   });
 
@@ -126,9 +141,9 @@ describe('choosing a value', () => {
 
   test('overlapping reads of the same value share one call', async () => {
     const { device } = await heatPump();
-    const rotation = choice('heating.primaryCircuit.sensors.rotation');
-    await Promise.all([featureCards.readNumber(device, rotation), featureCards.readNumber(device, rotation)]);
-    expect(apiReads(device)).toEqual(['heating.primaryCircuit.sensors.rotation']);
+    const overheat = choice('heating.evaporators.0.sensors.temperature.overheat');
+    await Promise.all([featureCards.readNumber(device, overheat), featureCards.readNumber(device, overheat)]);
+    expect(apiReads(device)).toEqual(['heating.evaporators.0.sensors.temperature.overheat']);
   });
 
   test('the number card lists numbers only; properties other than value are named', async () => {

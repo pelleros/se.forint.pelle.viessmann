@@ -129,6 +129,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     await this.stopUpdates();
   }
 
+  // Added by the user: a notification when the account now plans more API calls than it can spare
+  async onOAuth2Added() {
+    await deviceSettings.warnWhenOverPlan(this);
+  }
+
   async onOAuth2Deleted() {
     // Stop polling right away: a poll that runs after deletion fails with device_not_found
     await this.stopUpdates();
@@ -276,6 +281,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return showValue(this, capabilityName, value, options);
   }
 
+  // Made unavailable by a poll error: the power now is unknown (deviceMonitor.js)
+  async clearPower() {
+    await this.getMonitor().clearPower();
+  }
+
   // A failed poll, for the health on the settings page
   recordPollError(error) {
     this.getMonitor().onPollError(error);
@@ -284,8 +294,8 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   /* Writes (capabilityWrites.js) */
 
   // Writes a capability value, from a capability listener or a Flow action
-  writeCapability(capabilityName, value) {
-    return capabilityWrites.writeCapability(this, capabilityName, value);
+  writeCapability(capabilityName, value, options) {
+    return capabilityWrites.writeCapability(this, capabilityName, value, options);
   }
 
   // Writes a configured capability on `path` and shows the value. `restoring`: undoing a

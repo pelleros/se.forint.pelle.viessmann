@@ -38,6 +38,7 @@ const { FEATURES, PATHS } = require('./config');
 const { FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS } = require('./flowCards');
 const { registerFlowCards, valueTriggerCards } = require('./flowHandlers');
 const { readDeviceMetadata } = require('./deviceMetadata');
+const { pairedCapabilities } = require('./capabilitySetup');
 const { pollErrorMessage, translate } = require('../../lib/errorMessages');
 const { retryDelay } = require('../../lib/apiError');
 const {
@@ -224,12 +225,30 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     target.main = device;
     const existing = this._devicePollers.get(deviceKey);
     if (existing) {
+      // Started again on a poll that failed (Repair, while extra devices kept the poll): the new
+      // login is tried now, not after the old login's backoff
+      if (existing.failures > 0) await this._retryFailedPolls(device);
       // Polled only for extra devices so far: the device gets its values now, not an interval later
-      if (takesOver) await existing.pollNow();
+      else if (takesOver) await existing.pollNow();
       else existing.schedule();
       return;
     }
     await this._startPoller(deviceKey);
+  }
+
+  // The polls of the login of a device that started again (Repair gives the login's client a new
+  // token) and that failed are made now instead of after their backoff; a wait the API asked for
+  // (Retry-After) still stands
+  async _retryFailedPolls(device) {
+    const sessionId = device.getStoreValue?.('OAuth2SessionId');
+    for (const [deviceKey, poller] of [...this._devicePollers]) {
+      if (!(poller.failures > 0)) continue;
+      const target = this._pollTargets.get(deviceKey);
+      const devices = [target?.main, ...(target?.followers || [])].filter(Boolean);
+      if (devices.includes(device) || devices.some((other) => other.getStoreValue?.('OAuth2SessionId') === sessionId)) {
+        await poller.retryNow();
+      }
+    }
   }
 
   // An extra device shares the poll of its Viessmann device: the poll starts when it is the first
@@ -245,7 +264,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       return;
     }
     const used = target.lastResponse ? await this._handTo(follower, target.lastResponse) : false;
-    if (!used) poller.pollSoon(JOIN_POLL_DELAY);
+    // Joined again on a poll that failed (Repair of an extra device): as for the ViCare device
+    if (poller.failures > 0) await this._retryFailedPolls(follower);
+    else if (!used) poller.pollSoon(JOIN_POLL_DELAY);
   }
 
   // The Homey devices that share a poll (the main device and the extra devices of a polling
@@ -275,7 +296,10 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
         for (const device of [target?.main, ...(target?.followers || [])]) {
           if (!device) continue;
           device.recordPollError?.(error);
-          if (message) await this._setDeviceAvailability(device, deviceKey, false, message);
+          if (!message) continue;
+          await this._setDeviceAvailability(device, deviceKey, false, message);
+          // The power now is unknown while the device is unavailable (deviceMonitor.js)
+          await device.clearPower?.();
         }
       },
     });
@@ -341,6 +365,12 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     await poller.stop();
   }
 
+  // Whether the poller of a key waits after failed polls (backoff) or for a Retry-After
+  _pollerWaiting(deviceKey) {
+    const poller = this._devicePollers.get(deviceKey);
+    return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
+  }
+
   // Keeps the poller (and its backoff and Retry-After state) while it is paused
   async _pausePolling(deviceKey) {
     await this._devicePollers.get(deviceKey)?.pause();
@@ -403,7 +433,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
           throw featureReadError(error, gateway, device);
         }
         const name = deviceName(device, devices.map((paired) => paired.name), (key) => translate(this.homey, key));
-        devices.push(pairedDevice(gateway, device, metadata, { name, version }));
+        const paired = pairedDevice(gateway, device, metadata, { name, version });
+        // Homey creates the capabilities with the device, in one step (capabilitySetup.js)
+        devices.push({ ...paired, ...pairedCapabilities(paired.store) });
       }
 
       return devices;

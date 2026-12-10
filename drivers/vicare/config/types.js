@@ -35,6 +35,17 @@
  * @property {string} [mirroredBy] a capability that shows the same value (a standard capability
  *   of 2.0.0): on a device that has it, this one is hidden from the device view
  *   (`uiComponent: null`) and stays for Flows, tags and Insights
+ * @property {(metadata: StoredMetadata) => (boolean | undefined)} [available] an extra
+ *   condition for having the capability, on what the device stores: true adds it, false leaves
+ *   it out (and takes it from a device that has it), undefined (cannot tell yet, e.g. no limits
+ *   are stored) adds it to no device and takes it from none
+ */
+
+/**
+ * What a device stores about its Viessmann device that a capability's `available` reads.
+ * @typedef {object} StoredMetadata
+ * @property {string[]} features stored feature paths (circuit-normalized)
+ * @property {Record<string, Record<string, any>>} [constraints] per feature: parameter → constraints
  */
 
 /**
@@ -67,6 +78,11 @@
  * @property {Map<string, any>} [readings]
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value
+ * @property {(path: string) => boolean} [reports] whether the response a derived value is
+ *   computed from lists the feature at all (enabled or not)
+ * @property {boolean} [shownMayBeBehind] a write from Homey asks for the value the device shows,
+ *   but that value may be behind the heating system (echoGuard.js): a write that would send
+ *   nothing because the value is in effect sends it again
  */
 
 /**

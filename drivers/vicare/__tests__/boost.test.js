@@ -11,8 +11,9 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const {
-  BoostController, boostsOf, STORE_KEY, RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
+  BoostController, boostsOf, mayHaveTakenEffect, worthRetrying, retryDelay, STORE_KEY, RETRY_MS, MAX_RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
 } = require('../boost');
+const { userError } = require('../userErrors');
 const { SHIFT } = require('../heatingCurve');
 const { WRITE_LIMITS } = require('../writeLimits');
 const { ApiQuota, DAILY_LIMIT } = require('../../../lib/apiQuota');
@@ -32,6 +33,17 @@ afterEach(() => jest.restoreAllMocks());
 const heatPump = () => polledFixtureDevice({ clock });
 const sent = (device) => device.oAuth2Client.executeCommand.mock.calls
   .map(([request]) => [request.command, request.body]);
+// Viessmann refuses a command (it is not carried out), or fails on its side (it may be)
+const refused = () => Object.assign(new Error('HTTP 400'), { status: 400 });
+const failedOnItsSide = () => Object.assign(new Error('HTTP 502'), { status: 502 });
+// The device's warning and the user's notifications
+const watched = (device) => {
+  device.setWarning = jest.fn(async () => {});
+  device.unsetWarning = jest.fn(async () => {});
+  device.homey.notifications = { createNotification: jest.fn(async () => {}) };
+  return device;
+};
+const notified = (device) => device.homey.notifications.createNotification.mock.calls.map(([{ excerpt }]) => excerpt);
 
 async function later(timers, ms) {
   clock.now += ms;
@@ -90,12 +102,23 @@ describe('hot water', () => {
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
+  test('a boost to the target shown is sent when that may be behind the heating system, and restores nothing', async () => {
+    const { device, timers } = await heatPump();
+    // The last poll was five minutes ago
+    clock.now += 5 * MINUTE;
+    await boostsOf(device).boostHotWater(45, 10);
+    expect(sent(device)).toEqual([['setTargetTemperature', { temperature: 45 }]]);
+    await later(timers, 10 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
   test('is refused without a known target, outside the device\'s limits, or when the change fails', async () => {
     const { device } = await heatPump();
     await expect(boostsOf(device).boostHotWater(75, 30)).rejects.toThrow('The value of temperature is outside the range the heating system accepts.');
 
-    device.oAuth2Client.executeCommand.mockRejectedValueOnce(new Error('HTTP 502'));
-    await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Error executing command: HTTP 502');
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Error executing command: HTTP 400');
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
     expect(device.getCapabilityValue(TARGET)).toBe(45);
 
@@ -104,13 +127,47 @@ describe('hot water', () => {
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
-  test('a failed change of a running boost keeps the running boost', async () => {
+  test('a refused change of a running boost keeps the running boost', async () => {
     const { device } = await heatPump();
     await boostsOf(device).boostHotWater(55, 30);
     const running = device.getStoreValue(STORE_KEY);
-    device.oAuth2Client.executeCommand.mockRejectedValueOnce(new Error('HTTP 502'));
-    await expect(boostsOf(device).boostHotWater(60, 30)).rejects.toThrow('HTTP 502');
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWater(60, 30)).rejects.toThrow('HTTP 400');
     expect(device.getStoreValue(STORE_KEY)).toEqual(running);
+  });
+
+  test('a boost whose change may have taken effect keeps its restore', async () => {
+    const { device, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({ hotWater: { previous: 45, boosted: 55, until: clock.now + 30 * MINUTE } });
+    // It took effect after all (the next poll shows it): restored at its time
+    device.__values.set(TARGET, 55);
+    await later(timers, 30 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(['setTargetTemperature', { temperature: 45 }]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+
+    // A timeout the same; one that never took effect writes nothing
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('network timeout'), { type: 'request-timeout' }));
+    await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('network timeout');
+    expect(device.getStoreValue(STORE_KEY).hotWater).toBeDefined();
+    const count = sent(device).length;
+    await later(timers, 30 * MINUTE);
+    expect(sent(device)).toHaveLength(count);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a new boost after the target was changed in the meantime starts from that target', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).boostHotWater(60, 30);
+    clock.now += 10 * MINUTE;
+    // The user sets 55; ten minutes later the Flow boosts to 60 again
+    device.__values.set(TARGET, 55);
+    clock.now += 10 * MINUTE;
+    await boostsOf(device).boostHotWater(60, 30);
+    expect(device.getStoreValue(STORE_KEY).hotWater).toEqual({ previous: 55, boosted: 60, until: clock.now + 30 * MINUTE });
+    await later(timers, 30 * MINUTE);
+    expect(sent(device).map(([, body]) => body.temperature)).toEqual([60, 60, 55]);
   });
 
   test('at most 12 boosts that change the target per hour', async () => {
@@ -203,7 +260,72 @@ describe('after a restart', () => {
 });
 
 describe('a restore that fails', () => {
-  test('is retried every few minutes and given up a day after its time', async () => {
+  test('which failures are worth another try, and how long to wait', () => {
+    const status = (code) => Object.assign(new Error(`HTTP ${code}`), { status: code });
+    expect(worthRetrying(status(502))).toBe(true);
+    expect(worthRetrying(status(429))).toBe(true);
+    expect(worthRetrying(status(401))).toBe(true);
+    expect(worthRetrying(Object.assign(new Error('timeout'), { type: 'request-timeout' }))).toBe(true);
+    expect(worthRetrying(Object.assign(new Error('login'), { status: 400, authenticationFailed: true }))).toBe(true);
+    expect(worthRetrying(userError(undefined, 'value_unknown'))).toBe(true);
+    expect(worthRetrying(status(400))).toBe(false);
+    expect(worthRetrying(status(403))).toBe(false);
+    expect(worthRetrying(status(422))).toBe(false);
+    expect(worthRetrying(userError(undefined, 'parameter_out_of_range'))).toBe(false);
+
+    expect([1, 2, 3, 4, 5, 6].map((attempts) => retryDelay(attempts, undefined) / MINUTE)).toEqual([5, 10, 20, 40, 60, 60]);
+    expect(retryDelay(1, { retryAfterMs: 90 * MINUTE })).toBe(90 * MINUTE);
+    expect(MAX_RETRY_MS).toBe(60 * MINUTE);
+
+    expect(mayHaveTakenEffect(status(503))).toBe(true);
+    expect(mayHaveTakenEffect(new Error('socket hang up'))).toBe(true);
+    expect(mayHaveTakenEffect(status(400))).toBe(false);
+    expect(mayHaveTakenEffect(userError(undefined, 'rate_limited'))).toBe(false);
+  });
+
+  test('is retried with a growing delay, and after a Retry-After', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).boostHotWater(55, 30);
+    device.oAuth2Client.executeCommand.mockRejectedValue(failedOnItsSide());
+    await later(timers, 30 * MINUTE);
+    const waits = [];
+    for (let i = 0; i < 6; i++) {
+      const [{ at }] = [...timers.timers.values()];
+      waits.push((at - clock.now) / MINUTE);
+      clock.now = at;
+      await timers.run();
+    }
+    expect(waits).toEqual([5, 10, 20, 40, 60, 60]);
+    expect(device.getStoreValue(STORE_KEY).hotWater).toMatchObject({ failedSince: Date.parse('2026-11-26T12:30:00Z'), attempts: 7 });
+
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('HTTP 429'), { status: 429, retryAfterMs: 3 * 60 * MINUTE }));
+    const [{ at }] = [...timers.timers.values()];
+    clock.now = at;
+    await timers.run();
+    expect([...timers.timers.values()].map((timer) => timer.at)).toEqual([clock.now + 3 * 60 * MINUTE]);
+  });
+
+  test('a refused restore is given up at once, with a notification and the device\'s warning', async () => {
+    const { device, timers } = await heatPump();
+    watched(device);
+    await boostsOf(device).boostHotWater(55, 30);
+    device.oAuth2Client.executeCommand.mockRejectedValue(refused());
+    await later(timers, 30 * MINUTE);
+    expect(device.error).toHaveBeenCalledWith('Giving up restoring hotWater');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+    const message = 'A temporary change could not be undone: the set point "Hot water" is 55 °C instead of 45 °C.';
+    expect(notified(device)).toEqual([message]);
+    expect(device.setWarning).toHaveBeenLastCalledWith(message);
+
+    // A poll that shows the wanted value clears the warning
+    device.__values.set(TARGET, 45);
+    await device.getMonitor().checkWrites({ data: [{ feature: 'heating.dhw.temperature.main', isEnabled: true, properties: { value: { value: 45 } } }] }, clock.now);
+    await device.getMonitor().applyProblem();
+    expect(device.unsetWarning).toHaveBeenCalled();
+  });
+
+  test('is retried a few minutes later and done once Viessmann takes it', async () => {
     const { device, timers } = await heatPump();
     await boostsOf(device).boostHotWater(55, 30);
     device.oAuth2Client.executeCommand.mockRejectedValue(new Error('HTTP 503'));
@@ -219,8 +341,9 @@ describe('a restore that fails', () => {
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
-  test('gives up after a day', async () => {
+  test('gives up a day after its first failure, and tells the user', async () => {
     const { device, timers } = await heatPump();
+    watched(device);
     await boostsOf(device).boostHotWater(55, 30);
     device.oAuth2Client.executeCommand.mockRejectedValue(new Error('HTTP 503'));
     await later(timers, 30 * MINUTE);
@@ -229,6 +352,27 @@ describe('a restore that fails', () => {
     expect(device.error).toHaveBeenCalledWith('Giving up restoring hotWater');
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
     expect(timers.timers.size).toBe(0);
+    expect(notified(device)).toHaveLength(1);
+    expect(device.setWarning).toHaveBeenCalled();
+  });
+
+  test('a restore that came due while Homey was off for more than a day is still tried again', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).boostHotWater(55, 30);
+    const store = device.getStore();
+    boostsOf(device).stop();
+
+    clock.now += 2 * GIVE_UP_MS;
+    const restarted = await heatPump();
+    restarted.device.__store = { ...restarted.device.__store, ...store };
+    restarted.device.__values.set(TARGET, 55);
+    restarted.device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    boostsOf(restarted.device).resume();
+    await later(restarted.timers, STARTUP_DELAY_MS);
+    expect(restarted.device.getStoreValue(STORE_KEY).hotWater).toMatchObject({ attempts: 1 });
+    await later(restarted.timers, RETRY_MS);
+    expect(sent(restarted.device).at(-1)).toEqual(['setTargetTemperature', { temperature: 45 }]);
+    expect(restarted.device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
   test('waits while the value is unknown', async () => {
@@ -248,7 +392,9 @@ describe('heating curve shift', () => {
     const { device, timers } = await heatPump();
     await boostsOf(device).boostCurveShift(3, 60);
     expect(sent(device)).toEqual([['setCurve', { slope: 0.9, shift: -5 }]]);
-    expect(device.getStoreValue(STORE_KEY).curveShift).toEqual({ previous: -8, boosted: -5, until: clock.now + 60 * MINUTE });
+    expect(device.getStoreValue(STORE_KEY).curveShift).toEqual({
+      previous: -8, boosted: -5, until: clock.now + 60 * MINUTE, circuit: '0',
+    });
 
     // Use up the hourly heating curve changes and the account's calls
     device._writeLimiters.heatingCurve.times.push(...Array(WRITE_LIMITS.heatingCurve - 1).fill(clock.now));
@@ -279,6 +425,35 @@ describe('heating curve shift', () => {
     await boostsOf(device).boostCurveShift(2, 60);
     expect(sent(device).map(([, body]) => body.shift)).toEqual([-5, -6]);
     expect(device.getStoreValue(STORE_KEY).curveShift.previous).toBe(-8);
+  });
+
+  test('a second boost after the shift was changed in the meantime starts from that shift', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).boostCurveShift(2, 60);
+    // The user sets -3; the Flow's second "+2" raises it to -1, not back down to -6
+    device.__values.set(SHIFT, -3);
+    await boostsOf(device).boostCurveShift(2, 60);
+    expect(device.getStoreValue(STORE_KEY).curveShift).toMatchObject({ previous: -3, boosted: -1 });
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).map(([, body]) => body.shift)).toEqual([-6, -1, -3]);
+  });
+
+  test('is restored on its own heating circuit before the device changes circuits', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).boostCurveShift(2, 60);
+    await boostsOf(device).endCircuitBoosts();
+    expect(sent(device).map(([, body]) => body.shift)).toEqual([-6, -8]);
+    expect(device.oAuth2Client.executeCommand.mock.calls.at(-1)[0].feature).toBe('heating.circuits.0.heating.curve');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+
+    // A restore that could not be done before the change is never written to the other circuit
+    await boostsOf(device).boostCurveShift(2, 60);
+    device._heatingCircuitId = '1';
+    await later(timers, 60 * MINUTE);
+    expect(sent(device)).toHaveLength(3);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.log).toHaveBeenCalledWith('The heating curve shift was changed on another heating circuit, leaving it as it is');
   });
 });
 
@@ -338,6 +513,8 @@ describe('one-time hot water charge', () => {
   test('a charge that already runs is not this boost\'s: not started again, not stopped later', async () => {
     const { device, timers } = await heatPump();
     device.__values.set(CHARGE, 'activate');
+    // Also when the value shown is not current: a charge that may still run is left alone
+    clock.now += 5 * MINUTE;
     await boostsOf(device).boostHotWaterCharge(45);
     expect(sent(device)).toEqual([]);
     expect(device.getStoreValue(STORE_KEY)?.hotWaterCharge).toBeUndefined();
@@ -355,6 +532,56 @@ describe('one-time hot water charge', () => {
     expect(sent(device)).toHaveLength(1);
     await later(timers, MINUTE);
     expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
+  });
+
+  test('a poll right after the start that does not show the charge yet does not end the boost', async () => {
+    const { device, dump, timers } = await heatPump();
+    await boostsOf(device).boostHotWaterCharge(45);
+    clock.now += 20 * 1000;
+    await pollCharge(device, dump, false);
+    expect(device.getStoreValue(STORE_KEY).hotWaterCharge).toBeDefined();
+    // The next poll shows it running; at the end it is stopped
+    await later(timers, 2 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 43 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
+  });
+
+  test('a charge whose start may have taken effect without an answer is still stopped after the minutes', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    expect(device.getStoreValue(STORE_KEY).hotWaterCharge).toBeDefined();
+    // It did start: a later poll shows it running
+    await later(timers, 5 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 40 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a charge start Viessmann refused is not this boost\'s: a charge started later is left alone', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    await later(timers, 5 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 40 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}]]);
+  });
+
+  test('a refused second start leaves the charge the first one started this boost\'s', async () => {
+    const { device, dump, timers } = await heatPump();
+    await boostsOf(device).boostHotWaterCharge(45);
+    clock.now += 20 * 1000;
+    await pollCharge(device, dump, false);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    await later(timers, 2 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 43 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['activate', {}], ['deactivate', {}]]);
   });
 
   test('other capability changes leave the charge boost alone', async () => {

@@ -14,6 +14,7 @@ const ViessmannDriver = require('../../drivers/vicare/driver');
 const ViessmannDevice = require('../../drivers/vicare/device');
 const { getCapabilityOptions } = require('../../drivers/vicare/config');
 const { GROUPS } = require('../../drivers/vicare/optionalGroups');
+const { pairedCapabilities } = require('../../drivers/vicare/capabilitySetup');
 const flowCompose = require('../../drivers/vicare/driver.flow.compose.json');
 const { loadFixtureDevices } = require('./fixtureDevices');
 
@@ -67,10 +68,13 @@ function optionDifferences(actual, configured) {
 
 /**
  * Pairs one fixture device the way pairing does today and starts it (including its first,
- * filtered poll), then reads what it has.
+ * filtered poll), then reads what it has. With `fromList` (the default) Homey creates the device
+ * with the capabilities and options of its device list entry, as pairing gives them; without, the
+ * device starts empty and gets them on its first start (as devices added before 2.0.0 did).
  * @param {import('./fixtureDevices').FixtureDevice} fixture
+ * @param {{ fromList?: boolean }} [options]
  */
-async function pairFixture({ features, identity }) {
+async function pairFixture({ features, identity }, { fromList = true } = {}) {
   const driver = new ViessmannDriver();
   driver.homey.manifest = { version: APP_VERSION };
   const metadata = driver._readDeviceMetadata(clone(features));
@@ -86,6 +90,13 @@ async function pairFixture({ features, identity }) {
   });
   device.__data = { id: `${identity.installationId}-${identity.gatewaySerial}-${identity.deviceId}` };
   device.__settings = { heatingCircuit: 'auto' };
+  if (fromList) {
+    const { capabilities, capabilitiesOptions } = pairedCapabilities(device.__store);
+    for (const capability of capabilities) {
+      device.__values.set(capability, null);
+      if (capabilitiesOptions[capability]) device.__options.set(capability, clone(capabilitiesOptions[capability]));
+    }
+  }
   device.oAuth2Client = {
     getFeatures: jest.fn(async ({ filter }) => respond(features, filter)),
     executeCommand: jest.fn(async () => ({ data: { success: true } })),
@@ -182,5 +193,5 @@ function formatMatrix({ configuredOptions, devices }) {
 }
 
 module.exports = {
-  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, flowCardsFor, optionDifferences,
+  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, flowCardsFor, optionDifferences, pairFixture,
 };

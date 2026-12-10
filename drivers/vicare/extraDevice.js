@@ -538,6 +538,9 @@ class ExtraDevice extends OAuth2Device {
         await this.showValue(name, value);
         return true;
       }
+      // Hot water switched off: "heat" brings back the mode it has now, also one chosen since the
+      // last poll (written values show in the readings)
+      if (sourceValue === profiles.HOT_WATER_OFF) await this.rememberHotWaterMode();
     }
     return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue, { shownMayBeBehind });
   }

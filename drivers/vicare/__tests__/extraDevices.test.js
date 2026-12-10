@@ -769,6 +769,19 @@ describe('writes', () => {
     }));
     expect(device.getCapabilityValue('target_temperature')).toBe(50);
   });
+
+  test('heat brings back the mode chosen since the last poll, not the polled one', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal151A').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'pyvicare/Vitocal151A')[0], client);
+    expect(device.getStoreValue('lastHotWaterMode')).toBe('eco');
+    // Another mode chosen on the ViCare device shows here at once (capabilityWrites.showOnSharingDevices)
+    await device.showWrittenValues({ 'thermostat_mode.hotWater': 'comfort' });
+    const listener = device.__listeners.get('thermostat_mode');
+    await listener('off');
+    await listener('heat');
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({ body: { mode: 'comfort' } }));
+  });
 });
 
 describe('a write shows at once on every device of the same Viessmann device', () => {

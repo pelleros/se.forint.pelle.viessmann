@@ -3,7 +3,8 @@
 /*
  * Regenerates drivers/vicare/__tests__/capabilityMatrix.json, the golden file of what a newly
  * paired device gets for every fixture (see test/helpers/capabilityMatrix.js), and
- * extraDevicesMatrix.json, the same for the extra devices (test/helpers/extraDevicesMatrix.js):
+ * extraDevicesMatrix.json, the same for the extra devices (test/helpers/extraDevicesMatrix.js), and
+ * docs/SUPPORTED-VALUES.md from them (scripts/supportedValues.js):
  *
  *   npm run matrix
  *
@@ -26,3 +27,5 @@ const result = spawnSync(process.execPath, [
   env: { ...process.env, UPDATE_CAPABILITY_MATRIX: '1' },
 });
 process.exitCode = result.status ?? 1;
+// eslint-disable-next-line global-require
+if (process.exitCode === 0) require('./supportedValues').main();

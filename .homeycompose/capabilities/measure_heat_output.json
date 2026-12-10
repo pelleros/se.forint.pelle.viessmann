@@ -5,9 +5,17 @@
     "de": "Wärmeleistung",
     "nl": "Warmteafgifte",
     "fr": "Puissance thermique",
-    "sv": "Värmeeffekt"
+    "sv": "Värmeeffekt",
+    "pl": "Moc grzewcza"
   },
-  "units": { "en": "W" },
+  "units": {
+    "en": "W",
+    "de": "W",
+    "nl": "W",
+    "fr": "W",
+    "sv": "W",
+    "pl": "W"
+  },
   "getable": true,
   "setable": false,
   "insights": true,

@@ -1,0 +1,76 @@
+name: Bug report
+description: Something in the Viessmann ViCare app for Homey doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Many questions are answered in the [Troubleshooting guide](https://github.com/pelleros/se.forint.pelle.viessmann/blob/main/docs/TROUBLESHOOTING.md).
+
+        **Privacy:** issues are public. Don't paste the report for the developer from the app's settings page here, even though it is anonymized: send it privately (see the last question).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. Copy error messages exactly as shown.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      description: If you can, the steps that lead to the problem.
+      placeholder: |
+        1. Open the ViCare device
+        2. Change the operating mode to …
+        3. …
+  - type: input
+    id: model
+    attributes:
+      label: Viessmann model
+      description: As shown in the ViCare app, for example Vitocal 250-A or Vitodens 200-W.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Which Homey device is it about?
+      multiple: true
+      options:
+        - ViCare
+        - Heating circuit (thermostat)
+        - Hot water (thermostat)
+        - Smart Climate room
+        - Adding a device or logging in
+        - The app's settings page
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Homey app › More › Apps › Viessmann ViCare.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: homey-version
+    attributes:
+      label: Homey model and version
+      placeholder: Homey Pro (Early 2023), 13.5.0
+  - type: dropdown
+    id: diagnostic-report
+    attributes:
+      label: Did you send a diagnostic report?
+      description: In the Homey app, open More › Apps › Viessmann ViCare and choose *Send diagnostic report*, with a short message. It reaches the developer privately and helps a lot.
+      options:
+        - Yes, I sent a diagnostic report from Homey
+        - Yes, I sent the report for the developer in a private message on the Homey Community forum
+        - Not yet
+    validations:
+      required: true
+  - type: input
+    id: report-time
+    attributes:
+      label: When did you send it?
+      description: Date and time, so the developer can find your report.

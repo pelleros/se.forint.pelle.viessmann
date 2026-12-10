@@ -5,7 +5,8 @@
     "de": "Status",
     "nl": "Status",
     "fr": "État",
-    "sv": "Status"
+    "sv": "Status",
+    "pl": "Status"
   },
   "getable": true,
   "setable": false,

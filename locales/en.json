@@ -64,6 +64,12 @@
         "prepare": "Prepare report",
         "copy": "Copy to clipboard",
         "how_to_send": "The report is ready. To send it, either open the Viessmann ViCare app in the Homey app (More > Apps), choose Send diagnostic report and say in the message that it is about missing values (the report's __lines__ summary lines are in it), or copy it and send it to the developer privately, for example as a private message on the Homey Community forum."
+      },
+      "feedback": {
+        "title": "Ideas and missing values",
+        "text": "Have an idea for the app, or does your model lack values that the ViCare app shows? Suggest it on GitHub or in the app's topic on the Homey Community forum. Send the report above privately; don't paste it into a public issue.",
+        "issues": "Suggest a feature or report missing values",
+        "forum": "The app's topic on the Homey Community forum"
       }
     },
     "device_settings": {

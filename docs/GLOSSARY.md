@@ -1,0 +1,74 @@
+# Translation glossary
+
+The terms the app uses for the same thing everywhere, per language. Heating terms follow
+Viessmann's own wording in each language, Homey terms follow Homey's own interface (see
+[CONTRIBUTING.md](../CONTRIBUTING.md#translations)). Add a term here when you introduce it.
+
+"Where" says where the term is shown, which decides its form: **tile** (capability titles and
+values on the device, short), **Flow** (card sentences with the argument filled in), **prose**
+(hints, settings page, pairing views, messages, App Store text, guides).
+
+## Heating
+
+| English | Where | de | nl | fr | sv | pl |
+| --- | --- | --- | --- | --- | --- | --- |
+| heating system | prose | Heizung, Anlage | verwarming, installatie | chauffage, installation | värmesystem, anläggning | instalacja grzewcza |
+| heat pump | prose, names | Wärmepumpe | warmtepomp | pompe à chaleur | värmepump | pompa ciepła |
+| boiler | prose, names | Kessel | ketel | chaudière | panna | kocioł |
+| fuel cell | tile | Brennstoffzelle | brandstofcel | pile à combustible | bränslecell | ogniwo paliwowe |
+| compressor | tile | Verdichter | compressor | compresseur | kompressor | sprężarka |
+| burner | tile | Brenner | brander | brûleur | brännare | palnik |
+| heating rod | tile | Heizstab | elektrisch element | résistance électrique | elpatron | grzałka elektryczna ¹ |
+| heating circuit | tile, settings, devices | Heizkreis | verwarmingscircuit | circuit de chauffage | värmekrets | obieg grzewczy |
+| hot water | tile, Flow / prose | Warmwasser | warm water | eau chaude | varmvatten | cwu / ciepła woda użytkowa |
+| operating mode | tile, Flow | Betriebsart | bedrijfsmodus | mode de fonctionnement | driftläge | tryb pracy ² |
+| hot water only / heating and hot water | tile | Nur Warmwasser / Warmwasser und Heizung | Alleen warm water / Warm water en verwarming | Eau chaude uniquement / Eau chaude et chauffage | Endast varmvatten / Varmvatten och värme | Tylko cwu / Ogrzewanie i cwu |
+| standby | tile | Standby | Stand-by | Veille | Standby | Czuwanie ¹ |
+| program: normal, reduced, comfort, eco | tile, Flow | Normal, Reduziert, Komfort, Eco | Normaal, Verlaagd, Comfort, Eco | Normal, Réduit, Confort, Éco | Normal, Sänkt, Komfort, Eko | Normalny, Zredukowany, Komfortowy, Eko ¹ |
+| holiday program | tile, Flow | Urlaubsprogramm | vakantieprogramma | programme vacances | semesterprogram | program wakacyjny |
+| set point | tile, Flow | Solltemperatur, Sollwert | gewenste temperatuur | consigne | börvärde | temperatura wymagana |
+| room temperature | tile | Raumtemperatur | kamertemperatuur | température ambiante | rumstemperatur | temperatura pomieszczenia |
+| outside temperature | tile, Flow | Außentemperatur | buitentemperatuur | température extérieure | utetemperatur | temperatura zewnętrzna |
+| supply / return temperature | tile, Flow | Vorlauf- / Rücklauftemperatur | aanvoer- / retourtemperatuur | température de départ / de retour | framlednings- / returtemperatur | temperatura zasilania / powrotu |
+| heating curve: slope, shift | tile, Flow | Heizkennlinie: Neigung, Niveau | stooklijn: helling, verschuiving | courbe de chauffe : pente, décalage ¹ | värmekurva: lutning, förskjutning | krzywa grzewcza: nachylenie, poziom |
+| one-time hot water charge | tile, Flow | Einmalige Warmwasserbereitung | eenmalig warm water opwarmen | charge unique d'eau chaude ¹ | engångsladdning varmvatten | jednorazowy podgrzew cwu |
+| hot water circulation pump | tile, Flow | Zirkulationspumpe Warmwasser | circulatiepomp warm water | pompe de bouclage eau chaude | cirkulationspump varmvatten | pompa cyrkulacyjna cwu |
+| heating circulation pump | tile, Flow | Heizkreispumpe | circulatiepomp verwarming | circulateur chauffage | cirkulationspump värme | pompa obiegu grzewczego |
+| hot water loading pump | tile | Speicherladepumpe | boilerlaadpomp | pompe de charge eau chaude | laddpump varmvatten | pompa ładująca podgrzewacz cwu |
+| buffer cylinder | tile | Pufferspeicher | buffervat | ballon tampon | bufferttank | zasobnik buforowy |
+| frost protection | tile | Frostschutz | vorstbeveiliging | protection antigel | frostskydd | zabezpieczenie przed zamrożeniem |
+| defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
+| starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |
+| hysteresis | tile, Flow | Hysterese | hysterese | hystérésis | hysteres | histereza |
+| COP, SCOP, SPF | tile | COP, SCOP, JAZ | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF |
+
+## Homey
+
+| English | de | nl | fr | sv | pl |
+| --- | --- | --- | --- | --- | --- |
+| Flow (When / And / Then) | Flow | Flow | Flow | Flow | Flow (Kiedy / Oraz / Wtedy) |
+| device | Gerät | apparaat | appareil | enhet | urządzenie |
+| zone | Zone | zone | zone | zon | strefa |
+| Add device ¹ | Gerät hinzufügen ¹ | Apparaat toevoegen ¹ | Ajouter un appareil ¹ | Lägg till enhet ¹ | Nowe urządzenie |
+| Climate view | Klimaansicht | klimaatoverzicht | vue Climat | klimatvy | widok Klimat |
+| Insights, Homey Energy | Insights, Homey Energy | Insights, Homey Energy | Insights, Homey Energy | Insights, Homey Energy | Insights, Homey Energy |
+| Repair | Reparieren | Repareren | Réparer | Reparera | Napraw |
+| More › Apps | Mehr › Apps | Meer › Apps | Plus › Apps | Mer › Appar | Więcej › Aplikacje |
+| diagnostic report | Diagnosebericht | diagnoserapport | rapport de diagnostic | diagnostikrapport | raport diagnostyczny |
+| thermostat mode: heat, cool, auto, off | Heizen, Kühlen, Automatisch, Aus | Verwarmen, Koelen, Automatisch, Uit | Chauffage, Refroidissement, Automatique, Arrêt | Värme, Kyla, Auto, Av | Ogrzewanie, Chłodzenie, Automatyczny, Wył |
+| API call | API-Aufruf | API-aanroep | appel API | API-anrop | wywołanie API |
+| address | du | je | vous | du | ty |
+
+¹ Not confirmed in the manufacturer's or Homey's wording in that language yet; a native speaker's
+check is welcome. ² Viessmann's Polish manuals call this "program roboczy"; the app says "tryb
+pracy" so that it is not confused with the program (normal, reduced, comfort, eco).
+
+## Polish forms
+
+- Short texts (tiles, pickers, Flow cards) write hot water as **cwu**, like Viessmann's Polish
+  manuals; longer texts write **ciepła woda użytkowa**.
+- A Flow card whose argument is a chosen value puts the value after a colon ("Ustaw tryb pracy:
+  [[mode]]"), so the value never needs another grammatical case. Triggers use the past tense with
+  "się" ("Temperatura zewnętrzna zmieniła się").
+- A sentence with a number placeholder is worded so that no noun after it has to agree with the
+  number ("wywołania API dziś: __used__"), because Polish plurals depend on the number.

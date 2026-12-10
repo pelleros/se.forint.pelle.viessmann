@@ -5,29 +5,46 @@
     "de": "Heizt gerade",
     "nl": "Verwarmt nu",
     "fr": "Chauffe en ce moment",
-    "sv": "Värmer nu"
+    "sv": "Värmer nu",
+    "pl": "Teraz grzeje"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Yes", "de": "Ja", "nl": "Ja", "fr": "Oui", "sv": "Ja" },
-  "titleFalse": { "en": "No", "de": "Nein", "nl": "Nee", "fr": "Non", "sv": "Nej" },
+  "titleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "titleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
   "insightsTitleTrue": {
     "en": "Heating started",
     "de": "Heizen gestartet",
     "nl": "Verwarmen gestart",
     "fr": "Chauffage démarré",
-    "sv": "Uppvärmningen startade"
+    "sv": "Uppvärmningen startade",
+    "pl": "Grzanie rozpoczęte"
   },
   "insightsTitleFalse": {
     "en": "Heating stopped",
     "de": "Heizen gestoppt",
     "nl": "Verwarmen gestopt",
     "fr": "Chauffage arrêté",
-    "sv": "Uppvärmningen stannade"
+    "sv": "Uppvärmningen stannade",
+    "pl": "Grzanie zakończone"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,
   "uiState": true,
-  "icon": "/assets/burner.svg"
+  "icon": "/assets/heating.svg"
 }

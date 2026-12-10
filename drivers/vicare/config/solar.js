@@ -38,25 +38,24 @@ const PATHS = {
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {
   [PATHS.SOLAR_COLLECTOR_TEMP]: {
-    capabilities: [createTemperatureCapability('solarCollector', 'Solar collector temperature', {
-      title: {
-        en: 'Solar collector temperature',
-        de: 'Kollektortemperatur',
-        nl: 'Collectortemperatuur',
-        fr: 'Température capteur solaire',
-        sv: 'Solfångartemperatur',
-      },
+    capabilities: [createTemperatureCapability('solarCollector', {
+      en: 'Solar collector temperature',
+      de: 'Kollektortemperatur',
+      nl: 'Collectortemperatuur',
+      fr: 'Température capteur solaire',
+      sv: 'Solfångartemperatur',
+      pl: 'Temperatura kolektora słonecznego',
     })],
   },
   [PATHS.SOLAR_HOT_WATER_TEMP]: {
-    capabilities: [createTemperatureCapability('solarHotWater', 'Hot water temperature (solar)', {
-      title: {
-        en: 'Hot water temperature (solar)',
-        de: 'Warmwassertemperatur (Solar)',
-        nl: 'Warmwatertemperatuur (zon)',
-        fr: 'Température eau chaude (solaire)',
-        sv: 'Varmvattentemperatur (sol)',
-      },
+    capabilities: [createTemperatureCapability('solarHotWater', {
+      en: 'Hot water temperature (solar)',
+      de: 'Warmwassertemperatur (Solar)',
+      nl: 'Warmwatertemperatuur (zon)',
+      fr: 'Température eau chaude (solaire)',
+      sv: 'Varmvattentemperatur (sol)',
+      pl: 'Temperatura cwu (solarna)',
+    }, {
       preventTag: true,
     })],
   },
@@ -68,6 +67,7 @@ const FEATURES = {
         nl: 'Zonnepomp',
         fr: 'Pompe solaire',
         sv: 'Solpump',
+        pl: 'Pompa solarna',
       },
       insightsTitleTrue: {
         en: 'Solar pump started',
@@ -75,6 +75,7 @@ const FEATURES = {
         nl: 'Zonnepomp gestart',
         fr: 'Pompe solaire démarrée',
         sv: 'Solpumpen startade',
+        pl: 'Pompa solarna uruchomiona',
       },
       insightsTitleFalse: {
         en: 'Solar pump stopped',
@@ -82,6 +83,7 @@ const FEATURES = {
         nl: 'Zonnepomp gestopt',
         fr: 'Pompe solaire arrêtée',
         sv: 'Solpumpen stannade',
+        pl: 'Pompa solarna zatrzymana',
       },
     })],
   },

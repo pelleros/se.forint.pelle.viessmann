@@ -1,24 +1,47 @@
 {
   "type": "boolean",
-  "title": { "en": "Something is active" },
+  "title": {
+    "en": "Burner running",
+    "de": "Brenner läuft",
+    "nl": "Brander brandt",
+    "fr": "Brûleur en marche",
+    "sv": "Brännare igång",
+    "pl": "Palnik pracuje"
+  },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Yes", "de": "Ja", "nl": "Ja", "fr": "Oui", "sv": "Ja" },
-  "titleFalse": { "en": "No", "de": "Nein", "nl": "Nee", "fr": "Non", "sv": "Nej" },
+  "titleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "titleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
   "insightsTitleTrue": {
     "en": "Burner started",
     "de": "Brenner gestartet",
     "nl": "Brander gestart",
     "fr": "Brûleur démarré",
-    "sv": "Brännaren startade"
+    "sv": "Brännaren startade",
+    "pl": "Palnik uruchomiony"
   },
   "insightsTitleFalse": {
     "en": "Burner stopped",
     "de": "Brenner gestoppt",
     "nl": "Brander gestopt",
     "fr": "Brûleur arrêté",
-    "sv": "Brännaren stannade"
+    "sv": "Brännaren stannade",
+    "pl": "Palnik zatrzymany"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

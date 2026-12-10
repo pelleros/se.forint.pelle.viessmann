@@ -3,8 +3,12 @@
 This page helps you set up the Viessmann ViCare app for Homey Pro and fix the problems people run
 into most often. The same tips, in short, are on the app's settings page in Homey.
 
+Guides: [Google Home and voice](GOOGLE-HOME.md) · [Flow examples](FLOW-EXAMPLES.md) ·
+[Supported values per model](SUPPORTED-VALUES.md)
+
 - [Setup](#setup)
 - [Common problems](#common-problems)
+- [Google Home and voice](#google-home-and-voice)
 - [Sending a useful report](#sending-a-useful-report)
 - [Viessmann API limits](#viessmann-api-limits)
 - [Viessmann outages and maintenance](#viessmann-outages-and-maintenance)
@@ -217,6 +221,24 @@ your heating system, for example after a power cut or a Wi-Fi change.
 shows the system as online. The app keeps checking (at most half an hour apart), and the device
 becomes available again by itself.
 
+## Google Home and voice
+
+The [Google Home and voice](GOOGLE-HOME.md) guide explains the two ways to Google Home (Homey's
+Google integration with the optional thermostat devices, or the Matter Bridge app for the *ViCare*
+device itself). The problems people run into most:
+
+- **A device shows up twice in Google Home:** it is shared both through Homey's Google integration
+  and through the Matter Bridge. Share each device one way only.
+- **The ViCare device is missing in Google Home, or new values don't show:** use the Matter Bridge
+  app, version 0.9.2 or later, and restart it after every update of this app (Homey app › More ›
+  Apps › Matter Bridge › Restart). Homey's Google integration shows thermostats only: for it, add
+  *Heating circuit (thermostat)* or *Hot water (thermostat)* (see
+  [Optional extra devices](#optional-extra-devices)).
+- **A command for all thermostats changed the hot water, or a room temperature looks too high:**
+  put the *Hot water (thermostat)* device in a zone of its own and give it a clear name.
+- **Google shows the set point instead of the room temperature:** your heating circuit has no room
+  sensor, so there is no room temperature to show.
+
 ## Energy values
 
 Heat pumps that measure their own electricity use show their power, and Homey Energy shows them
@@ -249,7 +271,8 @@ A good report makes the difference between a quick fix and a lot of guessing.
    the forum.
 3. **Where to ask:** the
    [Homey Community Forum topic](https://community.homey.app/t/app-pro-viessmann-vicare-app-for-homey-pro/118749)
-   or [GitHub issues](https://github.com/pelleros/se.forint.pelle.viessmann/issues).
+   or [GitHub](https://github.com/pelleros/se.forint.pelle.viessmann/issues/new/choose), with the form for a
+   bug report, a feature request or a model that is missing values.
 
 Want to fix something yourself? See [CONTRIBUTING.md](../CONTRIBUTING.md) for the ground rules and
 [ARCHITECTURE.md](ARCHITECTURE.md) for how the app works.

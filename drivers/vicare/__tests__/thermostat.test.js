@@ -18,6 +18,7 @@ const config = require('../config');
 const { programsFor, PROGRAMS, ECO_PROGRAM } = require('../config/program');
 const { featureMapper } = require('../featureMapper');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
+const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 const en = require('../../../locales/en.json');
 const { WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 
@@ -228,7 +229,7 @@ describe('program picker', () => {
     expect(device.getCapabilityOptions('thermostat_mode.heatingProgram').values.map((value) => value.id))
       .toEqual(['normal', 'reduced', 'comfort', 'eco']);
     expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('normal');
-    for (const program of PROGRAMS) expect(Object.keys(program.title).sort()).toEqual(['de', 'en', 'fr', 'nl', 'sv']);
+    for (const program of PROGRAMS) expect(Object.keys(program.title).sort()).toEqual(APP_LANGUAGES);
   });
 
   test('switching to comfort ends eco first, and back to normal ends comfort', async () => {

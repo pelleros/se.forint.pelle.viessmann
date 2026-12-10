@@ -5,26 +5,43 @@
     "de": "Warmwasserbereitung",
     "nl": "Warm water opwarmen",
     "fr": "Chauffe de l'eau chaude",
-    "sv": "Varmvattenberedning"
+    "sv": "Varmvattenberedning",
+    "pl": "Podgrzew cwu"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Yes", "de": "Ja", "nl": "Ja", "fr": "Oui", "sv": "Ja" },
-  "titleFalse": { "en": "No", "de": "Nein", "nl": "Nee", "fr": "Non", "sv": "Nej" },
+  "titleTrue": {
+    "en": "Yes",
+    "de": "Ja",
+    "nl": "Ja",
+    "fr": "Oui",
+    "sv": "Ja",
+    "pl": "Tak"
+  },
+  "titleFalse": {
+    "en": "No",
+    "de": "Nein",
+    "nl": "Nee",
+    "fr": "Non",
+    "sv": "Nej",
+    "pl": "Nie"
+  },
   "insightsTitleTrue": {
     "en": "Hot water heating started",
     "de": "Warmwasserbereitung gestartet",
     "nl": "Warm water opwarmen gestart",
     "fr": "Chauffe de l'eau chaude démarrée",
-    "sv": "Varmvattenberedning startade"
+    "sv": "Varmvattenberedning startade",
+    "pl": "Podgrzew cwu rozpoczęty"
   },
   "insightsTitleFalse": {
     "en": "Hot water heating stopped",
     "de": "Warmwasserbereitung gestoppt",
     "nl": "Warm water opwarmen gestopt",
     "fr": "Chauffe de l'eau chaude arrêtée",
-    "sv": "Varmvattenberedning stannade"
+    "sv": "Varmvattenberedning stannade",
+    "pl": "Podgrzew cwu zakończony"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

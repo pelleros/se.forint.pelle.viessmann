@@ -1,17 +1,25 @@
 {
-    "type": "number",
-    "title": {
-        "en": "Electricity yesterday",
-        "de": "Strom gestern",
-        "nl": "Stroom gisteren",
-        "fr": "Électricité hier",
-        "sv": "El i går"
-    },
-    "units": { "en": "kWh" },
-    "getable": true,
-    "setable": false,
-    "insights": true,
-    "uiComponent": "sensor",
-    "decimals": 1,
-    "icon": "/assets/electricity.svg"
+  "type": "number",
+  "title": {
+    "en": "Electricity yesterday",
+    "de": "Strom gestern",
+    "nl": "Stroom gisteren",
+    "fr": "Électricité hier",
+    "sv": "El i går",
+    "pl": "Prąd wczoraj"
+  },
+  "units": {
+    "en": "kWh",
+    "de": "kWh",
+    "nl": "kWh",
+    "fr": "kWh",
+    "sv": "kWh",
+    "pl": "kWh"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "decimals": 1,
+  "icon": "/assets/electricity.svg"
 }

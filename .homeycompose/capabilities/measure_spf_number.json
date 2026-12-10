@@ -5,7 +5,8 @@
     "de": "Jahresarbeitszahl (JAZ)",
     "nl": "Seizoensprestatiefactor (SPF)",
     "fr": "Facteur de performance saisonnier (SPF)",
-    "sv": "Årsvärmefaktor (SPF)"
+    "sv": "Årsvärmefaktor (SPF)",
+    "pl": "SPF"
   },
   "getable": true,
   "setable": false,

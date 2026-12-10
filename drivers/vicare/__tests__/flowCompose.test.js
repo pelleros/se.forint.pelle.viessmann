@@ -21,10 +21,9 @@ const {
 const { profileOf } = require('../extraProfiles');
 const { EXTRA_DRIVERS } = require('../extraPairing');
 
+const { APP_LANGUAGES: LANGUAGES } = require('../../../test/helpers/languages');
+
 const DRIVERS_DIR = path.join(__dirname, '../..');
-const LANGUAGES = fs.readdirSync(path.join(__dirname, '../../../locales'))
-  .filter((file) => file.endsWith('.json'))
-  .map((file) => path.basename(file, '.json'));
 const GROUPS = ['conditions', 'actions', 'triggers'];
 
 // Per driver with Flow cards: its compose file, the runtime mapping of its cards and the
@@ -104,6 +103,17 @@ describe.each(cards)('%s', (name, driver, group, card) => {
     if (argNames.length > 0) expect(card.titleFormatted).toBeDefined();
   });
 
+  test('the title is short and plain: no arguments and no parentheses, in every language', () => {
+    for (const [language, title] of Object.entries(card.title)) {
+      expect({
+        language, title, arguments: /\[\[/.test(title), parentheses: /[()]/.test(title),
+      })
+        .toEqual({
+          language, title, arguments: false, parentheses: false,
+        });
+    }
+  });
+
   test('$filter offers the card only on devices with the capability it works on', () => {
     const mapping = Object.values(runtime[group]).find((candidate) => candidate.id === card.id);
     expect(mapping).toBeDefined();
@@ -118,13 +128,11 @@ describe.each(cards)('%s', (name, driver, group, card) => {
     for (const capability of capabilities) expect({ capability, produced: driverCapabilities.has(capability) }).toEqual({ capability, produced: true });
   });
 
-  test('new cards have their texts in every app language', () => {
-    const mapping = Object.values(runtime[group]).find((candidate) => candidate.id === card.id);
-    // The cards of 1.0.16 and before are translated later; every card with a kind is new
-    if (!mapping?.kind) return;
+  test('every text is in every app language', () => {
     for (const [where, text] of texts(card)) {
-      if (where.endsWith('example') || where.endsWith('placeholder')) continue;
-      expect({ where, languages: Object.keys(text).sort() }).toEqual({ where, languages: [...LANGUAGES].sort() });
+      // Token examples and most placeholders are sample values (ids, numbers, codes)
+      if (where.endsWith('example') || (where.endsWith('placeholder') && Object.keys(text).length === 1)) continue;
+      expect({ where, languages: Object.keys(text).sort() }).toEqual({ where, languages: LANGUAGES });
     }
   });
 

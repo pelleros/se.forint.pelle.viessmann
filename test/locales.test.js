@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, '../locales');
-const REQUIRED_LANGUAGES = ['en', 'de', 'nl', 'fr', 'sv'];
+const { APP_LANGUAGES } = require('./helpers/languages');
 
 const locales = Object.fromEntries(fs.readdirSync(LOCALES_DIR)
   .filter((file) => file.endsWith('.json'))
@@ -25,8 +25,8 @@ function flatten(object, prefix = '') {
 const placeholders = (text) => [...String(text).matchAll(/__(\w+)__/g)].map((match) => match[1]).sort();
 const english = Object.fromEntries(flatten(locales.en));
 
-test('every app language has a locale file', () => {
-  expect(Object.keys(locales).sort()).toEqual(expect.arrayContaining(REQUIRED_LANGUAGES));
+test('there is a locale file for every app language, and only for them', () => {
+  expect(Object.keys(locales).sort()).toEqual(APP_LANGUAGES);
 });
 
 describe.each(Object.keys(locales).filter((language) => language !== 'en'))('%s', (language) => {
@@ -52,4 +52,18 @@ test('every text is a non-empty string', () => {
     const empty = flatten(locale).filter(([, text]) => typeof text !== 'string' || text.trim() === '').map(([key]) => key);
     expect({ language, empty }).toEqual({ language, empty: [] });
   }
+});
+
+// The settings page and the pairing views name their texts by key (data-i18n="…", Homey.__("…")
+// and their own helpers): every quoted "settings.…" or "pair.…" is such a key
+test('every text the settings page and the pairing views use exists', () => {
+  const views = [path.join(__dirname, '../settings/index.html'),
+    ...fs.readdirSync(path.join(__dirname, '../drivers')).flatMap((driver) => {
+      const dir = path.join(__dirname, '../drivers', driver, 'pair');
+      return fs.existsSync(dir) ? fs.readdirSync(dir).filter((file) => file.endsWith('.html')).map((file) => path.join(dir, file)) : [];
+    })];
+  const keys = views.flatMap((file) => [...fs.readFileSync(file, 'utf8')
+    .matchAll(/"((?:settings|pair)\.[a-z_.]+)"/g)].map((match) => match[1]));
+  expect(keys.length).toBeGreaterThan(40);
+  expect([...new Set(keys)].filter((key) => !(key in english))).toEqual([]);
 });

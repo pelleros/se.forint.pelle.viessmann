@@ -28,7 +28,7 @@ test('values with their unit or mode title, titles in the language', () => {
 test('a write that did not take names the value wanted and the one reported', () => {
   expect(writeMessage({}, {
     capabilityName: 'target_temperature.hotWater', options: { units: '°C' }, wanted: 50, actual: 48,
-  })).toBe('The heating system did not take the change: Hot water Normal is 48 °C instead of 50 °C.');
+  })).toBe('The heating system did not take the change: Hot water set point is 48 °C instead of 50 °C.');
 });
 
 test('the warning lists faults, frozen values and writes, or is empty', () => {

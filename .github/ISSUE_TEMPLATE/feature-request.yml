@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest something the app could do for you.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Values that your model reports in the ViCare app but not in Homey have a form of their own: *My model is missing values*.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the app to do?
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
+      description: For example the Flow you have in mind. It helps to find the best way to build it.
+  - type: input
+    id: model
+    attributes:
+      label: Viessmann model
+      description: Optional, as shown in the ViCare app.
+  - type: checkboxes
+    id: test
+    attributes:
+      label: Testing
+      options:
+        - label: I'd like to try a test version with this feature.

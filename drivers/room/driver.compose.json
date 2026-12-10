@@ -5,7 +5,8 @@
     "de": "Smart Climate Raum",
     "nl": "Smart Climate-kamer",
     "fr": "Pièce Smart Climate",
-    "sv": "Smart Climate-rum"
+    "sv": "Smart Climate-rum",
+    "pl": "Pomieszczenie Smart Climate"
   },
   "class": "sensor",
   "capabilities": [],
@@ -17,9 +18,9 @@
     "cloud"
   ],
   "images": {
-    "small": "/drivers/vicare/assets/images/small.png",
-    "large": "/drivers/vicare/assets/images/large.png",
-    "xlarge": "/drivers/vicare/assets/images/xlarge.png"
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "pair": [
     {

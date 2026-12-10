@@ -8,7 +8,8 @@ const {
   MODE_TITLES, STANDARD_MODES, standardModeOf, standardModesFor, standardModeWrite,
 } = require('../config/modes');
 
-const LANGUAGES = ['de', 'en', 'fr', 'nl', 'sv'];
+const { APP_LANGUAGES: LANGUAGES } = require('../../../test/helpers/languages');
+
 const MODE_PATH = 'heating.circuits.0.operating.modes.active';
 const modes = (...ids) => ids.map((id) => ({ id }));
 const context = (operatingModes, current) => ({ operatingModes, currentValue: () => current });

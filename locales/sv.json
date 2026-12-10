@@ -64,6 +64,12 @@
       "prepare": "Förbered rapport",
       "copy": "Kopiera till urklipp",
       "how_to_send": "Rapporten är klar. Skicka den genom att öppna Viessmann ViCare-appen i Homey-appen (Mer > Appar), välja Skicka diagnostikrapport och skriva i meddelandet att det gäller saknade värden (rapportens __lines__ sammanfattningsrader finns med), eller kopiera den och skicka den privat till utvecklaren, till exempel som ett privat meddelande på Homey Community-forumet."
+    },
+    "feedback": {
+      "title": "Idéer och värden som saknas",
+      "text": "Har du en idé för appen, eller saknar din modell värden som ViCare-appen visar? Föreslå det på GitHub eller i appens tråd på Homey Community-forumet. Skicka rapporten ovan privat; klistra inte in den i ett offentligt ärende.",
+      "issues": "Föreslå en funktion eller rapportera värden som saknas",
+      "forum": "Appens tråd på Homey Community-forumet"
     }
   },
   "pair": {

@@ -3,29 +3,59 @@
     {
       "id": "compressor-is-running",
       "title": {
-        "en": "Compressor is !{{running|not running}}"
+        "en": "Compressor is !{{running|not running}}",
+        "de": "Verdichter !{{läuft|läuft nicht}}",
+        "nl": "Compressor !{{draait|draait niet}}",
+        "fr": "Le compresseur !{{est|n'est pas}} en marche",
+        "sv": "Kompressorn !{{är|är inte}} igång",
+        "pl": "Sprężarka !{{pracuje|nie pracuje}}"
       },
       "titleFormatted": {
-        "en": "Compressor is !{{running|not running}}"
+        "en": "Compressor is !{{running|not running}}",
+        "de": "Verdichter !{{läuft|läuft nicht}}",
+        "nl": "Compressor !{{draait|draait niet}}",
+        "fr": "Le compresseur !{{est|n'est pas}} en marche",
+        "sv": "Kompressorn !{{är|är inte}} igång",
+        "pl": "Sprężarka !{{pracuje|nie pracuje}}"
       },
       "$filter": "capabilities=measure_compressor_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced."
+        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
+        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
+        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
+        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
+        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
+        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
       }
     },
     {
       "id": "burner-is-running",
       "title": {
-        "en": "Burner is !{{running|not running}}"
+        "en": "Burner is !{{running|not running}}",
+        "de": "Brenner !{{läuft|läuft nicht}}",
+        "nl": "Brander !{{brandt|brandt niet}}",
+        "fr": "Le brûleur !{{est|n'est pas}} en marche",
+        "sv": "Brännaren !{{är|är inte}} igång",
+        "pl": "Palnik !{{pracuje|nie pracuje}}"
       },
       "titleFormatted": {
-        "en": "Burner is !{{running|not running}}"
+        "en": "Burner is !{{running|not running}}",
+        "de": "Brenner !{{läuft|läuft nicht}}",
+        "nl": "Brander !{{brandt|brandt niet}}",
+        "fr": "Le brûleur !{{est|n'est pas}} en marche",
+        "sv": "Brännaren !{{är|är inte}} igång",
+        "pl": "Palnik !{{pracuje|nie pracuje}}"
       },
       "$filter": "capabilities=measure_burner_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced."
+        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
+        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
+        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
+        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
+        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
+        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
       }
     },
     {
@@ -35,14 +65,16 @@
         "de": "Heizkreispumpe !{{läuft|läuft nicht}}",
         "nl": "Circulatiepomp verwarming !{{draait|draait niet}}",
         "fr": "Le circulateur chauffage !{{est|n'est pas}} en marche",
-        "sv": "Cirkulationspump värme !{{är|är inte}} igång"
+        "sv": "Cirkulationspump värme !{{är|är inte}} igång",
+        "pl": "Pompa obiegu grzewczego !{{pracuje|nie pracuje}}"
       },
       "titleFormatted": {
         "en": "Heating circulation pump !{{is|is not}} running",
         "de": "Heizkreispumpe !{{läuft|läuft nicht}}",
         "nl": "Circulatiepomp verwarming !{{draait|draait niet}}",
         "fr": "Le circulateur chauffage !{{est|n'est pas}} en marche",
-        "sv": "Cirkulationspump värme !{{är|är inte}} igång"
+        "sv": "Cirkulationspump värme !{{är|är inte}} igång",
+        "pl": "Pompa obiegu grzewczego !{{pracuje|nie pracuje}}"
       },
       "$filter": "capabilities=measure_pump_active.circuit0",
       "args": [],
@@ -51,7 +83,8 @@
         "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
         "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
         "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
-        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt."
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
       }
     },
     {
@@ -61,14 +94,16 @@
         "de": "Zirkulationspumpe Warmwasser !{{läuft|läuft nicht}}",
         "nl": "Circulatiepomp warm water !{{draait|draait niet}}",
         "fr": "La pompe de bouclage eau chaude !{{est|n'est pas}} en marche",
-        "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång"
+        "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång",
+        "pl": "Pompa cyrkulacyjna cwu !{{pracuje|nie pracuje}}"
       },
       "titleFormatted": {
         "en": "Hot water circulation pump !{{is|is not}} running",
         "de": "Zirkulationspumpe Warmwasser !{{läuft|läuft nicht}}",
         "nl": "Circulatiepomp warm water !{{draait|draait niet}}",
         "fr": "La pompe de bouclage eau chaude !{{est|n'est pas}} en marche",
-        "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång"
+        "sv": "Cirkulationspump varmvatten !{{är|är inte}} igång",
+        "pl": "Pompa cyrkulacyjna cwu !{{pracuje|nie pracuje}}"
       },
       "$filter": "capabilities=measure_pump_active.dhwCirculation",
       "args": [],
@@ -77,7 +112,8 @@
         "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
         "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
         "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
-        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt."
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
       }
     },
     {
@@ -87,14 +123,16 @@
         "de": "Außentemperatur !{{ist|ist nicht}} über/unter",
         "nl": "Buitentemperatuur !{{is|is niet}} boven/onder",
         "fr": "La température extérieure !{{est|n'est pas}} au-dessus/en dessous",
-        "sv": "Utetemperaturen !{{är|är inte}} över/under"
+        "sv": "Utetemperaturen !{{är|är inte}} över/under",
+        "pl": "Temperatura zewnętrzna !{{jest|nie jest}} powyżej/poniżej"
       },
       "titleFormatted": {
         "en": "Outside temperature !{{is|is not}} [[comparison]] [[temperature]] °C",
         "de": "Außentemperatur !{{ist|ist nicht}} [[comparison]] [[temperature]] °C",
         "nl": "Buitentemperatuur !{{is|is niet}} [[comparison]] [[temperature]] °C",
         "fr": "La température extérieure !{{est|n'est pas}} [[comparison]] [[temperature]] °C",
-        "sv": "Utetemperaturen !{{är|är inte}} [[comparison]] [[temperature]] °C"
+        "sv": "Utetemperaturen !{{är|är inte}} [[comparison]] [[temperature]] °C",
+        "pl": "Temperatura zewnętrzna !{{jest|nie jest}} [[comparison]] [[temperature]] °C"
       },
       "$filter": "capabilities=measure_temperature.outside",
       "args": [
@@ -106,7 +144,8 @@
             "de": "Vergleich",
             "nl": "Vergelijking",
             "fr": "Comparaison",
-            "sv": "Jämförelse"
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
           },
           "values": [
             {
@@ -116,7 +155,8 @@
                 "de": "über",
                 "nl": "boven",
                 "fr": "au-dessus de",
-                "sv": "över"
+                "sv": "över",
+                "pl": "powyżej"
               }
             },
             {
@@ -126,7 +166,8 @@
                 "de": "unter",
                 "nl": "onder",
                 "fr": "en dessous de",
-                "sv": "under"
+                "sv": "under",
+                "pl": "poniżej"
               }
             }
           ]
@@ -142,7 +183,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ],
@@ -151,7 +193,8 @@
         "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
         "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
         "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
-        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt."
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
       }
     },
     {
@@ -161,14 +204,16 @@
         "de": "Vorlauftemperatur Heizkreis !{{ist|ist nicht}} über/unter",
         "nl": "Aanvoertemperatuur verwarming !{{is|is niet}} boven/onder",
         "fr": "La température de départ chauffage !{{est|n'est pas}} au-dessus/en dessous",
-        "sv": "Framledningstemperaturen värme !{{är|är inte}} över/under"
+        "sv": "Framledningstemperaturen värme !{{är|är inte}} över/under",
+        "pl": "Temperatura zasilania ogrzewania !{{jest|nie jest}} powyżej/poniżej"
       },
       "titleFormatted": {
         "en": "Heating supply temperature !{{is|is not}} [[comparison]] [[temperature]] °C",
         "de": "Vorlauftemperatur Heizkreis !{{ist|ist nicht}} [[comparison]] [[temperature]] °C",
         "nl": "Aanvoertemperatuur verwarming !{{is|is niet}} [[comparison]] [[temperature]] °C",
         "fr": "La température de départ chauffage !{{est|n'est pas}} [[comparison]] [[temperature]] °C",
-        "sv": "Framledningstemperaturen värme !{{är|är inte}} [[comparison]] [[temperature]] °C"
+        "sv": "Framledningstemperaturen värme !{{är|är inte}} [[comparison]] [[temperature]] °C",
+        "pl": "Temperatura zasilania ogrzewania !{{jest|nie jest}} [[comparison]] [[temperature]] °C"
       },
       "$filter": "capabilities=measure_temperature.circuit0_supply",
       "args": [
@@ -180,7 +225,8 @@
             "de": "Vergleich",
             "nl": "Vergelijking",
             "fr": "Comparaison",
-            "sv": "Jämförelse"
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
           },
           "values": [
             {
@@ -190,7 +236,8 @@
                 "de": "über",
                 "nl": "boven",
                 "fr": "au-dessus de",
-                "sv": "över"
+                "sv": "över",
+                "pl": "powyżej"
               }
             },
             {
@@ -200,7 +247,8 @@
                 "de": "unter",
                 "nl": "onder",
                 "fr": "en dessous de",
-                "sv": "under"
+                "sv": "under",
+                "pl": "poniżej"
               }
             }
           ]
@@ -216,7 +264,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ],
@@ -225,7 +274,8 @@
         "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
         "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
         "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
-        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt."
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
       }
     },
     {
@@ -235,14 +285,16 @@
         "de": "Warmwassertemperatur !{{ist|ist nicht}} über/unter",
         "nl": "Warmwatertemperatuur !{{is|is niet}} boven/onder",
         "fr": "La température de l'eau chaude !{{est|n'est pas}} au-dessus/en dessous",
-        "sv": "Varmvattentemperaturen !{{är|är inte}} över/under"
+        "sv": "Varmvattentemperaturen !{{är|är inte}} över/under",
+        "pl": "Temperatura cwu !{{jest|nie jest}} powyżej/poniżej"
       },
       "titleFormatted": {
         "en": "Hot water temperature !{{is|is not}} [[comparison]] [[temperature]] °C",
         "de": "Warmwassertemperatur !{{ist|ist nicht}} [[comparison]] [[temperature]] °C",
         "nl": "Warmwatertemperatuur !{{is|is niet}} [[comparison]] [[temperature]] °C",
         "fr": "La température de l'eau chaude !{{est|n'est pas}} [[comparison]] [[temperature]] °C",
-        "sv": "Varmvattentemperaturen !{{är|är inte}} [[comparison]] [[temperature]] °C"
+        "sv": "Varmvattentemperaturen !{{är|är inte}} [[comparison]] [[temperature]] °C",
+        "pl": "Temperatura cwu !{{jest|nie jest}} [[comparison]] [[temperature]] °C"
       },
       "$filter": "capabilities=measure_temperature.hotWater",
       "args": [
@@ -254,7 +306,8 @@
             "de": "Vergleich",
             "nl": "Vergelijking",
             "fr": "Comparaison",
-            "sv": "Jämförelse"
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
           },
           "values": [
             {
@@ -264,7 +317,8 @@
                 "de": "über",
                 "nl": "boven",
                 "fr": "au-dessus de",
-                "sv": "över"
+                "sv": "över",
+                "pl": "powyżej"
               }
             },
             {
@@ -274,7 +328,8 @@
                 "de": "unter",
                 "nl": "onder",
                 "fr": "en dessous de",
-                "sv": "under"
+                "sv": "under",
+                "pl": "poniżej"
               }
             }
           ]
@@ -290,7 +345,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ],
@@ -299,7 +355,8 @@
         "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
         "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
         "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
-        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt."
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
       }
     },
     {
@@ -309,14 +366,16 @@
         "de": "Viessmann-Wert !{{ist|ist nicht}} über/unter",
         "nl": "Viessmann-waarde !{{is|is niet}} boven/onder",
         "fr": "La valeur Viessmann !{{est|n'est pas}} au-dessus/en dessous",
-        "sv": "Viessmann-värdet !{{är|är inte}} över/under"
+        "sv": "Viessmann-värdet !{{är|är inte}} över/under",
+        "pl": "Wartość Viessmann !{{jest|nie jest}} powyżej/poniżej"
       },
       "titleFormatted": {
         "en": "Viessmann value [[feature]] !{{is|is not}} [[comparison]] [[value]]",
         "de": "Viessmann-Wert [[feature]] !{{ist|ist nicht}} [[comparison]] [[value]]",
         "nl": "Viessmann-waarde [[feature]] !{{is|is niet}} [[comparison]] [[value]]",
         "fr": "La valeur Viessmann [[feature]] !{{est|n'est pas}} [[comparison]] [[value]]",
-        "sv": "Viessmann-värdet [[feature]] !{{är|är inte}} [[comparison]] [[value]]"
+        "sv": "Viessmann-värdet [[feature]] !{{är|är inte}} [[comparison]] [[value]]",
+        "pl": "Wartość Viessmann [[feature]] !{{jest|nie jest}} [[comparison]] [[value]]"
       },
       "args": [
         {
@@ -327,14 +386,16 @@
             "de": "Viessmann-Wert",
             "nl": "Viessmann-waarde",
             "fr": "Valeur Viessmann",
-            "sv": "Viessmann-värde"
+            "sv": "Viessmann-värde",
+            "pl": "Wartość Viessmann"
           },
           "placeholder": {
             "en": "e.g. outside",
             "de": "z. B. outside",
             "nl": "bijv. outside",
             "fr": "p. ex. outside",
-            "sv": "t.ex. outside"
+            "sv": "t.ex. outside",
+            "pl": "np. outside"
           }
         },
         {
@@ -345,7 +406,8 @@
             "de": "Vergleich",
             "nl": "Vergelijking",
             "fr": "Comparaison",
-            "sv": "Jämförelse"
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
           },
           "values": [
             {
@@ -355,7 +417,8 @@
                 "de": "über",
                 "nl": "boven",
                 "fr": "au-dessus de",
-                "sv": "över"
+                "sv": "över",
+                "pl": "powyżej"
               }
             },
             {
@@ -365,7 +428,8 @@
                 "de": "unter",
                 "nl": "onder",
                 "fr": "en dessous de",
-                "sv": "under"
+                "sv": "under",
+                "pl": "poniżej"
               }
             }
           ]
@@ -378,7 +442,8 @@
             "de": "Zahl",
             "nl": "Getal",
             "fr": "Nombre",
-            "sv": "Tal"
+            "sv": "Tal",
+            "pl": "Liczba"
           }
         }
       ],
@@ -387,7 +452,8 @@
         "de": "Jede Zahl, die das Gerät meldet, unter ihrem Viessmann-Namen. Regelmäßig aktualisierte Werte stammen aus der letzten Aktualisierung; andere werden bei Viessmann abgefragt (ein API-Aufruf, höchstens einmal pro Aktualisierungsintervall). Die Karte schlägt fehl, solange der Wert unbekannt ist oder wenn er keine Zahl ist.",
         "nl": "Elk getal dat het apparaat meldt, onder de Viessmann-naam. Waarden die regelmatig worden bijgewerkt, komen uit de laatste update; andere worden bij Viessmann opgevraagd (één API-aanroep, hoogstens één keer per update-interval). De kaart mislukt zolang de waarde onbekend is of als die geen getal is.",
         "fr": "Tout nombre que l'appareil transmet, sous son nom Viessmann. Les valeurs mises à jour régulièrement proviennent de la dernière mise à jour ; les autres sont lues chez Viessmann (un appel API, au plus une fois par intervalle de mise à jour). La carte échoue tant que la valeur est inconnue ou si ce n'est pas un nombre.",
-        "sv": "Valfritt tal som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Kortet misslyckas så länge värdet är okänt eller om det inte är ett tal."
+        "sv": "Valfritt tal som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Kortet misslyckas så länge värdet är okänt eller om det inte är ett tal.",
+        "pl": "Dowolna liczba, którą raportuje urządzenie, pod jej nazwą w Viessmann. Wartości aktualizowane regularnie pochodzą z ostatniej aktualizacji; pozostałe są odczytywane z Viessmann (jedno wywołanie API, najwyżej raz na okres aktualizacji). Karta kończy się błędem, dopóki wartość jest nieznana albo gdy nie jest liczbą."
       }
     },
     {
@@ -397,14 +463,16 @@
         "de": "Heizt !{{gerade|gerade nicht}}",
         "nl": "Is !{{aan het verwarmen|niet aan het verwarmen}}",
         "fr": "!{{Chauffe|Ne chauffe pas}} en ce moment",
-        "sv": "Värmer !{{just nu|inte just nu}}"
+        "sv": "Värmer !{{just nu|inte just nu}}",
+        "pl": "Teraz !{{grzeje|nie grzeje}}"
       },
       "titleFormatted": {
         "en": "Is !{{heating|not heating}} right now",
         "de": "Heizt !{{gerade|gerade nicht}}",
         "nl": "Is !{{aan het verwarmen|niet aan het verwarmen}}",
         "fr": "!{{Chauffe|Ne chauffe pas}} en ce moment",
-        "sv": "Värmer !{{just nu|inte just nu}}"
+        "sv": "Värmer !{{just nu|inte just nu}}",
+        "pl": "Teraz !{{grzeje|nie grzeje}}"
       },
       "$filter": "capabilities=measure_heating_active",
       "args": [],
@@ -413,24 +481,27 @@
         "de": "Wahr, solange der Verdichter oder der Brenner heizt, auch für Warmwasser (nicht beim Abtauen oder Kühlen). Verwendet die letzte Aktualisierung von Viessmann.",
         "nl": "Waar zolang de compressor of de brander verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
         "fr": "Vrai tant que le compresseur ou le brûleur chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
-        "sv": "Sant medan kompressorn eller brännaren värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann."
+        "sv": "Sant medan kompressorn eller brännaren värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
+        "pl": "Prawda, gdy sprężarka lub palnik grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
       }
     },
     {
       "id": "operating-state-is",
       "title": {
-        "en": "Operating state !{{is|is not}} [[state]]",
-        "de": "Betriebszustand !{{ist|ist nicht}} [[state]]",
-        "nl": "Bedrijfstoestand !{{is|is niet}} [[state]]",
-        "fr": "L'état de fonctionnement !{{est|n'est pas}} [[state]]",
-        "sv": "Driftstatus !{{är|är inte}} [[state]]"
+        "en": "Operating state !{{is|is not}} …",
+        "de": "Betriebszustand !{{ist|ist nicht}} …",
+        "nl": "Bedrijfstoestand !{{is|is niet}} …",
+        "fr": "L'état de fonctionnement !{{est|n'est pas}} …",
+        "sv": "Driftstatus !{{är|är inte}} …",
+        "pl": "Stan pracy !{{to|to nie}} …"
       },
       "titleFormatted": {
         "en": "Operating state !{{is|is not}} [[state]]",
         "de": "Betriebszustand !{{ist|ist nicht}} [[state]]",
         "nl": "Bedrijfstoestand !{{is|is niet}} [[state]]",
         "fr": "L'état de fonctionnement !{{est|n'est pas}} [[state]]",
-        "sv": "Driftstatus !{{är|är inte}} [[state]]"
+        "sv": "Driftstatus !{{är|är inte}} [[state]]",
+        "pl": "Stan pracy !{{to|to nie}} [[state]]"
       },
       "$filter": "capabilities=measure_operating_state",
       "args": [
@@ -442,7 +513,8 @@
             "de": "Zustand",
             "nl": "Toestand",
             "fr": "État",
-            "sv": "Status"
+            "sv": "Status",
+            "pl": "Stan"
           },
           "values": [
             {
@@ -452,7 +524,8 @@
                 "de": "Heizen",
                 "nl": "Verwarmen",
                 "fr": "Chauffage",
-                "sv": "Värmer"
+                "sv": "Värmer",
+                "pl": "Grzanie"
               }
             },
             {
@@ -462,7 +535,8 @@
                 "de": "Warmwasser",
                 "nl": "Warm water",
                 "fr": "Eau chaude",
-                "sv": "Varmvatten"
+                "sv": "Varmvatten",
+                "pl": "Podgrzew cwu"
               }
             },
             {
@@ -472,7 +546,8 @@
                 "de": "Abtauen",
                 "nl": "Ontdooien",
                 "fr": "Dégivrage",
-                "sv": "Avfrostning"
+                "sv": "Avfrostning",
+                "pl": "Odszranianie"
               }
             },
             {
@@ -482,7 +557,8 @@
                 "de": "Kühlen",
                 "nl": "Koelen",
                 "fr": "Refroidissement",
-                "sv": "Kyler"
+                "sv": "Kyler",
+                "pl": "Chłodzenie"
               }
             },
             {
@@ -492,7 +568,8 @@
                 "de": "Standby",
                 "nl": "Stand-by",
                 "fr": "Veille",
-                "sv": "Standby"
+                "sv": "Standby",
+                "pl": "Czuwanie"
               }
             }
           ]
@@ -503,24 +580,27 @@
         "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
         "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
         "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
-        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal."
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
       }
     },
     {
       "id": "heating-program-is",
       "title": {
-        "en": "Program !{{is|is not}} [[program]]",
-        "de": "Programm !{{ist|ist nicht}} [[program]]",
-        "nl": "Programma !{{is|is niet}} [[program]]",
-        "fr": "Le programme !{{est|n'est pas}} [[program]]",
-        "sv": "Programmet !{{är|är inte}} [[program]]"
+        "en": "Program !{{is|is not}} …",
+        "de": "Programm !{{ist|ist nicht}} …",
+        "nl": "Programma !{{is|is niet}} …",
+        "fr": "Le programme !{{est|n'est pas}} …",
+        "sv": "Programmet !{{är|är inte}} …",
+        "pl": "Program !{{to|to nie}} …"
       },
       "titleFormatted": {
         "en": "Program !{{is|is not}} [[program]]",
         "de": "Programm !{{ist|ist nicht}} [[program]]",
         "nl": "Programma !{{is|is niet}} [[program]]",
         "fr": "Le programme !{{est|n'est pas}} [[program]]",
-        "sv": "Programmet !{{är|är inte}} [[program]]"
+        "sv": "Programmet !{{är|är inte}} [[program]]",
+        "pl": "Program !{{to|to nie}} [[program]]"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [
@@ -532,7 +612,8 @@
             "de": "Programm",
             "nl": "Programma",
             "fr": "Programme",
-            "sv": "Program"
+            "sv": "Program",
+            "pl": "Program"
           },
           "values": [
             {
@@ -542,7 +623,8 @@
                 "de": "Normal",
                 "nl": "Normaal",
                 "fr": "Normal",
-                "sv": "Normal"
+                "sv": "Normal",
+                "pl": "Normalny"
               }
             },
             {
@@ -552,7 +634,8 @@
                 "de": "Reduziert",
                 "nl": "Verlaagd",
                 "fr": "Réduit",
-                "sv": "Sänkt"
+                "sv": "Sänkt",
+                "pl": "Zredukowany"
               }
             },
             {
@@ -562,7 +645,8 @@
                 "de": "Komfort",
                 "nl": "Comfort",
                 "fr": "Confort",
-                "sv": "Komfort"
+                "sv": "Komfort",
+                "pl": "Komfortowy"
               }
             },
             {
@@ -572,7 +656,8 @@
                 "de": "Eco",
                 "nl": "Eco",
                 "fr": "Éco",
-                "sv": "Eko"
+                "sv": "Eko",
+                "pl": "Eko"
               }
             }
           ]
@@ -583,7 +668,8 @@
         "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
         "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
         "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
-        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal."
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
       }
     },
     {
@@ -593,14 +679,16 @@
         "de": "Urlaubsprogramm !{{ist|ist nicht}} aktiv",
         "nl": "Vakantieprogramma !{{is|is niet}} actief",
         "fr": "Le programme vacances !{{est|n'est pas}} actif",
-        "sv": "Semesterprogrammet !{{är|är inte}} aktivt"
+        "sv": "Semesterprogrammet !{{är|är inte}} aktivt",
+        "pl": "Program wakacyjny !{{jest|nie jest}} aktywny"
       },
       "titleFormatted": {
         "en": "Holiday program !{{is|is not}} active",
         "de": "Urlaubsprogramm !{{ist|ist nicht}} aktiv",
         "nl": "Vakantieprogramma !{{is|is niet}} actief",
         "fr": "Le programme vacances !{{est|n'est pas}} actif",
-        "sv": "Semesterprogrammet !{{är|är inte}} aktivt"
+        "sv": "Semesterprogrammet !{{är|är inte}} aktivt",
+        "pl": "Program wakacyjny !{{jest|nie jest}} aktywny"
       },
       "$filter": "capabilities=measure_holiday_active",
       "args": [],
@@ -609,7 +697,8 @@
         "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
         "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
         "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
-        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal."
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
       }
     }
   ],
@@ -617,10 +706,20 @@
     {
       "id": "set-operating-mode",
       "title": {
-        "en": "Set operating mode to [[mode]]"
+        "en": "Set operating mode",
+        "de": "Betriebsart setzen",
+        "nl": "Bedrijfsmodus instellen",
+        "fr": "Régler le mode de fonctionnement",
+        "sv": "Ställ in driftläge",
+        "pl": "Ustaw tryb pracy"
       },
       "titleFormatted": {
-        "en": "Set operating mode to [[mode]]"
+        "en": "Set operating mode to [[mode]]",
+        "de": "Betriebsart auf [[mode]] setzen",
+        "nl": "Bedrijfsmodus instellen op [[mode]]",
+        "fr": "Régler le mode de fonctionnement sur [[mode]]",
+        "sv": "Ställ in driftläge på [[mode]]",
+        "pl": "Ustaw tryb pracy: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [
@@ -631,53 +730,98 @@
             {
               "id": "dhw",
               "title": {
-                "en": "Hot water only"
+                "en": "Hot water only",
+                "de": "Nur Warmwasser",
+                "nl": "Alleen warm water",
+                "fr": "Eau chaude uniquement",
+                "sv": "Endast varmvatten",
+                "pl": "Tylko cwu"
               }
             },
             {
               "id": "heating",
               "title": {
-                "en": "Heating only"
+                "en": "Heating only",
+                "de": "Nur Heizung",
+                "nl": "Alleen verwarming",
+                "fr": "Chauffage uniquement",
+                "sv": "Endast värme",
+                "pl": "Tylko ogrzewanie"
               }
             },
             {
               "id": "dhwAndHeating",
               "title": {
-                "en": "Hot water and heating"
+                "en": "Hot water and heating",
+                "de": "Warmwasser und Heizung",
+                "nl": "Warm water en verwarming",
+                "fr": "Eau chaude et chauffage",
+                "sv": "Varmvatten och värme",
+                "pl": "Ogrzewanie i cwu"
               }
             },
             {
               "id": "forcedNormal",
               "title": {
-                "en": "Forced normal"
+                "en": "Forced normal",
+                "de": "Erzwungen normal",
+                "nl": "Geforceerd normaal",
+                "fr": "Normal forcé",
+                "sv": "Tvingad normal",
+                "pl": "Wymuszony normalny"
               }
             },
             {
               "id": "forcedReduced",
               "title": {
-                "en": "Forced reduced"
+                "en": "Forced reduced",
+                "de": "Erzwungen reduziert",
+                "nl": "Geforceerd verlaagd",
+                "fr": "Réduit forcé",
+                "sv": "Tvingad sänkt",
+                "pl": "Wymuszony zredukowany"
               }
             },
             {
               "id": "standby",
               "title": {
-                "en": "Standby"
+                "en": "Standby",
+                "de": "Standby",
+                "nl": "Stand-by",
+                "fr": "Veille",
+                "sv": "Standby",
+                "pl": "Czuwanie"
               }
             }
           ]
         }
       ],
       "hint": {
-        "en": "Note: Not all operating modes are supported by all installations"
+        "en": "Note: Not all operating modes are supported by all installations",
+        "de": "Hinweis: Nicht jede Anlage unterstützt alle Betriebsarten.",
+        "nl": "Let op: niet elke installatie ondersteunt alle bedrijfsmodi.",
+        "fr": "Remarque : toutes les installations ne prennent pas en charge tous les modes de fonctionnement.",
+        "sv": "Obs! Alla anläggningar har inte alla driftlägen.",
+        "pl": "Uwaga: nie każda instalacja obsługuje wszystkie tryby pracy."
       }
     },
     {
       "id": "set-heating-thermostat",
       "title": {
-        "en": "Set heating target temperature to [[temperature]] °C"
+        "en": "Set heating target temperature",
+        "de": "Heiz-Solltemperatur setzen",
+        "nl": "Gewenste verwarmingstemperatuur instellen",
+        "fr": "Régler la consigne de chauffage",
+        "sv": "Ställ in värmens börvärde",
+        "pl": "Ustaw wymaganą temperaturę ogrzewania"
       },
       "titleFormatted": {
-        "en": "Set heating target temperature to [[temperature]] °C"
+        "en": "Set heating target temperature to [[temperature]] °C",
+        "de": "Heiz-Solltemperatur auf [[temperature]] °C setzen",
+        "nl": "Gewenste verwarmingstemperatuur instellen op [[temperature]] °C",
+        "fr": "Régler la consigne de chauffage sur [[temperature]] °C",
+        "sv": "Ställ in värmens börvärde på [[temperature]] °C",
+        "pl": "Ustaw wymaganą temperaturę ogrzewania na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.heating",
       "args": [
@@ -688,7 +832,12 @@
           "max": 37,
           "step": 1,
           "title": {
-            "en": "Temperature"
+            "en": "Temperature",
+            "de": "Temperatur",
+            "nl": "Temperatuur",
+            "fr": "Température",
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ]
@@ -696,10 +845,20 @@
     {
       "id": "set-hot-water-thermostat",
       "title": {
-        "en": "Set hot water Normal target temperature to [[temperature]] °C"
+        "en": "Set hot water set point",
+        "de": "Warmwasser-Solltemperatur setzen",
+        "nl": "Gewenste warmwatertemperatuur instellen",
+        "fr": "Régler la consigne d'eau chaude",
+        "sv": "Ställ in varmvattnets börvärde",
+        "pl": "Ustaw wymaganą temperaturę cwu"
       },
       "titleFormatted": {
-        "en": "Set hot water Normal target temperature to [[temperature]] °C"
+        "en": "Set hot water set point to [[temperature]] °C",
+        "de": "Warmwasser-Solltemperatur auf [[temperature]] °C setzen",
+        "nl": "Gewenste warmwatertemperatuur instellen op [[temperature]] °C",
+        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C",
+        "sv": "Ställ in varmvattnets börvärde på [[temperature]] °C",
+        "pl": "Ustaw wymaganą temperaturę cwu na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.hotWater",
       "args": [
@@ -710,7 +869,12 @@
           "max": 60,
           "step": 1,
           "title": {
-            "en": "Temperature"
+            "en": "Temperature",
+            "de": "Temperatur",
+            "nl": "Temperatuur",
+            "fr": "Température",
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ]
@@ -718,10 +882,20 @@
     {
       "id": "do-one-time-hot-water-charge",
       "title": {
-        "en": "Set one time hot water charge"
+        "en": "Set one time hot water charge",
+        "de": "Einmalige Warmwasserbereitung einstellen",
+        "nl": "Eenmalig warm water opwarmen instellen",
+        "fr": "Régler la charge unique d'eau chaude",
+        "sv": "Ställ in engångsladdning av varmvatten",
+        "pl": "Ustaw jednorazowy podgrzew cwu"
       },
       "titleFormatted": {
-        "en": "Set one time hot water charge to [[active]]"
+        "en": "Set one time hot water charge to [[active]]",
+        "de": "Einmalige Warmwasserbereitung auf [[active]] setzen",
+        "nl": "Eenmalig warm water opwarmen instellen op [[active]]",
+        "fr": "Régler la charge unique d'eau chaude sur [[active]]",
+        "sv": "Ställ in engångsladdning av varmvatten på [[active]]",
+        "pl": "Jednorazowy podgrzew cwu: [[active]]"
       },
       "$filter": "capabilities=thermostat_mode.hotWaterOneTimeCharge",
       "args": [
@@ -732,13 +906,23 @@
             {
               "id": "activate",
               "title": {
-                "en": "Active"
+                "en": "Active",
+                "de": "Aktiv",
+                "nl": "Actief",
+                "fr": "Activée",
+                "sv": "Aktiv",
+                "pl": "Aktywny"
               }
             },
             {
               "id": "deactivate",
               "title": {
-                "en": "Inactive"
+                "en": "Inactive",
+                "de": "Inaktiv",
+                "nl": "Inactief",
+                "fr": "Désactivée",
+                "sv": "Inaktiv",
+                "pl": "Nieaktywny"
               }
             }
           ]
@@ -748,10 +932,20 @@
     {
       "id": "set-hot-water-thermostat2",
       "title": {
-        "en": "Set hot water Temp 2 target temperature to [[temperature]] °C"
+        "en": "Set hot water set point 2",
+        "de": "Warmwasser-Solltemperatur 2 setzen",
+        "nl": "Gewenste warmwatertemperatuur 2 instellen",
+        "fr": "Régler la consigne d'eau chaude 2",
+        "sv": "Ställ in varmvattnets börvärde 2",
+        "pl": "Ustaw wymaganą temperaturę cwu 2"
       },
       "titleFormatted": {
-        "en": "Set hot water Temp 2 target temperature to [[temperature]] °C"
+        "en": "Set hot water set point 2 to [[temperature]] °C",
+        "de": "Warmwasser-Solltemperatur 2 auf [[temperature]] °C setzen",
+        "nl": "Gewenste warmwatertemperatuur 2 instellen op [[temperature]] °C",
+        "fr": "Régler la consigne d'eau chaude 2 sur [[temperature]] °C",
+        "sv": "Ställ in varmvattnets börvärde 2 på [[temperature]] °C",
+        "pl": "Ustaw wymaganą temperaturę cwu 2 na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.hotWater2",
       "args": [
@@ -762,7 +956,12 @@
           "max": 60,
           "step": 1,
           "title": {
-            "en": "Temperature"
+            "en": "Temperature",
+            "de": "Temperatur",
+            "nl": "Temperatuur",
+            "fr": "Température",
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ]
@@ -770,10 +969,20 @@
     {
       "id": "set-fuelcell-mode",
       "title": {
-        "en": "Set fuel cell mode to [[mode]]"
+        "en": "Set fuel cell mode",
+        "de": "Brennstoffzellen-Modus setzen",
+        "nl": "Modus brandstofcel instellen",
+        "fr": "Régler le mode de la pile à combustible",
+        "sv": "Ställ in bränslecellens läge",
+        "pl": "Ustaw tryb ogniwa paliwowego"
       },
       "titleFormatted": {
-        "en": "Set fuel cell mode to [[mode]]"
+        "en": "Set fuel cell mode to [[mode]]",
+        "de": "Brennstoffzellen-Modus auf [[mode]] setzen",
+        "nl": "Modus brandstofcel instellen op [[mode]]",
+        "fr": "Régler le mode de la pile à combustible sur [[mode]]",
+        "sv": "Ställ in bränslecellens läge på [[mode]]",
+        "pl": "Ustaw tryb ogniwa paliwowego: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.fuelCell",
       "args": [
@@ -784,31 +993,56 @@
             {
               "id": "standby",
               "title": {
-                "en": "Standby"
+                "en": "Standby",
+                "de": "Standby",
+                "nl": "Stand-by",
+                "fr": "Veille",
+                "sv": "Standby",
+                "pl": "Czuwanie"
               }
             },
             {
               "id": "maintenance",
               "title": {
-                "en": "Maintenance"
+                "en": "Maintenance",
+                "de": "Wartung",
+                "nl": "Onderhoud",
+                "fr": "Maintenance",
+                "sv": "Underhåll",
+                "pl": "Konserwacja"
               }
             },
             {
               "id": "heatControlled",
               "title": {
-                "en": "Heat controlled"
+                "en": "Heat controlled",
+                "de": "Wärmegeführt",
+                "nl": "Warmtegestuurd",
+                "fr": "Piloté par la chaleur",
+                "sv": "Värmestyrd",
+                "pl": "Sterowanie według ciepła"
               }
             },
             {
               "id": "economical",
               "title": {
-                "en": "Economical"
+                "en": "Economical",
+                "de": "Wirtschaftlich",
+                "nl": "Economisch",
+                "fr": "Économique",
+                "sv": "Ekonomisk",
+                "pl": "Ekonomiczny"
               }
             },
             {
               "id": "ecological",
               "title": {
-                "en": "Ecological"
+                "en": "Ecological",
+                "de": "Ökologisch",
+                "nl": "Ecologisch",
+                "fr": "Écologique",
+                "sv": "Ekologisk",
+                "pl": "Ekologiczny"
               }
             }
           ]
@@ -822,14 +1056,16 @@
         "de": "Niveau der Heizkennlinie einstellen",
         "nl": "Verschuiving van de stooklijn instellen",
         "fr": "Régler le décalage de la courbe de chauffe",
-        "sv": "Ställ in värmekurvans förskjutning"
+        "sv": "Ställ in värmekurvans förskjutning",
+        "pl": "Ustaw poziom krzywej grzewczej"
       },
       "titleFormatted": {
         "en": "Set heating curve shift to [[shift]]",
         "de": "Niveau der Heizkennlinie auf [[shift]] einstellen",
         "nl": "Verschuiving van de stooklijn instellen op [[shift]]",
         "fr": "Régler le décalage de la courbe de chauffe sur [[shift]]",
-        "sv": "Ställ in värmekurvans förskjutning till [[shift]]"
+        "sv": "Ställ in värmekurvans förskjutning till [[shift]]",
+        "pl": "Ustaw poziom krzywej grzewczej na [[shift]]"
       },
       "$filter": "capabilities=measure_curve_number.circuit0Shift",
       "args": [
@@ -844,7 +1080,8 @@
             "de": "Niveau",
             "nl": "Verschuiving",
             "fr": "Décalage",
-            "sv": "Förskjutning"
+            "sv": "Förskjutning",
+            "pl": "Poziom"
           }
         }
       ],
@@ -853,7 +1090,8 @@
         "de": "Schreibt in die Heizungsregelung, höchstens 12 Änderungen der Heizkennlinie pro Stunde. Es gelten die Grenzen der Regelung; ein Wert außerhalb wird abgelehnt. Ein bereits eingestellter Wert wird nicht erneut gesendet.",
         "nl": "Schrijft naar de verwarmingsregeling, hoogstens 12 wijzigingen van de stooklijn per uur. De grenzen van de regeling gelden; een waarde daarbuiten wordt geweigerd. Een waarde die al is ingesteld, wordt niet opnieuw verzonden.",
         "fr": "Écrit dans la régulation du chauffage, au plus 12 modifications de la courbe de chauffe par heure. Les limites de la régulation s'appliquent ; une valeur hors limites est refusée. Une valeur déjà réglée n'est pas renvoyée.",
-        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen."
+        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen.",
+        "pl": "Zapisuje do sterownika ogrzewania, najwyżej 12 zmian krzywej grzewczej na godzinę. Obowiązują limity sterownika; wartość spoza nich zostanie odrzucona. Wartość, która jest już ustawiona, nie jest wysyłana ponownie."
       }
     },
     {
@@ -863,14 +1101,16 @@
         "de": "Niveau der Heizkennlinie ändern",
         "nl": "Verschuiving van de stooklijn aanpassen",
         "fr": "Modifier le décalage de la courbe de chauffe",
-        "sv": "Ändra värmekurvans förskjutning"
+        "sv": "Ändra värmekurvans förskjutning",
+        "pl": "Zmień poziom krzywej grzewczej"
       },
       "titleFormatted": {
         "en": "Change heating curve shift by [[change]]",
         "de": "Niveau der Heizkennlinie um [[change]] ändern",
         "nl": "Verschuiving van de stooklijn aanpassen met [[change]]",
         "fr": "Modifier le décalage de la courbe de chauffe de [[change]]",
-        "sv": "Ändra värmekurvans förskjutning med [[change]]"
+        "sv": "Ändra värmekurvans förskjutning med [[change]]",
+        "pl": "Zmień poziom krzywej grzewczej o [[change]]"
       },
       "$filter": "capabilities=measure_curve_number.circuit0Shift",
       "args": [
@@ -885,7 +1125,8 @@
             "de": "Änderung (+/−)",
             "nl": "Wijziging (+/−)",
             "fr": "Variation (+/−)",
-            "sv": "Ändring (+/−)"
+            "sv": "Ändring (+/−)",
+            "pl": "Zmiana (+/−)"
           }
         }
       ],
@@ -894,7 +1135,8 @@
         "de": "Schreibt in die Heizungsregelung, höchstens 12 Änderungen der Heizkennlinie pro Stunde. Es gelten die Grenzen der Regelung; ein Wert außerhalb wird abgelehnt. Ein bereits eingestellter Wert wird nicht erneut gesendet.",
         "nl": "Schrijft naar de verwarmingsregeling, hoogstens 12 wijzigingen van de stooklijn per uur. De grenzen van de regeling gelden; een waarde daarbuiten wordt geweigerd. Een waarde die al is ingesteld, wordt niet opnieuw verzonden.",
         "fr": "Écrit dans la régulation du chauffage, au plus 12 modifications de la courbe de chauffe par heure. Les limites de la régulation s'appliquent ; une valeur hors limites est refusée. Une valeur déjà réglée n'est pas renvoyée.",
-        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen."
+        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen.",
+        "pl": "Zapisuje do sterownika ogrzewania, najwyżej 12 zmian krzywej grzewczej na godzinę. Obowiązują limity sterownika; wartość spoza nich zostanie odrzucona. Wartość, która jest już ustawiona, nie jest wysyłana ponownie."
       }
     },
     {
@@ -904,14 +1146,16 @@
         "de": "Neigung der Heizkennlinie einstellen",
         "nl": "Helling van de stooklijn instellen",
         "fr": "Régler la pente de la courbe de chauffe",
-        "sv": "Ställ in värmekurvans lutning"
+        "sv": "Ställ in värmekurvans lutning",
+        "pl": "Ustaw nachylenie krzywej grzewczej"
       },
       "titleFormatted": {
         "en": "Set heating curve slope to [[slope]]",
         "de": "Neigung der Heizkennlinie auf [[slope]] einstellen",
         "nl": "Helling van de stooklijn instellen op [[slope]]",
         "fr": "Régler la pente de la courbe de chauffe sur [[slope]]",
-        "sv": "Ställ in värmekurvans lutning till [[slope]]"
+        "sv": "Ställ in värmekurvans lutning till [[slope]]",
+        "pl": "Ustaw nachylenie krzywej grzewczej na [[slope]]"
       },
       "$filter": "capabilities=measure_curve_number.circuit0Slope",
       "args": [
@@ -926,7 +1170,8 @@
             "de": "Neigung",
             "nl": "Helling",
             "fr": "Pente",
-            "sv": "Lutning"
+            "sv": "Lutning",
+            "pl": "Nachylenie"
           }
         }
       ],
@@ -935,7 +1180,8 @@
         "de": "Schreibt in die Heizungsregelung, höchstens 12 Änderungen der Heizkennlinie pro Stunde. Es gelten die Grenzen der Regelung; ein Wert außerhalb wird abgelehnt. Ein bereits eingestellter Wert wird nicht erneut gesendet.",
         "nl": "Schrijft naar de verwarmingsregeling, hoogstens 12 wijzigingen van de stooklijn per uur. De grenzen van de regeling gelden; een waarde daarbuiten wordt geweigerd. Een waarde die al is ingesteld, wordt niet opnieuw verzonden.",
         "fr": "Écrit dans la régulation du chauffage, au plus 12 modifications de la courbe de chauffe par heure. Les limites de la régulation s'appliquent ; une valeur hors limites est refusée. Une valeur déjà réglée n'est pas renvoyée.",
-        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen."
+        "sv": "Skriver till värmeregleringen, högst 12 ändringar av värmekurvan per timme. Regleringens egna gränser gäller; ett värde utanför dem nekas. Ett värde som redan är inställt skickas inte igen.",
+        "pl": "Zapisuje do sterownika ogrzewania, najwyżej 12 zmian krzywej grzewczej na godzinę. Obowiązują limity sterownika; wartość spoza nich zostanie odrzucona. Wartość, która jest już ustawiona, nie jest wysyłana ponownie."
       }
     },
     {
@@ -945,14 +1191,16 @@
         "de": "Warmwasser vorübergehend anheben",
         "nl": "Warm water tijdelijk verhogen",
         "fr": "Augmenter temporairement l'eau chaude",
-        "sv": "Höj varmvattnet tillfälligt"
+        "sv": "Höj varmvattnet tillfälligt",
+        "pl": "Tymczasowo podnieś temperaturę cwu"
       },
       "titleFormatted": {
-        "en": "Set the hot water target to [[temperature]] °C for [[minutes]] minutes, then restore it",
-        "de": "Warmwasser-Sollwert für [[minutes]] Minuten auf [[temperature]] °C setzen, danach zurücksetzen",
-        "nl": "Warmwaterdoelwaarde [[minutes]] minuten op [[temperature]] °C zetten en daarna terugzetten",
-        "fr": "Régler la consigne d'eau chaude sur [[temperature]] °C pendant [[minutes]] minutes, puis la rétablir",
-        "sv": "Sätt varmvattnets börvärde till [[temperature]] °C i [[minutes]] minuter och återställ det sedan"
+        "en": "Raise hot water to [[temperature]] °C for [[minutes]] minutes",
+        "de": "Warmwasser für [[minutes]] Minuten auf [[temperature]] °C anheben",
+        "nl": "Warm water [[minutes]] minuten verhogen naar [[temperature]] °C",
+        "fr": "Monter l'eau chaude à [[temperature]] °C pendant [[minutes]] minutes",
+        "sv": "Höj varmvattnet till [[temperature]] °C i [[minutes]] minuter",
+        "pl": "Podnieś temperaturę cwu do [[temperature]] °C na [[minutes]] min"
       },
       "$filter": "capabilities=target_temperature.hotWater",
       "args": [
@@ -967,7 +1215,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         },
         {
@@ -981,7 +1230,8 @@
             "de": "Minuten",
             "nl": "Minuten",
             "fr": "Minutes",
-            "sv": "Minuter"
+            "sv": "Minuter",
+            "pl": "Minuty"
           }
         }
       ],
@@ -990,7 +1240,8 @@
         "de": "Stellt danach den vorherigen Sollwert wieder her, auch nach einem Neustart von Homey. Wurde der Sollwert inzwischen geändert, bleibt er unverändert. Ein neuer Boost verlängert den laufenden. Höchstens 12 Boosts pro Stunde.",
         "nl": "Zet daarna de vorige doelwaarde terug, ook na een herstart van Homey. Is de doelwaarde intussen gewijzigd, dan blijft die staan. Een nieuwe boost verlengt de lopende. Hoogstens 12 boosts per uur.",
         "fr": "Rétablit ensuite la consigne précédente, même après un redémarrage de Homey. Si la consigne a été modifiée entre-temps, elle est conservée. Un nouveau boost prolonge celui en cours. Au plus 12 boosts par heure.",
-        "sv": "Återställer sedan det tidigare börvärdet, även efter en omstart av Homey. Har börvärdet ändrats under tiden lämnas det som det är. En ny boost förlänger den pågående. Högst 12 boostar per timme."
+        "sv": "Återställer sedan det tidigare börvärdet, även efter en omstart av Homey. Har börvärdet ändrats under tiden lämnas det som det är. En ny boost förlänger den pågående. Högst 12 boostar per timme.",
+        "pl": "Potem przywraca poprzednią wymaganą temperaturę, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono wymaganą temperaturę, pozostaje ona bez zmian. Nowe podniesienie wydłuża trwające. Najwyżej 12 podniesień na godzinę."
       }
     },
     {
@@ -1000,14 +1251,16 @@
         "de": "Niveau der Heizkennlinie vorübergehend ändern",
         "nl": "Verschuiving van de stooklijn tijdelijk aanpassen",
         "fr": "Modifier temporairement le décalage de la courbe de chauffe",
-        "sv": "Ändra värmekurvans förskjutning tillfälligt"
+        "sv": "Ändra värmekurvans förskjutning tillfälligt",
+        "pl": "Tymczasowo zmień poziom krzywej grzewczej"
       },
       "titleFormatted": {
-        "en": "Change heating curve shift by [[change]] for [[minutes]] minutes, then restore it",
-        "de": "Niveau der Heizkennlinie für [[minutes]] Minuten um [[change]] ändern, danach zurücksetzen",
-        "nl": "Verschuiving van de stooklijn [[minutes]] minuten aanpassen met [[change]] en daarna terugzetten",
-        "fr": "Modifier le décalage de la courbe de chauffe de [[change]] pendant [[minutes]] minutes, puis le rétablir",
-        "sv": "Ändra värmekurvans förskjutning med [[change]] i [[minutes]] minuter och återställ den sedan"
+        "en": "Change heating curve shift by [[change]] for [[minutes]] minutes",
+        "de": "Niveau der Heizkennlinie für [[minutes]] Minuten um [[change]] ändern",
+        "nl": "Verschuiving van de stooklijn [[minutes]] minuten aanpassen met [[change]]",
+        "fr": "Modifier le décalage de la courbe de chauffe de [[change]] pendant [[minutes]] minutes",
+        "sv": "Ändra värmekurvans förskjutning med [[change]] i [[minutes]] minuter",
+        "pl": "Zmień poziom krzywej grzewczej o [[change]] na [[minutes]] min"
       },
       "$filter": "capabilities=measure_curve_number.circuit0Shift",
       "args": [
@@ -1022,7 +1275,8 @@
             "de": "Änderung (+/−)",
             "nl": "Wijziging (+/−)",
             "fr": "Variation (+/−)",
-            "sv": "Ändring (+/−)"
+            "sv": "Ändring (+/−)",
+            "pl": "Zmiana (+/−)"
           }
         },
         {
@@ -1036,7 +1290,8 @@
             "de": "Minuten",
             "nl": "Minuten",
             "fr": "Minutes",
-            "sv": "Minuter"
+            "sv": "Minuter",
+            "pl": "Minuty"
           }
         }
       ],
@@ -1045,7 +1300,8 @@
         "de": "Stellt danach das vorherige Niveau wieder her, auch nach einem Neustart von Homey. Wurde das Niveau inzwischen geändert, bleibt es unverändert. Ein neuer Boost verlängert den laufenden. Zählt zu den 12 Änderungen der Heizkennlinie pro Stunde.",
         "nl": "Zet daarna de vorige verschuiving terug, ook na een herstart van Homey. Is de verschuiving intussen gewijzigd, dan blijft die staan. Een nieuwe boost verlengt de lopende. Telt mee voor de 12 wijzigingen van de stooklijn per uur.",
         "fr": "Rétablit ensuite le décalage précédent, même après un redémarrage de Homey. Si le décalage a été modifié entre-temps, il est conservé. Un nouveau boost prolonge celui en cours. Compte dans les 12 modifications de la courbe de chauffe par heure.",
-        "sv": "Återställer sedan den tidigare förskjutningen, även efter en omstart av Homey. Har förskjutningen ändrats under tiden lämnas den som den är. En ny boost förlänger den pågående. Räknas in i de 12 ändringarna av värmekurvan per timme."
+        "sv": "Återställer sedan den tidigare förskjutningen, även efter en omstart av Homey. Har förskjutningen ändrats under tiden lämnas den som den är. En ny boost förlänger den pågående. Räknas in i de 12 ändringarna av värmekurvan per timme.",
+        "pl": "Potem przywraca poprzedni poziom, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono poziom, pozostaje on bez zmian. Nowe podniesienie wydłuża trwające. Wlicza się do 12 zmian krzywej grzewczej na godzinę."
       }
     },
     {
@@ -1055,14 +1311,16 @@
         "de": "Warmwasser jetzt vorübergehend aufheizen",
         "nl": "Warm water nu tijdelijk opwarmen",
         "fr": "Chauffer l'eau chaude maintenant pour un temps",
-        "sv": "Värm varmvatten nu en stund"
+        "sv": "Värm varmvatten nu en stund",
+        "pl": "Podgrzej teraz cwu"
       },
       "titleFormatted": {
-        "en": "Start a one-time hot water charge and stop it after at most [[minutes]] minutes",
-        "de": "Einmalige Warmwasserbereitung starten und nach spätestens [[minutes]] Minuten beenden",
-        "nl": "Eenmalig warm water opwarmen en na uiterlijk [[minutes]] minuten stoppen",
-        "fr": "Lancer une charge unique d'eau chaude et l'arrêter après [[minutes]] minutes au plus tard",
-        "sv": "Starta en engångsladdning av varmvatten och stoppa den efter högst [[minutes]] minuter"
+        "en": "Heat hot water now for at most [[minutes]] minutes",
+        "de": "Warmwasser jetzt aufheizen, höchstens [[minutes]] Minuten",
+        "nl": "Warm water nu opwarmen, hoogstens [[minutes]] minuten",
+        "fr": "Chauffer l'eau chaude maintenant, [[minutes]] minutes au plus",
+        "sv": "Värm varmvatten nu i högst [[minutes]] minuter",
+        "pl": "Podgrzej teraz cwu, najwyżej [[minutes]] min"
       },
       "$filter": "capabilities=thermostat_mode.hotWaterOneTimeCharge",
       "args": [
@@ -1077,7 +1335,8 @@
             "de": "Minuten",
             "nl": "Minuten",
             "fr": "Minutes",
-            "sv": "Minuter"
+            "sv": "Minuter",
+            "pl": "Minuty"
           }
         }
       ],
@@ -1086,24 +1345,27 @@
         "de": "Die Ladung endet von selbst, wenn der Speicher warm ist; diese Karte beendet die von ihr gestartete Ladung früher, falls diese nach der angegebenen Zeit noch läuft. Eine Ladung, die schon lief oder nach einem Neustart von Homey läuft, endet von selbst. Höchstens 12 pro Stunde.",
         "nl": "Het opwarmen stopt vanzelf als de boiler warm is; deze kaart stopt het opwarmen dat ze zelf startte eerder als het na de opgegeven tijd nog loopt. Opwarmen dat al liep of dat na een herstart van Homey loopt, stopt vanzelf. Hoogstens 12 per uur.",
         "fr": "La charge s'arrête d'elle-même quand le ballon est chaud ; cette carte arrête plus tôt la charge qu'elle a lancée si celle-ci est encore en cours après la durée indiquée. Une charge déjà en cours, ou en cours après un redémarrage de Homey, s'arrête d'elle-même. Au plus 12 par heure.",
-        "sv": "Laddningen slutar av sig själv när beredaren är varm; kortet stoppar den laddning det själv startade tidigare om den fortfarande pågår efter den angivna tiden. En laddning som redan pågick, eller som pågår efter en omstart av Homey, får sluta av sig själv. Högst 12 per timme."
+        "sv": "Laddningen slutar av sig själv när beredaren är varm; kortet stoppar den laddning det själv startade tidigare om den fortfarande pågår efter den angivna tiden. En laddning som redan pågick, eller som pågår efter en omstart av Homey, får sluta av sig själv. Högst 12 per timme.",
+        "pl": "Podgrzew kończy się sam, gdy podgrzewacz jest gorący; ta karta wcześniej zatrzymuje podgrzew, który sama uruchomiła, jeśli po podanym czasie nadal trwa. Podgrzew, który już trwał albo trwa po ponownym uruchomieniu Homey, kończy się sam. Najwyżej 12 na godzinę."
       }
     },
     {
       "id": "end-boosts",
       "title": {
-        "en": "End temporary changes and restore the previous settings",
-        "de": "Vorübergehende Änderungen beenden und vorherige Einstellungen wiederherstellen",
-        "nl": "Tijdelijke wijzigingen beëindigen en vorige instellingen terugzetten",
-        "fr": "Terminer les modifications temporaires et rétablir les réglages précédents",
-        "sv": "Avsluta tillfälliga ändringar och återställ tidigare inställningar"
+        "en": "End temporary changes",
+        "de": "Vorübergehende Änderungen beenden",
+        "nl": "Tijdelijke wijzigingen beëindigen",
+        "fr": "Terminer les modifications temporaires",
+        "sv": "Avsluta tillfälliga ändringar",
+        "pl": "Zakończ tymczasowe zmiany"
       },
       "titleFormatted": {
-        "en": "End temporary changes and restore the previous settings",
-        "de": "Vorübergehende Änderungen beenden und vorherige Einstellungen wiederherstellen",
-        "nl": "Tijdelijke wijzigingen beëindigen en vorige instellingen terugzetten",
-        "fr": "Terminer les modifications temporaires et rétablir les réglages précédents",
-        "sv": "Avsluta tillfälliga ändringar och återställ tidigare inställningar"
+        "en": "End temporary changes",
+        "de": "Vorübergehende Änderungen beenden",
+        "nl": "Tijdelijke wijzigingen beëindigen",
+        "fr": "Terminer les modifications temporaires",
+        "sv": "Avsluta tillfälliga ändringar",
+        "pl": "Zakończ tymczasowe zmiany"
       },
       "$filter": "capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge",
       "args": [],
@@ -1112,7 +1374,8 @@
         "de": "Stellt sofort wieder her, was die vorübergehenden Karten geändert haben. Inzwischen geänderte Einstellungen bleiben unverändert.",
         "nl": "Zet meteen terug wat de tijdelijke kaarten hebben gewijzigd. Instellingen die intussen zijn gewijzigd, blijven staan.",
         "fr": "Rétablit immédiatement ce que les cartes temporaires ont modifié. Les réglages modifiés entre-temps sont conservés.",
-        "sv": "Återställer direkt det som de tillfälliga korten ändrade. Inställningar som ändrats under tiden lämnas som de är."
+        "sv": "Återställer direkt det som de tillfälliga korten ändrade. Inställningar som ändrats under tiden lämnas som de är.",
+        "pl": "Od razu przywraca to, co zmieniły karty tymczasowe. Ustawienia zmienione w międzyczasie pozostają bez zmian."
       }
     },
     {
@@ -1122,14 +1385,16 @@
         "de": "Viessmann-Wert als Zahl lesen",
         "nl": "Viessmann-waarde als getal lezen",
         "fr": "Lire une valeur Viessmann comme nombre",
-        "sv": "Läs ett Viessmann-värde som tal"
+        "sv": "Läs ett Viessmann-värde som tal",
+        "pl": "Odczytaj wartość Viessmann jako liczbę"
       },
       "titleFormatted": {
         "en": "Read [[feature]] as a number",
         "de": "[[feature]] als Zahl lesen",
         "nl": "[[feature]] als getal lezen",
         "fr": "Lire [[feature]] comme nombre",
-        "sv": "Läs [[feature]] som tal"
+        "sv": "Läs [[feature]] som tal",
+        "pl": "Odczytaj [[feature]] jako liczbę"
       },
       "args": [
         {
@@ -1140,14 +1405,16 @@
             "de": "Wert",
             "nl": "Waarde",
             "fr": "Valeur",
-            "sv": "Värde"
+            "sv": "Värde",
+            "pl": "Wartość"
           },
           "placeholder": {
             "en": "e.g. outside",
             "de": "z. B. outside",
             "nl": "bijv. outside",
             "fr": "p. ex. outside",
-            "sv": "t.ex. outside"
+            "sv": "t.ex. outside",
+            "pl": "np. outside"
           }
         }
       ],
@@ -1160,7 +1427,8 @@
             "de": "Zahl",
             "nl": "Getal",
             "fr": "Nombre",
-            "sv": "Tal"
+            "sv": "Tal",
+            "pl": "Liczba"
           },
           "example": {
             "en": "47.3"
@@ -1172,7 +1440,8 @@
         "de": "Für Fortgeschrittene: jeder Wert, den das Gerät meldet, unter seinem Viessmann-Namen. Regelmäßig aktualisierte Werte stammen aus der letzten Aktualisierung; andere werden bei Viessmann abgefragt (ein API-Aufruf, höchstens einmal pro Aktualisierungsintervall). Funktioniert in Advanced Flow. Die Karte schlägt fehl, wenn der Wert keine Zahl ist.",
         "nl": "Voor gevorderden: elke waarde die het apparaat meldt, onder de Viessmann-naam. Waarden die regelmatig worden bijgewerkt, komen uit de laatste update; andere worden bij Viessmann opgevraagd (één API-aanroep, hoogstens één keer per update-interval). Werkt in Advanced Flow. De kaart mislukt als de waarde geen getal is.",
         "fr": "Pour usage avancé : toute valeur que l'appareil transmet, sous son nom Viessmann. Les valeurs mises à jour régulièrement proviennent de la dernière mise à jour ; les autres sont lues chez Viessmann (un appel API, au plus une fois par intervalle de mise à jour). Fonctionne dans Advanced Flow. La carte échoue si la valeur n'est pas un nombre.",
-        "sv": "För avancerad användning: valfritt värde som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Fungerar i Advanced Flow. Kortet misslyckas om värdet inte är ett tal."
+        "sv": "För avancerad användning: valfritt värde som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Fungerar i Advanced Flow. Kortet misslyckas om värdet inte är ett tal.",
+        "pl": "Dla zaawansowanych: dowolna wartość, którą raportuje urządzenie, pod jej nazwą w Viessmann. Wartości aktualizowane regularnie pochodzą z ostatniej aktualizacji; pozostałe są odczytywane z Viessmann (jedno wywołanie API, najwyżej raz na okres aktualizacji). Działa w Advanced Flow. Karta kończy się błędem, gdy wartość nie jest liczbą."
       }
     },
     {
@@ -1182,14 +1451,16 @@
         "de": "Viessmann-Wert als Text lesen",
         "nl": "Viessmann-waarde als tekst lezen",
         "fr": "Lire une valeur Viessmann comme texte",
-        "sv": "Läs ett Viessmann-värde som text"
+        "sv": "Läs ett Viessmann-värde som text",
+        "pl": "Odczytaj wartość Viessmann jako tekst"
       },
       "titleFormatted": {
         "en": "Read [[feature]] as text",
         "de": "[[feature]] als Text lesen",
         "nl": "[[feature]] als tekst lezen",
         "fr": "Lire [[feature]] comme texte",
-        "sv": "Läs [[feature]] som text"
+        "sv": "Läs [[feature]] som text",
+        "pl": "Odczytaj [[feature]] jako tekst"
       },
       "args": [
         {
@@ -1200,14 +1471,16 @@
             "de": "Wert",
             "nl": "Waarde",
             "fr": "Valeur",
-            "sv": "Värde"
+            "sv": "Värde",
+            "pl": "Wartość"
           },
           "placeholder": {
             "en": "e.g. outside",
             "de": "z. B. outside",
             "nl": "bijv. outside",
             "fr": "p. ex. outside",
-            "sv": "t.ex. outside"
+            "sv": "t.ex. outside",
+            "pl": "np. outside"
           }
         }
       ],
@@ -1220,7 +1493,8 @@
             "de": "Text",
             "nl": "Tekst",
             "fr": "Texte",
-            "sv": "Text"
+            "sv": "Text",
+            "pl": "Tekst"
           },
           "example": {
             "en": "on"
@@ -1232,7 +1506,8 @@
         "de": "Für Fortgeschrittene: jeder Wert, den das Gerät meldet, unter seinem Viessmann-Namen. Regelmäßig aktualisierte Werte stammen aus der letzten Aktualisierung; andere werden bei Viessmann abgefragt (ein API-Aufruf, höchstens einmal pro Aktualisierungsintervall). Funktioniert in Advanced Flow. Zahlen und Ja/Nein-Werte werden zu Text.",
         "nl": "Voor gevorderden: elke waarde die het apparaat meldt, onder de Viessmann-naam. Waarden die regelmatig worden bijgewerkt, komen uit de laatste update; andere worden bij Viessmann opgevraagd (één API-aanroep, hoogstens één keer per update-interval). Werkt in Advanced Flow. Getallen en ja/nee-waarden worden tekst.",
         "fr": "Pour usage avancé : toute valeur que l'appareil transmet, sous son nom Viessmann. Les valeurs mises à jour régulièrement proviennent de la dernière mise à jour ; les autres sont lues chez Viessmann (un appel API, au plus une fois par intervalle de mise à jour). Fonctionne dans Advanced Flow. Les nombres et les valeurs oui/non deviennent du texte.",
-        "sv": "För avancerad användning: valfritt värde som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Fungerar i Advanced Flow. Tal och ja/nej-värden blir text."
+        "sv": "För avancerad användning: valfritt värde som enheten rapporterar, under sitt Viessmann-namn. Värden som uppdateras regelbundet kommer från den senaste uppdateringen; andra hämtas från Viessmann (ett API-anrop, högst en gång per uppdateringsintervall). Fungerar i Advanced Flow. Tal och ja/nej-värden blir text.",
+        "pl": "Dla zaawansowanych: dowolna wartość, którą raportuje urządzenie, pod jej nazwą w Viessmann. Wartości aktualizowane regularnie pochodzą z ostatniej aktualizacji; pozostałe są odczytywane z Viessmann (jedno wywołanie API, najwyżej raz na okres aktualizacji). Działa w Advanced Flow. Liczby i wartości tak/nie stają się tekstem."
       }
     },
     {
@@ -1242,14 +1517,16 @@
         "de": "Viessmann-Befehl ausführen",
         "nl": "Viessmann-opdracht uitvoeren",
         "fr": "Exécuter une commande Viessmann",
-        "sv": "Kör ett Viessmann-kommando"
+        "sv": "Kör ett Viessmann-kommando",
+        "pl": "Wykonaj polecenie Viessmann"
       },
       "titleFormatted": {
         "en": "Run [[command]] with [[parameters]]",
         "de": "[[command]] mit [[parameters]] ausführen",
         "nl": "[[command]] uitvoeren met [[parameters]]",
         "fr": "Exécuter [[command]] avec [[parameters]]",
-        "sv": "Kör [[command]] med [[parameters]]"
+        "sv": "Kör [[command]] med [[parameters]]",
+        "pl": "Wykonaj [[command]] z parametrami [[parameters]]"
       },
       "args": [
         {
@@ -1260,14 +1537,16 @@
             "de": "Befehl",
             "nl": "Opdracht",
             "fr": "Commande",
-            "sv": "Kommando"
+            "sv": "Kommando",
+            "pl": "Polecenie"
           },
           "placeholder": {
             "en": "e.g. setCurve",
             "de": "z. B. setCurve",
             "nl": "bijv. setCurve",
             "fr": "p. ex. setCurve",
-            "sv": "t.ex. setCurve"
+            "sv": "t.ex. setCurve",
+            "pl": "np. setCurve"
           }
         },
         {
@@ -1278,7 +1557,8 @@
             "de": "Parameter (JSON)",
             "nl": "Parameters (JSON)",
             "fr": "Paramètres (JSON)",
-            "sv": "Parametrar (JSON)"
+            "sv": "Parametrar (JSON)",
+            "pl": "Parametry (JSON)"
           },
           "placeholder": {
             "en": "{\"temperature\": 50}"
@@ -1290,24 +1570,27 @@
         "de": "Für Fortgeschrittene: jeder Befehl, den das Gerät anbietet, unter seinem Viessmann-Namen. Parameter als JSON, zum Beispiel {\"temperature\": 50}, oder {} für keine; sie werden vor dem Senden gegen die Grenzen des Geräts geprüft. Schreibt in die Heizungsregelung, höchstens 30 Befehle pro Stunde.",
         "nl": "Voor gevorderden: elke opdracht die het apparaat aanbiedt, onder de Viessmann-naam. Parameters als JSON, bijvoorbeeld {\"temperature\": 50}, of {} voor geen; ze worden vóór het verzenden gecontroleerd tegen de grenzen van het apparaat. Schrijft naar de verwarmingsregeling, hoogstens 30 opdrachten per uur.",
         "fr": "Pour usage avancé : toute commande que l'appareil propose, sous son nom Viessmann. Paramètres en JSON, par exemple {\"temperature\": 50}, ou {} pour aucun ; ils sont vérifiés par rapport aux limites de l'appareil avant l'envoi. Écrit dans la régulation du chauffage, au plus 30 commandes par heure.",
-        "sv": "För avancerad användning: valfritt kommando som enheten erbjuder, under sitt Viessmann-namn. Parametrar som JSON, till exempel {\"temperature\": 50}, eller {} för inga; de kontrolleras mot enhetens gränser innan de skickas. Skriver till värmeregleringen, högst 30 kommandon per timme."
+        "sv": "För avancerad användning: valfritt kommando som enheten erbjuder, under sitt Viessmann-namn. Parametrar som JSON, till exempel {\"temperature\": 50}, eller {} för inga; de kontrolleras mot enhetens gränser innan de skickas. Skriver till värmeregleringen, högst 30 kommandon per timme.",
+        "pl": "Dla zaawansowanych: dowolne polecenie, które oferuje urządzenie, pod jego nazwą w Viessmann. Parametry jako JSON, na przykład {\"temperature\": 50}, albo {}, gdy ich nie ma; przed wysłaniem są sprawdzane względem limitów urządzenia. Zapisuje do sterownika ogrzewania, najwyżej 30 poleceń na godzinę."
       }
     },
     {
       "id": "set-device-operating-mode",
       "title": {
-        "en": "Change operating mode to [[mode]]",
-        "de": "Betriebsart ändern auf [[mode]]",
-        "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
-        "fr": "Changer le mode de fonctionnement en [[mode]]",
-        "sv": "Byt driftläge till [[mode]]"
+        "en": "Change operating mode",
+        "de": "Betriebsart ändern",
+        "nl": "Bedrijfsmodus wijzigen",
+        "fr": "Changer le mode de fonctionnement",
+        "sv": "Byt driftläge",
+        "pl": "Zmień tryb pracy"
       },
       "titleFormatted": {
         "en": "Change operating mode to [[mode]]",
         "de": "Betriebsart ändern auf [[mode]]",
         "nl": "Bedrijfsmodus wijzigen naar [[mode]]",
         "fr": "Changer le mode de fonctionnement en [[mode]]",
-        "sv": "Byt driftläge till [[mode]]"
+        "sv": "Byt driftläge till [[mode]]",
+        "pl": "Zmień tryb pracy: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [
@@ -1319,14 +1602,16 @@
             "de": "Modus",
             "nl": "Modus",
             "fr": "Mode",
-            "sv": "Läge"
+            "sv": "Läge",
+            "pl": "Tryb"
           },
           "placeholder": {
             "en": "Choose a mode",
             "de": "Modus wählen",
             "nl": "Kies een modus",
             "fr": "Choisir un mode",
-            "sv": "Välj ett läge"
+            "sv": "Välj ett läge",
+            "pl": "Wybierz tryb"
           }
         }
       ],
@@ -1335,24 +1620,27 @@
         "de": "Bietet nur die Betriebsarten dieses Geräts an, auch Kühlen, wenn es kühlen kann.",
         "nl": "Biedt alleen de modi van dit apparaat, ook koelen als het kan koelen.",
         "fr": "Propose uniquement les modes de cet appareil, y compris le refroidissement s'il peut refroidir.",
-        "sv": "Visar bara de lägen enheten har, även kyla om den kan kyla."
+        "sv": "Visar bara de lägen enheten har, även kyla om den kan kyla.",
+        "pl": "Pokazuje tylko tryby, które ma to urządzenie, także chłodzenie, jeśli urządzenie potrafi chłodzić."
       }
     },
     {
       "id": "set-heating-program",
       "title": {
-        "en": "Set program to [[program]]",
-        "de": "Programm auf [[program]] setzen",
-        "nl": "Programma instellen op [[program]]",
-        "fr": "Régler le programme sur [[program]]",
-        "sv": "Ställ in program på [[program]]"
+        "en": "Set program",
+        "de": "Programm setzen",
+        "nl": "Programma instellen",
+        "fr": "Régler le programme",
+        "sv": "Ställ in program",
+        "pl": "Ustaw program"
       },
       "titleFormatted": {
         "en": "Set program to [[program]]",
         "de": "Programm auf [[program]] setzen",
         "nl": "Programma instellen op [[program]]",
         "fr": "Régler le programme sur [[program]]",
-        "sv": "Ställ in program på [[program]]"
+        "sv": "Ställ in program på [[program]]",
+        "pl": "Ustaw program: [[program]]"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [
@@ -1364,7 +1652,8 @@
             "de": "Programm",
             "nl": "Programma",
             "fr": "Programme",
-            "sv": "Program"
+            "sv": "Program",
+            "pl": "Program"
           },
           "values": [
             {
@@ -1374,7 +1663,8 @@
                 "de": "Normal",
                 "nl": "Normaal",
                 "fr": "Normal",
-                "sv": "Normal"
+                "sv": "Normal",
+                "pl": "Normalny"
               }
             },
             {
@@ -1384,7 +1674,8 @@
                 "de": "Reduziert",
                 "nl": "Verlaagd",
                 "fr": "Réduit",
-                "sv": "Sänkt"
+                "sv": "Sänkt",
+                "pl": "Zredukowany"
               }
             },
             {
@@ -1394,7 +1685,8 @@
                 "de": "Komfort",
                 "nl": "Comfort",
                 "fr": "Confort",
-                "sv": "Komfort"
+                "sv": "Komfort",
+                "pl": "Komfortowy"
               }
             },
             {
@@ -1404,7 +1696,8 @@
                 "de": "Eco",
                 "nl": "Eco",
                 "fr": "Éco",
-                "sv": "Eko"
+                "sv": "Eko",
+                "pl": "Eko"
               }
             }
           ]
@@ -1415,24 +1708,27 @@
         "de": "Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm des Geräts, die Auswahl beendet daher Komfort oder Eco.",
         "nl": "Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma van het apparaat, dus een van beide kiezen beëindigt comfort of eco.",
         "fr": "Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire de l'appareil : en choisir un arrête confort ou éco.",
-        "sv": "Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer enhetens tidsprogram, så att välja något av dem avslutar komfort eller eko."
+        "sv": "Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer enhetens tidsprogram, så att välja något av dem avslutar komfort eller eko.",
+        "pl": "Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego urządzenia, więc wybranie jednego z nich kończy program komfortowy lub eko."
       }
     },
     {
       "id": "set-heating-reduced-thermostat",
       "title": {
-        "en": "Set reduced heating temperature to [[temperature]] °C",
-        "de": "Reduzierte Heiztemperatur auf [[temperature]] °C setzen",
-        "nl": "Verlaagde verwarmingstemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la température de chauffage réduite sur [[temperature]] °C",
-        "sv": "Ställ in sänkt värmetemperatur på [[temperature]] °C"
+        "en": "Set reduced heating temperature",
+        "de": "Reduzierte Heiztemperatur setzen",
+        "nl": "Verlaagde verwarmingstemperatuur instellen",
+        "fr": "Régler la température de chauffage réduite",
+        "sv": "Ställ in sänkt värmetemperatur",
+        "pl": "Ustaw zredukowaną temperaturę ogrzewania"
       },
       "titleFormatted": {
         "en": "Set reduced heating temperature to [[temperature]] °C",
         "de": "Reduzierte Heiztemperatur auf [[temperature]] °C setzen",
         "nl": "Verlaagde verwarmingstemperatuur instellen op [[temperature]] °C",
         "fr": "Régler la température de chauffage réduite sur [[temperature]] °C",
-        "sv": "Ställ in sänkt värmetemperatur på [[temperature]] °C"
+        "sv": "Ställ in sänkt värmetemperatur på [[temperature]] °C",
+        "pl": "Ustaw zredukowaną temperaturę ogrzewania na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.heatingReduced",
       "args": [
@@ -1447,7 +1743,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ]
@@ -1455,18 +1752,20 @@
     {
       "id": "set-heating-comfort-thermostat",
       "title": {
-        "en": "Set comfort heating temperature to [[temperature]] °C",
-        "de": "Komfort-Heiztemperatur auf [[temperature]] °C setzen",
-        "nl": "Comfortverwarmingstemperatuur instellen op [[temperature]] °C",
-        "fr": "Régler la température de chauffage confort sur [[temperature]] °C",
-        "sv": "Ställ in komfortvärmetemperatur på [[temperature]] °C"
+        "en": "Set comfort heating temperature",
+        "de": "Komfort-Heiztemperatur setzen",
+        "nl": "Comfortverwarmingstemperatuur instellen",
+        "fr": "Régler la température de chauffage confort",
+        "sv": "Ställ in komfortvärmetemperatur",
+        "pl": "Ustaw komfortową temperaturę ogrzewania"
       },
       "titleFormatted": {
         "en": "Set comfort heating temperature to [[temperature]] °C",
         "de": "Komfort-Heiztemperatur auf [[temperature]] °C setzen",
         "nl": "Comfortverwarmingstemperatuur instellen op [[temperature]] °C",
         "fr": "Régler la température de chauffage confort sur [[temperature]] °C",
-        "sv": "Ställ in komfortvärmetemperatur på [[temperature]] °C"
+        "sv": "Ställ in komfortvärmetemperatur på [[temperature]] °C",
+        "pl": "Ustaw komfortową temperaturę ogrzewania na [[temperature]] °C"
       },
       "$filter": "capabilities=target_temperature.heatingComfort",
       "args": [
@@ -1481,7 +1780,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           }
         }
       ]
@@ -1489,18 +1789,20 @@
     {
       "id": "start-holiday",
       "title": {
-        "en": "Start holiday program from [[start]] to [[end]]",
-        "de": "Urlaubsprogramm von [[start]] bis [[end]] starten",
-        "nl": "Vakantieprogramma starten van [[start]] tot [[end]]",
-        "fr": "Démarrer le programme vacances du [[start]] au [[end]]",
-        "sv": "Starta semesterprogram från [[start]] till [[end]]"
+        "en": "Start holiday program",
+        "de": "Urlaubsprogramm starten",
+        "nl": "Vakantieprogramma starten",
+        "fr": "Démarrer le programme vacances",
+        "sv": "Starta semesterprogram",
+        "pl": "Uruchom program wakacyjny"
       },
       "titleFormatted": {
         "en": "Start holiday program from [[start]] to [[end]]",
         "de": "Urlaubsprogramm von [[start]] bis [[end]] starten",
         "nl": "Vakantieprogramma starten van [[start]] tot [[end]]",
         "fr": "Démarrer le programme vacances du [[start]] au [[end]]",
-        "sv": "Starta semesterprogram från [[start]] till [[end]]"
+        "sv": "Starta semesterprogram från [[start]] till [[end]]",
+        "pl": "Uruchom program wakacyjny od [[start]] do [[end]]"
       },
       "$filter": "capabilities=measure_holiday_active",
       "args": [
@@ -1512,7 +1814,8 @@
             "de": "Von",
             "nl": "Van",
             "fr": "Du",
-            "sv": "Från"
+            "sv": "Från",
+            "pl": "Od"
           }
         },
         {
@@ -1523,7 +1826,8 @@
             "de": "Bis",
             "nl": "Tot",
             "fr": "Au",
-            "sv": "Till"
+            "sv": "Till",
+            "pl": "Do"
           }
         }
       ],
@@ -1532,7 +1836,8 @@
         "de": "Plant das Urlaubsprogramm zwischen den beiden Daten, wie in der ViCare-App.",
         "nl": "Plant het vakantieprogramma tussen de twee datums, zoals in de ViCare-app.",
         "fr": "Planifie le programme vacances entre les deux dates, comme dans l'application ViCare.",
-        "sv": "Schemalägger semesterprogrammet mellan de två datumen, som i ViCare-appen."
+        "sv": "Schemalägger semesterprogrammet mellan de två datumen, som i ViCare-appen.",
+        "pl": "Planuje program wakacyjny między dwiema datami, tak jak w aplikacji ViCare."
       }
     },
     {
@@ -1542,14 +1847,16 @@
         "de": "Urlaubsprogramm beenden",
         "nl": "Vakantieprogramma beëindigen",
         "fr": "Terminer le programme vacances",
-        "sv": "Avsluta semesterprogram"
+        "sv": "Avsluta semesterprogram",
+        "pl": "Zakończ program wakacyjny"
       },
       "titleFormatted": {
         "en": "End holiday program",
         "de": "Urlaubsprogramm beenden",
         "nl": "Vakantieprogramma beëindigen",
         "fr": "Terminer le programme vacances",
-        "sv": "Avsluta semesterprogram"
+        "sv": "Avsluta semesterprogram",
+        "pl": "Zakończ program wakacyjny"
       },
       "$filter": "capabilities=measure_holiday_active",
       "args": [],
@@ -1558,24 +1865,27 @@
         "de": "Bricht auch ein Urlaubsprogramm ab, das noch nicht begonnen hat.",
         "nl": "Annuleert ook een vakantieprogramma dat nog niet is begonnen.",
         "fr": "Annule aussi un programme vacances qui n'a pas encore commencé.",
-        "sv": "Avbryter även ett semesterprogram som inte har börjat än."
+        "sv": "Avbryter även ett semesterprogram som inte har börjat än.",
+        "pl": "Anuluje także program wakacyjny, który jeszcze się nie rozpoczął."
       }
     },
     {
       "id": "set-hot-water-mode",
       "title": {
-        "en": "Set hot water mode to [[mode]]",
-        "de": "Warmwassermodus auf [[mode]] setzen",
-        "nl": "Warmwatermodus instellen op [[mode]]",
-        "fr": "Régler le mode eau chaude sur [[mode]]",
-        "sv": "Ställ in varmvattenläge på [[mode]]"
+        "en": "Set hot water mode",
+        "de": "Warmwassermodus setzen",
+        "nl": "Warmwatermodus instellen",
+        "fr": "Régler le mode eau chaude",
+        "sv": "Ställ in varmvattenläge",
+        "pl": "Ustaw tryb cwu"
       },
       "titleFormatted": {
         "en": "Set hot water mode to [[mode]]",
         "de": "Warmwassermodus auf [[mode]] setzen",
         "nl": "Warmwatermodus instellen op [[mode]]",
         "fr": "Régler le mode eau chaude sur [[mode]]",
-        "sv": "Ställ in varmvattenläge på [[mode]]"
+        "sv": "Ställ in varmvattenläge på [[mode]]",
+        "pl": "Ustaw tryb cwu: [[mode]]"
       },
       "$filter": "capabilities=thermostat_mode.hotWater",
       "args": [
@@ -1587,14 +1897,16 @@
             "de": "Modus",
             "nl": "Modus",
             "fr": "Mode",
-            "sv": "Läge"
+            "sv": "Läge",
+            "pl": "Tryb"
           },
           "placeholder": {
             "en": "Choose a mode",
             "de": "Modus wählen",
             "nl": "Kies een modus",
             "fr": "Choisir un mode",
-            "sv": "Välj ett läge"
+            "sv": "Välj ett läge",
+            "pl": "Wybierz tryb"
           }
         }
       ],
@@ -1603,24 +1915,27 @@
         "de": "Bietet nur die Warmwassermodi dieses Geräts an.",
         "nl": "Biedt alleen de warmwatermodi van dit apparaat.",
         "fr": "Propose uniquement les modes eau chaude de cet appareil.",
-        "sv": "Visar bara de varmvattenlägen enheten har."
+        "sv": "Visar bara de varmvattenlägen enheten har.",
+        "pl": "Pokazuje tylko tryby cwu, które ma to urządzenie."
       }
     },
     {
       "id": "set-hot-water-hysteresis",
       "title": {
-        "en": "Set hot water hysteresis to [[hysteresis]] K",
-        "de": "Warmwasser-Hysterese auf [[hysteresis]] K setzen",
-        "nl": "Warmwaterhysterese instellen op [[hysteresis]] K",
-        "fr": "Régler l'hystérésis eau chaude sur [[hysteresis]] K",
-        "sv": "Ställ in varmvattenhysteres på [[hysteresis]] K"
+        "en": "Set hot water hysteresis",
+        "de": "Warmwasser-Hysterese setzen",
+        "nl": "Warmwaterhysterese instellen",
+        "fr": "Régler l'hystérésis eau chaude",
+        "sv": "Ställ in varmvattenhysteres",
+        "pl": "Ustaw histerezę cwu"
       },
       "titleFormatted": {
         "en": "Set hot water hysteresis to [[hysteresis]] K",
         "de": "Warmwasser-Hysterese auf [[hysteresis]] K setzen",
         "nl": "Warmwaterhysterese instellen op [[hysteresis]] K",
         "fr": "Régler l'hystérésis eau chaude sur [[hysteresis]] K",
-        "sv": "Ställ in varmvattenhysteres på [[hysteresis]] K"
+        "sv": "Ställ in varmvattenhysteres på [[hysteresis]] K",
+        "pl": "Ustaw histerezę cwu na [[hysteresis]] K"
       },
       "$filter": "capabilities=target_hysteresis.hotWater",
       "args": [
@@ -1635,7 +1950,8 @@
             "de": "Hysterese",
             "nl": "Hysterese",
             "fr": "Hystérésis",
-            "sv": "Hysteres"
+            "sv": "Hysteres",
+            "pl": "Histereza"
           }
         }
       ],
@@ -1644,7 +1960,8 @@
         "de": "Wie weit das Warmwasser unter die Solltemperatur abkühlen darf, bevor es wieder erwärmt wird.",
         "nl": "Hoeveel het warme water onder de doeltemperatuur mag afkoelen voordat het weer wordt verwarmd.",
         "fr": "De combien l'eau chaude peut refroidir sous sa température cible avant d'être réchauffée.",
-        "sv": "Hur mycket varmvattnet får svalna under måltemperaturen innan det värms igen."
+        "sv": "Hur mycket varmvattnet får svalna under måltemperaturen innan det värms igen.",
+        "pl": "O ile ciepła woda użytkowa może ostygnąć poniżej temperatury wymaganej, zanim zostanie ponownie podgrzana."
       }
     }
   ],
@@ -1652,7 +1969,12 @@
     {
       "id": "heating-mode-changed",
       "title": {
-        "en": "Operating mode changed"
+        "en": "Operating mode changed",
+        "de": "Betriebsart hat sich geändert",
+        "nl": "Bedrijfsmodus is gewijzigd",
+        "fr": "Le mode de fonctionnement a changé",
+        "sv": "Driftläget ändrades",
+        "pl": "Tryb pracy zmienił się"
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [],
@@ -1661,7 +1983,12 @@
           "name": "mode",
           "type": "string",
           "title": {
-            "en": "Mode"
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
           },
           "example": {
             "en": "dhw"
@@ -1676,14 +2003,16 @@
         "de": "Heizkreispumpe gestartet",
         "nl": "Circulatiepomp verwarming gestart",
         "fr": "Le circulateur chauffage a démarré",
-        "sv": "Cirkulationspump värme startade"
+        "sv": "Cirkulationspump värme startade",
+        "pl": "Pompa obiegu grzewczego uruchomiła się"
       },
       "titleFormatted": {
         "en": "Heating circulation pump started",
         "de": "Heizkreispumpe gestartet",
         "nl": "Circulatiepomp verwarming gestart",
         "fr": "Le circulateur chauffage a démarré",
-        "sv": "Cirkulationspump värme startade"
+        "sv": "Cirkulationspump värme startade",
+        "pl": "Pompa obiegu grzewczego uruchomiła się"
       },
       "$filter": "capabilities=measure_pump_active.circuit0",
       "args": [],
@@ -1692,7 +2021,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       }
     },
     {
@@ -1702,14 +2032,16 @@
         "de": "Heizkreispumpe gestoppt",
         "nl": "Circulatiepomp verwarming gestopt",
         "fr": "Le circulateur chauffage s'est arrêté",
-        "sv": "Cirkulationspump värme stannade"
+        "sv": "Cirkulationspump värme stannade",
+        "pl": "Pompa obiegu grzewczego zatrzymała się"
       },
       "titleFormatted": {
         "en": "Heating circulation pump stopped",
         "de": "Heizkreispumpe gestoppt",
         "nl": "Circulatiepomp verwarming gestopt",
         "fr": "Le circulateur chauffage s'est arrêté",
-        "sv": "Cirkulationspump värme stannade"
+        "sv": "Cirkulationspump värme stannade",
+        "pl": "Pompa obiegu grzewczego zatrzymała się"
       },
       "$filter": "capabilities=measure_pump_active.circuit0",
       "args": [],
@@ -1718,7 +2050,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       }
     },
     {
@@ -1728,14 +2061,16 @@
         "de": "Zirkulationspumpe Warmwasser gestartet",
         "nl": "Circulatiepomp warm water gestart",
         "fr": "La pompe de bouclage eau chaude a démarré",
-        "sv": "Cirkulationspump varmvatten startade"
+        "sv": "Cirkulationspump varmvatten startade",
+        "pl": "Pompa cyrkulacyjna cwu uruchomiła się"
       },
       "titleFormatted": {
         "en": "Hot water circulation pump started",
         "de": "Zirkulationspumpe Warmwasser gestartet",
         "nl": "Circulatiepomp warm water gestart",
         "fr": "La pompe de bouclage eau chaude a démarré",
-        "sv": "Cirkulationspump varmvatten startade"
+        "sv": "Cirkulationspump varmvatten startade",
+        "pl": "Pompa cyrkulacyjna cwu uruchomiła się"
       },
       "$filter": "capabilities=measure_pump_active.dhwCirculation",
       "args": [],
@@ -1744,7 +2079,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       }
     },
     {
@@ -1754,14 +2090,16 @@
         "de": "Zirkulationspumpe Warmwasser gestoppt",
         "nl": "Circulatiepomp warm water gestopt",
         "fr": "La pompe de bouclage eau chaude s'est arrêtée",
-        "sv": "Cirkulationspump varmvatten stannade"
+        "sv": "Cirkulationspump varmvatten stannade",
+        "pl": "Pompa cyrkulacyjna cwu zatrzymała się"
       },
       "titleFormatted": {
         "en": "Hot water circulation pump stopped",
         "de": "Zirkulationspumpe Warmwasser gestoppt",
         "nl": "Circulatiepomp warm water gestopt",
         "fr": "La pompe de bouclage eau chaude s'est arrêtée",
-        "sv": "Cirkulationspump varmvatten stannade"
+        "sv": "Cirkulationspump varmvatten stannade",
+        "pl": "Pompa cyrkulacyjna cwu zatrzymała się"
       },
       "$filter": "capabilities=measure_pump_active.dhwCirculation",
       "args": [],
@@ -1770,7 +2108,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       }
     },
     {
@@ -1780,14 +2119,16 @@
         "de": "Außentemperatur hat sich geändert",
         "nl": "Buitentemperatuur is veranderd",
         "fr": "La température extérieure a changé",
-        "sv": "Utetemperaturen ändrades"
+        "sv": "Utetemperaturen ändrades",
+        "pl": "Temperatura zewnętrzna zmieniła się"
       },
       "titleFormatted": {
         "en": "Outside temperature changed",
         "de": "Außentemperatur hat sich geändert",
         "nl": "Buitentemperatuur is veranderd",
         "fr": "La température extérieure a changé",
-        "sv": "Utetemperaturen ändrades"
+        "sv": "Utetemperaturen ändrades",
+        "pl": "Temperatura zewnętrzna zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.outside",
       "args": [],
@@ -1796,7 +2137,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       },
       "tokens": [
         {
@@ -1807,7 +2149,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           },
           "example": {
             "en": "5.5"
@@ -1822,14 +2165,16 @@
         "de": "Vorlauftemperatur Heizkreis hat sich geändert",
         "nl": "Aanvoertemperatuur verwarming is veranderd",
         "fr": "La température de départ chauffage a changé",
-        "sv": "Framledningstemperaturen värme ändrades"
+        "sv": "Framledningstemperaturen värme ändrades",
+        "pl": "Temperatura zasilania ogrzewania zmieniła się"
       },
       "titleFormatted": {
         "en": "Heating supply temperature changed",
         "de": "Vorlauftemperatur Heizkreis hat sich geändert",
         "nl": "Aanvoertemperatuur verwarming is veranderd",
         "fr": "La température de départ chauffage a changé",
-        "sv": "Framledningstemperaturen värme ändrades"
+        "sv": "Framledningstemperaturen värme ändrades",
+        "pl": "Temperatura zasilania ogrzewania zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.circuit0_supply",
       "args": [],
@@ -1838,7 +2183,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       },
       "tokens": [
         {
@@ -1849,7 +2195,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           },
           "example": {
             "en": "35"
@@ -1864,14 +2211,16 @@
         "de": "Warmwassertemperatur hat sich geändert",
         "nl": "Warmwatertemperatuur is veranderd",
         "fr": "La température de l'eau chaude a changé",
-        "sv": "Varmvattentemperaturen ändrades"
+        "sv": "Varmvattentemperaturen ändrades",
+        "pl": "Temperatura cwu zmieniła się"
       },
       "titleFormatted": {
         "en": "Hot water temperature changed",
         "de": "Warmwassertemperatur hat sich geändert",
         "nl": "Warmwatertemperatuur is veranderd",
         "fr": "La température de l'eau chaude a changé",
-        "sv": "Varmvattentemperaturen ändrades"
+        "sv": "Varmvattentemperaturen ändrades",
+        "pl": "Temperatura cwu zmieniła się"
       },
       "$filter": "capabilities=measure_temperature.hotWater",
       "args": [],
@@ -1880,7 +2229,8 @@
         "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
         "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
         "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
-        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt."
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
       },
       "tokens": [
         {
@@ -1891,7 +2241,8 @@
             "de": "Temperatur",
             "nl": "Temperatuur",
             "fr": "Température",
-            "sv": "Temperatur"
+            "sv": "Temperatur",
+            "pl": "Temperatura"
           },
           "example": {
             "en": "48"
@@ -1906,14 +2257,16 @@
         "de": "Die Heizung hat eine Störung gemeldet",
         "nl": "De verwarming heeft een storing gemeld",
         "fr": "Le chauffage a signalé un défaut",
-        "sv": "Värmesystemet rapporterade ett fel"
+        "sv": "Värmesystemet rapporterade ett fel",
+        "pl": "Instalacja grzewcza zgłosiła usterkę"
       },
       "hint": {
         "en": "Fires once for each new fault code the heating system reports, for example F.160. The manual of your heating system explains the code.",
         "de": "Wird einmal für jeden neuen Störungscode ausgelöst, den die Heizung meldet, zum Beispiel F.160. Die Anleitung deiner Heizung erklärt den Code.",
         "nl": "Wordt één keer geactiveerd voor elke nieuwe storingscode die de verwarming meldt, bijvoorbeeld F.160. De handleiding van je verwarming legt de code uit.",
         "fr": "Se déclenche une fois pour chaque nouveau code de défaut signalé par le chauffage, par exemple F.160. La notice de votre chauffage explique le code.",
-        "sv": "Körs en gång för varje ny felkod som värmesystemet rapporterar, till exempel F.160. Värmesystemets manual förklarar koden."
+        "sv": "Körs en gång för varje ny felkod som värmesystemet rapporterar, till exempel F.160. Värmesystemets manual förklarar koden.",
+        "pl": "Uruchamia się raz dla każdego nowego kodu usterki, który zgłasza instalacja grzewcza, na przykład F.160. Kod wyjaśnia instrukcja twojej instalacji grzewczej."
       },
       "$filter": "capabilities=alarm_problem",
       "args": [],
@@ -1926,7 +2279,8 @@
             "de": "Störungscode",
             "nl": "Storingscode",
             "fr": "Code de défaut",
-            "sv": "Felkod"
+            "sv": "Felkod",
+            "pl": "Kod usterki"
           },
           "example": {
             "en": "F.160"
@@ -1940,7 +2294,8 @@
             "de": "Priorität",
             "nl": "Prioriteit",
             "fr": "Priorité",
-            "sv": "Prioritet"
+            "sv": "Prioritet",
+            "pl": "Priorytet"
           },
           "example": {
             "en": "error"
@@ -1955,14 +2310,16 @@
         "de": "Ein Logbucheintrag wurde hinzugefügt",
         "nl": "Er is een logboekregel toegevoegd",
         "fr": "Une entrée a été ajoutée au journal",
-        "sv": "En loggbokspost lades till"
+        "sv": "En loggbokspost lades till",
+        "pl": "Dodano wpis do dziennika pracy"
       },
       "hint": {
         "en": "Fires for each new entry in the logbook of the heating system, on systems that keep one.",
         "de": "Wird für jeden neuen Eintrag im Logbuch der Heizung ausgelöst, bei Anlagen, die eines führen.",
         "nl": "Wordt geactiveerd voor elke nieuwe regel in het logboek van de verwarming, bij installaties die er een bijhouden.",
         "fr": "Se déclenche pour chaque nouvelle entrée du journal du chauffage, sur les installations qui en tiennent un.",
-        "sv": "Körs för varje ny post i värmesystemets loggbok, på anläggningar som för en."
+        "sv": "Körs för varje ny post i värmesystemets loggbok, på anläggningar som för en.",
+        "pl": "Uruchamia się dla każdego nowego wpisu w dzienniku pracy instalacji grzewczej, w instalacjach, które go prowadzą."
       },
       "$filter": "capabilities=alarm_problem",
       "args": [],
@@ -1975,7 +2332,8 @@
             "de": "Ereignis",
             "nl": "Gebeurtenis",
             "fr": "Événement",
-            "sv": "Händelse"
+            "sv": "Händelse",
+            "pl": "Zdarzenie"
           },
           "example": {
             "en": "Inverter_Autotune_fault"
@@ -1989,7 +2347,8 @@
             "de": "Komponente",
             "nl": "Onderdeel",
             "fr": "Composant",
-            "sv": "Komponent"
+            "sv": "Komponent",
+            "pl": "Komponent"
           },
           "example": {
             "en": "KAELTEKR_UMKEHR"
@@ -2003,7 +2362,8 @@
             "de": "Status",
             "nl": "Status",
             "fr": "Statut",
-            "sv": "Status"
+            "sv": "Status",
+            "pl": "Status"
           },
           "example": {
             "en": "1"
@@ -2017,7 +2377,8 @@
             "de": "Kreis",
             "nl": "Circuit",
             "fr": "Circuit",
-            "sv": "Krets"
+            "sv": "Krets",
+            "pl": "Obieg"
           },
           "example": {
             "en": "Heizkreis"
@@ -2032,14 +2393,16 @@
         "de": "Ein Ereignis wurde protokolliert",
         "nl": "Er is een gebeurtenis gelogd",
         "fr": "Un événement a été enregistré",
-        "sv": "En händelse loggades"
+        "sv": "En händelse loggades",
+        "pl": "Zarejestrowano zdarzenie"
       },
       "hint": {
         "en": "Needs the event log, which is off by default: turn it on in the device's settings under Updates and API calls.",
         "de": "Braucht das Ereignisprotokoll, das standardmäßig aus ist: Schalte es in den Geräteeinstellungen unter Aktualisierung und API-Aufrufe ein.",
         "nl": "Heeft het gebeurtenissenlogboek nodig, dat standaard uit staat: zet het aan in de apparaatinstellingen onder Updates en API-aanroepen.",
         "fr": "Nécessite le journal des événements, désactivé par défaut : activez-le dans les réglages de l'appareil, sous Mises à jour et appels API.",
-        "sv": "Kräver händelseloggen, som är av som standard: slå på den i enhetens inställningar under Uppdateringar och API-anrop."
+        "sv": "Kräver händelseloggen, som är av som standard: slå på den i enhetens inställningar under Uppdateringar och API-anrop.",
+        "pl": "Wymaga dziennika zdarzeń, który domyślnie jest wyłączony: włącz go w ustawieniach urządzenia w sekcji Aktualizacje i wywołania API."
       },
       "$filter": "capabilities=alarm_problem",
       "args": [],
@@ -2052,7 +2415,8 @@
             "de": "Code",
             "nl": "Code",
             "fr": "Code",
-            "sv": "Kod"
+            "sv": "Kod",
+            "pl": "Kod"
           },
           "example": {
             "en": "F.160"
@@ -2066,7 +2430,8 @@
             "de": "Beschreibung",
             "nl": "Omschrijving",
             "fr": "Description",
-            "sv": "Beskrivning"
+            "sv": "Beskrivning",
+            "pl": "Opis"
           },
           "example": {
             "en": "Burner fault"
@@ -2080,7 +2445,8 @@
             "de": "Typ",
             "nl": "Type",
             "fr": "Type",
-            "sv": "Typ"
+            "sv": "Typ",
+            "pl": "Typ"
           },
           "example": {
             "en": "device-error"
@@ -2094,7 +2460,8 @@
             "de": "Aktiv",
             "nl": "Actief",
             "fr": "Actif",
-            "sv": "Aktiv"
+            "sv": "Aktiv",
+            "pl": "Aktywne"
           },
           "example": {
             "en": "true"
@@ -2109,21 +2476,24 @@
         "de": "Ein Ereignis mit einem Code wurde protokolliert",
         "nl": "Er is een gebeurtenis met een code gelogd",
         "fr": "Un événement avec un code a été enregistré",
-        "sv": "En händelse med en kod loggades"
+        "sv": "En händelse med en kod loggades",
+        "pl": "Zarejestrowano zdarzenie z kodem"
       },
       "titleFormatted": {
         "en": "Event [[code]] was logged",
         "de": "Ereignis [[code]] wurde protokolliert",
         "nl": "Gebeurtenis [[code]] is gelogd",
         "fr": "L'événement [[code]] a été enregistré",
-        "sv": "Händelsen [[code]] loggades"
+        "sv": "Händelsen [[code]] loggades",
+        "pl": "Zarejestrowano zdarzenie [[code]]"
       },
       "hint": {
         "en": "Needs the event log, which is off by default: turn it on in the device's settings under Updates and API calls.",
         "de": "Braucht das Ereignisprotokoll, das standardmäßig aus ist: Schalte es in den Geräteeinstellungen unter Aktualisierung und API-Aufrufe ein.",
         "nl": "Heeft het gebeurtenissenlogboek nodig, dat standaard uit staat: zet het aan in de apparaatinstellingen onder Updates en API-aanroepen.",
         "fr": "Nécessite le journal des événements, désactivé par défaut : activez-le dans les réglages de l'appareil, sous Mises à jour et appels API.",
-        "sv": "Kräver händelseloggen, som är av som standard: slå på den i enhetens inställningar under Uppdateringar och API-anrop."
+        "sv": "Kräver händelseloggen, som är av som standard: slå på den i enhetens inställningar under Uppdateringar och API-anrop.",
+        "pl": "Wymaga dziennika zdarzeń, który domyślnie jest wyłączony: włącz go w ustawieniach urządzenia w sekcji Aktualizacje i wywołania API."
       },
       "$filter": "capabilities=alarm_problem",
       "args": [
@@ -2135,7 +2505,8 @@
             "de": "Code",
             "nl": "Code",
             "fr": "Code",
-            "sv": "Kod"
+            "sv": "Kod",
+            "pl": "Kod"
           },
           "placeholder": {
             "en": "F.160"
@@ -2151,7 +2522,8 @@
             "de": "Beschreibung",
             "nl": "Omschrijving",
             "fr": "Description",
-            "sv": "Beskrivning"
+            "sv": "Beskrivning",
+            "pl": "Opis"
           },
           "example": {
             "en": "Burner fault"
@@ -2165,7 +2537,8 @@
             "de": "Typ",
             "nl": "Type",
             "fr": "Type",
-            "sv": "Typ"
+            "sv": "Typ",
+            "pl": "Typ"
           },
           "example": {
             "en": "device-error"
@@ -2179,7 +2552,8 @@
             "de": "Aktiv",
             "nl": "Actief",
             "fr": "Actif",
-            "sv": "Aktiv"
+            "sv": "Aktiv",
+            "pl": "Aktywne"
           },
           "example": {
             "en": "true"
@@ -2194,7 +2568,8 @@
         "de": "Heizen gestartet",
         "nl": "Verwarmen gestart",
         "fr": "Chauffage démarré",
-        "sv": "Uppvärmningen startade"
+        "sv": "Uppvärmningen startade",
+        "pl": "Grzanie rozpoczęło się"
       },
       "$filter": "capabilities=measure_heating_active",
       "args": [],
@@ -2203,7 +2578,8 @@
         "de": "Der Verdichter oder der Brenner hat zu heizen begonnen, auch für Warmwasser.",
         "nl": "De compressor of de brander is begonnen met verwarmen, ook voor warm water.",
         "fr": "Le compresseur ou le brûleur a commencé à chauffer, aussi pour l'eau chaude.",
-        "sv": "Kompressorn eller brännaren började värma, även för varmvatten."
+        "sv": "Kompressorn eller brännaren började värma, även för varmvatten.",
+        "pl": "Sprężarka lub palnik zaczęły grzać, także cwu."
       }
     },
     {
@@ -2213,7 +2589,8 @@
         "de": "Heizen gestoppt",
         "nl": "Verwarmen gestopt",
         "fr": "Chauffage arrêté",
-        "sv": "Uppvärmningen stannade"
+        "sv": "Uppvärmningen stannade",
+        "pl": "Grzanie zakończyło się"
       },
       "$filter": "capabilities=measure_heating_active",
       "args": []
@@ -2225,7 +2602,8 @@
         "de": "Betriebszustand geändert",
         "nl": "Bedrijfstoestand gewijzigd",
         "fr": "État de fonctionnement modifié",
-        "sv": "Driftstatusen ändrades"
+        "sv": "Driftstatusen ändrades",
+        "pl": "Stan pracy zmienił się"
       },
       "$filter": "capabilities=measure_operating_state",
       "args": [],
@@ -2238,7 +2616,8 @@
             "de": "Zustand",
             "nl": "Toestand",
             "fr": "État",
-            "sv": "Status"
+            "sv": "Status",
+            "pl": "Stan"
           },
           "example": {
             "en": "heating"
@@ -2250,7 +2629,8 @@
         "de": "Der Zustand ist heating, hotWater, defrost, cooling oder standby.",
         "nl": "De toestand is heating, hotWater, defrost, cooling of standby.",
         "fr": "L'état est heating, hotWater, defrost, cooling ou standby.",
-        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby."
+        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby.",
+        "pl": "Stan to jedna z wartości: heating, hotWater, defrost, cooling lub standby."
       }
     },
     {
@@ -2260,7 +2640,8 @@
         "de": "Programm geändert",
         "nl": "Programma gewijzigd",
         "fr": "Programme modifié",
-        "sv": "Programmet ändrades"
+        "sv": "Programmet ändrades",
+        "pl": "Program zmienił się"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [],
@@ -2273,7 +2654,8 @@
             "de": "Programm",
             "nl": "Programma",
             "fr": "Programme",
-            "sv": "Program"
+            "sv": "Program",
+            "pl": "Program"
           },
           "example": {
             "en": "comfort"
@@ -2285,7 +2667,8 @@
         "de": "Das Programm ist normal, reduced, comfort oder eco.",
         "nl": "Het programma is normal, reduced, comfort of eco.",
         "fr": "Le programme est normal, reduced, comfort ou eco.",
-        "sv": "Programmet är normal, reduced, comfort eller eco."
+        "sv": "Programmet är normal, reduced, comfort eller eco.",
+        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco."
       }
     }
   ]

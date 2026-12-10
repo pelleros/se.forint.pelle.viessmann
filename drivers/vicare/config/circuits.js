@@ -42,17 +42,33 @@ const PATHS = {
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {
   [PATHS.HEATING_CIRCUIT_0_TEMPERATURE]: {
-    capabilities: [createTemperatureCapability('circuit0', 'Heating circuit target temperature', {
+    capabilities: [createTemperatureCapability('circuit0', {
+      en: 'Heating circuit target temperature',
+      de: 'Heizkreis-Solltemperatur',
+      nl: 'Gewenste temperatuur verwarmingscircuit',
+      fr: 'Consigne du circuit de chauffage',
+      sv: 'Värmekretsens börvärde',
+      pl: 'Wymagana temperatura obiegu grzewczego',
+    }, {
       preventTag: true,
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_SUPPLY_TEMPERATURE]: {
-    capabilities: [createTemperatureCapability('circuit0_supply', 'Heating Circuit Supply Temperature', {
+    capabilities: [createTemperatureCapability('circuit0_supply', {
+      en: 'Heating supply temperature',
+      de: 'Vorlauftemperatur Heizkreis',
+      nl: 'Aanvoertemperatuur verwarming',
+      fr: 'Température de départ chauffage',
+      sv: 'Framledningstemperatur värme',
+      pl: 'Temperatura zasilania ogrzewania',
+    }, {
       preventTag: true,
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE]: {
-    capabilities: [createTemperatureCapability('circuit0_room', 'Room Temperature')],
+    capabilities: [createTemperatureCapability('circuit0_room', {
+      en: 'Room Temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
+    })],
   },
   [PATHS.HEATING_CIRCUIT_0_FROST_PROTECTION]: {
     capabilities: [createOnOffCapability('measure_frost_active.circuit0', {
@@ -62,12 +78,13 @@ const FEATURES = {
         nl: 'Vorstbeveiliging',
         fr: 'Protection antigel',
         sv: 'Frostskydd',
+        pl: 'Zabezpieczenie przed zamrożeniem',
       },
       titleTrue: {
-        en: 'On', de: 'An', nl: 'Aan', fr: 'Activée', sv: 'På',
+        en: 'On', de: 'An', nl: 'Aan', fr: 'Activée', sv: 'På', pl: 'Wł',
       },
       titleFalse: {
-        en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Désactivée', sv: 'Av',
+        en: 'Off', de: 'Aus', nl: 'Uit', fr: 'Désactivée', sv: 'Av', pl: 'Wył',
       },
       insightsTitleTrue: {
         en: 'Frost protection on',
@@ -75,6 +92,7 @@ const FEATURES = {
         nl: 'Vorstbeveiliging aan',
         fr: 'Protection antigel activée',
         sv: 'Frostskydd på',
+        pl: 'Zabezpieczenie przed zamrożeniem włączone',
       },
       insightsTitleFalse: {
         en: 'Frost protection off',
@@ -82,6 +100,7 @@ const FEATURES = {
         nl: 'Vorstbeveiliging uit',
         fr: 'Protection antigel désactivée',
         sv: 'Frostskydd av',
+        pl: 'Zabezpieczenie przed zamrożeniem wyłączone',
       },
     })],
   },
@@ -96,6 +115,7 @@ const FEATURES = {
           nl: 'Stooklijn verschuiving',
           fr: 'Courbe de chauffe décalage',
           sv: 'Värmekurva förskjutning',
+          pl: 'Poziom krzywej grzewczej',
         },
         decimals: 0,
         preventInsights: false,
@@ -111,6 +131,7 @@ const FEATURES = {
           nl: 'Stooklijn helling',
           fr: 'Courbe de chauffe pente',
           sv: 'Värmekurva lutning',
+          pl: 'Nachylenie krzywej grzewczej',
         },
         decimals: 1,
         preventInsights: false,

@@ -8,7 +8,16 @@ Get it set up:
 
 Heating circuits: the app uses heating circuit 1, or the first enabled circuit when the installation has no circuit 1. You can choose another circuit in the device's advanced settings. One ViCare device controls one heating circuit; to control each circuit separately, add a *Heating circuit (thermostat)* device for each (see below). Circuits are counted from 1, as in the ViCare app.
 
-Optional extra devices: in "Add device" the app also offers *Heating circuit (thermostat)*, *Hot water (thermostat)* and *Smart Climate room*. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice, or its own operating mode and program, forced modes included), hot water you want to control with Google Home or by voice, or the rooms of ViCare Smart Climate (read-only). They use the same Viessmann login and share the updates of the ViCare device, so heating circuits and hot water cost no extra API calls; rooms are read every 15 minutes. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#optional-extra-devices).
+Optional extra devices: in "Add device" the app also offers *Heating circuit (thermostat)*, *Hot water (thermostat)* and *Smart Climate room*. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice, or its own operating mode and program, forced modes included), hot water you want to control with Google Home or by voice, or the rooms of ViCare Smart Climate (read-only). They use the same Viessmann login and share the updates of the ViCare device, so heating circuits and hot water cost no extra API calls; rooms are read every 15 minutes. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#optional-extra-devices), and for Google Home the [Google Home and voice](docs/GOOGLE-HOME.md) guide.
+
+## Guides
+
+- [Google Home and voice](docs/GOOGLE-HOME.md): control the heating and hot water with Google Home and by voice (also in [Deutsch](docs/GOOGLE-HOME.de.md), [Nederlands](docs/GOOGLE-HOME.nl.md), [Français](docs/GOOGLE-HOME.fr.md), [Svenska](docs/GOOGLE-HOME.sv.md) and [Polski](docs/GOOGLE-HOME.pl.md)).
+- [Flow examples](docs/FLOW-EXAMPLES.md): hot water in the cheapest hours, solar surplus, away mode, a pump that follows the circulation pump.
+- [Supported values per model](docs/SUPPORTED-VALUES.md): what the app shows for each heating system it is tested with.
+- [Troubleshooting](docs/TROUBLESHOOTING.md): setup, common problems and how to send a useful report.
+
+<!-- Screenshots of the device tile, Climate, Energy and Google Home go here after the 2.0.0 test. -->
 
 ## Development
 
@@ -23,7 +32,8 @@ Requirements: Node.js 22 and the Homey CLI (`npm install --global homey`).
 | `npm run test:coverage` | The tests with the coverage threshold from `jest.config.js` (what CI runs). |
 | `npm run lint` | Run ESLint. |
 | `npm run typecheck` | Type check the files with `// @ts-check` (`tsc --noEmit`). |
-| `npm run matrix` | Regenerate the capability matrices (`drivers/vicare/__tests__/capabilityMatrix.json`, `extraDevicesMatrix.json`) after a change to what devices get. |
+| `npm run matrix` | Regenerate the capability matrices (`drivers/vicare/__tests__/capabilityMatrix.json`, `extraDevicesMatrix.json`) after a change to what devices get, and the page of supported values from them. |
+| `npm run values` | Regenerate `docs/SUPPORTED-VALUES.md` from the capability matrices. |
 | `npm run homey:validate` | `homey app validate --level publish`. |
 | `npm run homey:run` | Run the app on your Homey (`homey app run`). Extra arguments go to the Homey CLI, e.g. `npm run homey:run -- --remote`. |
 | `npm run homey:install` | Install the app on your Homey (`homey app install`). |

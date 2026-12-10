@@ -5,29 +5,46 @@
     "de": "Urlaubsprogramm",
     "nl": "Vakantieprogramma",
     "fr": "Programme vacances",
-    "sv": "Semesterprogram"
+    "sv": "Semesterprogram",
+    "pl": "Program wakacyjny"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "Active", "de": "Aktiv", "nl": "Actief", "fr": "Actif", "sv": "Aktivt" },
-  "titleFalse": { "en": "Off", "de": "Aus", "nl": "Uit", "fr": "Arrêt", "sv": "Av" },
+  "titleTrue": {
+    "en": "Active",
+    "de": "Aktiv",
+    "nl": "Actief",
+    "fr": "Actif",
+    "sv": "Aktivt",
+    "pl": "Aktywny"
+  },
+  "titleFalse": {
+    "en": "Off",
+    "de": "Aus",
+    "nl": "Uit",
+    "fr": "Arrêt",
+    "sv": "Av",
+    "pl": "Wył"
+  },
   "insightsTitleTrue": {
     "en": "Holiday program started",
     "de": "Urlaubsprogramm gestartet",
     "nl": "Vakantieprogramma gestart",
     "fr": "Programme vacances démarré",
-    "sv": "Semesterprogrammet startade"
+    "sv": "Semesterprogrammet startade",
+    "pl": "Program wakacyjny rozpoczęty"
   },
   "insightsTitleFalse": {
     "en": "Holiday program ended",
     "de": "Urlaubsprogramm beendet",
     "nl": "Vakantieprogramma beëindigd",
     "fr": "Programme vacances terminé",
-    "sv": "Semesterprogrammet slutade"
+    "sv": "Semesterprogrammet slutade",
+    "pl": "Program wakacyjny zakończony"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,
   "uiState": false,
-  "icon": "/assets/info.svg"
+  "icon": "/assets/holiday.svg"
 }

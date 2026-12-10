@@ -46,6 +46,7 @@ const FEATURES = {
           nl: 'Boiler laden',
           fr: 'Charge eau chaude',
           sv: 'Varmvattenladdning',
+          pl: 'Podgrzew cwu',
         },
         preventInsights: false,
         preventTag: false,
@@ -56,6 +57,7 @@ const FEATURES = {
           nl: 'Boiler laden gestart',
           fr: 'Charge eau chaude démarrée',
           sv: 'Varmvattenladdning startade',
+          pl: 'Podgrzew cwu rozpoczęty',
         },
         insightsTitleFalse: {
           en: 'Hot water charging stopped',
@@ -63,6 +65,7 @@ const FEATURES = {
           nl: 'Boiler laden gestopt',
           fr: 'Charge eau chaude arrêtée',
           sv: 'Varmvattenladdning stannade',
+          pl: 'Podgrzew cwu zakończony',
         },
       },
     }],

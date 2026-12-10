@@ -48,7 +48,9 @@ const PATHS = {
 
 // The heating set point: the temperature of the normal program, as `target_temperature.heating`
 // and as the standard thermostat's `target_temperature`
-const HEATING_TARGET = createThermostatCapability('heating', 'Heating thermostat', {
+const HEATING_TARGET = createThermostatCapability('heating', {
+  en: 'Heating thermostat', de: 'Heizungsthermostat', nl: 'Thermostaat verwarming', fr: 'Thermostat chauffage', sv: 'Värmetermostat', pl: 'Termostat ogrzewania',
+}, {
   propertyPath: 'temperature.value',
   command: {
     name: 'setTemperature',
@@ -80,6 +82,7 @@ const HEATING_TARGETS = [
         nl: 'Gewenste kamertemperatuur',
         fr: 'Température ambiante souhaitée',
         sv: 'Önskad rumstemperatur',
+        pl: 'Wymagana temperatura pomieszczenia',
       },
     },
   },
@@ -88,10 +91,19 @@ const HEATING_TARGETS = [
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {
   [PATHS.HOT_WATER_TARGET]: {
-    capabilities: [createThermostatCapability('hotWater', 'Hot water Normal')],
+    capabilities: [createThermostatCapability('hotWater', {
+      en: 'Hot water set point', de: 'Warmwasser-Solltemperatur', nl: 'Gewenste warmwatertemperatuur', fr: 'Consigne eau chaude', sv: 'Börvärde varmvatten', pl: 'Wymagana temperatura cwu',
+    })],
   },
   [PATHS.HOT_WATER_TARGET_2]: {
-    capabilities: [createThermostatCapability('hotWater2', 'Hot water Temp 2')],
+    capabilities: [createThermostatCapability('hotWater2', {
+      en: 'Hot water set point 2',
+      de: 'Warmwasser-Solltemperatur 2',
+      nl: 'Gewenste warmwatertemperatuur 2',
+      fr: 'Consigne eau chaude 2',
+      sv: 'Börvärde varmvatten 2',
+      pl: 'Wymagana temperatura cwu 2',
+    })],
   },
   [PATHS.HEATING_CIRCUIT_0_TARGET]: {
     capabilities: HEATING_TARGETS,
@@ -111,7 +123,9 @@ const FEATURES = {
         },
       },
       capabilityOptions: {
-        title: { en: 'Operating mode' },
+        title: {
+          en: 'Operating mode', de: 'Betriebsart', nl: 'Bedrijfsmodus', fr: 'Mode de fonctionnement', sv: 'Driftläge', pl: 'Tryb pracy',
+        },
         // initializeOperatingModes (capabilitySetup.js) narrows these to the device's own modes
         // and adds the device's other modes, with the titles of MODE_TITLES where known
         values: ['dhw', 'dhwAndHeating', 'heating', 'standby'].map((id) => ({ id, title: MODE_TITLES[id] })),
@@ -131,13 +145,24 @@ const FEATURES = {
         false: 'deactivate',
       },
       capabilityOptions: {
-        title: { en: 'Hot water one time charge' },
+        title: {
+          en: 'Hot water one time charge',
+          de: 'Einmalige Warmwasserbereitung',
+          nl: 'Eenmalig warm water opwarmen',
+          fr: "Charge unique d'eau chaude",
+          sv: 'Engångsladdning varmvatten',
+          pl: 'Jednorazowy podgrzew cwu',
+        },
         values: [{
           id: 'activate',
-          title: { en: 'Active' },
+          title: {
+            en: 'Active', de: 'Aktiv', nl: 'Actief', fr: 'Activée', sv: 'Aktiv', pl: 'Aktywny',
+          },
         }, {
           id: 'deactivate',
-          title: { en: 'Inactive' },
+          title: {
+            en: 'Inactive', de: 'Inaktiv', nl: 'Inactief', fr: 'Désactivée', sv: 'Inaktiv', pl: 'Nieaktywny',
+          },
         }],
         preventInsights: true,
       },
@@ -155,37 +180,37 @@ const FEATURES = {
       },
       capabilityOptions: {
         title: {
-          en: 'Fuel cell mode',
+          en: 'Fuel cell mode', de: 'Brennstoffzellen-Modus', nl: 'Modus brandstofcel', fr: 'Mode pile à combustible', sv: 'Bränslecellens läge', pl: 'Tryb ogniwa paliwowego',
         },
         values: [
           {
             id: 'standby',
             title: {
-              en: 'Standby',
+              en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby', pl: 'Czuwanie',
             },
           },
           {
             id: 'maintenance',
             title: {
-              en: 'Maintenance',
+              en: 'Maintenance', de: 'Wartung', nl: 'Onderhoud', fr: 'Maintenance', sv: 'Underhåll', pl: 'Konserwacja',
             },
           },
           {
             id: 'heatControlled',
             title: {
-              en: 'Heat controlled',
+              en: 'Heat controlled', de: 'Wärmegeführt', nl: 'Warmtegestuurd', fr: 'Piloté par la chaleur', sv: 'Värmestyrd', pl: 'Sterowanie według ciepła',
             },
           },
           {
             id: 'economical',
             title: {
-              en: 'Economical',
+              en: 'Economical', de: 'Wirtschaftlich', nl: 'Economisch', fr: 'Économique', sv: 'Ekonomisk', pl: 'Ekonomiczny',
             },
           },
           {
             id: 'ecological',
             title: {
-              en: 'Ecological',
+              en: 'Ecological', de: 'Ökologisch', nl: 'Ecologisch', fr: 'Écologique', sv: 'Ekologisk', pl: 'Ekologiczny',
             },
           },
         ],
@@ -205,7 +230,7 @@ const DERIVED = [
     derive: (read) => read(CIRCUIT_PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, 'value.value'),
     capabilityOptions: {
       title: {
-        en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur',
+        en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
       },
       units: '°C',
       decimals: 1,
@@ -222,7 +247,7 @@ const DERIVED = [
     },
     capabilityOptions: {
       title: {
-        en: 'Thermostat mode', de: 'Thermostatmodus', nl: 'Thermostaatmodus', fr: 'Mode du thermostat', sv: 'Termostatläge',
+        en: 'Thermostat mode', de: 'Thermostatmodus', nl: 'Thermostaatmodus', fr: 'Mode du thermostat', sv: 'Termostatläge', pl: 'Tryb termostatu',
       },
       values: standardModesFor(undefined).map(({ id, title }) => ({ id, title })),
       // Not shown on the device: "Operating mode" already offers every mode of the device

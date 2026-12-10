@@ -80,7 +80,7 @@
       <ol class="setup-steps">
         <li>
           <span data-i18n="settings.steps.portal"></span><br />
-          <a id="portalLink" class="setup-link" href="https://app.developer.viessmann-climatesolutions.com/" target="_blank" rel="noopener">app.developer.viessmann-climatesolutions.com</a>
+          <a id="portalLink" class="setup-link external-link" href="https://app.developer.viessmann-climatesolutions.com/" target="_blank" rel="noopener">app.developer.viessmann-climatesolutions.com</a>
         </li>
         <li data-i18n="settings.steps.client"></li>
         <li><strong data-i18n="settings.steps.recaptcha"></strong></li>
@@ -173,12 +173,24 @@
       </div>
     </fieldset>
 
+    <!-- Separator -->
+    <div class="homey-form-group-separator"></div>
+
+    <!-- Feedback: ideas and missing values, on GitHub or the forum (the user's own choice) -->
+    <fieldset class="homey-form-fieldset">
+      <legend class="homey-form-legend" data-i18n="settings.feedback.title"></legend>
+      <p class="homey-form-hint" data-i18n="settings.feedback.text"></p>
+      <p>
+        <a class="setup-link external-link" href="https://github.com/pelleros/se.forint.pelle.viessmann/issues/new/choose" target="_blank" rel="noopener" data-i18n="settings.feedback.issues"></a><br />
+        <a class="setup-link external-link" href="https://community.homey.app/t/118749" target="_blank" rel="noopener" data-i18n="settings.feedback.forum"></a>
+      </p>
+    </fieldset>
+
     <script type="text/javascript">
       // a method named 'onHomeyReady' must be present in your code
       function onHomeyReady(Homey) {
         var clientIdElement = document.getElementById("clientId");
         var saveElement = document.getElementById("save");
-        var portalLinkElement = document.getElementById("portalLink");
         var redirectUriElement = document.getElementById("redirectUri");
         var copyRedirectUriElement = document.getElementById("copyRedirectUri");
         var healthAccountsElement = document.getElementById("healthAccounts");
@@ -283,12 +295,15 @@
           });
         });
 
-        // Open the developer portal in the system browser; fall back to the plain link
-        portalLinkElement.addEventListener("click", function (e) {
-          if (typeof Homey.openURL !== "function") return;
-          e.preventDefault();
-          Promise.resolve(Homey.openURL(portalLinkElement.href)).catch(function () {
-            window.open(portalLinkElement.href, "_blank");
+        // Open the developer portal, the issue forms and the forum in the system browser; fall
+        // back to the plain link
+        Array.prototype.forEach.call(document.querySelectorAll("a.external-link"), function (link) {
+          link.addEventListener("click", function (e) {
+            if (typeof Homey.openURL !== "function") return;
+            e.preventDefault();
+            Promise.resolve(Homey.openURL(link.href)).catch(function () {
+              window.open(link.href, "_blank");
+            });
           });
         });
 

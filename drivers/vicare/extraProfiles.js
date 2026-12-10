@@ -95,7 +95,7 @@ const OWN_HISTORY = { preventInsights: false };
 
 const TITLES = {
   roomTemperature: {
-    en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur',
+    en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
   },
   hotWaterTarget: {
     en: 'Hot water set point',
@@ -103,24 +103,25 @@ const TITLES = {
     nl: 'Gewenste warmwatertemperatuur',
     fr: 'Consigne eau chaude',
     sv: 'Börvärde varmvatten',
+    pl: 'Wymagana temperatura cwu',
   },
   hotWaterTemperature: {
-    en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur',
+    en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',
   },
   hotWaterMode: {
-    en: 'Hot water on/off', de: 'Warmwasser an/aus', nl: 'Warm water aan/uit', fr: 'Eau chaude marche/arrêt', sv: 'Varmvatten på/av',
+    en: 'Hot water on/off', de: 'Warmwasser an/aus', nl: 'Warm water aan/uit', fr: 'Eau chaude marche/arrêt', sv: 'Varmvatten på/av', pl: 'Cwu wł/wył',
   },
   thermostatMode: {
-    en: 'Thermostat mode', de: 'Thermostatmodus', nl: 'Thermostaatmodus', fr: 'Mode du thermostat', sv: 'Termostatläge',
+    en: 'Thermostat mode', de: 'Thermostatmodus', nl: 'Thermostaatmodus', fr: 'Mode du thermostat', sv: 'Termostatläge', pl: 'Tryb termostatu',
   },
   operatingMode: {
-    en: 'Operating mode', de: 'Betriebsart', nl: 'Bedrijfsmodus', fr: 'Mode de fonctionnement', sv: 'Driftläge',
+    en: 'Operating mode', de: 'Betriebsart', nl: 'Bedrijfsmodus', fr: 'Mode de fonctionnement', sv: 'Driftläge', pl: 'Tryb pracy',
   },
   humidity: {
-    en: 'Humidity', de: 'Luftfeuchtigkeit', nl: 'Luchtvochtigheid', fr: 'Humidité', sv: 'Luftfuktighet',
+    en: 'Humidity', de: 'Luftfeuchtigkeit', nl: 'Luchtvochtigheid', fr: 'Humidité', sv: 'Luftfuktighet', pl: 'Wilgotność',
   },
   roomSetPoint: {
-    en: 'Set point', de: 'Sollwert', nl: 'Ingestelde temperatuur', fr: 'Consigne', sv: 'Börvärde',
+    en: 'Set point', de: 'Sollwert', nl: 'Ingestelde temperatuur', fr: 'Consigne', sv: 'Börvärde', pl: 'Temperatura wymagana',
   },
 };
 

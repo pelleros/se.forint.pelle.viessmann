@@ -5,26 +5,43 @@
     "de": "Frostschutz",
     "nl": "Vorstbeveiliging",
     "fr": "Protection antigel",
-    "sv": "Frostskydd"
+    "sv": "Frostskydd",
+    "pl": "Zabezpieczenie przed zamrożeniem"
   },
   "getable": true,
   "setable": false,
   "insights": true,
-  "titleTrue": { "en": "On", "de": "An", "nl": "Aan", "fr": "Activée", "sv": "På" },
-  "titleFalse": { "en": "Off", "de": "Aus", "nl": "Uit", "fr": "Désactivée", "sv": "Av" },
+  "titleTrue": {
+    "en": "On",
+    "de": "An",
+    "nl": "Aan",
+    "fr": "Activée",
+    "sv": "På",
+    "pl": "Wł"
+  },
+  "titleFalse": {
+    "en": "Off",
+    "de": "Aus",
+    "nl": "Uit",
+    "fr": "Désactivée",
+    "sv": "Av",
+    "pl": "Wył"
+  },
   "insightsTitleTrue": {
     "en": "Frost protection on",
     "de": "Frostschutz an",
     "nl": "Vorstbeveiliging aan",
     "fr": "Protection antigel activée",
-    "sv": "Frostskydd på"
+    "sv": "Frostskydd på",
+    "pl": "Zabezpieczenie przed zamrożeniem włączone"
   },
   "insightsTitleFalse": {
     "en": "Frost protection off",
     "de": "Frostschutz aus",
     "nl": "Vorstbeveiliging uit",
     "fr": "Protection antigel désactivée",
-    "sv": "Frostskydd av"
+    "sv": "Frostskydd av",
+    "pl": "Zabezpieczenie przed zamrożeniem wyłączone"
   },
   "uiComponent": "sensor",
   "uiQuickAction": false,

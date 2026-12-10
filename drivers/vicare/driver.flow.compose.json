@@ -21,12 +21,12 @@
       "$filter": "capabilities=measure_compressor_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
-        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
-        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
-        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
-        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
-        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
       }
     },
     {
@@ -50,12 +50,41 @@
       "$filter": "capabilities=measure_burner_active",
       "args": [],
       "hint": {
-        "en": "Checking last known state, i.e. could return incorrect value if not recently synced.",
-        "de": "Prüft den zuletzt bekannten Zustand, der veraltet sein kann, wenn er nicht kürzlich aktualisiert wurde.",
-        "nl": "Controleert de laatst bekende toestand; die kan verouderd zijn als die niet onlangs is bijgewerkt.",
-        "fr": "Vérifie le dernier état connu, qui peut être dépassé s'il n'a pas été mis à jour récemment.",
-        "sv": "Kontrollerar det senast kända läget, som kan vara inaktuellt om det inte har uppdaterats nyligen.",
-        "pl": "Sprawdza ostatni znany stan, który może być nieaktualny, jeśli nie był niedawno aktualizowany."
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
+      }
+    },
+    {
+      "id": "heating-rod-is-running",
+      "title": {
+        "en": "Heating rod is !{{running|not running}}",
+        "de": "Heizstab !{{läuft|läuft nicht}}",
+        "nl": "Elektrisch element is !{{actief|niet actief}}",
+        "fr": "La résistance électrique !{{est|n'est pas}} en marche",
+        "sv": "Elpatronen !{{är|är inte}} igång",
+        "pl": "Grzałka elektryczna !{{pracuje|nie pracuje}}"
+      },
+      "titleFormatted": {
+        "en": "Heating rod is !{{running|not running}}",
+        "de": "Heizstab !{{läuft|läuft nicht}}",
+        "nl": "Elektrisch element is !{{actief|niet actief}}",
+        "fr": "La résistance électrique !{{est|n'est pas}} en marche",
+        "sv": "Elpatronen !{{är|är inte}} igång",
+        "pl": "Grzałka elektryczna !{{pracuje|nie pracuje}}"
+      },
+      "$filter": "capabilities=measure_heatingrod_active",
+      "args": [],
+      "hint": {
+        "en": "Uses the last value Viessmann reported (updated every few minutes).",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert).",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt).",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes).",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum).",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut)."
       }
     },
     {
@@ -360,6 +389,87 @@
       }
     },
     {
+      "id": "system-pressure-is",
+      "title": {
+        "en": "System pressure !{{is|is not}} above/below",
+        "de": "Anlagendruck !{{ist|ist nicht}} über/unter",
+        "nl": "Installatiedruk !{{is|is niet}} boven/onder",
+        "fr": "La pression de l'installation !{{est|n'est pas}} au-dessus/en dessous",
+        "sv": "Systemtrycket !{{är|är inte}} över/under",
+        "pl": "Ciśnienie w instalacji !{{jest|nie jest}} powyżej/poniżej"
+      },
+      "titleFormatted": {
+        "en": "System pressure !{{is|is not}} [[comparison]] [[pressure]] bar",
+        "de": "Anlagendruck !{{ist|ist nicht}} [[comparison]] [[pressure]] bar",
+        "nl": "Installatiedruk !{{is|is niet}} [[comparison]] [[pressure]] bar",
+        "fr": "La pression de l'installation !{{est|n'est pas}} [[comparison]] [[pressure]] bar",
+        "sv": "Systemtrycket !{{är|är inte}} [[comparison]] [[pressure]] bar",
+        "pl": "Ciśnienie w instalacji !{{jest|nie jest}} [[comparison]] [[pressure]] bar"
+      },
+      "$filter": "capabilities=measure_pressure.system",
+      "args": [
+        {
+          "name": "comparison",
+          "type": "dropdown",
+          "title": {
+            "en": "Comparison",
+            "de": "Vergleich",
+            "nl": "Vergelijking",
+            "fr": "Comparaison",
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
+          },
+          "values": [
+            {
+              "id": "above",
+              "title": {
+                "en": "above",
+                "de": "über",
+                "nl": "boven",
+                "fr": "au-dessus de",
+                "sv": "över",
+                "pl": "powyżej"
+              }
+            },
+            {
+              "id": "below",
+              "title": {
+                "en": "below",
+                "de": "unter",
+                "nl": "onder",
+                "fr": "en dessous de",
+                "sv": "under",
+                "pl": "poniżej"
+              }
+            }
+          ]
+        },
+        {
+          "name": "pressure",
+          "type": "number",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "title": {
+            "en": "Pressure",
+            "de": "Druck",
+            "nl": "Druk",
+            "fr": "Pression",
+            "sv": "Tryck",
+            "pl": "Ciśnienie"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Uses the last value Viessmann reported (updated every few minutes). The card fails while no value is known.",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
+      }
+    },
+    {
       "id": "feature-value-is",
       "title": {
         "en": "Viessmann value !{{is|is not}} above/below",
@@ -477,12 +587,12 @@
       "$filter": "capabilities=measure_heating_active",
       "args": [],
       "hint": {
-        "en": "True while the compressor or the burner heats, also for hot water (not while defrosting or cooling). Uses the last update from Viessmann.",
-        "de": "Wahr, solange der Verdichter oder der Brenner heizt, auch für Warmwasser (nicht beim Abtauen oder Kühlen). Verwendet die letzte Aktualisierung von Viessmann.",
-        "nl": "Waar zolang de compressor of de brander verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
-        "fr": "Vrai tant que le compresseur ou le brûleur chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
-        "sv": "Sant medan kompressorn eller brännaren värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
-        "pl": "Prawda, gdy sprężarka lub palnik grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
+        "en": "True while the compressor, the burner, the heating rod or the fuel cell heats, also for hot water (not while defrosting or cooling). Uses the last update from Viessmann.",
+        "de": "Wahr, solange der Verdichter, der Brenner, der Heizstab oder die Brennstoffzelle heizt, auch für Warmwasser (nicht beim Abtauen oder Kühlen). Verwendet die letzte Aktualisierung von Viessmann.",
+        "nl": "Waar zolang de compressor, de brander, het elektrisch element of de brandstofcel verwarmt, ook voor warm water (niet tijdens ontdooien of koelen). Gebruikt de laatste update van Viessmann.",
+        "fr": "Vrai tant que le compresseur, le brûleur, la résistance électrique ou la pile à combustible chauffe, aussi pour l'eau chaude (pas pendant le dégivrage ou le refroidissement). Utilise la dernière mise à jour de Viessmann.",
+        "sv": "Sant medan kompressorn, brännaren, elpatronen eller bränslecellen värmer, även för varmvatten (inte vid avfrostning eller kyla). Använder den senaste uppdateringen från Viessmann.",
+        "pl": "Prawda, gdy sprężarka, palnik, grzałka elektryczna lub ogniwo paliwowe grzeje, także ciepłą wodę użytkową (nie podczas odszraniania ani chłodzenia). Używa ostatniej aktualizacji z Viessmann."
       }
     },
     {
@@ -585,7 +695,57 @@
       }
     },
     {
-      "id": "heating-program-is",
+      "id": "device-operating-mode-is",
+      "title": {
+        "en": "Operating mode !{{is|is not}} …",
+        "de": "Betriebsart !{{ist|ist nicht}} …",
+        "nl": "Bedrijfsmodus !{{is|is niet}} …",
+        "fr": "Le mode de fonctionnement !{{est|n'est pas}} …",
+        "sv": "Driftläget !{{är|är inte}} …",
+        "pl": "Tryb pracy !{{to|to nie}} …"
+      },
+      "titleFormatted": {
+        "en": "Operating mode !{{is|is not}} [[mode]]",
+        "de": "Betriebsart !{{ist|ist nicht}} [[mode]]",
+        "nl": "Bedrijfsmodus !{{is|is niet}} [[mode]]",
+        "fr": "Le mode de fonctionnement !{{est|n'est pas}} [[mode]]",
+        "sv": "Driftläget !{{är|är inte}} [[mode]]",
+        "pl": "Tryb pracy !{{to|to nie}} [[mode]]"
+      },
+      "$filter": "capabilities=thermostat_mode.heating",
+      "args": [
+        {
+          "name": "mode",
+          "type": "autocomplete",
+          "title": {
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
+          },
+          "placeholder": {
+            "en": "Choose a mode",
+            "de": "Modus wählen",
+            "nl": "Kies een modus",
+            "fr": "Choisir un mode",
+            "sv": "Välj ett läge",
+            "pl": "Wybierz tryb"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Uses the last update from Viessmann, which can be a few minutes old.",
+        "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann.",
+        "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn.",
+        "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes.",
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
+      }
+    },
+    {
+      "id": "device-program-is",
       "title": {
         "en": "Program !{{is|is not}} …",
         "de": "Programm !{{ist|ist nicht}} …",
@@ -606,7 +766,7 @@
       "args": [
         {
           "name": "program",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Program",
             "de": "Programm",
@@ -615,52 +775,14 @@
             "sv": "Program",
             "pl": "Program"
           },
-          "values": [
-            {
-              "id": "normal",
-              "title": {
-                "en": "Normal",
-                "de": "Normal",
-                "nl": "Normaal",
-                "fr": "Normal",
-                "sv": "Normal",
-                "pl": "Normalny"
-              }
-            },
-            {
-              "id": "reduced",
-              "title": {
-                "en": "Reduced",
-                "de": "Reduziert",
-                "nl": "Verlaagd",
-                "fr": "Réduit",
-                "sv": "Sänkt",
-                "pl": "Zredukowany"
-              }
-            },
-            {
-              "id": "comfort",
-              "title": {
-                "en": "Comfort",
-                "de": "Komfort",
-                "nl": "Comfort",
-                "fr": "Confort",
-                "sv": "Komfort",
-                "pl": "Komfortowy"
-              }
-            },
-            {
-              "id": "eco",
-              "title": {
-                "en": "Eco",
-                "de": "Eco",
-                "nl": "Eco",
-                "fr": "Éco",
-                "sv": "Eko",
-                "pl": "Eko"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Choose a program",
+            "de": "Programm wählen",
+            "nl": "Kies een programma",
+            "fr": "Choisir un programme",
+            "sv": "Välj ett program",
+            "pl": "Wybierz program"
+          }
         }
       ],
       "hint": {
@@ -705,6 +827,7 @@
   "actions": [
     {
       "id": "set-operating-mode",
+      "deprecated": true,
       "title": {
         "en": "Set operating mode",
         "de": "Betriebsart setzen",
@@ -726,6 +849,14 @@
         {
           "name": "mode",
           "type": "dropdown",
+          "title": {
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
+          },
           "values": [
             {
               "id": "dhw",
@@ -882,7 +1013,7 @@
     {
       "id": "do-one-time-hot-water-charge",
       "title": {
-        "en": "Set one time hot water charge",
+        "en": "Set one-time hot water charge",
         "de": "Einmalige Warmwasserbereitung einstellen",
         "nl": "Eenmalig warm water opwarmen instellen",
         "fr": "Régler la charge unique d'eau chaude",
@@ -890,7 +1021,7 @@
         "pl": "Ustaw jednorazowy podgrzew cwu"
       },
       "titleFormatted": {
-        "en": "Set one time hot water charge to [[active]]",
+        "en": "Set one-time hot water charge to [[active]]",
         "de": "Einmalige Warmwasserbereitung auf [[active]] setzen",
         "nl": "Eenmalig warm water opwarmen instellen op [[active]]",
         "fr": "Régler la charge unique d'eau chaude sur [[active]]",
@@ -902,6 +1033,14 @@
         {
           "name": "active",
           "type": "dropdown",
+          "title": {
+            "en": "State",
+            "de": "Zustand",
+            "nl": "Toestand",
+            "fr": "État",
+            "sv": "Status",
+            "pl": "Stan"
+          },
           "values": [
             {
               "id": "activate",
@@ -989,6 +1128,14 @@
         {
           "name": "mode",
           "type": "dropdown",
+          "title": {
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
+          },
           "values": [
             {
               "id": "standby",
@@ -1625,28 +1772,28 @@
       }
     },
     {
-      "id": "set-heating-program",
+      "id": "set-device-program",
       "title": {
-        "en": "Set program",
-        "de": "Programm setzen",
-        "nl": "Programma instellen",
-        "fr": "Régler le programme",
-        "sv": "Ställ in program",
-        "pl": "Ustaw program"
+        "en": "Change program",
+        "de": "Programm wechseln",
+        "nl": "Programma wijzigen",
+        "fr": "Changer de programme",
+        "sv": "Byt program",
+        "pl": "Zmień program"
       },
       "titleFormatted": {
-        "en": "Set program to [[program]]",
-        "de": "Programm auf [[program]] setzen",
-        "nl": "Programma instellen op [[program]]",
-        "fr": "Régler le programme sur [[program]]",
-        "sv": "Ställ in program på [[program]]",
-        "pl": "Ustaw program: [[program]]"
+        "en": "Change program to [[program]]",
+        "de": "Programm wechseln auf [[program]]",
+        "nl": "Programma wijzigen naar [[program]]",
+        "fr": "Changer de programme pour [[program]]",
+        "sv": "Byt program till [[program]]",
+        "pl": "Zmień program: [[program]]"
       },
       "$filter": "capabilities=thermostat_mode.heatingProgram",
       "args": [
         {
           "name": "program",
-          "type": "dropdown",
+          "type": "autocomplete",
           "title": {
             "en": "Program",
             "de": "Programm",
@@ -1655,61 +1802,23 @@
             "sv": "Program",
             "pl": "Program"
           },
-          "values": [
-            {
-              "id": "normal",
-              "title": {
-                "en": "Normal",
-                "de": "Normal",
-                "nl": "Normaal",
-                "fr": "Normal",
-                "sv": "Normal",
-                "pl": "Normalny"
-              }
-            },
-            {
-              "id": "reduced",
-              "title": {
-                "en": "Reduced",
-                "de": "Reduziert",
-                "nl": "Verlaagd",
-                "fr": "Réduit",
-                "sv": "Sänkt",
-                "pl": "Zredukowany"
-              }
-            },
-            {
-              "id": "comfort",
-              "title": {
-                "en": "Comfort",
-                "de": "Komfort",
-                "nl": "Comfort",
-                "fr": "Confort",
-                "sv": "Komfort",
-                "pl": "Komfortowy"
-              }
-            },
-            {
-              "id": "eco",
-              "title": {
-                "en": "Eco",
-                "de": "Eco",
-                "nl": "Eco",
-                "fr": "Éco",
-                "sv": "Eko",
-                "pl": "Eko"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Choose a program",
+            "de": "Programm wählen",
+            "nl": "Kies een programma",
+            "fr": "Choisir un programme",
+            "sv": "Välj ett program",
+            "pl": "Wybierz program"
+          }
         }
       ],
       "hint": {
-        "en": "Comfort and eco are switched on; switching one on ends the other. Normal and reduced follow the device's time program, so choosing one of them ends comfort or eco.",
-        "de": "Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm des Geräts, die Auswahl beendet daher Komfort oder Eco.",
-        "nl": "Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma van het apparaat, dus een van beide kiezen beëindigt comfort of eco.",
-        "fr": "Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire de l'appareil : en choisir un arrête confort ou éco.",
-        "sv": "Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer enhetens tidsprogram, så att välja något av dem avslutar komfort eller eko.",
-        "pl": "Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego urządzenia, więc wybranie jednego z nich kończy program komfortowy lub eko."
+        "en": "Offers only the programs this device can switch to. Comfort and eco are switched on; switching one on ends the other. Normal and reduced follow the time program, so choosing one of them ends comfort or eco.",
+        "de": "Bietet nur die Programme an, auf die dieses Gerät wechseln kann. Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm, die Auswahl beendet daher Komfort oder Eco.",
+        "nl": "Biedt alleen de programma's waarnaar dit apparaat kan wisselen. Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma, dus een van beide kiezen beëindigt comfort of eco.",
+        "fr": "Propose uniquement les programmes vers lesquels cet appareil peut passer. Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire : en choisir un arrête confort ou éco.",
+        "sv": "Visar bara de program enheten kan byta till. Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer tidsprogrammet, så att välja något av dem avslutar komfort eller eko.",
+        "pl": "Pokazuje tylko programy, na które to urządzenie może przełączyć. Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego, więc wybranie jednego z nich kończy program komfortowy lub eko."
       }
     },
     {
@@ -1870,7 +1979,7 @@
       }
     },
     {
-      "id": "set-hot-water-mode",
+      "id": "set-device-hot-water-mode",
       "title": {
         "en": "Set hot water mode",
         "de": "Warmwassermodus setzen",
@@ -1978,6 +2087,14 @@
       },
       "$filter": "capabilities=thermostat_mode.heating",
       "args": [],
+      "hint": {
+        "en": "The mode is one of the operating modes your heating system has, for example dhw, dhwAndHeating or standby; Mode (text) is the same in your language.",
+        "de": "Die Betriebsart ist eine der Betriebsarten deiner Heizung, zum Beispiel dhw, dhwAndHeating oder standby; Modus (Text) ist dieselbe in deiner Sprache.",
+        "nl": "De modus is een van de bedrijfsmodi van je verwarming, bijvoorbeeld dhw, dhwAndHeating of standby; Modus (tekst) is dezelfde in je taal.",
+        "fr": "Le mode est l'un des modes de fonctionnement de votre chauffage, par exemple dhw, dhwAndHeating ou standby ; Mode (texte) est le même dans votre langue.",
+        "sv": "Läget är ett av värmesystemets driftlägen, till exempel dhw, dhwAndHeating eller standby; Läge (text) är detsamma på ditt språk.",
+        "pl": "Tryb to jeden z trybów pracy twojej instalacji grzewczej, na przykład dhw, dhwAndHeating lub standby; Tryb (tekst) to ten sam tryb w twoim języku."
+      },
       "tokens": [
         {
           "name": "mode",
@@ -1992,6 +2109,26 @@
           },
           "example": {
             "en": "dhw"
+          }
+        },
+        {
+          "name": "modeText",
+          "type": "string",
+          "title": {
+            "en": "Mode (text)",
+            "de": "Modus (Text)",
+            "nl": "Modus (tekst)",
+            "fr": "Mode (texte)",
+            "sv": "Läge (text)",
+            "pl": "Tryb (tekst)"
+          },
+          "example": {
+            "en": "Hot water",
+            "de": "Warmwasser",
+            "nl": "Warm water",
+            "fr": "Eau chaude",
+            "sv": "Varmvatten",
+            "pl": "Tylko cwu"
           }
         }
       ]
@@ -2251,14 +2388,60 @@
       ]
     },
     {
+      "id": "system-pressure-changed",
+      "title": {
+        "en": "System pressure changed",
+        "de": "Anlagendruck hat sich geändert",
+        "nl": "Installatiedruk is veranderd",
+        "fr": "La pression de l'installation a changé",
+        "sv": "Systemtrycket ändrades",
+        "pl": "Ciśnienie w instalacji zmieniło się"
+      },
+      "titleFormatted": {
+        "en": "System pressure changed",
+        "de": "Anlagendruck hat sich geändert",
+        "nl": "Installatiedruk is veranderd",
+        "fr": "La pression de l'installation a changé",
+        "sv": "Systemtrycket ändrades",
+        "pl": "Ciśnienie w instalacji zmieniło się"
+      },
+      "$filter": "capabilities=measure_pressure.system",
+      "args": [],
+      "hint": {
+        "en": "Runs when an update from Viessmann shows the change, so up to a few minutes after it happened.",
+        "de": "Wird ausgelöst, wenn eine Aktualisierung von Viessmann die Änderung zeigt, also bis zu einige Minuten später.",
+        "nl": "Wordt geactiveerd zodra een update van Viessmann de wijziging toont, dus tot enkele minuten later.",
+        "fr": "Se déclenche quand une mise à jour de Viessmann montre le changement, donc jusqu'à quelques minutes plus tard.",
+        "sv": "Körs när en uppdatering från Viessmann visar ändringen, alltså upp till några minuter efteråt.",
+        "pl": "Uruchamia się, gdy aktualizacja z Viessmann pokaże zmianę, czyli do kilku minut po niej."
+      },
+      "tokens": [
+        {
+          "name": "pressure",
+          "type": "number",
+          "title": {
+            "en": "Pressure",
+            "de": "Druck",
+            "nl": "Druk",
+            "fr": "Pression",
+            "sv": "Tryck",
+            "pl": "Ciśnienie"
+          },
+          "example": {
+            "en": "1.6"
+          }
+        }
+      ]
+    },
+    {
       "id": "fault-reported",
       "title": {
-        "en": "The heating system reported a fault",
-        "de": "Die Heizung hat eine Störung gemeldet",
-        "nl": "De verwarming heeft een storing gemeld",
-        "fr": "Le chauffage a signalé un défaut",
-        "sv": "Värmesystemet rapporterade ett fel",
-        "pl": "Instalacja grzewcza zgłosiła usterkę"
+        "en": "A fault was reported",
+        "de": "Eine Störung wurde gemeldet",
+        "nl": "Er is een storing gemeld",
+        "fr": "Un défaut a été signalé",
+        "sv": "Ett fel rapporterades",
+        "pl": "Zgłoszono usterkę"
       },
       "hint": {
         "en": "Fires once for each new fault code the heating system reports, for example F.160. The manual of your heating system explains the code.",
@@ -2381,7 +2564,7 @@
             "pl": "Obieg"
           },
           "example": {
-            "en": "Heizkreis"
+            "en": "0"
           }
         }
       ]
@@ -2434,7 +2617,12 @@
             "pl": "Opis"
           },
           "example": {
-            "en": "Burner fault"
+            "en": "Burner fault",
+            "de": "Brennerstörung",
+            "nl": "Branderstoring",
+            "fr": "Défaut brûleur",
+            "sv": "Brännarfel",
+            "pl": "Usterka palnika"
           }
         },
         {
@@ -2526,7 +2714,12 @@
             "pl": "Opis"
           },
           "example": {
-            "en": "Burner fault"
+            "en": "Burner fault",
+            "de": "Brennerstörung",
+            "nl": "Branderstoring",
+            "fr": "Défaut brûleur",
+            "sv": "Brännarfel",
+            "pl": "Usterka palnika"
           }
         },
         {
@@ -2574,12 +2767,12 @@
       "$filter": "capabilities=measure_heating_active",
       "args": [],
       "hint": {
-        "en": "The compressor or the burner started heating, also for hot water.",
-        "de": "Der Verdichter oder der Brenner hat zu heizen begonnen, auch für Warmwasser.",
-        "nl": "De compressor of de brander is begonnen met verwarmen, ook voor warm water.",
-        "fr": "Le compresseur ou le brûleur a commencé à chauffer, aussi pour l'eau chaude.",
-        "sv": "Kompressorn eller brännaren började värma, även för varmvatten.",
-        "pl": "Sprężarka lub palnik zaczęły grzać, także cwu."
+        "en": "The compressor, the burner, the heating rod or the fuel cell started heating, also for hot water.",
+        "de": "Der Verdichter, der Brenner, der Heizstab oder die Brennstoffzelle hat zu heizen begonnen, auch für Warmwasser.",
+        "nl": "De compressor, de brander, het elektrisch element of de brandstofcel is begonnen met verwarmen, ook voor warm water.",
+        "fr": "Le compresseur, le brûleur, la résistance électrique ou la pile à combustible a commencé à chauffer, aussi pour l'eau chaude.",
+        "sv": "Kompressorn, brännaren, elpatronen eller bränslecellen började värma, även för varmvatten.",
+        "pl": "Sprężarka, palnik, grzałka elektryczna lub ogniwo paliwowe zaczęły grzać, także cwu."
       }
     },
     {
@@ -2593,7 +2786,15 @@
         "pl": "Grzanie zakończyło się"
       },
       "$filter": "capabilities=measure_heating_active",
-      "args": []
+      "args": [],
+      "hint": {
+        "en": "Nothing heats any more (compressor, burner, heating rod or fuel cell), also after heating hot water.",
+        "de": "Nichts heizt mehr (Verdichter, Brenner, Heizstab oder Brennstoffzelle), auch nach dem Aufheizen von Warmwasser.",
+        "nl": "Niets verwarmt meer (compressor, brander, elektrisch element of brandstofcel), ook na het opwarmen van warm water.",
+        "fr": "Plus rien ne chauffe (compresseur, brûleur, résistance électrique ou pile à combustible), aussi après avoir chauffé l'eau chaude.",
+        "sv": "Inget värmer längre (kompressor, brännare, elpatron eller bränslecell), även efter att ha värmt varmvatten.",
+        "pl": "Nic już nie grzeje (sprężarka, palnik, grzałka elektryczna ani ogniwo paliwowe), także po podgrzaniu cwu."
+      }
     },
     {
       "id": "operating-state-changed",
@@ -2622,15 +2823,35 @@
           "example": {
             "en": "heating"
           }
+        },
+        {
+          "name": "stateText",
+          "type": "string",
+          "title": {
+            "en": "State (text)",
+            "de": "Zustand (Text)",
+            "nl": "Toestand (tekst)",
+            "fr": "État (texte)",
+            "sv": "Status (text)",
+            "pl": "Stan (tekst)"
+          },
+          "example": {
+            "en": "Heating",
+            "de": "Heizen",
+            "nl": "Verwarmen",
+            "fr": "Chauffage",
+            "sv": "Värmer",
+            "pl": "Grzanie"
+          }
         }
       ],
       "hint": {
-        "en": "The state is one of heating, hotWater, defrost, cooling and standby.",
-        "de": "Der Zustand ist heating, hotWater, defrost, cooling oder standby.",
-        "nl": "De toestand is heating, hotWater, defrost, cooling of standby.",
-        "fr": "L'état est heating, hotWater, defrost, cooling ou standby.",
-        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby.",
-        "pl": "Stan to jedna z wartości: heating, hotWater, defrost, cooling lub standby."
+        "en": "The state is one of heating, hotWater, defrost, cooling and standby; State (text) is the same in your language.",
+        "de": "Der Zustand ist heating, hotWater, defrost, cooling oder standby; Zustand (Text) ist derselbe in deiner Sprache.",
+        "nl": "De toestand is heating, hotWater, defrost, cooling of standby; Toestand (tekst) is dezelfde in je taal.",
+        "fr": "L'état est heating, hotWater, defrost, cooling ou standby ; État (texte) est le même dans votre langue.",
+        "sv": "Statusen är heating, hotWater, defrost, cooling eller standby; Status (text) är densamma på ditt språk.",
+        "pl": "Stan to jedna z wartości: heating, hotWater, defrost, cooling lub standby; Stan (tekst) to ten sam stan w twoim języku."
       }
     },
     {
@@ -2660,15 +2881,35 @@
           "example": {
             "en": "comfort"
           }
+        },
+        {
+          "name": "programText",
+          "type": "string",
+          "title": {
+            "en": "Program (text)",
+            "de": "Programm (Text)",
+            "nl": "Programma (tekst)",
+            "fr": "Programme (texte)",
+            "sv": "Program (text)",
+            "pl": "Program (tekst)"
+          },
+          "example": {
+            "en": "Comfort",
+            "de": "Komfort",
+            "nl": "Comfort",
+            "fr": "Confort",
+            "sv": "Komfort",
+            "pl": "Komfortowy"
+          }
         }
       ],
       "hint": {
-        "en": "The program is one of normal, reduced, comfort and eco.",
-        "de": "Das Programm ist normal, reduced, comfort oder eco.",
-        "nl": "Het programma is normal, reduced, comfort of eco.",
-        "fr": "Le programme est normal, reduced, comfort ou eco.",
-        "sv": "Programmet är normal, reduced, comfort eller eco.",
-        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco."
+        "en": "The program is one of normal, reduced, comfort and eco; Program (text) is the same in your language.",
+        "de": "Das Programm ist normal, reduced, comfort oder eco; Programm (Text) ist dasselbe in deiner Sprache.",
+        "nl": "Het programma is normal, reduced, comfort of eco; Programma (tekst) is hetzelfde in je taal.",
+        "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
+        "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
+        "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
       }
     }
   ]

@@ -16,49 +16,54 @@ Guides: [Google Home and voice](GOOGLE-HOME.md) · [Flow examples](FLOW-EXAMPLES
 ## Setup
 
 Viessmann's free API plan requires every user to create their own Client ID. This is a one-time
-step and takes about five minutes.
+step and takes about five minutes; the app walks you through it when you add your first device.
 
 1. **Install the app** on your Homey Pro.
-2. **Open the Viessmann developer portal**, <https://app.developer.viessmann-climatesolutions.com/>,
+2. **Add a device:** add a new device in Homey and choose Viessmann ViCare. The first time, Homey
+   asks for a Client ID and shows the steps below, with the redirect URI to copy.
+3. **Open the Viessmann developer portal**, <https://app.developer.viessmann-climatesolutions.com/>,
    and sign in with your ViCare account (the same email address and password as in the ViCare app).
-3. **Add a new client:**
+4. **Add a new client:**
    - Name: anything, for example `Homey`.
    - Google reCAPTCHA: **off**. Logging in from Homey does not work while it is on.
    - Redirect URI: exactly `https://callback.athom.com/oauth2/callback`, with no extra spaces,
-     slashes or characters. The app's settings page has a copy button for it.
+     slashes or characters. Homey shows it with a copy button.
 
    Viessmann allows only one client per account. If you already have one, for example for Home
    Assistant or ioBroker, use that client instead: add the redirect URI above to it (a client can
    have several) and check that reCAPTCHA is off. Homey then shares the
    [daily API limit](#viessmann-api-limits) of about 1,450 calls with that integration.
-4. **Copy the Client ID** of the client.
-5. **Add a device:** add a new device in Homey and choose Viessmann ViCare. If no Client ID is
-   saved yet, Homey asks for it first, with the redirect URI to copy; paste the Client ID there.
-   (You can also save it beforehand in the app's settings: More > Apps > Viessmann ViCare.)
+5. **Copy the Client ID** of the client and paste it in Homey.
 6. **Log in** with your ViCare account. Homey then shows what it found in your account; continue
    and pick your heating system from the list.
 
-Save the Client ID before you start adding a device. If you change it later, open each device and
-choose Repair so it logs in with the new Client ID.
+If the login does not work, for example because the client's name was pasted instead of its Client
+ID, the next time you add a device Homey shows the Client ID step again with the saved value filled
+in. Correct it there, or continue to try again; once a login has worked, the step is skipped.
+
+To change the Client ID later, for example for a new client, enter it in the app's settings
+(More > Apps > Viessmann ViCare), then open each device and choose Repair so it logs in with the
+new Client ID.
 
 ### Optional extra devices
 
 Besides *ViCare* (your heating system with everything it reports), "Add device" offers three
 optional devices. You don't need them unless one of these fits:
 
-- **Heating circuit (thermostat):** add it for each heating circuit you want as a thermostat of its
-  own, for example in another zone, in Homey's Climate view, or to control with Google Home or by
-  voice. It has the circuit's set point, heat/off (cool and auto only where the circuit can cool)
+- **ViCare – heating circuit (add-on):** add it for each heating circuit you want as a thermostat of
+  its own, for example in another zone, in Homey's Climate view, or to control with voice assistants
+  such as Google Home or Amazon Alexa. It has the circuit's set point, heat/off (cool and auto only where the circuit can cool)
   and the room temperature where the circuit has a room sensor. It also has the circuit's own
   operating mode (every mode the circuit offers, such as forced normal and forced reduced) and its
   program (normal, reduced, comfort, eco, as far as the circuit has them), with Flow cards to set
   them, check them and react when they change. With two or more circuits, add one for each to set
   them separately.
-- **Hot water (thermostat):** add it if you want to control hot water with Google Home or by voice:
+- **ViCare – hot water (add-on):** add it if you want to control hot water with voice assistants such
+  as Google Home or Amazon Alexa:
   it appears as a thermostat with the hot water set point and temperature, and heat/off where your
   system can switch hot water off. Give it a zone of its own and a clear name, so that a command for
   all thermostats doesn't change it and its temperature doesn't count as a room temperature.
-- **Smart Climate room:** the rooms of ViCare Smart Climate, read-only: temperature, humidity and
+- **ViCare – Smart Climate room (add-on):** the rooms of ViCare Smart Climate, read-only: temperature, humidity and
   set point (Viessmann's free API cannot change rooms).
 
 They use the Viessmann login the app already has, so there is no second login. Heating circuits
@@ -76,7 +81,20 @@ Home Assistant or ioBroker, the portal does not let you add another. Sometimes t
 tile also fails to load for a while.
 
 **Fix:** use the client you already have and add Homey's redirect URI to it, as described in
-[setup](#setup) step 3. If the "Your clients" tile does not load, try again later.
+[setup](#setup) step 4. If the "Your clients" tile does not load, try again later.
+
+### "Viessmann does not know this Client ID" when adding a device
+
+Older versions show Viessmann's own answer on the login page instead:
+`{"error":"invalid_request","error_description":"Client not registered."}`.
+
+**Cause:** Viessmann has no client with the Client ID you entered. Usually the client's name (for
+example `Homey`) was copied instead of its Client ID, or part of the Client ID is missing.
+
+**Fix:** open your client in the [developer portal](https://app.developer.viessmann-climatesolutions.com/),
+copy its Client ID (a long string of letters and digits, not the name you gave the client) and paste
+it in the field, replacing what is there. Then continue. If you closed the window, add the device
+again: Homey shows the Client ID step again until a login has worked.
 
 ### "Invalid redirection URI" on the Viessmann login page
 
@@ -87,14 +105,17 @@ extra character (a space, a trailing slash, `http` instead of `https`) is enough
 `https://callback.athom.com/oauth2/callback` (copy it from the app's settings page), save, and
 start adding the device again.
 
+When Viessmann reports this before the login opens, adding a device says "The redirect URI is
+missing from this client" instead, with the URI to add. Add it to the client, save, and continue.
+
 ### "No Viessmann Client ID has been saved yet" when adding a device
 
-Older versions say "Viessmann Client ID is not configured".
+Versions before 2.0 say this (older ones "Viessmann Client ID is not configured").
 
 **Cause:** the app has no Client ID.
 
-**Fix:** follow the [setup](#setup) steps, save the Client ID in the app's settings, then add the
-device again.
+**Fix:** update the app: adding a device then asks for the Client ID on the way. Or follow the
+[setup](#setup) steps, save the Client ID in the app's settings, and add the device again.
 
 ### Login works, but no devices are found or an unknown error appears
 
@@ -156,8 +177,8 @@ itself once new values arrive.
 ### The device reports a fault (problem alarm, a code such as F.160)
 
 **Cause:** the heating system itself reports a fault. The device shows the code in a warning, its
-problem alarm is on, and Homey's timeline gets one notification per fault. The Flow trigger "The
-heating system reported a fault" fires once for each new code.
+problem alarm is on, and Homey's timeline gets one notification per fault. The Flow trigger "A
+fault was reported" fires once for each new code.
 
 **Fix:** look up the code in the manual of your heating system, or ask your installer. The alarm
 and the warning clear by themselves when the heating system no longer reports the fault.
@@ -177,6 +198,15 @@ shows up, or after a few hours.
 keeps the device and its values as they are.
 
 **Fix:** try again later. If it lasts, check that the change works in the ViCare app.
+
+### "Viessmann could not carry out the change right now"
+
+**Cause:** Viessmann failed on its side while it handled a change (an HTTP 5xx error), as it can for
+a while after a power cut or during maintenance. The change was not made, and the app does not send
+it again by itself. The app's log has the HTTP status and Viessmann's error.
+
+**Fix:** try again in a few minutes. If it lasts, see
+[Viessmann outages and maintenance](#viessmann-outages-and-maintenance).
 
 ### "The Viessmann account has only … API calls left today" or "Too many changes to this Viessmann account in a short time"
 
@@ -228,16 +258,26 @@ Google integration with the optional thermostat devices, or the Matter Bridge ap
 device itself). The problems people run into most:
 
 - **A device shows up twice in Google Home:** it is shared both through Homey's Google integration
-  and through the Matter Bridge. Share each device one way only.
+  and through the Matter Bridge. Share each device one way only. Two thermostats for the same heating
+  mean that both the *ViCare* device and the heating circuit device for the same circuit are shared:
+  share only one of them.
+- **The Google Home app can't find the Matter Bridge while you add it:** Homey and your Google
+  speaker or hub must be on the same network (not on separate networks or VLANs), your router must
+  not isolate Wi-Fi devices from each other (often called client or AP isolation), and your phone
+  must be on that same network while you add the bridge.
+- **Devices show "Offline" in Google Home after you share them:** wait a few minutes. If they stay
+  offline, restart the Matter Bridge (Homey app › More › Apps › Matter Bridge › Restart).
 - **The ViCare device is missing in Google Home, or new values don't show:** use the Matter Bridge
   app, version 0.9.2 or later, and restart it after every update of this app (Homey app › More ›
   Apps › Matter Bridge › Restart). Homey's Google integration shows thermostats only: for it, add
-  *Heating circuit (thermostat)* or *Hot water (thermostat)* (see
+  *ViCare – heating circuit (add-on)* or *ViCare – hot water (add-on)* (see
   [Optional extra devices](#optional-extra-devices)).
 - **A command for all thermostats changed the hot water, or a room temperature looks too high:**
-  put the *Hot water (thermostat)* device in a zone of its own and give it a clear name.
+  put the *ViCare – hot water (add-on)* device in a zone of its own and give it a clear name.
 - **Google shows the set point instead of the room temperature:** your heating circuit has no room
   sensor, so there is no room temperature to show.
+- **Apple Home shows "Now 0.0°" for a heating circuit without a room sensor:** that is how Apple
+  displays a missing room temperature; the set point and mode work normally.
 
 ## Energy values
 

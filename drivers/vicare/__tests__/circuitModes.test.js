@@ -16,6 +16,7 @@ const { extraEntries } = require('../extraPairing');
 const { EXTRA_FLOW_CARDS } = require('../flowCards');
 const { translate } = require('../../../lib/errorMessages');
 const { pollingKey } = require('../pollPlan');
+const { COMMANDS_SETTLE } = require('../commands');
 const { MODE_TITLES } = require('../config/modes');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const en = require('../../../locales/en.json');
@@ -185,13 +186,31 @@ describe('cards of the heating circuit driver', () => {
     setValue(dump, 'heating.circuits.1.operating.modes.active', 'value', 'standby');
     setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'comfortHeating');
     await poll();
-    expect(modeChanged.mock.calls).toEqual([[second, { mode: 'standby' }, {}]]);
-    expect(programChanged.mock.calls).toEqual([[second, { program: 'comfort' }, {}]]);
+    expect(modeChanged.mock.calls).toEqual([[second, { mode: 'standby', modeText: 'Standby' }, {}]]);
+    expect(programChanged.mock.calls).toEqual([[second, { program: 'comfort', programText: 'Comfort' }, {}]]);
     expect(modes(first)).toEqual({ thermostat_mode: 'heat', 'thermostat_mode.heating': 'heating' });
 
     // A write fires them too, at once
     await cards['action/set-circuit-operating-mode'].run({ device: first, mode: { id: 'standby', name: 'Standby' } });
-    expect(modeChanged).toHaveBeenLastCalledWith(first, { mode: 'standby' }, {});
+    expect(modeChanged).toHaveBeenLastCalledWith(first, { mode: 'standby', modeText: 'Standby' }, {});
+  });
+
+  test('a poll fires a circuit\'s triggers after all of its values: the Flow reads the new mode and program', async () => {
+    const {
+      cards, dump, poll, devices: [, second],
+    } = await twoCircuits(TWO_CIRCUITS);
+    const seen = [];
+    const record = (card) => cards[`trigger/${card}`].trigger.mockImplementation(async (device) => {
+      seen.push([card, { ...modes(device), program: device.getCapabilityValue('thermostat_mode.heatingProgram') }]);
+    });
+    record('circuit-operating-mode-changed');
+    record('circuit-program-changed');
+    setValue(dump, 'heating.circuits.1.operating.modes.active', 'value', 'standby');
+    setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'comfortHeating');
+    await poll();
+    const after = { thermostat_mode: 'off', 'thermostat_mode.heating': 'standby', program: 'comfort' };
+    expect(seen).toEqual([['circuit-operating-mode-changed', after], ['circuit-program-changed', after]]);
+    expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
   });
 });
 
@@ -286,9 +305,10 @@ describe('writes per circuit', () => {
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
   });
 
-  test('a program command the circuit cannot run now is refused before anything is sent', async () => {
+  test('a program command the circuit cannot run now is refused before anything is sent, with the user\'s text', async () => {
     const { client, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
-    await expect(second.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow('currently unavailable');
+    expect(second.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(false);
+    await expect(second.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     expect(client.executeCommand).not.toHaveBeenCalled();
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('normal');
   });
@@ -303,6 +323,10 @@ describe('writes per circuit', () => {
 });
 
 describe('program commands follow the program running', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   const COMFORT = 'heating.circuits.1.operating.programs.comfortHeating';
   const PROGRAM = 'thermostat_mode.heatingProgram';
   // Circuit 2 (API index 1) with comfort running or not, as Viessmann reports it: only the
@@ -321,15 +345,19 @@ describe('program commands follow the program running', () => {
     } = await twoCircuits(TWO_CIRCUITS, { change: (features) => comfortRunning(features, false) });
     // At pairing, comfort could only be switched on
     expect(second.getStoreValue('commandMetadata')['heating.circuits.0.operating.programs.comfortHeating'].deactivate.isExecutable).toBe(false);
+    let now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
 
     await second.writeCapability(PROGRAM, 'comfort');
     comfortRunning(dump, true);
+    now += COMMANDS_SETTLE;
     await poll();
     expect(second.getCapabilityValue(PROGRAM)).toBe('comfort');
     // Comfort runs: switching it on again is refused before anything is sent, ending it is not
-    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow('currently unavailable');
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     await second.writeCapability(PROGRAM, 'normal');
     comfortRunning(dump, false);
+    now += COMMANDS_SETTLE;
     await poll();
     expect(second.getCapabilityValue(PROGRAM)).toBe('normal');
     await second.writeCapability(PROGRAM, 'comfort');
@@ -338,9 +366,46 @@ describe('program commands follow the program running', () => {
       [COMFORT, 'deactivate', {}],
       [COMFORT, 'activate', {}],
     ]);
+    jest.restoreAllMocks();
+  });
+
+  test('the circuit\'s picker offers programs to choose while a poll says comfort can be switched', async () => {
+    const { dump, poll, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
+    expect(second.getCapabilityOptions(PROGRAM)).toMatchObject({ setable: false });
+    expect(second.getCapabilityOptions(PROGRAM).values.map((value) => value.id)).toEqual(['normal', 'reduced', 'comfort']);
+    comfortRunning(dump, false);
+    await poll();
+    expect(second.getCapabilityOptions(PROGRAM).setable).toBe(true);
+    second.setCapabilityOptions.mockClear();
+    await poll();
+    expect(second.setCapabilityOptions).not.toHaveBeenCalled();
+  });
+
+  test('right after a write, a command the last poll said cannot run is sent; a refusal gets the user\'s text', async () => {
+    const {
+      client, dump, poll, devices: [, second],
+    } = await twoCircuits(TWO_CIRCUITS, { change: (features) => comfortRunning(features, false) });
+    let now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    await second.writeCapability(PROGRAM, 'comfort');
+    comfortRunning(dump, true);
+    await poll();
+    // Read right after the write: the metadata may not show the write yet, so Viessmann decides
+    client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('Viessmann HTTP 400: COMMAND_NOT_EXECUTABLE'), { status: 400 }));
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toMatchObject({ code: 'command_not_executable', status: 400 });
+    expect(sent(client)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'activate', {}]]);
+    // A poll a minute after the last write is trusted again: refused before anything is sent
+    now += COMMANDS_SETTLE;
+    await poll();
+    await expect(second.writeCapability(PROGRAM, 'comfort')).rejects.toThrow(en.flow.command_not_executable);
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+    jest.restoreAllMocks();
   });
 
   test('the ViCare device\'s shared poll brings the circuit\'s programs; a circuit that had not stored them gets them', async () => {
+    // Regular (filtered) polls only: with a ViCare device, about 3 % of polls ask for every
+    // feature instead (pollPlan.isExtendedPoll), and this test reads the poll's filter
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
     const setup = extraHomey();
     setup.homey.flow = flowFake().flow;
     await setup.extra.circuit.onOAuth2Init();
@@ -362,6 +427,7 @@ describe('program commands follow the program running', () => {
     main.oAuth2Client = client;
     setup.vicare.getDevices = () => [main];
     await main.onOAuth2Init();
+    await main._firstPoll;
 
     // Circuit 2 as an earlier pairing stored it: no program but the normal one
     const entry = clone(extraEntries('circuit', source, dump, { t, version: APP_VERSION })[1]);
@@ -384,6 +450,11 @@ describe('program commands follow the program running', () => {
     expect(Object.keys(circuit.getStoreValue('commandMetadata'))).toContain('heating.circuits.0.operating.programs.comfortHeating');
     expect(circuit.getCapabilityOptions(PROGRAM).values.map((value) => value.id)).toEqual(['normal', 'reduced', 'comfort']);
     expect(circuit.getCapabilityValue(PROGRAM)).toBe('normal');
+    // Its values were set before Homey created it (Homey's own would refuse "normal"), and it
+    // shows the program from the same poll
+    const call = (method) => circuit[method].mock.invocationCallOrder[circuit[method].mock.calls.findIndex(([id]) => id === PROGRAM)];
+    expect(call('setCapabilityOptions')).toBeLessThan(call('addCapability'));
+    expect(circuit.setCapabilityValue.mock.calls.filter(([id]) => id === PROGRAM).map(([, value]) => value)).toEqual(['normal']);
 
     await circuit.writeCapability(PROGRAM, 'comfort');
     expect(sent(client)).toEqual([[COMFORT, 'activate', {}]]);

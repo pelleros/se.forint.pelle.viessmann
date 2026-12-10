@@ -19,7 +19,7 @@
 -->
 <!-- The first view of an extra device (heating circuit, hot water, room): who needs it and what it
      shares with the ViCare device. The same file in every extra driver; the texts come from the
-     driver (extraDriver.js → introTexts). -->
+     driver (extraDriver.js → introTexts). Its own button is the only way on (no navigation.next). -->
 <style>
   .extra-intro p { margin: 0 0 14px; line-height: 1.45; }
 </style>
@@ -30,7 +30,7 @@
 <script type="text/javascript">
   (function () {
     var next = document.getElementById("next");
-    next.addEventListener("click", function () { Homey.nextView(); });
+    next.addEventListener("click", function () { Homey.showView("client_id"); });
     Homey.emit("extra_intro")
       .then(function (texts) {
         Homey.setTitle(texts.title);

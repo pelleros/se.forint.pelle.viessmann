@@ -10,7 +10,7 @@ const { PATHS, getCapability } = require('../config');
 const { MODE_TITLES } = require('../config/modes');
 const { featureMapper } = require('../featureMapper');
 const {
-  initializeCapabilities, updateCapabilityOptions, initializeOperatingModes, registerCapabilityListeners, optionsPath, withModeTitles,
+  initializeCapabilities, updateCapabilityOptions, initializeOperatingModes, registerCapabilityListeners, optionsPath, withModeTitles, commandOptionsChanged,
 } = require('../capabilitySetup');
 
 const HOT_WATER = getCapability(PATHS.HOT_WATER_TEMP).capabilityName;
@@ -184,4 +184,13 @@ describe('listeners', () => {
     await registerCapabilityListeners(device);
     expect(device._listeners).toEqual(['target_temperature']);
   });
+});
+
+test('options that follow the commands are set again only when one of them changed', () => {
+  expect(commandOptionsChanged(['setable'], { setable: true, values: [1] }, { setable: false, values: [1] })).toBe(true);
+  expect(commandOptionsChanged(['setable'], { setable: true, values: [1] }, { setable: true, values: [2] })).toBe(false);
+  // A device whose options never had it yet
+  expect(commandOptionsChanged(['setable'], {}, { setable: true })).toBe(true);
+  expect(commandOptionsChanged(['setable'], {}, {})).toBe(false);
+  expect(commandOptionsChanged(undefined, {}, { setable: true })).toBe(false);
 });

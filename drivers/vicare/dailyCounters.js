@@ -126,6 +126,21 @@ function startDay(state, reading, now, date, gap) {
 }
 
 /**
+ * The average run time per start of a whole day, in minutes: 0 for a day without starts and
+ * without run time (it did not run); empty for run time without a start (one long run) and for
+ * too little run time to average at the hours counter's resolution.
+ * @param {CounterState['yesterday']} day
+ * @param {boolean | undefined} fractionalHours
+ * @returns {number | null}
+ */
+function runtimePerStart(day, fractionalHours) {
+  if (!day || !isNumber(day.hours) || day.starts < 0) return null;
+  if (day.starts === 0) return day.hours === 0 ? 0 : null;
+  const resolution = fractionalHours ? 0.1 : 1;
+  return day.hours >= RUNTIME_RESOLUTION_FACTOR * resolution ? Math.round((day.hours * 60) / day.starts) : null;
+}
+
+/**
  * The figures a state gives for a starts reading.
  * @param {CounterState} state
  * @param {number} starts
@@ -133,13 +148,10 @@ function startDay(state, reading, now, date, gap) {
  */
 function figures(state, starts) {
   const { base, yesterday } = state;
-  const ran = yesterday?.hours;
-  const resolution = state.fractionalHours ? 0.1 : 1;
-  const enoughRuntime = yesterday && yesterday.starts > 0 && isNumber(ran) && ran >= RUNTIME_RESOLUTION_FACTOR * resolution;
   return {
     startsToday: base && starts >= base.starts ? starts - base.starts : null,
     startsYesterday: yesterday ? yesterday.starts : null,
-    runtimePerStartYesterday: enoughRuntime ? Math.round((/** @type {number} */ (ran) * 60) / yesterday.starts) : null,
+    runtimePerStartYesterday: runtimePerStart(yesterday, state.fractionalHours),
   };
 }
 

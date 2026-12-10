@@ -36,11 +36,32 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | heating circulation pump | tile, Flow | Heizkreispumpe | circulatiepomp verwarming | circulateur chauffage | cirkulationspump värme | pompa obiegu grzewczego |
 | hot water loading pump | tile | Speicherladepumpe | boilerlaadpomp | pompe de charge eau chaude | laddpump varmvatten | pompa ładująca podgrzewacz cwu |
 | buffer cylinder | tile | Pufferspeicher | buffervat | ballon tampon | bufferttank | zasobnik buforowy |
+| system pressure (water pressure of the heating system) | tile, Flow | Anlagendruck | installatiedruk ¹ | pression de l'installation ¹ | systemtryck | ciśnienie w instalacji ¹ |
 | frost protection | tile | Frostschutz | vorstbeveiliging | protection antigel | frostskydd | zabezpieczenie przed zamrożeniem |
 | defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
 | starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |
 | hysteresis | tile, Flow | Hysterese | hysterese | hystérésis | hysteres | histereza |
 | COP, SCOP, SPF | tile | COP, SCOP, JAZ | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF |
+| (COP) average | tile | (Mittelwert) | (gemiddeld) | (moyenne) | (medel) | (średnia) |
+
+### Short tile titles
+
+Titles that belong together start with what tells them apart where that reads naturally, so
+that the icon and the start of the title are enough on a tile cut short (large text on a
+phone); they are not shortened further, and use no abbreviations with a full stop. Set points
+in the thermostat picker carry only what they are for (the picker already says they are set
+points).
+
+| English | de | nl | fr | sv | pl |
+| --- | --- | --- | --- | --- | --- |
+| set points: Room, Hot water, Hot water 2, Comfort, Reduced | Raum, Warmwasser, Warmwasser 2, Komfort, Reduziert | Kamer, Warm water, Warm water 2, Comfort, Verlaagd | Ambiance, Eau chaude, Eau chaude 2, Confort, Réduit | Rum, Varmvatten, Varmvatten 2, Komfort, Sänkt | Pomieszczenie, Cwu, Cwu 2, Komfortowa, Zredukowana ¹ |
+| Starts today / yesterday / in the last hour (compressor) | Starts heute / gestern / letzte Stunde (Verdichter) | Starts vandaag / gisteren / afgelopen uur (compressor) | Démarrages aujourd'hui / hier / dernière heure (compresseur) | Starter i dag / i går / senaste timmen (kompressor) | Starty dziś / wczoraj / w ostatniej godzinie (sprężarka) |
+| supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framledning / Retur … | Zasilanie / Powrót … |
+| hot water top / middle / bottom | Warmwasser oben / Mitte / unten | Warm water boven / midden / onder | Eau chaude haut / milieu / bas | Varmvatten övre / mitten / nedre | Cwu na górze / pośrodku / na dole |
+| heating circulation pump, hot water circulation pump | Heizkreispumpe, Zirkulationspumpe Warmwasser | Verwarmingspomp, Circulatiepomp warm water | Circulateur chauffage, Pompe de bouclage eau chaude | Värmekretspump, VVC-pump | Pompa obiegu grzewczego, Pompa cyrkulacyjna cwu |
+| one-time charge (on the hot water device) | Einmalige Warmwasserbereitung | Eenmalig opwarmen | Charge unique | Engångsladdning | Jednorazowy podgrzew |
+| COP total, heating, hot water (average): long-term averages the heat pump works out itself, which change slowly; a measure of its health over months, not something to control with | COP gesamt, Heizen, Warmwasser (Mittelwert) | COP totaal, verwarming, warm water (gemiddeld) | COP total, chauffage, eau chaude (moyenne) | COP totalt, värme, varmvatten (medel) | COP systemu, dla ogrzewania, dla cwu (średnia) |
+| SCOP / SPF total, heating, hot water | SCOP / JAZ gesamt, Heizen, Warmwasser | SCOP / SPF totaal, verwarming, warm water | SCOP / SPF total, chauffage, eau chaude | SCOP / SPF totalt, värme, varmvatten | SCOP / SPF, dla ogrzewania, dla cwu |
 
 ## Homey
 

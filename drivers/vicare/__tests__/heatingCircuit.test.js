@@ -249,7 +249,8 @@ test('unavailable commands and rejected API results never update the displayed s
   const target = device('1');
   const capability = getCapability(PATHS.HEATING_CIRCUIT_0_MODE);
   target._commands = { [PATHS.HEATING_CIRCUIT_0_MODE]: { setMode: { isExecutable: false } } };
-  await expect(target.executeCommand(PATHS.HEATING_CIRCUIT_0_MODE, capability, 'dhwAndHeating')).rejects.toThrow('currently unavailable');
+  await expect(target.executeCommand(PATHS.HEATING_CIRCUIT_0_MODE, capability, 'dhwAndHeating'))
+    .rejects.toMatchObject({ code: 'command_not_executable', message: 'The heating system does not allow this change in its current operating mode or program.' });
   expect(target.oAuth2Client.executeCommand).not.toHaveBeenCalled();
   target._commands[PATHS.HEATING_CIRCUIT_0_MODE].setMode.isExecutable = true;
   target.oAuth2Client.executeCommand.mockResolvedValue({ data: { success: false, reason: 'DEVICE_BUSY' } });

@@ -31,6 +31,9 @@
 
 const { translate } = require('../../lib/errorMessages');
 
+// The errors userError made: their message is already the user's text
+const USER_ERRORS = new WeakSet();
+
 /**
  * The parts of a device the errors need: Homey's i18n.
  * @typedef {object} MessageDevice
@@ -46,7 +49,18 @@ const { translate } = require('../../lib/errorMessages');
  * @returns {Error & { code: string }}
  */
 function userError(device, key, tags = {}) {
-  return Object.assign(new Error(translate(device?.homey, `flow.${key}`, tags)), { code: key });
+  const error = Object.assign(new Error(translate(device?.homey, `flow.${key}`, tags)), { code: key });
+  USER_ERRORS.add(error);
+  return error;
+}
+
+/**
+ * Whether an error already says what the user should read (made by userError or userErrorFrom).
+ * @param {unknown} error
+ * @returns {boolean}
+ */
+function isUserError(error) {
+  return typeof error === 'object' && error !== null && USER_ERRORS.has(error);
 }
 
 /**
@@ -60,7 +74,8 @@ function userError(device, key, tags = {}) {
 function userErrorFrom(device, error) {
   const code = /** @type {any} */ (error)?.code;
   if (typeof code !== 'string' || translate(undefined, `flow.${code}`) === `flow.${code}`) return error;
-  return userError(device, code);
+  const tags = /** @type {any} */ (error)?.tags;
+  return userError(device, code, tags && typeof tags === 'object' ? tags : {});
 }
 
-module.exports = { userError, userErrorFrom };
+module.exports = { userError, userErrorFrom, isUserError };

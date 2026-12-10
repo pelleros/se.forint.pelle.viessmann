@@ -2,7 +2,7 @@
   "settings": {
     "title": "Compte développeur Viessmann",
     "subtitle": "Viessmann Client ID",
-    "bodytext": "Avec l'offre API gratuite de Viessmann, chaque utilisateur doit créer son propre Client ID. Cela prend environ cinq minutes :",
+    "bodytext": "Avec l'offre API gratuite de Viessmann, chaque utilisateur doit créer son propre Client ID. Homey le demande lorsque vous ajoutez votre premier appareil ; vous pouvez le modifier ici plus tard. Sa création prend environ cinq minutes :",
     "steps": {
       "portal": "Ouvrez le portail développeur de Viessmann et connectez-vous avec votre compte ViCare (la même adresse e-mail et le même mot de passe que dans l'app ViCare) :",
       "client": "Ajoutez un nouveau client et donnez-lui un nom, par exemple Homey. Viessmann n'autorise qu'un seul client par compte : si vous en avez déjà un (par exemple pour Home Assistant), utilisez-le et ajoutez-y l'URI de redirection de l'étape 4.",
@@ -27,7 +27,7 @@
       },
       "no_devices": {
         "title": "La connexion fonctionne, mais aucun appareil n'est trouvé ou une erreur inconnue apparaît",
-        "fix": "Vérifiez que votre chauffage apparaît et est en ligne dans l'app ViCare. Assurez-vous que le Client ID ci-dessus était enregistré avant de commencer l'ajout de l'appareil. Si vous venez de l'enregistrer ou de le modifier, fermez la fenêtre d'ajout d'appareils et recommencez."
+        "fix": "Vérifiez que votre chauffage apparaît et est en ligne dans l'app ViCare. Si vous avez enregistré ou modifié le Client ID ci-dessus pendant que la fenêtre d'ajout d'appareils était ouverte, fermez-la et recommencez."
       },
       "no_oauth2_client": {
         "title": "« No OAuth2 Client Found » lors de la préparation du rapport",
@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Appareils supplémentaires facultatifs",
-      "text": "En plus de ViCare, « Ajouter un appareil » propose Circuit de chauffage (thermostat), Eau chaude (thermostat) et Pièce Smart Climate. Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, Google Home, voix), l'eau chaude pour Google Home ou la voix, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble."
+      "text": "En plus de ViCare, « Ajouter un appareil » propose ViCare – circuit de chauffage (complément), ViCare – eau chaude (complément) et ViCare – pièce Smart Climate (complément). Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, assistants vocaux comme Google Home ou Amazon Alexa), l'eau chaude pour les assistants vocaux, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble."
     },
     "health": {
       "title": "État",
@@ -73,7 +73,6 @@
     }
   },
   "pair": {
-    "no_client_id": "Aucun Client ID Viessmann n'est encore enregistré. Ouvrez les paramètres de l'app Viessmann ViCare, créez et enregistrez un Client ID en suivant les étapes, puis ajoutez à nouveau l'appareil.",
     "api_limit": "La limite de l'API Viessmann est atteinte. Réessayez après __time__.",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; réessayez plus tard. Si cela persiste, contactez le support développeurs de Viessmann.",
     "no_installations": "Aucun chauffage n'a été trouvé pour ce compte Viessmann. Vérifiez dans l'application ViCare que votre chauffage est configuré pour le compte avec lequel vous vous êtes connecté.",
@@ -89,6 +88,9 @@
       "intro": "L'offre API gratuite de Viessmann nécessite votre propre Client ID. Cela prend environ cinq minutes, une seule fois :",
       "step": "Enregistrez le client dans le portail, copiez son Client ID et collez-le ci-dessous.",
       "continue": "Enregistrer et se connecter à Viessmann",
+      "not_verified": "Aucune connexion n'a encore réussi avec ce Client ID. Vérifiez qu'il s'agit bien du Client ID du portail et non du nom du client, puis reconnectez-vous.",
+      "unknown": "Viessmann ne connaît pas ce Client ID. Vérifiez que vous avez copié le Client ID du client depuis le portail, et non son nom.",
+      "redirect_uri": "L'URI de redirection manque dans ce client. Ajoutez __uri__ au client dans le portail développeur Viessmann, enregistrez-le et réessayez.",
       "invalid": "Cela ne ressemble pas à un Client ID. Copiez-le depuis le client dans le portail développeur Viessmann ; il ne contient pas d'espaces."
     },
     "check": {
@@ -103,18 +105,21 @@
     },
     "extra": {
       "next": "Suivant",
-      "circuit_name": "__model__ circuit de chauffage __circuit__",
-      "hot_water_name": "__model__ eau chaude",
-      "room_name": "Pièce Smart Climate __room__",
+      "addon": "Ceci est un complément facultatif à l'appareil ViCare. Pour votre pompe à chaleur ou votre chaudière, y compris une pompe à chaleur pour l'eau chaude seule, choisissez ViCare.",
+      "circuit_name": "Circuit de chauffage __circuit__",
+      "circuit_name_model": "__model__ circuit de chauffage __circuit__",
+      "hot_water_name": "Eau chaude",
+      "hot_water_name_model": "__model__ eau chaude",
+      "room_name": "Pièce __room__",
       "circuit": {
         "title": "Circuit de chauffage comme thermostat",
-        "who": "Ajoutez-le pour chaque circuit de chauffage que vous voulez comme thermostat à part : dans une autre zone, dans la vue Climat de Homey, ou pour le piloter avec Google Home ou à la voix. Sinon, vous n'en avez pas besoin : l'appareil ViCare affiche et pilote déjà le chauffage.",
+        "who": "Ajoutez-le pour chaque circuit de chauffage que vous voulez comme thermostat à part : dans une autre zone, dans la vue Climat de Homey, ou pour le piloter avec des assistants vocaux comme Google Home ou Amazon Alexa. Sinon, vous n'en avez pas besoin : l'appareil ViCare affiche et pilote déjà le chauffage.",
         "shared": "Il utilise la connexion Viessmann et les mises à jour de l'appareil ViCare : pas de seconde connexion ni d'appels API en plus. Il fonctionne aussi sans l'appareil ViCare.",
         "none": "Ce compte Viessmann n'a aucun circuit de chauffage que l'app peut ajouter comme thermostat."
       },
       "hotWater": {
         "title": "Eau chaude comme thermostat",
-        "who": "Ajoutez-le si vous voulez piloter l'eau chaude avec Google Home ou à la voix, ou la voir dans la vue Climat de Homey : elle apparaît comme un thermostat avec la consigne et la température de l'eau chaude. Donnez-lui une zone à part et un nom clair, pour qu'une commande pour tous les thermostats ne la modifie pas et que sa température ne compte pas comme température ambiante.",
+        "who": "Ajoutez-le si vous voulez piloter l'eau chaude avec des assistants vocaux comme Google Home ou Amazon Alexa, ou la voir dans la vue Climat de Homey : elle apparaît comme un thermostat avec la consigne et la température de l'eau chaude. Donnez-lui une zone à part et un nom clair, pour qu'une commande pour tous les thermostats ne la modifie pas et que sa température ne compte pas comme température ambiante.",
         "shared": "Il utilise la connexion Viessmann et les mises à jour de l'appareil ViCare : pas de seconde connexion ni d'appels API en plus. Il fonctionne aussi sans l'appareil ViCare.",
         "none": "Ce compte Viessmann n'a pas d'eau chaude avec une consigne que l'app peut ajouter."
       },
@@ -141,7 +146,16 @@
     "fault_notification": "__device__ : le chauffage signale le défaut __code__.",
     "frozen": "Viessmann n'a envoyé aucune nouvelle valeur depuis __time__. Redémarrer le module internet du chauffage aide généralement : débranchez la Vitoconnect pendant une minute, ou éteignez et rallumez le chauffage si le module est intégré.",
     "write_not_applied": "Le chauffage n'a pas pris en compte la modification : __capability__ vaut __actual__ au lieu de __wanted__.",
-    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes."
+    "write_not_applied_set_point": "Le chauffage n'a pas pris en compte la modification : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
+    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
+    "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
+    "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",
+    "refresh_failed": "__device__ : les fonctions Viessmann n'ont pas pu être relues. __reason__",
+    "refresh_retry": "Réessayez dans quelques minutes.",
+    "sort_done": "__device__ : les valeurs ont été triées. Déplacées : __count__.",
+    "sort_tile": "Si la vignette n'affiche plus de valeur, choisissez-la à nouveau dans les réglages de l'appareil.",
+    "sort_unchanged": "__device__ : les valeurs étaient déjà dans l'ordre.",
+    "sort_failed": "__device__ : le tri des valeurs s'est arrêté. Une valeur manquante revient au redémarrage de l'application."
   },
   "flow": {
     "value_unknown": "Pas encore de valeur actuelle de Viessmann. Réessayez après la prochaine mise à jour.",
@@ -158,6 +172,17 @@
     "write_burst": "Trop de modifications pour ce compte Viessmann en peu de temps (au plus __limit__ par période de 10 minutes pour tous ses appareils). Réessayez dans __minutes__ minutes.",
     "program_follows_schedule": "Normal et réduit suivent le programme horaire de l'appareil et ne peuvent pas être choisis directement. Ce choix arrête confort ou éco si l'un d'eux est actif.",
     "program_not_available": "Cet appareil n'a pas ce programme.",
+    "command_not_executable": "Le chauffage n'autorise pas cette modification dans son mode de fonctionnement ou son programme actuel.",
+    "command_not_supported": "Le chauffage ne propose pas cette modification.",
+    "command_failed_temporarily": "Viessmann n'a pas pu effectuer la modification pour le moment. Réessayez dans un moment.",
+    "parameter_missing": "La commande a besoin d'une valeur pour __parameter__.",
+    "parameter_wrong_type": "La valeur de __parameter__ n'a pas le bon type.",
+    "parameter_value_not_supported": "Le chauffage n'accepte pas __value__ pour __parameter__.",
+    "parameter_out_of_range": "La valeur de __parameter__ est hors de la plage acceptée par le chauffage.",
+    "parameter_step": "La valeur de __parameter__ doit varier par pas de __step__.",
+    "parameter_length": "La valeur de __parameter__ est trop longue ou trop courte.",
+    "program_not_switchable": "Sur ce chauffage, l'application ne peut pas activer ce programme.",
+    "no_program_to_choose": "Le programme de ce chauffage suit son programme horaire : un Flow ne peut pas le changer.",
     "mode_not_available": "Cet appareil n'a pas de mode de fonctionnement pour cela.",
     "holiday_invalid_date": "Saisissez les dates de vacances au format JJ-MM-AAAA.",
     "holiday_end_before_start": "Le programme vacances doit se terminer après son début."

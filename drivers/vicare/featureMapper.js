@@ -260,7 +260,9 @@ class FeatureMapper {
    * `targetTemperature`) as min, max and step, or else the limits of the capability's own
    * command parameter. An enum capability with `enumParameter` offers only the values the
    * command accepts (unknown ones with a title made from their id); a derived capability adds
-   * the options that depend on the device.
+   * the options that depend on the device. A capability `mirroredBy` another is hidden from the
+   * device view on a device that has that one, and shown on one without it (only decided when
+   * `context.capabilities` lists the device's capabilities).
    * @param {string} capabilityName
    * @param {string} path
    * @param {Record<string, Record<string, any>> | undefined} constraints
@@ -277,6 +279,9 @@ class FeatureMapper {
     if (limits) Object.assign(options, { min: limits.min, max: limits.max, step: limits.stepping || options.step || 1 });
     const accepted = capability?.enumParameter && constraints?.[path]?.[capability.enumParameter]?.enum;
     if (Array.isArray(accepted) && Array.isArray(options.values)) options.values = acceptedValues(options.values, accepted);
+    if (capability?.mirroredBy && Array.isArray(context.capabilities)) {
+      options.uiComponent = context.capabilities.includes(capability.mirroredBy) ? null : 'sensor';
+    }
     return options;
   }
 

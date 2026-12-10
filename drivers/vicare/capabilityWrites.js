@@ -32,7 +32,11 @@
 // After a write the device shows the new values at once (showWrittenValues): the capabilities
 // written, and the derived capabilities computed the way the next poll will compute them, from
 // the features the device last heard of with the written values in place. So the standard
-// thermostat mode follows a new operating mode right away, without an API call.
+// thermostat mode follows a new operating mode right away, without an API call. The other Homey
+// devices that show the same Viessmann device (they share its poll: the ViCare device and the
+// extra devices) show the written values the same way at once (showOnSharingDevices), values of a
+// heating circuit only on the devices of that circuit; without this they would show the old value
+// until the next poll. Only a successful write is shown, and showing it sends nothing.
 
 const { FEATURES, PATHS } = require('./config');
 const { featureMapper } = require('./featureMapper');
@@ -55,8 +59,52 @@ const { withWrittenValues } = require('./derivedCapabilities');
  *   setCapabilityValueIfPossible: (capabilityName: string, value: any) => Promise<void>,
  *   readCapabilityValues: (response: { data: any[] }) => Map<string, { value: any, gone: boolean }>,
  *   _featureCache?: any,
+ *   _uninitialized?: boolean,
+ *   sharingDevices?: () => WriteDevice[],
  * }} WriteDevice
  */
+
+// Feature paths of the device's own heating circuit (circuit-normalized, heatingCircuit.js)
+const CIRCUIT_PREFIX = 'heating.circuits.0.';
+
+/**
+ * Whether a configured or derived capability shows a value of the heating circuit: all of its
+ * feature paths are on the circuit.
+ * @param {string} capabilityName
+ * @returns {boolean}
+ */
+function onHeatingCircuit(capabilityName) {
+  const derived = featureMapper.derivedByName(capabilityName);
+  const paths = derived ? derived.sources : Object.entries(FEATURES)
+    .filter(([, feature]) => feature.capabilities?.some((capability) => capability.capabilityName === capabilityName))
+    .map(([path]) => path);
+  return paths.length > 0 && paths.every((path) => path.startsWith(CIRCUIT_PREFIX));
+}
+
+/**
+ * Shows a successful write on the other Homey devices that share the device's poll, as each shows
+ * its own writes (showWrittenValues: the values, and the derived capabilities that follow from
+ * them): the ViCare device and the extra devices of the same Viessmann device. Values of a heating
+ * circuit show only on the devices of the same circuit. Nothing is sent, and setting a value from
+ * the app calls no capability listener; a device that cannot show them logs it, and the next poll
+ * shows them.
+ * @param {WriteDevice} device the device written through
+ * @param {Record<string, any>} values capability name → value written
+ */
+async function showOnSharingDevices(device, values) {
+  const circuit = device._heatingCircuitId;
+  for (const other of device.sharingDevices?.() || []) {
+    if (other === device || other._uninitialized) continue;
+    const sameCircuit = circuit !== undefined && circuit !== null && String(other._heatingCircuitId) === String(circuit);
+    const shown = Object.fromEntries(Object.entries(values).filter(([name]) => sameCircuit || !onHeatingCircuit(name)));
+    if (Object.keys(shown).length === 0) continue;
+    try {
+      await other.showWrittenValues(shown);
+    } catch (error) {
+      other.error('Could not show a write made through another device:', error);
+    }
+  }
+}
 
 /**
  * The capabilities on `path` that show a value written through `capability`: itself, and the
@@ -144,7 +192,9 @@ function checkOperatingMode(device, path, value) {
  */
 async function executeCommand(device, path, capability, value, { restoring = false } = {}) {
   await sendCapabilityValue(device, path, capability, value, { check: () => device.checkOperatingMode(path, value), restoring });
-  await device.showWrittenValues(Object.fromEntries(capabilitiesShowing(path, capability).map((name) => [name, value])));
+  const values = Object.fromEntries(capabilitiesShowing(path, capability).map((name) => [name, value]));
+  await device.showWrittenValues(values);
+  await showOnSharingDevices(device, values);
   return true;
 }
 
@@ -174,9 +224,10 @@ async function writeCapability(device, capabilityName, value) {
     confirm: plan.values,
   });
   await showWrittenValues(device, plan.values);
+  await showOnSharingDevices(device, plan.values);
   return true;
 }
 
 module.exports = {
-  capabilitiesShowing, writtenProperty, showWrittenValues, writeCapability, executeCommand, checkOperatingMode,
+  capabilitiesShowing, writtenProperty, showWrittenValues, showOnSharingDevices, onHeatingCircuit, writeCapability, executeCommand, checkOperatingMode,
 };

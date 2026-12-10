@@ -33,8 +33,9 @@
 const { normalizeCircuitFeatures } = require('./heatingCircuit');
 const { featureMapper } = require('./featureMapper');
 const { recordFeatures } = require('./featureCards');
-const { fireValueTriggers } = require('./flowHandlers');
+const { fireValueTriggers, valueTitle } = require('./flowHandlers');
 const { addNewFeatures, addInferredRoles } = require('./deviceMetadata');
+const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 
 /**
  * Homey shows when the device was last heard from: after every successful update. A failure is
@@ -69,19 +70,19 @@ async function setAvailabilitySafely(device, available, message) {
 }
 
 /**
- * Applies a features response to the device. `extendedResponse`: the response holds all
- * features (not only the polled paths), so new features are stored. `triggers: false` updates
- * the values without firing trigger cards (the switch to another heating circuit).
+ * Applies a features response to the device (applyFeaturesResponse holds its triggers).
  * @param {any} device the ViessmannDevice
- * @param {any} rawResponse the API's response, not yet circuit-normalized
+ * @param {any} rawResponse
  * @param {boolean} extendedResponse
- * @param {{ triggers?: boolean }} [options]
+ * @param {{ triggers: boolean }} options
  */
-async function applyFeaturesResponse(device, rawResponse, extendedResponse, { triggers = true } = {}) {
+async function applyResponse(device, rawResponse, extendedResponse, { triggers }) {
   try {
     if (!Array.isArray(rawResponse?.data)) throw new Error('Invalid features response: no feature list');
     const response = normalizeCircuitFeatures(rawResponse, device._heatingCircuitId);
     device._commands = featureMapper.updatedCommands(response, device._commands);
+    device._commandsReadAt = Date.now();
+    await device.followCommandOptions?.();
     // For the Flow cards that read any feature (featureCards.js)
     recordFeatures(device, response, { complete: Boolean(extendedResponse) });
     if (process.env.DEBUG) {
@@ -118,10 +119,25 @@ async function applyFeaturesResponse(device, rawResponse, extendedResponse, { tr
 }
 
 /**
+ * Applies a features response to the device. `extendedResponse`: the response holds all
+ * features (not only the polled paths), so new features are stored. `triggers: false` updates
+ * the values without firing trigger cards (the switch to another heating circuit).
+ * @param {any} device the ViessmannDevice
+ * @param {any} rawResponse the API's response, not yet circuit-normalized
+ * @param {boolean} extendedResponse
+ * @param {{ triggers?: boolean }} [options]
+ */
+async function applyFeaturesResponse(device, rawResponse, extendedResponse, { triggers = true } = {}) {
+  // The poll's triggers fire after all of its values (pollTriggers.js)
+  await applyingPoll(() => applyResponse(device, rawResponse, extendedResponse, { triggers }),
+    (error) => device.error('Could not run a trigger of the poll:', error));
+}
+
+/**
  * Shows a value on a capability the device has, as the capability shows it (after its value
  * mapping). When that changed, it tells the temporary changes (boost.js) and fires the triggers:
- * the cards with a kind (flowHandlers.js) and the capability's own trigger card. A failure is
- * logged.
+ * the cards with a kind (flowHandlers.js) and the capability's own trigger card, during a poll
+ * after all of the poll's values. A failure is logged.
  * @param {any} device the ViessmannDevice
  * @param {string} capabilityName
  * @param {any} value
@@ -141,16 +157,22 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
     await device.setCapabilityValue(capabilityName, displayed);
     await device._boosts?.valueChanged(capabilityName, displayed);
     if (!trigger) return;
-    await fireValueTriggers(device, capabilityName, displayed, currentValue);
-
-    try {
-      const triggerCard = device.driver.getTriggerCard(capabilityName);
-      if (triggerCard) {
-        await triggerCard.trigger(device, { mode: value }, {});
+    // During a poll, after all of its values (pollTriggers.js)
+    await fireAfterPoll(async () => {
+      await fireValueTriggers(device, capabilityName, displayed, currentValue);
+      // Like the value triggers: not for a first value (after adding the device), a value that
+      // comes back after a gap, or a value that is gone
+      if (currentValue === null || currentValue === undefined || displayed === null || displayed === undefined) return;
+      try {
+        const triggerCard = device.driver.getTriggerCard(capabilityName);
+        if (triggerCard) {
+          // The mode's id, and its title in Homey's language
+          await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
+        }
+      } catch (error) {
+        // Ignore if no trigger card exists
       }
-    } catch (error) {
-      // Ignore if no trigger card exists
-    }
+    });
   } catch (error) {
     device.error(`Failed to set capability ${capabilityName}:`, error);
   }

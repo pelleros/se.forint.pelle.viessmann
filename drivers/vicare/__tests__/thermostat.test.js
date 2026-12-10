@@ -20,6 +20,7 @@ const { featureMapper } = require('../featureMapper');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 const en = require('../../../locales/en.json');
+const APP_MANIFEST = require('../../../app.json');
 const { WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 
 const { PATHS } = config;
@@ -79,8 +80,10 @@ async function pairedDevice(name, { language = 'en', change } = {}) {
     getFeatures: jest.fn(async ({ filter }) => respond(dump, filter)),
     executeCommand: jest.fn(async () => ({ data: { success: true } })),
   };
-  device.homey = { __: translate, i18n: { getLanguage: () => language } };
+  // As on Homey: the app's manifest holds its own capabilities (the operating state's titles)
+  device.homey = { __: translate, i18n: { getLanguage: () => language }, manifest: APP_MANIFEST };
   await device.onOAuth2Init();
+  await device._firstPoll;
   await driver._stopPolling(device.getPollingKey());
   return {
     driver, device, cards, listeners, dump,
@@ -238,7 +241,7 @@ describe('program picker', () => {
 
     await device.__listeners.get('thermostat_mode.heatingProgram')('comfort');
     expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
-    await listeners['set-heating-program']({ device, program: 'normal' });
+    await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
 
     expect(commandsSent(device)).toEqual([
       [ECO_PROGRAM, 'deactivate', {}],
@@ -256,12 +259,50 @@ describe('program picker', () => {
     expect(commandsSent(device)).toEqual([]);
   });
 
-  test('a program the device does not have, or cannot switch on now, is refused', async () => {
+  test('a program the device does not have, or cannot switch on now, is refused with the user\'s text', async () => {
     const { device } = await pairedDevice('pyvicare/Vitocal250A');
     await expect(device.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toThrow(en.flow.program_not_available);
     // comfortHeating lists activate, but not as executable
-    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow('currently unavailable');
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'comfort')).rejects.toThrow(en.flow.command_not_executable);
     expect(commandsSent(device)).toEqual([]);
+  });
+
+  test('the picker offers programs to choose only while comfort or eco can be switched', async () => {
+    const options = async (fixture) => {
+      const { device } = await pairedDevice(fixture);
+      const { values, setable } = device.getCapabilityOptions('thermostat_mode.heatingProgram');
+      return { values: values.map((value) => value.id), setable };
+    };
+    expect(await options('vitocal_222')).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // Hot water only: eco cannot run now, comfort can still be switched on
+    expect(await options('pyvicare/Vitodens300W')).toEqual({ values: ['normal', 'reduced', 'comfort', 'eco'], setable: true });
+    // Comfort follows the time program and eco has no commands: the picker shows the program running
+    expect(await options('vitodens_200_e3')).toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+    expect(await options('pyvicare/Vitocal250A')).toEqual({ values: ['normal', 'reduced', 'comfort'], setable: false });
+  });
+
+  test('the picker follows the commands of each poll: in a forced mode it only shows the program', async () => {
+    const { device, dump } = await pairedDevice('vitocal_222');
+    const blocked = (isExecutable) => {
+      for (const path of [PATHS.HEATING_CIRCUIT_0_COMFORT, ECO_PROGRAM]) {
+        const feature = dump.data.find((entry) => entry.feature === path);
+        feature.commands.activate.isExecutable = isExecutable;
+        feature.commands.deactivate.isExecutable = isExecutable;
+      }
+    };
+    blocked(false);
+    await device.onFeaturesUpdated(clone(dump), false);
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram')).toMatchObject({ setable: false });
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram').values).toHaveLength(4);
+    const setOptions = device.setCapabilityOptions;
+    setOptions.mockClear();
+    await device.onFeaturesUpdated(clone(dump), false);
+    // Unchanged: not set again
+    expect(setOptions).not.toHaveBeenCalled();
+    blocked(true);
+    await device.onFeaturesUpdated(clone(dump), false);
+    expect(device.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(true);
+    expect(setOptions.mock.calls.map(([name]) => name)).toEqual(['thermostat_mode.heatingProgram']);
   });
 
   test('the program set points read and write their own program', async () => {
@@ -283,7 +324,15 @@ describe('program picker', () => {
     cards['heating-program-changed'].trigger.mockClear();
     await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', 'comfort');
     await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', null);
-    expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'comfort' }, {}]]);
+    expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'comfort', programText: 'Comfort' }, {}]]);
+  });
+
+  test('the mode and program triggers give the title in Homey\'s language too', async () => {
+    const { device, cards } = await pairedDevice('vitocal_222', { language: 'sv' });
+    await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', 'comfort');
+    await device.setCapabilityValueIfPossible('thermostat_mode.heating', 'dhw');
+    expect(cards['heating-program-changed'].trigger).toHaveBeenLastCalledWith(device, { program: 'comfort', programText: 'Komfort' }, {});
+    expect(cards['heating-mode-changed'].trigger).toHaveBeenLastCalledWith(device, { mode: 'dhw', modeText: 'Varmvatten' }, {});
   });
 });
 
@@ -341,12 +390,12 @@ describe('hot water mode and hysteresis', () => {
     const { device, listeners } = await pairedDevice('pyvicare/Vitocal250A', { language: 'de' });
     expect(device.getCapabilityOptions('thermostat_mode.hotWater').values.map((value) => value.id))
       .toEqual(['efficientWithMinComfort', 'efficient', 'off']);
-    expect(await listeners['set-hot-water-mode:mode']('eff', { device })).toEqual([
+    expect(await listeners['set-device-hot-water-mode:mode']('eff', { device })).toEqual([
       { id: 'efficientWithMinComfort', name: 'Effizient, min. Komfort' },
       { id: 'efficient', name: 'Effizient' },
     ]);
 
-    await listeners['set-hot-water-mode']({ device, mode: { id: 'off', name: 'Aus' } });
+    await listeners['set-device-hot-water-mode']({ device, mode: { id: 'off', name: 'Aus' } });
     expect(commandsSent(device)).toEqual([[PATHS.HOT_WATER_MODE, 'setMode', { mode: 'off' }]]);
   });
 
@@ -382,6 +431,66 @@ describe('operating modes per device', () => {
     // The existing card is unchanged
     await expect(listeners['set-operating-mode']({ device, mode: 'heating' })).rejects.toThrow('not supported by this heating circuit');
   });
+
+  test('forced normal and forced reduced where the circuit\'s mode command takes them; the old card works on, hidden', async () => {
+    const { device, listeners } = await pairedDevice('vitodens_200_2016', { language: 'sv' });
+    const offered = (await listeners['set-device-operating-mode:mode']('', { device })).map((mode) => mode.id);
+    expect(offered).toEqual(['dhw', 'dhwAndHeating', 'standby', 'forcedNormal', 'forcedReduced']);
+    await listeners['set-device-operating-mode']({ device, mode: { id: 'forcedReduced', name: 'Tvingad sänkt' } });
+    expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.modes.active', 'setMode', { mode: 'forcedReduced' }]]);
+    // The card with the fixed list still runs in the Flows that use it, but is no longer offered
+    await listeners['set-operating-mode']({ device, mode: 'forcedNormal' });
+    expect(commandsSent(device)[1]).toEqual(['heating.circuits.0.operating.modes.active', 'setMode', { mode: 'forcedNormal' }]);
+    // eslint-disable-next-line global-require
+    const { actions } = require('../driver.flow.compose.json');
+    expect(actions.find((card) => card.id === 'set-operating-mode').deprecated).toBe(true);
+
+    // A heat pump whose forced modes have no command does not offer them
+    const heatPump = await pairedDevice('vitocal_222');
+    expect((await heatPump.listeners['set-device-operating-mode:mode']('', { device: heatPump.device })).map((mode) => mode.id))
+      .toEqual(['dhw', 'dhwAndHeating', 'standby']);
+  });
+
+  test('"Operating mode is …" offers the device\'s own modes and answers from its operating mode, read-only', async () => {
+    const { device, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });
+    expect(await listeners['device-operating-mode-is:mode']('', { device })).toEqual([
+      { id: 'dhw', name: 'Varmvatten' },
+      { id: 'dhwAndHeating', name: 'Varmvatten och värme' },
+      { id: 'standby', name: 'Standby' },
+    ]);
+    const now = device.getCapabilityValue('thermostat_mode.heating');
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: now, name: now } })).toBe(true);
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: 'standby', name: 'Standby' } })).toBe(now === 'standby');
+    await expect(listeners['device-operating-mode-is']({ device, mode: 'standby' })).rejects.toThrow(en.flow.choose_from_list);
+    expect(commandsSent(device)).toEqual([]);
+    // A mode set through the action answers at once
+    await listeners['set-device-operating-mode']({ device, mode: { id: 'standby', name: 'Standby' } });
+    expect(await listeners['device-operating-mode-is']({ device, mode: { id: 'standby', name: 'Standby' } })).toBe(true);
+  });
+});
+
+describe('program cards of the device', () => {
+  const ids = (choices) => choices.map((choice) => choice.id);
+
+  test('offer the programs the device can switch to and show its own', async () => {
+    const { device, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });
+    expect(ids(await listeners['set-device-program:program']('', { device }))).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    expect(await listeners['device-program-is:program']('kom', { device })).toEqual([{ id: 'comfort', name: 'Komfort' }]);
+
+    await listeners['set-device-program']({ device, program: { id: 'comfort', name: 'Komfort' } });
+    expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.programs.comfort', 'activate', {}]]);
+    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfort' } })).toBe(true);
+  });
+
+  test('a device whose program only follows the time program offers no program to switch to, and says why', async () => {
+    const { device, listeners } = await pairedDevice('pyvicare/Vitocal250A');
+    const [only] = await listeners['set-device-program:program']('', { device });
+    expect(only).toEqual({ id: 'none', name: en.flow.no_program_to_choose });
+    await expect(listeners['set-device-program']({ device, program: only })).rejects.toThrow(en.flow.no_program_to_choose);
+    expect(commandsSent(device)).toEqual([]);
+    // The condition still shows the programs it can run
+    expect(ids(await listeners['device-program-is:program']('', { device }))).toEqual(['normal', 'reduced', 'comfort']);
+  });
 });
 
 describe('heating now, operating state and status text', () => {
@@ -392,7 +501,7 @@ describe('heating now, operating state and status text', () => {
     expect(device.getCapabilityValue('measure_status_text')).toBe('Värmer · kompressor 42 % · varmvatten 49,4 °C');
     expect(await listeners['heating-is-active']({ device })).toBe(true);
     expect(await listeners['operating-state-is']({ device, state: 'heating' })).toBe(true);
-    expect(await listeners['heating-program-is']({ device, program: 'comfort' })).toBe(false);
+    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfort' } })).toBe(false);
     // The first values after pairing are no change
     expect(cards['heating-started'].trigger).not.toHaveBeenCalled();
     expect(cards['operating-state-changed'].trigger).not.toHaveBeenCalled();
@@ -400,7 +509,7 @@ describe('heating now, operating state and status text', () => {
     await device.setCapabilityValueIfPossible('measure_heating_active', false);
     await device.setCapabilityValueIfPossible('measure_operating_state', 'standby');
     expect(cards['heating-stopped'].trigger).toHaveBeenCalledTimes(1);
-    expect(cards['operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'standby' }, {});
+    expect(cards['operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'standby', stateText: 'Standby' }, {});
     await device.setCapabilityValueIfPossible('measure_heating_active', true);
     expect(cards['heating-started'].trigger).toHaveBeenCalledTimes(1);
     expect(cards['heating-stopped'].trigger).toHaveBeenCalledTimes(1);
@@ -435,15 +544,44 @@ describe('writes and the account\'s allowance', () => {
 });
 
 describe('capability order of new devices', () => {
-  test('groups the thermostat, mode and program, hot water, status, temperatures, energy and statistics', async () => {
+  test('puts the controls first, then every temperature, then status, each component, pumps and energy', async () => {
     const { device } = await pairedDevice('vitodens_200_e3');
     const order = device.getCapabilities();
     const position = (id) => order.indexOf(id);
-    expect(order.slice(0, 3)).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
-    expect(position('thermostat_mode.heatingProgram')).toBeLessThan(position('measure_temperature.hotWater'));
-    expect(position('target_temperature.hotWater')).toBeLessThan(position('measure_status_text'));
-    expect(position('measure_burner_active')).toBeLessThan(position('measure_temperature.outside'));
-    expect(position('measure_temperature.outside')).toBeLessThan(position('measure_burner_number.burnerHours'));
+    // The room's set point before the hot water's, so the thermostat shows it first
+    expect(order.slice(0, 2)).toEqual(['target_temperature', 'thermostat_mode']);
+    expect(position('thermostat_mode.heatingProgram')).toBeLessThan(position('target_temperature.hotWater'));
+    // Every temperature right after the controls, the room's first, together
+    const temperatures = order.filter((id) => id.startsWith('measure_temperature'));
+    expect(temperatures[0]).toBe('measure_temperature');
+    const first = position(temperatures[0]);
+    expect(order.slice(first, first + temperatures.length)).toEqual(temperatures);
+    expect(order.slice(0, first).every((id) => !id.startsWith('measure_'))).toBe(true);
+    expect(position('measure_temperature.hotWater')).toBeLessThan(position('measure_temperature.outside'));
+    // Then the rest in its order: holiday, hot water charging, status, the burner, pumps, energy
+    expect(position(temperatures[temperatures.length - 1])).toBeLessThan(position('measure_holiday_active'));
+    expect(position('measure_dhw_active.charging')).toBeLessThan(position('measure_heating_active'));
+    expect(position('measure_frost_active.circuit0')).toBeLessThan(position('measure_burner_active'));
+    const burner = order.filter((id) => id.startsWith('measure_burner_'));
+    expect(burner).toEqual([
+      'measure_burner_active', 'measure_burner_number.burnerModulation', 'measure_burner_number.burnerStartsToday',
+      'measure_burner_number.burnerStartsYesterday', 'measure_burner_number.burnerStartsLastHour',
+      'measure_burner_number.burnerRuntimePerStartYesterday', 'measure_burner_number.burnerHours', 'measure_burner_number.burnerStarts',
+    ]);
+    expect(order.slice(position(burner[0]), position(burner[0]) + burner.length)).toEqual(burner);
+    expect(position('measure_burner_number.burnerStarts')).toBeLessThan(position('measure_pump_active.circuit0'));
+    expect(position('measure_pump_active.circuit0')).toBeLessThan(position('measure_gas_yesterday.total'));
+    expect(order.slice(-2)).toEqual(['button.refreshFeatures', 'button.sortCapabilities']);
+  });
+
+  test('a heat pump\'s compressor values are together', async () => {
+    const { device } = await pairedDevice('vitocal_222');
+    const order = device.getCapabilities();
+    const compressor = order.filter((id) => id.startsWith('measure_compressor_'));
+    const start = order.indexOf(compressor[0]);
+    expect(order.slice(start, start + compressor.length)).toEqual(compressor);
+    expect(compressor.slice(0, 2)).toEqual(['measure_compressor_active', 'measure_compressor_number.compressorModulation']);
+    expect(compressor.slice(-2)).toEqual(['measure_compressor_number.compressorHours', 'measure_compressor_number.compressorStarts']);
   });
 
   test('an existing device keeps its order and gets the new capabilities after its own', async () => {

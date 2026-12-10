@@ -8,100 +8,119 @@ Is your model missing, or does it lack values that the ViCare app shows? [Tell u
 
 ¹ Not shown on the device: used by Flows, voice assistants and Insights. The device shows the same setting once.
 
+The COP values are long-term averages the heat pump works out itself and change slowly: use them to follow its efficiency over months, not to control anything.
+
 ## Overview
 
 | Model | Values | Flow cards | Optional extra devices |
 | --- | ---: | ---: | --- |
-| [Vitocal 111-S](#vitocal-111-s) | 38 | 49 | 1 heating circuit, hot water |
-| [Vitocal 151-A](#vitocal-151-a) | 35 | 44 | 1 heating circuit, hot water |
-| [Vitocal 200](#vitocal-200) | 37 | 47 | 1 heating circuit, hot water |
-| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 14 | 14 | – |
-| [Vitocal 200-S](#vitocal-200-s) | 35 | 47 | 1 heating circuit, hot water |
-| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 33 | 36 | 2 heating circuits |
-| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 35 | 44 | 1 heating circuit, hot water |
-| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 37 | 49 | 1 heating circuit, hot water |
-| [Vitocal 222](#vitocal-222) | 40 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222 (second system)](#vitocal-222-second-system) | 36 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222-S](#vitocal-222-s) | 46 | 46 | 1 heating circuit, hot water |
-| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 37 | 47 | 1 heating circuit, hot water |
-| [Vitocal 250-A](#vitocal-250-a) | 49 | 49 | 1 heating circuit, hot water |
-| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 49 | 46 | 2 heating circuits, hot water |
-| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 50 | 49 | 2 heating circuits, hot water |
-| [Vitocal 252](#vitocal-252) | 37 | 46 | 1 heating circuit, hot water |
-| [Vitocal 252-A](#vitocal-252-a) | 47 | 46 | 1 heating circuit, hot water |
-| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 31 | 26 | hot water |
-| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 42 | 49 | 1 heating circuit, hot water |
-| [Vitocal 333-G](#vitocal-333-g) | 37 | 49 | 1 heating circuit, hot water |
-| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 42 | 47 | 2 heating circuits, hot water |
-| [Vitocaldens 222-F](#vitocaldens-222-f) | 42 | 48 | 1 heating circuit, hot water |
-| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 28 | 38 | 1 heating circuit |
-| [Boiler with solar thermal](#boiler-with-solar-thermal) | 39 | 45 | 1 heating circuit, hot water |
-| [Vitodens 050-W](#vitodens-050-w) | 25 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 25 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100-NA](#vitodens-100-na) | 24 | 24 | hot water |
-| [Vitodens 100-W](#vitodens-100-w) | 25 | 32 | 1 heating circuit, hot water |
-| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 23 | 28 | 1 heating circuit, hot water |
-| [Vitodens 111-W](#vitodens-111-w) | 23 | 26 | 1 heating circuit, hot water |
-| [Vitodens 200 (2016)](#vitodens-200-2016) | 38 | 47 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3)](#vitodens-200-e3) | 37 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 39 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W](#vitodens-200-w) | 36 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 35 | 45 | 2 heating circuits, hot water |
-| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 30 | 43 | 1 heating circuit, hot water |
-| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 39 | 46 | 1 heating circuit, hot water |
-| [Vitodens 222-W](#vitodens-222-w) | 36 | 45 | 1 heating circuit, hot water |
-| [Vitodens 300-W](#vitodens-300-w) | 34 | 42 | 2 heating circuits, hot water |
-| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 39 | 48 | 2 heating circuits, hot water |
-| [Vitodens 333-F](#vitodens-333-f) | 34 | 45 | 2 heating circuits, hot water |
-| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 38 | 42 | 1 heating circuit, hot water |
-| [Vitola Uniferral](#vitola-uniferral) | 31 | 43 | 1 heating circuit, hot water |
-| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 31 | 45 | 1 heating circuit, hot water |
-| [Vitovalor PT2](#vitovalor-pt2) | 46 | 45 | 1 heating circuit, hot water |
-| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 47 | 49 | 1 heating circuit, hot water |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 36 | 46 | 1 heating circuit, hot water |
+| [Vitocal 111-S](#vitocal-111-s) | 39 | 49 | 1 heating circuit, hot water |
+| [Vitocal 151-A](#vitocal-151-a) | 36 | 44 | 1 heating circuit, hot water |
+| [Vitocal 200](#vitocal-200) | 38 | 47 | 1 heating circuit, hot water |
+| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 16 | 16 | – |
+| [Vitocal 200-S](#vitocal-200-s) | 36 | 47 | 1 heating circuit, hot water |
+| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 36 | 2 heating circuits |
+| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 36 | 44 | 1 heating circuit, hot water |
+| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 49 | 1 heating circuit, hot water |
+| [Vitocal 222](#vitocal-222) | 41 | 47 | 1 heating circuit, hot water |
+| [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 47 | 1 heating circuit, hot water |
+| [Vitocal 222-S](#vitocal-222-s) | 48 | 49 | 1 heating circuit, hot water |
+| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 47 | 1 heating circuit, hot water |
+| [Vitocal 250-A](#vitocal-250-a) | 51 | 52 | 1 heating circuit, hot water |
+| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 51 | 49 | 2 heating circuits, hot water |
+| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 52 | 52 | 2 heating circuits, hot water |
+| [Vitocal 252](#vitocal-252) | 38 | 46 | 1 heating circuit, hot water |
+| [Vitocal 252-A](#vitocal-252-a) | 49 | 49 | 1 heating circuit, hot water |
+| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 27 | hot water |
+| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 49 | 1 heating circuit, hot water |
+| [Vitocal 333-G](#vitocal-333-g) | 38 | 49 | 1 heating circuit, hot water |
+| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 47 | 2 heating circuits, hot water |
+| [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 48 | 1 heating circuit, hot water |
+| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 38 | 1 heating circuit |
+| [Boiler with solar thermal](#boiler-with-solar-thermal) | 40 | 45 | 1 heating circuit, hot water |
+| [Vitodens 050-W](#vitodens-050-w) | 26 | 32 | 1 heating circuit, hot water |
+| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 26 | 32 | 1 heating circuit, hot water |
+| [Vitodens 100-NA](#vitodens-100-na) | 25 | 24 | hot water |
+| [Vitodens 100-W](#vitodens-100-w) | 27 | 34 | 1 heating circuit, hot water |
+| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 28 | 1 heating circuit, hot water |
+| [Vitodens 111-W](#vitodens-111-w) | 24 | 26 | 1 heating circuit, hot water |
+| [Vitodens 200 (2016)](#vitodens-200-2016) | 39 | 47 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3)](#vitodens-200-e3) | 39 | 47 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 40 | 45 | 1 heating circuit, hot water |
+| [Vitodens 200-W](#vitodens-200-w) | 37 | 45 | 1 heating circuit, hot water |
+| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 36 | 45 | 2 heating circuits, hot water |
+| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 31 | 43 | 1 heating circuit, hot water |
+| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 41 | 48 | 1 heating circuit, hot water |
+| [Vitodens 222-W](#vitodens-222-w) | 37 | 45 | 1 heating circuit, hot water |
+| [Vitodens 300-W](#vitodens-300-w) | 35 | 42 | 2 heating circuits, hot water |
+| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 41 | 50 | 2 heating circuits, hot water |
+| [Vitodens 333-F](#vitodens-333-f) | 35 | 45 | 2 heating circuits, hot water |
+| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 39 | 42 | 1 heating circuit, hot water |
+| [Vitola Uniferral](#vitola-uniferral) | 32 | 43 | 1 heating circuit, hot water |
+| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 45 | 1 heating circuit, hot water |
+| [Vitovalor PT2](#vitovalor-pt2) | 48 | 47 | 1 heating circuit, hot water |
+| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 49 | 51 | 1 heating circuit, hot water |
+| [Room Control](#room-control) | 2 | 8 | – |
+| [Room Control One](#room-control-one) | 2 | 8 | – |
+| [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
+| [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 37 | 47 | 1 heating circuit, hot water |
+| [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
+| [Vitocharge03](#vitocharge03) | 2 | 8 | – |
+| [Vitocharge05](#vitocharge05) | 2 | 8 | – |
+| [Vitoconnect Opto1](#vitoconnect-opto1) | 2 | 8 | – |
+| [Vitoconnect Opto2](#vitoconnect-opto2) | 2 | 8 | – |
+| [Vitopure 350](#vitopure-350) | 2 | 8 | – |
+| [Vitoset Aqua](#vitoset-aqua) | 2 | 8 | – |
+| [zigbee (zk03838 fht channel)](#zigbee-zk03838-fht-channel) | 2 | 8 | – |
+| [zigbee (zk03838 fht main)](#zigbee-zk03838-fht-main) | 2 | 8 | – |
+| [zigbee (zk03839 cs)](#zigbee-zk03839-cs) | 2 | 8 | – |
+| [zigbee (zk03840 trv)](#zigbee-zk03840-trv) | 2 | 8 | – |
+| [zigbee (zk05390 repeater)](#zigbee-zk05390-repeater) | 2 | 8 | – |
 
 ## Heat pumps
 
 ### Vitocal 111-S
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
 - Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
-- Room Temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -109,83 +128,85 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 151-A
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Cool, Auto, Off ¹
 - Operating mode: Heating, Standby, Cooling, Heating and cooling
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
 - Outside temperature
-- Room Temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -193,60 +214,63 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-A (outdoor unit)
 
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
 - Primary supply temperature
 - Secondary supply temperature
-- Power consumption
+- Heating now
+- Operating state
+- Status
+- Problem
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- System pressure
+- Power consumption
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
 ### Vitocal 200-S
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -254,39 +278,40 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S (AWB-M-E-AC-201.D10)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
 - Compressor load
-- Heating circulation pump
-- Frost protection
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
-- COP total
-- COP heating
-- COP hot water
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
 
@@ -294,83 +319,85 @@ Optional extra devices: 2 heating circuits.
 
 ### Vitocal 200-S (E8NEV)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S with Vitovent 300-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -378,46 +405,47 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Compressor running
 - Compressor load
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
-- COP total
-- COP heating
-- COP hot water
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature.
 
@@ -425,42 +453,43 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222 (second system)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
 - Hot water charging
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
 - Frost protection
-- Outside temperature
-- Heating circuit target temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -468,52 +497,54 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222-S
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
-- Heating rod runtime
-- Heating rod starts
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -521,43 +552,44 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222-S with Vitovent
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
 - Outside temperature
-- Room Temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -565,55 +597,57 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 250-A
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
+- Hot water circulation pump
+- System pressure
 - Power consumption
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
-- Heating rod runtime
-- Heating rod starts
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -621,55 +655,57 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 250-A (noise reduction)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
+- System pressure
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
-- Heating rod runtime
-- Heating rod starts
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -677,56 +713,58 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocal 250-A (two heating circuits)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
+- Hot water circulation pump
+- System pressure
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
-- Heating rod runtime
-- Heating rod starts
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -734,95 +772,98 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocal 252
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Primary supply temperature
+- Secondary supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Compressor running
-- Heating circulation pump
 - Frost protection
-- Outside temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Primary supply temperature
-- Secondary supply temperature
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating circulation pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 252-A
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, min. comfort, Efficient, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating rod running
-- Heating circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Primary supply temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
+- Compressor runtime
+- Compressor starts
+- Heating rod running
+- Heating rod runtime
+- Heating rod starts
+- Heating circulation pump
+- System pressure
 - Power consumption
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
-- Compressor runtime
-- Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
-- Heating rod runtime
-- Heating rod starts
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
 
@@ -830,37 +871,38 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 262-A (T2H-R290)
 
-- Holiday program
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Efficient, Off
-- Hot water hysteresis
-- Hot water bottom temperature
+- Hot water temperature
 - Hot water middle temperature
-- Status
+- Hot water bottom temperature
+- Primary supply temperature
+- Holiday program
+- Hot water hysteresis
 - Heating now
 - Operating state
+- Status
 - Problem
 - Compressor running
-- Heating rod running
-- Primary supply temperature
-- Power consumption
-- Electricity yesterday (Viessmann)
-- Electricity yesterday, hot water (Viessmann)
-- Heat output
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating rod running
+- Power consumption
+- Heat output
+- Electricity yesterday (Viessmann)
+- Electricity yesterday, hot water (Viessmann)
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature.
 
@@ -868,48 +910,49 @@ Optional extra devices: hot water.
 
 ### Vitocal 300-G (CU401B)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Compressor load
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Primary return temperature
 - Secondary supply temperature
-- COP total
-- COP heating
-- COP hot water
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Compressor load
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
 
@@ -917,30 +960,17 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 333-G
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
 - Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
@@ -948,12 +978,26 @@ Optional extra devices: 1 heating circuit, hot water.
 - Primary supply temperature
 - Primary return temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -961,48 +1005,49 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 333-G with Vitovent 300-F
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
 - Hot water temperature
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
-- Room Temperature
 - Heating circuit target temperature
-- Buffer cylinder temperature
 - Heating return temperature
+- Buffer cylinder temperature
 - Primary supply temperature
 - Primary return temperature
 - Secondary supply temperature
-- COP total
-- COP heating
-- COP hot water
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- COP total (average)
+- COP heating (average)
+- COP hot water (average)
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature.
 
@@ -1012,48 +1057,49 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocaldens 222-F
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water set point 2
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Compressor running
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water 2
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Secondary supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Compressor running
+- Starts today (compressor)
+- Starts yesterday (compressor)
+- Starts in the last hour (compressor)
+- Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
-- Compressor starts today
-- Compressor starts yesterday
-- Compressor starts in the last hour
-- Compressor run time per start yesterday
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1063,78 +1109,80 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Biomass boiler (Ecotronic)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Outside temperature
+- Heating supply temperature
+- Heating return temperature
+- Buffer cylinder temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Burner running
-- Heating circulation pump
 - Frost protection
-- Outside temperature
-- Heating supply temperature
-- Buffer cylinder temperature
-- Heating return temperature
-- Boiler temperature
+- Burner running
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Sort values
 
 Optional extra devices: 1 heating circuit.
 
 ### Boiler with solar thermal
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Solar pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water (solar)
+- Solar collector temperature
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
 - Boiler outlet temperature
-- Solar collector temperature
-- Hot water temperature (solar)
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
+- Solar pump
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1142,61 +1190,63 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 050-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
-- Hot water set point
+- Hot water
 - Hot water mode: Comfort, Eco, Off
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Hot water circulation pump
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100 (BHC)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
-- Hot water set point
+- Hot water
 - Hot water mode: Balanced, Off
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1204,30 +1254,31 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100-NA
 
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
+- Hot water temperature
+- Outside temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
+- Status
 - Problem
 - Burner running
 - Burner modulation
-- Outside temperature
-- Boiler outlet temperature
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1235,31 +1286,33 @@ Optional extra devices: hot water.
 
 ### Vitodens 100-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal
 - Heating thermostat ¹
-- Hot water temperature
-- Hot water set point
+- Hot water
 - Hot water mode: Balanced, Off
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Hot water circulation pump
+- System pressure
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1267,100 +1320,103 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100-W (B1HC-26)
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Hot water set point
-- Status
+- Comfort
+- Reduced
+- Hot water
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Boiler outlet temperature
 - Heating now
 - Operating state
+- Status
 - Problem
 - Burner running
-- Outside temperature
-- Room Temperature
-- Boiler outlet temperature
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 111-W
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Hot water set point
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Room Temperature
+- Comfort
+- Reduced
+- Hot water
+- Room temperature
+- Room Temperature ¹
 - Heating circuit target temperature
 - Boiler outlet temperature
+- Heating now
+- Operating state
+- Status
+- Problem
+- Burner running
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (2016)
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced normal, Forced reduced
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
-- Outside temperature
-- Room Temperature
-- Heating supply temperature
-- Boiler temperature
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1368,128 +1424,132 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (E3)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (E3, second system)
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort, Eco
+- Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water mode: Balanced, Off
+- Room temperature
+- Room Temperature ¹
+- Hot water temperature
+- Outside temperature
+- Heating supply temperature
+- Boiler outlet temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water mode: Balanced, Off
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Burner running
 - Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
 - Heating circulation pump
-- Frost protection
-- Outside temperature
-- Room Temperature
-- Heating supply temperature
-- Boiler outlet temperature
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1497,41 +1557,42 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W (second system)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1539,36 +1600,37 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 200-W (B2HA)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1576,86 +1638,89 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W (B2HF)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Hot water hysteresis
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 222-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1663,40 +1728,41 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 300-W
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
 - Electricity yesterday (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1704,45 +1770,47 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 300-W (B3HF-19)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Boiler outlet temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Hot water circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1750,40 +1818,41 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 333-F
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
 - Boiler outlet temperature
-- Gas yesterday, heating (Viessmann)
-- Gas yesterday, hot water (Viessmann)
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Gas yesterday, heating (Viessmann)
+- Gas yesterday, hot water (Viessmann)
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1791,80 +1860,82 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 343-F (B3UF)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Solar pump
-- Frost protection
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water (solar)
+- Solar collector temperature
 - Outside temperature
 - Heating supply temperature
 - Boiler outlet temperature
-- Solar collector temperature
-- Hot water temperature (solar)
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Heating circulation pump
+- Solar pump
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitola Uniferral
 
-- Room target temperature
-- Room temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Room temperature
+- Room Temperature ¹
+- Outside temperature
+- Heating supply temperature
+- Boiler temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water set point
 - Hot water charging
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
-- Burner running
-- Heating circulation pump
-- Hot water circulation pump
 - Frost protection
-- Outside temperature
-- Room Temperature
-- Heating supply temperature
-- Boiler temperature
+- Burner running
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1872,37 +1943,38 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitoladens 300-C (J3RA)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced normal, Forced reduced
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
+- Hot water
 - Hot water temperature
-- Hot water set point
-- Hot water charging
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Boiler temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water charging
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
+- Heating circulation pump
+- Hot water circulation pump
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1912,52 +1984,54 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitovalor PT2
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
 - Hot water bottom temperature
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Fuel cell phase
-- Heating circulation pump
-- Frost protection
 - Outside temperature
 - Heating circuit target temperature
 - Heating supply temperature
 - Heating return temperature
 - Boiler outlet temperature
-- Fuel cell return temperature
 - Fuel cell supply temperature
+- Fuel cell return temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Fuel cell phase
+- Fuel cell operation hours
+- Fuel cell production hours
+- Fuel cell starts
+- Heating circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
-- Fuel cell operation hours
-- Fuel cell production hours
-- Fuel cell starts
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature.
 
@@ -1965,53 +2039,55 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitovalor PT2 (second system)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
+- Comfort
+- Reduced
 - Fuel cell mode: Standby, Maintenance, Heat controlled, Economical, Ecological
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
+- Hot water
+- Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
+- Hot water temperature
 - Hot water bottom temperature
-- Status
-- Heating now
-- Operating state
-- Problem
-- Burner running
-- Burner modulation
-- Fuel cell phase
-- Heating circulation pump
-- Hot water circulation pump
-- Frost protection
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
 - Boiler outlet temperature
-- Fuel cell return temperature
 - Fuel cell supply temperature
+- Fuel cell return temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Burner running
+- Burner modulation
+- Starts today (burner)
+- Starts yesterday (burner)
+- Starts in the last hour (burner)
+- Run time per start yesterday (burner)
+- Burner runtime
+- Burner starts
+- Fuel cell phase
+- Fuel cell operation hours
+- Fuel cell production hours
+- Fuel cell starts
+- Heating circulation pump
+- Hot water circulation pump
+- System pressure
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Burner runtime
-- Burner starts
-- Burner starts today
-- Burner starts yesterday
-- Burner starts in the last hour
-- Burner run time per start yesterday
-- Fuel cell operation hours
-- Fuel cell production hours
-- Fuel cell starts
+- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Secondary heating pump.
 
@@ -2019,46 +2095,127 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ## Other heating systems
 
+### Room Control
+
+- Problem
+- Sort values
+
+### Room Control One
+
+- Problem
+- Sort values
+
+### TCU300 (ethernet)
+
+- Problem
+- Sort values
+
+### Vitoair Fs300E
+
+- Problem
+- Sort values
+
 ### Vitocal 200-A (system controller)
 
-- Room target temperature
+- Room
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort temperature
-- Reduced temperature
+- Comfort
+- Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water temperature
+- Heating circuit target temperature
+- Heating supply temperature
 - Holiday program
 - Heating curve shift
 - Heating curve slope
-- Hot water temperature
-- Hot water set point
-- Hot water one time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
 - Hot water hysteresis
-- Status
 - Heating now
 - Operating state
+- Status
 - Problem
+- Frost protection
 - Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
-- Frost protection
-- Heating circuit target temperature
-- Heating supply temperature
 - Power consumption
+- Heat output
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Heat output
-- Seasonal efficiency (SCOP)
-- Seasonal efficiency heating (SCOP)
-- Seasonal efficiency hot water (SCOP)
-- Seasonal performance factor (SPF)
-- Seasonal performance factor heating (SPF)
-- Seasonal performance factor hot water (SPF)
+- SCOP total
+- SCOP heating
+- SCOP hot water
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
+
+### Vitocharge Evolution08
+
+- Problem
+- Sort values
+
+### Vitocharge03
+
+- Problem
+- Sort values
+
+### Vitocharge05
+
+- Problem
+- Sort values
+
+### Vitoconnect Opto1
+
+- Problem
+- Sort values
+
+### Vitoconnect Opto2
+
+- Problem
+- Sort values
+
+### Vitopure 350
+
+- Problem
+- Sort values
+
+### Vitoset Aqua
+
+- Problem
+- Sort values
+
+### zigbee (zk03838 fht channel)
+
+- Problem
+- Sort values
+
+### zigbee (zk03838 fht main)
+
+- Problem
+- Sort values
+
+### zigbee (zk03839 cs)
+
+- Problem
+- Sort values
+
+### zigbee (zk03840 trv)
+
+- Problem
+- Sort values
+
+### zigbee (zk05390 repeater)
+
+- Problem
+- Sort values
 
 ## ViCare Smart Climate rooms
 

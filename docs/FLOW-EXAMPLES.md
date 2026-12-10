@@ -11,6 +11,7 @@ they need (see [Supported values per model](SUPPORTED-VALUES.md)).
 - [Away mode with the program picker](#away-mode-with-the-program-picker)
 - [Another pump that follows the circulation pump](#another-pump-that-follows-the-circulation-pump)
 - [A notification when the heating system reports a fault](#a-notification-when-the-heating-system-reports-a-fault)
+- [A notification when the water pressure drops](#a-notification-when-the-water-pressure-drops)
 - [Good to know](#good-to-know)
 
 ## Hot water in the cheapest hours
@@ -54,15 +55,16 @@ everything back right away.
 | | Card |
 | --- | --- |
 | **When** | *Presence* › The last person left home |
-| **Then** | *ViCare* › **Set program to** Eco |
+| **Then** | *ViCare* › **Change program to** Eco |
 
 | | Card |
 | --- | --- |
 | **When** | *Presence* › The first person came home |
-| **Then** | *ViCare* › **Set program to** Normal |
+| **Then** | *ViCare* › **Change program to** Normal |
 
 Eco lowers the room temperature until you come back; choosing Normal ends eco and returns to the
-heating system's time program. For a longer trip, use **Start holiday program from … to …** with
+heating system's time program. The card offers only the programs your heating system lets a Flow
+switch to: where its program only follows the time program, it says so instead. For a longer trip, use **Start holiday program from … to …** with
 the dates of your trip, and **End holiday program** if you come back earlier.
 
 ## Another pump that follows the circulation pump
@@ -89,11 +91,27 @@ circulation pump.
 
 | | Card |
 | --- | --- |
-| **When** | *ViCare* › **The heating system reported a fault** |
+| **When** | *ViCare* › **A fault was reported** |
 | **Then** | *Notifications* › Send a push notification: "Heating fault [Fault code]" |
 
 The card runs once for each new fault code; the manual of your heating system explains the code.
 The *ViCare* device also shows the fault as a problem alarm until it is gone.
+
+## A notification when the water pressure drops
+
+Gas boilers, fuel cells and some heat pumps show the water pressure of the heating system, in bar,
+as *System pressure*.
+
+| | Card |
+| --- | --- |
+| **When** | *ViCare* › **System pressure changed** |
+| **And** | *ViCare* › **System pressure is below** 1.0 bar |
+| **Then** | *Notifications* › Send a push notification: "Heating pressure is low: [Pressure] bar" |
+
+Choose the limit yourself: the manual of your heating system or your installer tells you the right
+pressure for your system. The app has no limit of its own and raises no alarm. The value follows
+the app's regular updates, so the Flow runs up to a few minutes after the pressure changed, and
+again at every further change while the pressure stays below your limit.
 
 ## Good to know
 
@@ -103,6 +121,6 @@ The *ViCare* device also shows the fault as a problem alarm until it is gone.
   account allow, and say so in the Flow's log; nothing is changed then.
 - Power users find two more cards for Advanced Flow: **Read a Viessmann value as a number** (or as
   text) and **Run a Viessmann command**, for any value or command your device offers.
-- The optional *Heating circuit (thermostat)* and *Hot water (thermostat)* devices work with
+- The optional *ViCare – heating circuit (add-on)* and *ViCare – hot water (add-on)* devices work with
   Homey's own thermostat cards, so a Flow can set them like any other thermostat. See
   [Google Home and voice](GOOGLE-HOME.md).

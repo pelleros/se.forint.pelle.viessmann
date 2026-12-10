@@ -44,12 +44,13 @@ function matchesFilter(filter, capabilities) {
 }
 
 /**
- * The Flow cards Homey offers on a device with these capabilities, as "group/id".
+ * The Flow cards Homey offers on a device with these capabilities, as "group/id". A deprecated
+ * card is not offered for new Flows (it still runs in the Flows that use it).
  * @param {string[]} capabilities
  */
 function flowCardsFor(capabilities) {
   return ['conditions', 'actions', 'triggers'].flatMap((group) => (flowCompose[group] || [])
-    .filter((card) => matchesFilter(card.$filter, capabilities))
+    .filter((card) => !card.deprecated && matchesFilter(card.$filter, capabilities))
     .map((card) => `${group.replace(/s$/, '')}/${card.id}`));
 }
 
@@ -91,6 +92,8 @@ async function pairFixture({ features, identity }) {
   };
   device.homey = { __: (key) => key };
   await device.onOAuth2Init();
+  // Init does not wait for the first poll
+  await device._firstPoll;
   await driver._stopPolling(device.getPollingKey());
   return device;
 }

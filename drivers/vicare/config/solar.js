@@ -49,12 +49,12 @@ const FEATURES = {
   },
   [PATHS.SOLAR_HOT_WATER_TEMP]: {
     capabilities: [createTemperatureCapability('solarHotWater', {
-      en: 'Hot water temperature (solar)',
-      de: 'Warmwassertemperatur (Solar)',
-      nl: 'Warmwatertemperatuur (zon)',
-      fr: 'Température eau chaude (solaire)',
-      sv: 'Varmvattentemperatur (sol)',
-      pl: 'Temperatura cwu (solarna)',
+      en: 'Hot water (solar)',
+      de: 'Warmwasser (Solar)',
+      nl: 'Warm water (zon)',
+      fr: 'Eau chaude (solaire)',
+      sv: 'Varmvatten (sol)',
+      pl: 'Cwu (solarna)',
     }, {
       preventTag: true,
     })],

@@ -18,10 +18,11 @@ const {
 } = require('../flowCards');
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const {
-  CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction,
+  CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction, valueTitle,
 } = require('../flowHandlers');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
+const APP_MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../app.json'), 'utf8'));
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const HEAT_PUMP = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'vitocal_222_features.json'), 'utf8'));
 const HEAT_PUMP_ROLES = ['type:heating;integrated', 'type:dhw;integrated', 'type:heatpump'];
@@ -101,7 +102,7 @@ describe('registration', () => {
     expect(cards['condition/feature-value-is'].autocomplete.arg).toBe('feature');
     // A kind that several cards share takes the argument from the card's mapping
     expect(cards['action/set-device-operating-mode'].autocomplete.arg).toBe('mode');
-    expect(cards['action/set-hot-water-mode'].autocomplete.arg).toBe('mode');
+    expect(cards['action/set-device-hot-water-mode'].autocomplete.arg).toBe('mode');
     for (const { id } of Object.values(FLOW_TRIGGERS)) expect(cards[`trigger/${id}`]).toBeDefined();
     expect(driver.getValueTriggers('measure_pump_active.circuit0').map(({ mapping }) => mapping.id))
       .toEqual(['circulation-pump-started', 'circulation-pump-stopped']);
@@ -131,6 +132,19 @@ describe('registration', () => {
     expect(device.getCapabilityValue).toHaveBeenCalledWith(FLOW_CONDITIONS.COMPRESSOR_RUNNING.capability);
     await expect(cards['action/set-hot-water-thermostat'].run({ device, temperature: 50 })).resolves.toBe(true);
     expect(device.writeCapability).toHaveBeenCalledWith(FLOW_ACTIONS.SET_DHW_TEMPERATURE.capability, 50);
+  });
+
+  test('the heating rod condition answers whether the heating rod runs', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    /** @type {Record<string, any>} */
+    const values = { measure_heatingrod_active: true };
+    const device = { getCapabilityValue: jest.fn((name) => values[name]) };
+
+    await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(true);
+    values.measure_heatingrod_active = false;
+    await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(false);
+    expect(FLOW_CONDITIONS.HEATING_ROD_RUNNING.capability).toBe('measure_heatingrod_active');
   });
 
   test('a card without a kind that cannot be registered is logged and the others still work', () => {
@@ -210,6 +224,21 @@ describe('triggers from polled values', () => {
     expect(cards['trigger/hot-water-temperature-changed'].trigger).not.toHaveBeenCalled();
   });
 
+  test('a trigger fires after all of the poll\'s values: its Flow reads the poll\'s status text with the new state', async () => {
+    const { device, cards } = await polledHeatPump();
+    await device.onFeaturesUpdated(clone(HEAT_PUMP), false);
+    const before = device.getCapabilityValue('measure_status_text');
+    const seen = [];
+    cards['trigger/operating-state-changed'].trigger.mockImplementation(async () => {
+      seen.push([device.getCapabilityValue('measure_operating_state'), device.getCapabilityValue('measure_status_text')]);
+    });
+    await device.onFeaturesUpdated(withProperty(HEAT_PUMP, 'heating.compressors.0', 'phase', 'defrost'), false);
+    const after = device.getCapabilityValue('measure_status_text');
+    expect(after).not.toBe(before);
+    expect(seen).toEqual([['defrost', after]]);
+    expect(cards['trigger/operating-state-changed'].trigger).toHaveBeenCalledWith(device, { state: 'defrost', stateText: expect.any(String) }, {});
+  });
+
   test('after a gap (value cleared) the first value again is no change', async () => {
     const { device, cards } = await polledHeatPump();
     await device.onFeaturesUpdated(clone(HEAT_PUMP), false);
@@ -228,11 +257,69 @@ describe('triggers from polled values', () => {
     expect(cards['trigger/circulation-pump-stopped'].trigger).not.toHaveBeenCalled();
   });
 
-  test('the operating mode trigger of 1.0.16 still fires with its mode token', async () => {
+  test('the operating mode trigger of 1.0.16 still fires with its mode token, and the mode\'s title too', async () => {
     const { device, cards } = await polledHeatPump();
     await device.onFeaturesUpdated(clone(HEAT_PUMP), false);
     await device.onFeaturesUpdated(withProperty(HEAT_PUMP, MODE, 'value', 'standby'), false);
-    expect(cards['trigger/heating-mode-changed'].trigger).toHaveBeenCalledWith(device, { mode: 'standby' }, {});
+    expect(cards['trigger/heating-mode-changed'].trigger).toHaveBeenCalledWith(device, { mode: 'standby', modeText: 'Standby' }, {});
+  });
+});
+
+describe('the system pressure (Vitodens 200 E3 with TCU: 1.6 bar)', () => {
+  const GAS_BOILER = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'vitodens_200_dh_features.json'), 'utf8'));
+  const PRESSURE = 'heating.sensors.pressure.supply';
+  const enabledFeatures = (dump) => dump.data.filter((feature) => feature.isEnabled).map((feature) => feature.feature);
+
+  async function gasBoiler(features = enabledFeatures(GAS_BOILER)) {
+    const { driver, cards } = driverWithFlow();
+    await driver.onOAuth2Init();
+    const device = new ViessmannDevice();
+    device.driver = driver;
+    device._roles = ['type:boiler', 'type:heating;integrated', 'type:dhw;integrated'];
+    device._features = features;
+    await device.initializeCapabilities();
+    return { device, cards };
+  }
+
+  test('shows the pressure in bar, as Viessmann reports it', async () => {
+    const { device } = await gasBoiler();
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(device.getCapabilityValue('measure_pressure.system')).toBe(1.6);
+    expect(device.getCapabilityOptions('measure_pressure.system')).toEqual(expect.objectContaining({
+      units: 'bar', decimals: 1, preventInsights: false,
+    }));
+  });
+
+  test('a change fires "System pressure changed" with the new pressure; the first value is no change', async () => {
+    const { device, cards } = await gasBoiler();
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(cards['trigger/system-pressure-changed'].trigger).not.toHaveBeenCalled();
+    await device.onFeaturesUpdated(withProperty(GAS_BOILER, PRESSURE, 'value', 0.9), false);
+    expect(cards['trigger/system-pressure-changed'].trigger).toHaveBeenCalledWith(device, { pressure: 0.9 }, {});
+    expect(cards['trigger/outside-temperature-changed'].trigger).not.toHaveBeenCalled();
+  });
+
+  test('the condition compares with the limit the user chose, and fails while no pressure is known', async () => {
+    const { device, cards } = await gasBoiler();
+    const run = (comparison, pressure) => cards['condition/system-pressure-is'].run({ device, comparison, pressure });
+    await expect(run('below', 1)).rejects.toThrow('No current value from Viessmann yet');
+    await device.onFeaturesUpdated(withProperty(GAS_BOILER, PRESSURE, 'value', 0.9), false);
+    await expect(run('below', 1)).resolves.toBe(true);
+    await expect(run('below', 0.9)).resolves.toBe(false);
+    await expect(run('above', 0.8)).resolves.toBe(true);
+  });
+
+  test('only a device that reports the pressure gets it, and a device paired before gets it from an extended poll', async () => {
+    const heatPump = await pairedHeatPump(driverWithFlow().driver);
+    expect(heatPump.hasCapability('measure_pressure.system')).toBe(false);
+
+    const { device } = await gasBoiler(enabledFeatures(GAS_BOILER).filter((feature) => feature !== PRESSURE));
+    expect(device.hasCapability('measure_pressure.system')).toBe(false);
+    await device.onFeaturesUpdated(clone(GAS_BOILER), false);
+    expect(device.hasCapability('measure_pressure.system')).toBe(false);
+    await device.onFeaturesUpdated(clone(GAS_BOILER), true);
+    expect(device.hasCapability('measure_pressure.system')).toBe(true);
+    expect(device.getStoreValue('features')).toContain(PRESSURE);
   });
 });
 
@@ -262,12 +349,30 @@ describe('fireValueTriggers', () => {
     await expect(fireValueTriggers({ driver: {} }, 'x', 1, 2)).resolves.toBeUndefined();
   });
 
-  test('valueChanged gives the new value as the card\'s token', async () => {
+  test('valueChanged gives the new value as the card\'s token, and the operating state its title in Homey\'s language too', async () => {
     const card = { trigger: jest.fn(async () => {}) };
-    const device = { error: jest.fn(), driver: { getValueTriggers: () => [{ card, mapping: FLOW_TRIGGERS.OPERATING_STATE_CHANGED }] } };
+    const device = {
+      error: jest.fn(),
+      driver: { getValueTriggers: () => [{ card, mapping: FLOW_TRIGGERS.OPERATING_STATE_CHANGED }] },
+      // The titles of the app's own capabilities are in its manifest
+      homey: { manifest: APP_MANIFEST },
+      homeyLanguage: () => 'sv',
+    };
     await fireValueTriggers(device, 'measure_operating_state', 'defrost', 'heating');
-    expect(card.trigger).toHaveBeenCalledWith(device, { state: 'defrost' }, {});
-    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED)).toEqual({ program: 'comfort' });
+    expect(card.trigger).toHaveBeenCalledWith(device, { state: 'defrost', stateText: 'Avfrostning' }, {});
+    // In English where Homey's language has no title, and the code where no title is known
+    expect(TRIGGERS.valueChanged('hotWater', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, { ...device, homeyLanguage: () => 'it' }))
+      .toEqual({ state: 'hotWater', stateText: 'Hot water' });
+    expect(TRIGGERS.valueChanged('unknown', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, {})).toEqual({ state: 'unknown', stateText: 'unknown' });
+    // Options of the device come first (an enum whose values the device sets)
+    const withOptions = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'defrost', title: { sv: 'Egen titel' } }] }) };
+    expect(TRIGGERS.valueChanged('defrost', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, withOptions).stateText).toBe('Egen titel');
+    // A program's title comes from the device's options
+    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfort' } }] }) };
+    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfort' });
+    // No value has no title; cards without a title token keep one token
+    expect(valueTitle(device, 'measure_operating_state', null)).toBe('');
+    expect(TRIGGERS.valueChanged(1.6, 1.5, FLOW_TRIGGERS.SYSTEM_PRESSURE_CHANGED, device)).toEqual({ pressure: 1.6 });
   });
 });
 
@@ -289,11 +394,10 @@ describe('conditions', () => {
   });
 
   test('equals compares the value with the card\'s argument', () => {
-    const { OPERATING_STATE_IS, HEATING_PROGRAM_IS } = FLOW_CONDITIONS;
+    const { OPERATING_STATE_IS } = FLOW_CONDITIONS;
     expect(checkCondition({ device: device('heating'), state: 'heating' }, OPERATING_STATE_IS)).toBe(true);
     expect(checkCondition({ device: device('defrost'), state: 'heating' }, OPERATING_STATE_IS)).toBe(false);
-    expect(checkCondition({ device: device('eco'), program: 'eco' }, HEATING_PROGRAM_IS)).toBe(true);
-    expect(() => checkCondition({ device: device(null), program: 'eco' }, HEATING_PROGRAM_IS)).toThrow('No current value from Viessmann yet');
+    expect(() => checkCondition({ device: device(null), state: 'heating' }, OPERATING_STATE_IS)).toThrow('No current value from Viessmann yet');
   });
 
   test('an unknown value fails the card, in the user\'s language', () => {

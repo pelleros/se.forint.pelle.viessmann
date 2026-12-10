@@ -10,7 +10,7 @@
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
 const {
-  extraDataId, sourceDevices, extraEntries, withUniqueNames, circuitName, heatingDeviceName,
+  extraDataId, sourceDevices, extraEntries, deviceList, withUniqueNames, circuitName, heatingDeviceName,
 } = require('../extraPairing');
 const { translate } = require('../../../lib/errorMessages');
 const { findFixtureDevice, FIXTURES_DIR } = require('../../../test/helpers/fixtureDevices');
@@ -39,11 +39,11 @@ test('circuits and hot water are listed for heating devices, rooms for the Smart
   expect(sourceDevices('room', { data: 'nonsense' })).toEqual([]);
 });
 
-test('one thermostat per enabled heating circuit, named after the model and the circuit', () => {
+test('one thermostat per enabled heating circuit, named after the circuit', () => {
   const entries = entriesOf('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
   expect(entries.map((entry) => [entry.name, entry.data.id])).toEqual([
-    ['Vitocal 250 heating circuit 1', '900001-9999000000000001-0-circuit-0'],
-    ['Vitocal 250 heating circuit 2', '900001-9999000000000001-0-circuit-1'],
+    ['Heating circuit 1', '900001-9999000000000001-0-circuit-0'],
+    ['Heating circuit 2', '900001-9999000000000001-0-circuit-1'],
   ]);
   const [, second] = entries;
   expect(second.capabilities).toEqual(['target_temperature', 'thermostat_mode', 'thermostat_mode.heating', 'thermostat_mode.heatingProgram']);
@@ -65,14 +65,14 @@ test('one thermostat per enabled heating circuit, named after the model and the 
 
 test('a device with only its second circuit (API index 1) gets a thermostat for it, named circuit 2', () => {
   expect(entriesOf('circuit', 'pyvicare/Vitocal200S-with-Vitovent300W').map((entry) => [entry.name, entry.data.id]))
-    .toEqual([['Vitocal 250 heating circuit 2', '900001-9999000000000001-0-circuit-1']]);
+    .toEqual([['Heating circuit 2', '900001-9999000000000001-0-circuit-1']]);
 });
 
 test('a hot water heat pump without heating circuits gets hot water only', () => {
   expect(entriesOf('circuit', 'pyvicare/Vitocal262A_T2H-R290')).toEqual([]);
   const [hotWater] = entriesOf('hotWater', 'pyvicare/Vitocal262A_T2H-R290', sourceOf('0', 'E3_Vitocal_262'));
-  expect(hotWater.name).toBe('Vitocal 262 hot water');
-  expect(hotWater.capabilities).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
+  expect(hotWater.name).toBe('Hot water');
+  expect(hotWater.capabilities).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode', 'dhw_one_time_charge']);
   expect(hotWater.store.features.every((path) => path.startsWith('heating.dhw.'))).toBe(true);
   expect(hotWater.store.operatingModes).toBeUndefined();
 });
@@ -85,17 +85,17 @@ test('a device without a hot water set point and an installation without rooms l
 test('one device per room with a temperature, numbered from 1', () => {
   const rooms = entriesOf('room', 'pyvicare/RoomControlOne', sourceOf('RoomControl-1', 'E3_RoomControl_One_19_03'));
   expect(rooms.map((entry) => [entry.name, entry.data.id, entry.capabilities])).toEqual([
-    ['Smart Climate room 1', '900001-9999000000000001-RoomControl-1-room-0', ['measure_temperature', 'measure_humidity', 'measure_temperature.setPoint']],
-    ['Smart Climate room 2', '900001-9999000000000001-RoomControl-1-room-1', ['measure_temperature', 'measure_humidity', 'measure_temperature.setPoint']],
+    ['Room 1', '900001-9999000000000001-RoomControl-1-room-0', ['measure_temperature', 'measure_humidity', 'measure_temperature.setPoint']],
+    ['Room 2', '900001-9999000000000001-RoomControl-1-room-1', ['measure_temperature', 'measure_humidity', 'measure_temperature.setPoint']],
     // Its humidity sensor is not connected
-    ['Smart Climate room 3', '900001-9999000000000001-RoomControl-1-room-2', ['measure_temperature', 'measure_temperature.setPoint']],
+    ['Room 3', '900001-9999000000000001-RoomControl-1-room-2', ['measure_temperature', 'measure_temperature.setPoint']],
   ]);
   expect(rooms[2].store).toMatchObject({ deviceId: 'RoomControl-1', roomId: '2' });
   expect(rooms[2].store.heatingCircuitId).toBeUndefined();
   expect(rooms[2].store.features.every((path) => path.startsWith('rooms.2.'))).toBe(true);
 });
 
-test('a circuit\'s own name is added; Viessmann\'s default name is not', () => {
+test('a circuit with a name of its own is named so; Viessmann\'s default name is not one', () => {
   const data = [
     { feature: 'heating.circuits.0', properties: { name: { value: 'Heating circuit 0' } } },
     { feature: 'heating.circuits.1', properties: { name: { value: '' } } },
@@ -107,7 +107,45 @@ test('a circuit\'s own name is added; Viessmann\'s default name is not', () => {
   expect(circuitName(data, '2')).toBeUndefined();
   const raw = findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features;
   const named = { ...raw, data: raw.data.map((item) => (item.feature === 'heating.circuits.1' ? { ...item, properties: { ...item.properties, name: { type: 'string', value: 'Upstairs' } } } : item)) };
-  expect(extraEntries('circuit', sourceOf(), named, { t, version: '2.0.0' })[1].name).toBe('Vitocal 250 heating circuit 2 (Upstairs)');
+  expect(extraEntries('circuit', sourceOf(), named, { t, version: '2.0.0' }).map((entry) => entry.name)).toEqual(['Heating circuit 1', 'Upstairs']);
+  expect(extraEntries('circuit', sourceOf(), named, { t, version: '2.0.0', withModel: true }).map((entry) => entry.name))
+    .toEqual(['Vitocal 250 heating circuit 1', 'Vitocal 250 Upstairs']);
+});
+
+describe('the device list', () => {
+  const read = (fixture, deviceId = '0', modelId = 'E3_Vitocal_250') => ({ source: sourceOf(deviceId, modelId), rawResponse: findFixtureDevice(fixture).features });
+  const names = (kind, reads) => deviceList(kind, reads, { t, version: '2.0.0' }).map((entry) => entry.name);
+
+  test('has short names for one heating device, in Homey\'s language', () => {
+    expect(names('circuit', [read('pyvicare/Vitocal250A_TwoCircuits')])).toEqual(['Heating circuit 1', 'Heating circuit 2']);
+    expect(names('hotWater', [read('pyvicare/Vitocal250A_TwoCircuits')])).toEqual(['Hot water']);
+    // eslint-disable-next-line global-require
+    const SV = require('../../../locales/sv.json');
+    const homeySv = { __: (key, tags) => key.split('.').reduce((node, part) => node?.[part], SV).replace(/__(\w+)__/g, (match, tag) => tags[tag]) };
+    const sv = (key, tags) => translate(homeySv, key, tags);
+    expect(deviceList('circuit', [read('pyvicare/Vitocal250A_TwoCircuits')], { t: sv, version: '2.0.0' }).map((entry) => entry.name))
+      .toEqual(['Värmekrets 1', 'Värmekrets 2']);
+    expect(deviceList('hotWater', [read('pyvicare/Vitocal250A_TwoCircuits')], { t: sv, version: '2.0.0' })[0].name).toBe('Varmvatten');
+  });
+
+  test('adds the model when the entries come from more than one heating device', () => {
+    const reads = [read('pyvicare/Vitocal250A_TwoCircuits'), read('vitodens_200_e3', '1', 'E3_Vitodens_200_0821')];
+    expect(names('circuit', reads)).toEqual(['Vitocal 250 heating circuit 1', 'Vitocal 250 heating circuit 2', 'Vitodens 200 heating circuit 1']);
+    expect(names('hotWater', reads)).toEqual(['Vitocal 250 hot water', 'Vitodens 200 hot water']);
+    // A second heating device without circuits or hot water adds nothing to tell apart
+    expect(names('circuit', [read('pyvicare/Vitocal250A_TwoCircuits'), read('pyvicare/Vitocal262A_T2H-R290', '1', 'E3_Vitocal_262')]))
+      .toEqual(['Heating circuit 1', 'Heating circuit 2']);
+    expect(names('hotWater', [read('pyvicare/Vitocal200S_AWB-M-E-AC-201.D10', '1'), read('pyvicare/Vitocal250A_TwoCircuits')])).toEqual(['Hot water']);
+  });
+
+  test('numbers names that still clash', () => {
+    // Two heating devices of the same model
+    const reads = [read('pyvicare/Vitocal250A_TwoCircuits'), read('pyvicare/Vitocal250A_TwoCircuits', '1')];
+    expect(names('hotWater', reads)).toEqual(['Vitocal 250 hot water', 'Vitocal 250 hot water 2']);
+    const rooms = [read('pyvicare/RoomControlOne', 'RoomControl-1', 'E3_RoomControl_One_19_03'), read('pyvicare/RoomControlOne', 'RoomControl-2', 'E3_RoomControl_One_19_03')];
+    expect(names('room', rooms)).toEqual(['Room 1', 'Room 2', 'Room 3', 'Room 1 2', 'Room 2 2', 'Room 3 2']);
+    expect(deviceList('room', [], { t, version: '2.0.0' })).toEqual([]);
+  });
 });
 
 test('without a product name the model is what the device is', () => {

@@ -102,8 +102,8 @@ const FEATURES = {
   [PATHS.LOGBOOK]: {
     capabilities: [],
   },
-  // Every device gets these: values can stop updating on any device, and the maintenance action
-  // ("Refresh Viessmann features" in the device's settings) is for everyone
+  // Every device gets these: values can stop updating on any device, and the maintenance actions
+  // ("Refresh Viessmann features" and "Sort values" in the device's settings) are for everyone
   [PATHS.DEVICE_ERRORS]: {
     alwaysAdd: true,
     capabilities: [{
@@ -136,6 +136,42 @@ const FEATURES = {
           fr: 'Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu\'il signale maintenant. Rien n\'est supprimé. Utilise quelques appels API.',
           sv: 'Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.',
           pl: 'Ponownie odczytuje z Viessmann punkty danych twojej instalacji grzewczej i dodaje wartości, które teraz raportuje. Nic nie jest usuwane. Zużywa kilka wywołań API.',
+        },
+      },
+    }, {
+      // The order of a newly added device (capabilitySort.js, run by deviceMonitor.js)
+      capabilityName: 'button.sortCapabilities',
+      propertyPath: 'entries.value',
+      computed: 'action',
+      capabilityOptions: {
+        maintenanceAction: true,
+        title: {
+          en: 'Sort values',
+          de: 'Werte sortieren',
+          nl: 'Waarden sorteren',
+          fr: 'Trier les valeurs',
+          sv: 'Sortera värden',
+          pl: 'Sortuj wartości',
+        },
+        desc: {
+          en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
+            + 'with its settings and last value. Insights history and Flows are kept.'
+            + ' If the tile stops showing a value, choose it again in the device\'s settings.',
+          de: 'Ordnet die Werte wie bei einem neu hinzugefügten Gerät, indem jeder Wert an falscher Stelle entfernt und mit seinen Einstellungen '
+            + 'und seinem letzten Wert wieder hinzugefügt wird. Insights-Verlauf und Flows bleiben erhalten.'
+            + ' Wenn die Kachel keinen Wert mehr zeigt, wähle ihn in den Geräteeinstellungen erneut aus.',
+          nl: 'Zet de waarden in de volgorde van een nieuw toegevoegd apparaat door elke waarde die verkeerd staat te verwijderen en met haar '
+            + 'instellingen en laatste waarde opnieuw toe te voegen. De Insights-geschiedenis en Flows blijven behouden.'
+            + ' Toont de tegel geen waarde meer, kies die dan opnieuw in de instellingen van het apparaat.',
+          fr: 'Range les valeurs dans l\'ordre d\'un appareil nouvellement ajouté, en supprimant puis en rajoutant chaque valeur mal placée '
+            + 'avec ses réglages et sa dernière valeur. L\'historique Insights et les Flows sont conservés.'
+            + ' Si la vignette n\'affiche plus de valeur, choisissez-la à nouveau dans les réglages de l\'appareil.',
+          sv: 'Ordnar värdena som på en nyss tillagd enhet, genom att ta bort varje värde som står fel och lägga till det igen med sina '
+            + 'inställningar och sitt senaste värde. Insights-historik och flöden finns kvar.'
+            + ' Om rutan slutar visa ett värde, välj det igen i enhetens inställningar.',
+          pl: 'Układa wartości w kolejności nowo dodanego urządzenia: każda wartość na złym miejscu jest usuwana i dodawana ponownie '
+            + 'ze swoimi ustawieniami i ostatnią wartością. Historia Insights i Flow zostają zachowane.'
+            + ' Jeśli kafelek przestanie pokazywać wartość, wybierz ją ponownie w ustawieniach urządzenia.',
         },
       },
     }],

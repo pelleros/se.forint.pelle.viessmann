@@ -23,8 +23,8 @@
 'use strict';
 
 // Two orders, for newly paired devices. Existing devices keep the order they have: Homey shows
-// capabilities in the order they were added, and changing it would mean removing and adding
-// them again, which deletes their Insights history and breaks Flows.
+// capabilities in the order they were added. The maintenance action "Sort values"
+// (capabilitySort.js) gives an existing device this order when the user asks for it.
 //
 // PATHS: the order of the feature paths in PATHS, which is also the order of the poll filter and
 // the order in which values are read. These are the paths of 1.0.16, in their order then. A path
@@ -32,11 +32,14 @@
 // module's PATHS, so a new theme module or path needs no change here.
 //
 // CAPABILITIES: the order in which a newly paired device gets its capabilities, and so the order
-// of the controls and values on its tile, as groups. An entry is a capability ID, or a prefix
-// ending in `*`. A capability takes the place of its exact entry; otherwise of the first prefix
-// that matches it. Capabilities that match nothing come last (diagnostics), and capabilities
-// with the same place keep the order of PATHS. A new capability usually needs no change here:
-// it lands in the group of its prefix.
+// of the controls and values on its tile, as groups: the controls (the thermostat first), every
+// temperature, programs and hot water values, the status of the whole heating system, one block
+// per component (compressor, burner, heating rod, fuel cell) with its values together, pumps,
+// energy and efficiency. An entry is a capability ID, or a prefix ending in `*`. A capability
+// takes the place of its exact entry; otherwise of the first prefix that matches it.
+// Capabilities that match nothing come last (diagnostics), and capabilities with the same place
+// keep the order of PATHS. A new capability usually needs no change here: it lands in the group
+// of its prefix.
 
 const PATHS = Object.freeze([
   'HOT_WATER_TEMP',
@@ -74,60 +77,104 @@ const PATHS = Object.freeze([
 ]);
 
 const CAPABILITIES = Object.freeze([
-  // 1. The heating thermostat: set point and room temperature
+  // 1. Controls: the heating thermostat's set point first, operating mode and program, the
+  //    program set points, hot water (which set point Homey's apps preselect is up to them: see
+  //    docs/ARCHITECTURE.md)
   'target_temperature',
-  'measure_temperature',
-  // 2. Operating mode and program
   'thermostat_mode',
   'thermostat_mode.heating',
   'thermostat_mode.heatingProgram',
   'target_temperature.heating',
   'target_temperature.heatingComfort',
   'target_temperature.heatingReduced',
-  'measure_holiday_active',
-  'measure_curve_number*',
   'thermostat_mode.fuelCell',
-  // 3. Hot water
-  'measure_temperature.hotWater',
   'target_temperature.hotWater',
   'target_temperature.hotWater2',
   'thermostat_mode.hotWaterOneTimeCharge',
-  'measure_dhw_active*',
   'thermostat_mode.hotWater',
+  // 2. Every temperature, first among the values: room, hot water (cylinder sensors, solar),
+  //    outside, the heating circuit (set point, supply, return) and buffer, primary and secondary
+  //    circuit, boiler, then the components' own (compressor, fuel cell)
+  'measure_temperature',
+  'measure_temperature.circuit0_room',
+  'measure_temperature.hotWater',
+  'measure_temperature.hotWaterTop',
+  'measure_temperature.hotWaterMiddle',
+  'measure_temperature.hotWaterBottom',
+  'measure_temperature.solarHotWater',
+  'measure_temperature.solarCollector',
+  'measure_temperature.outside',
+  'measure_temperature.circuit0',
+  'measure_temperature.circuit0_supply',
+  'measure_temperature.return',
+  'measure_temperature.buffer',
+  'measure_temperature.supply',
+  'measure_temperature.primaryReturn',
+  'measure_temperature.secondarySupply',
+  'measure_temperature.boiler_main',
+  'measure_temperature.boilerCommonSupply',
+  'measure_temperature.compressorInlet',
+  'measure_temperature.compressorOutlet',
+  'measure_temperature.compressorAmbient',
+  'measure_temperature.fuelCellSupply',
+  'measure_temperature.fuelCellReturn',
+  'measure_temperature.*',
+  // 3. Programs and hot water that are no controls: holiday, the heating curve (hidden), hot water
+  //    charging and hysteresis
+  'measure_holiday_active',
+  'measure_curve_number*',
+  'measure_dhw_active*',
   'target_hysteresis.hotWater',
-  'measure_temperature.hotWater*',
-  // 4. Status: what the device is doing now
-  'measure_status_text',
+  // 4. Status of the whole heating system: what it is doing now, problems, frost protection
   'measure_heating_active',
   'measure_operating_state',
+  'measure_status_text',
   'alarm_*',
-  'measure_compressor_active',
-  'measure_burner_active',
-  'measure_heatingrod_active',
-  'measure_fuelcell_active',
-  'measure_compressor_number.compressorModulation',
-  'measure_burner_number.burnerModulation',
-  'measure_fuelcell_phase',
-  'measure_pump_active*',
   'measure_frost_active*',
-  // 5. Temperatures
-  'measure_temperature.*',
+  // 5. One block per component: running, load or modulation, starts today, yesterday and in
+  //    the last hour, run time per start, the counters (their temperatures are in 2)
+  'measure_compressor_active',
+  'measure_compressor_number.compressorModulation',
+  'measure_compressor_number.compressorStartsToday',
+  'measure_compressor_number.compressorStartsYesterday',
+  'measure_compressor_number.compressorStartsLastHour',
+  'measure_compressor_number.compressorRuntimePerStartYesterday',
+  'measure_compressor_number.compressorHours',
+  'measure_compressor_number.compressorStarts',
+  'measure_compressor_number*',
+  'measure_burner_active',
+  'measure_burner_number.burnerModulation',
+  'measure_burner_number.burnerStartsToday',
+  'measure_burner_number.burnerStartsYesterday',
+  'measure_burner_number.burnerStartsLastHour',
+  'measure_burner_number.burnerRuntimePerStartYesterday',
+  'measure_burner_number.burnerHours',
+  'measure_burner_number.burnerStarts',
+  'measure_burner_number*',
+  'measure_heatingrod_active',
+  'measure_heatingrod_number.heatingRodHours',
+  'measure_heatingrod_number.heatingRodStarts',
+  'measure_heatingrod_number*',
+  'measure_fuelcell_active',
+  'measure_fuelcell_phase',
+  'measure_fuelcell_number.operationHours',
+  'measure_fuelcell_number.productionHours',
+  'measure_fuelcell_number.productionStarts',
+  'measure_fuelcell_number*',
+  // 6. Pumps and pressure
+  'measure_pump_active*',
   'measure_pressure*',
-  // 6. Energy and efficiency
+  // 7. Energy and efficiency of the whole heating system: power, heat output, consumption, COP,
+  //    SCOP, SPF
   'measure_power*',
+  'measure_heat_output',
   'meter_*',
   'measure_electricity_yesterday*',
   'measure_gas_yesterday*',
-  'measure_heat_output',
   'measure_cop_number*',
   'measure_scop_number*',
   'measure_spf_number*',
-  // 7. Statistics
-  'measure_compressor_number*',
-  'measure_burner_number*',
-  'measure_heatingrod_number*',
-  'measure_fuelcell_number*',
-  // 8. Everything else (diagnostics, the maintenance action) comes after these
+  // 8. Everything else (diagnostics, the maintenance actions) comes after these
 ]);
 
 module.exports = Object.freeze({ PATHS, CAPABILITIES });

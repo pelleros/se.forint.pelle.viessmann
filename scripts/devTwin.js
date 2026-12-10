@@ -26,7 +26,7 @@
  * With --fixture <name>, the twin is the "fixture twin" (se.forint.pelle.viessmann.fixture,
  * "ViCare (fixture)"): after step 2 its OAuth client is replaced by one that answers from a
  * fixture in test/fixtures/ (taken from this checkout) instead of the Viessmann API, and pairing
- * asks for any user name and password instead of the Viessmann login. See
+ * and Repair log in to it by themselves instead of the Viessmann login. See
  * scripts/fixtureTwin/FixtureOAuth2Client.js.
  *
  * Nothing here talks to a Homey except step 5, and only after a "y" on stdin.
@@ -101,7 +101,7 @@ Options:
                          real app's rate; mind the API quota).
   --fixture <name>       Build the fixture twin (${FIXTURE_TWIN_ID}, "${FIXTURE_TWIN_NAME}"), which answers
                          from a fixture in test/fixtures/ instead of the Viessmann API: no
-                         account, no quota. Log in with any user name and password. Names such
+                         account, no quota. Pairing logs in to the fixture by itself. Names such
                          as vitodens_200_e3 or pyvicare/Vitocal250A_TwoCircuits; an unknown name
                          lists them all.
   --keep                 Keep the temporary directory (it is printed). Otherwise it is removed.
@@ -326,28 +326,82 @@ class FixtureApp extends App {
 module.exports = FixtureApp;
 `;
 
-// Pairing and Repair ask for any user name and password instead of the Viessmann login (views
-// that lead to the Viessmann login lead there instead)
+/*
+ * Pairing and Repair log in by themselves instead of the Viessmann login: the fixture client takes
+ * any user name and password. Not with Homey's own user name/password view (the login_credentials
+ * template): on current Homey apps it no longer opens, and pairing hangs on a white page with a
+ * spinner. The fixture twin has two small views of its own instead, which send the library's
+ * `login` event: FIXTURE_LOGIN_VIEW in pairing goes on to the view after the login, and
+ * FIXTURE_RELOGIN_VIEW in Repair closes the window.
+ */
+const FIXTURE_LOGIN_VIEW = 'fixture_login';
+const FIXTURE_RELOGIN_VIEW = 'fixture_relogin';
+
+// The view that follows the Viessmann login in pairing (null when the driver has no such login)
+function viewAfterLogin(driverCompose) {
+  const login = (driverCompose.pair || []).find((view) => view.template === 'login_oauth2');
+  return login ? login.navigation?.next || null : null;
+}
+
+// The manifest's pairing and Repair views with the fixture twin's own login views. They are custom
+// views without navigation.next: Homey would add a button that skips the login
 function patchLoginViews(driverCompose) {
-  const credentials = (view) => {
-    const navigation = view.navigation && Object.fromEntries(Object.entries(view.navigation)
-      .map(([direction, target]) => [direction, target === 'login_oauth2' ? 'login_credentials' : target]));
-    const patched = view.template === 'login_oauth2' ? { id: 'login_credentials', template: 'login_credentials' } : { ...view };
-    if (navigation) patched.navigation = navigation;
+  const fixtureLogin = (loginView) => (view) => {
+    if (view.template === 'login_oauth2') return { id: loginView };
+    const patched = { ...view };
+    if (view.navigation) {
+      patched.navigation = Object.fromEntries(Object.entries(view.navigation)
+        .map(([direction, target]) => [direction, target === 'login_oauth2' ? loginView : target]));
+    }
     return patched;
   };
   return {
     ...driverCompose,
-    pair: (driverCompose.pair || []).map(credentials),
-    repair: (driverCompose.repair || []).map(credentials),
+    pair: (driverCompose.pair || []).map(fixtureLogin(FIXTURE_LOGIN_VIEW)),
+    repair: (driverCompose.repair || []).map(fixtureLogin(FIXTURE_RELOGIN_VIEW)),
   };
+}
+
+// The custom pairing views that go on to the Viessmann login themselves (`Homey.showView`) go to
+// the fixture twin's login view instead
+function patchLoginViewTargets(html) {
+  return html.replace(/(Homey\.showView\(\s*["'])login_oauth2(["']\s*\))/g, `$1${FIXTURE_LOGIN_VIEW}$2`);
+}
+
+/*
+ * The fixture twin's login view: logs in with made-up credentials (the library's `login` event,
+ * which the fixture client accepts), then shows `next`, or closes the window when `next` is null
+ * (Repair). It uses only Homey.emit, Homey.showView and Homey.done. A failure stays on screen.
+ */
+function fixtureLoginView(next) {
+  return `<!-- ${FIXTURE_MARKER}: written by scripts/devTwin.js --fixture. Logs in to the fixture
+     instead of the Viessmann login; never part of the App Store package. -->
+<p class="homey-form-hint" id="fixtureLoginStatus">Fixture mode: logging in…</p>
+
+<script type="text/javascript">
+  (function () {
+    var next = ${JSON.stringify(next)};
+    Homey.emit("login", { username: "fixture", password: "fixture" })
+      .then(function (loggedIn) {
+        if (loggedIn === false) throw new Error("the fixture client refused the login");
+        if (next) return Homey.showView(next);
+        return Homey.done();
+      })
+      .catch(function (err) {
+        document.getElementById("fixtureLoginStatus").textContent = "Fixture mode: the login failed: "
+          + (err && err.message ? err.message : String(err));
+      });
+  })();
+</script>
+`;
 }
 
 /*
  * Turns the exported app in appDir into the fixture twin's: copies the fixture client and the
  * fixture (installation and features, from test/fixtures/ of this checkout) into fixtureMode/,
  * moves app.js to app.store.js and writes an app.js that uses the fixture client, and switches
- * pairing and Repair to the user name/password view. Returns what it did.
+ * pairing and Repair to the fixture twin's own login views (the manifests, the custom views that
+ * lead to the login, and the login views themselves). Returns what it did.
  */
 function installFixtureMode(appDir, fixture) {
   for (const required of ['app.js', 'lib/ViessmannOAuth2Client.js', 'drivers/vicare/driver.compose.json']) {
@@ -367,10 +421,30 @@ function installFixtureMode(appDir, fixture) {
   fs.writeFileSync(path.join(appDir, 'app.js'), FIXTURE_APP_JS);
   // Every driver of the ref: the ViCare driver, and from 2.0.0 the extra devices' drivers
   for (const driver of fs.readdirSync(path.join(appDir, 'drivers'))) {
-    const driverComposeFile = path.join(appDir, 'drivers', driver, 'driver.compose.json');
+    const driverDir = path.join(appDir, 'drivers', driver);
+    const driverComposeFile = path.join(driverDir, 'driver.compose.json');
     if (!fs.existsSync(driverComposeFile)) continue;
     const driverCompose = JSON.parse(fs.readFileSync(driverComposeFile, 'utf8'));
-    fs.writeFileSync(driverComposeFile, `${JSON.stringify(patchLoginViews(driverCompose), null, 2)}\n`);
+    const patched = patchLoginViews(driverCompose);
+    fs.writeFileSync(driverComposeFile, `${JSON.stringify(patched, null, 2)}\n`);
+    const pairDir = path.join(driverDir, 'pair');
+    if (fs.existsSync(pairDir)) {
+      for (const view of fs.readdirSync(pairDir).filter((file) => file.endsWith('.html'))) {
+        const viewFile = path.join(pairDir, view);
+        fs.writeFileSync(viewFile, patchLoginViewTargets(fs.readFileSync(viewFile, 'utf8')));
+      }
+    }
+    if (patched.pair.some((view) => view.id === FIXTURE_LOGIN_VIEW)) {
+      fs.mkdirSync(pairDir, { recursive: true });
+      fs.writeFileSync(path.join(pairDir, `${FIXTURE_LOGIN_VIEW}.html`), fixtureLoginView(viewAfterLogin(driverCompose)));
+    }
+    // Homey's documentation does not say where a custom Repair view lives: in both folders
+    if (patched.repair.some((view) => view.id === FIXTURE_RELOGIN_VIEW)) {
+      for (const folder of ['pair', 'repair']) {
+        fs.mkdirSync(path.join(driverDir, folder), { recursive: true });
+        fs.writeFileSync(path.join(driverDir, folder, `${FIXTURE_RELOGIN_VIEW}.html`), fixtureLoginView(null));
+      }
+    }
   }
   return { fixture: fixture.name, features: fixture.features.data.length };
 }
@@ -548,7 +622,7 @@ async function main(argv) {
     if (fixture) {
       step(`Fixture mode: answering from fixture "${fixture.name}" instead of the Viessmann API`);
       const installed = installFixtureMode(appDir, fixture);
-      console.log(`  ${FIXTURE_DIR}/ with ${installed.features} features; app.js → app.store.js; pairing with any user name and password`);
+      console.log(`  ${FIXTURE_DIR}/ with ${installed.features} features; app.js → app.store.js; pairing logs in to the fixture by itself`);
     }
 
     step(`Patching the poll interval → ${options.pollMinutes} minutes per device`);
@@ -634,6 +708,11 @@ module.exports = {
   FIXTURE_APP_JS,
   installFixtureMode,
   patchLoginViews,
+  patchLoginViewTargets,
+  fixtureLoginView,
+  viewAfterLogin,
+  FIXTURE_LOGIN_VIEW,
+  FIXTURE_RELOGIN_VIEW,
   DEFAULT_POLL_MINUTES,
   POLL_PATTERNS,
   UsageError,

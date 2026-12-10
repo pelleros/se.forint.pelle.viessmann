@@ -115,14 +115,14 @@ describe('FeatureMapper', () => {
   test('capabilitiesFor lists the capabilities of stored features the roles allow, in the order of new devices', () => {
     const stored = [PATHS.COMPRESSOR, PATHS.HOT_WATER_TEMP, PATHS.BURNER, 'some.unmapped.feature'];
     const names = (roles) => featureMapper.capabilitiesFor(stored, roles).map(({ capability }) => capability.capabilityName);
-    // Hot water, then the status (derived from the compressor and the burner)
-    const status = ['measure_status_text', 'measure_heating_active', 'measure_operating_state'];
+    // Hot water, then the status of the whole system (derived from the compressor and the burner)
+    const status = ['measure_heating_active', 'measure_operating_state', 'measure_status_text'];
 
     // alarm_problem and the maintenance action are on every device (alwaysAdd)
     expect(names(['type:heatpump'])).toEqual(['measure_temperature.hotWater', ...status, 'alarm_problem',
-      'measure_compressor_active', 'measure_burner_active', 'button.refreshFeatures']);
+      'measure_compressor_active', 'measure_burner_active', 'button.refreshFeatures', 'button.sortCapabilities']);
     expect(names([])).toEqual(['measure_temperature.hotWater', ...status, 'alarm_problem', 'measure_burner_active',
-      'button.refreshFeatures']);
+      'button.refreshFeatures', 'button.sortCapabilities']);
   });
 
   test('alwaysAdd capabilities are produced without their feature, computed ones are not read', () => {
@@ -259,6 +259,19 @@ describe('FeatureMapper', () => {
     });
     expect(custom.capabilitiesFor(['x.y'], []).map(({ capability }) => capability.capabilityName)).toEqual(['measure_x']);
     expect(custom.readValues({ data: [feature('x.y', { value: { value: 7 } })] }, []).get('measure_x').value).toBe(7);
+  });
+});
+
+describe('a value shown twice', () => {
+  const ROOM = 'measure_temperature.circuit0_room';
+  const options = (capabilities) => featureMapper.optionsFor(ROOM, config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, undefined, { capabilities });
+
+  test('the circuit\'s room temperature is hidden from the device view where the standard one shows it', () => {
+    expect(options(['measure_temperature', ROOM])).toMatchObject({ uiComponent: null, preventInsights: false, preventTag: false });
+    // Without the standard room temperature it is shown as before
+    expect(options([ROOM]).uiComponent).toBe('sensor');
+    // Without the device's capabilities nothing is decided
+    expect(featureMapper.optionsFor(ROOM, config.PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE, undefined, {})).not.toHaveProperty('uiComponent');
   });
 });
 

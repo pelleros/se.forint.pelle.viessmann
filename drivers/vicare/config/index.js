@@ -37,6 +37,7 @@
 //   solar.js         solar thermal collectors
 //   program.js       heating programs (picker, set points, holiday) and hot water settings
 //   state.js         what the device is doing: heating now, operating state, status text
+//   pressure.js      the water pressure of the heating system
 //   templates.js     shared option templates and factories
 //   order.js         the order of PATHS and the capability order of new devices
 //
@@ -58,11 +59,12 @@ const hotWater = require('./hotWater');
 const solar = require('./solar');
 const program = require('./program');
 const state = require('./state');
+const pressure = require('./pressure');
 
 // A new theme module is added here, at the end
 /** @type {Record<string, ConfigModule>} */
 const MODULES = {
-  thermostat, temperatures, circuits, status, energy, pumps, hotWater, solar, program, state,
+  thermostat, temperatures, circuits, status, energy, pumps, hotWater, solar, program, state, pressure,
 };
 
 /**

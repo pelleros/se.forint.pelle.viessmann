@@ -36,7 +36,7 @@ const { translate } = require('../../lib/errorMessages');
 const {
   PairSession, summarizeInstallations, featureReadError, pairingError,
 } = require('./pairSession');
-const { sourceDevices, extraEntries, withUniqueNames } = require('./extraPairing');
+const { sourceDevices, deviceList } = require('./extraPairing');
 const { POLL_DRIVER } = require('./extraDevice');
 const { EXTRA_FLOW_CARDS } = require('./flowCards');
 const { registerFlowCards, valueTriggerCards } = require('./flowHandlers');
@@ -92,7 +92,8 @@ class ExtraDriver extends OAuth2Driver {
     const key = `pair.extra.${this.kind}`;
     return {
       title: this.t(`${key}.title`),
-      paragraphs: [this.t(`${key}.who`), this.t(`${key}.shared`)],
+      // First that it is an add-on: the heat pump or boiler itself is added as ViCare
+      paragraphs: [this.t('pair.extra.addon'), this.t(`${key}.who`), this.t(`${key}.shared`)],
       next: this.t('pair.extra.next'),
     };
   }
@@ -121,7 +122,7 @@ class ExtraDriver extends OAuth2Driver {
       if (!Array.isArray(installations?.data) || installations.data.length === 0) throw new Error(this.t('pair.no_installations'));
 
       const version = this.homey.manifest?.version;
-      const entries = [];
+      const reads = [];
       for (const source of sourceDevices(this.kind, installations)) {
         let features;
         try {
@@ -133,10 +134,11 @@ class ExtraDriver extends OAuth2Driver {
         } catch (error) {
           throw featureReadError(error, source.gateway, source.device);
         }
-        entries.push(...extraEntries(this.kind, source, features, { t: this.t, version }));
+        reads.push({ source, rawResponse: features });
       }
+      const entries = deviceList(this.kind, reads, { t: this.t, version });
       if (entries.length === 0) throw new Error(this.t(`pair.extra.${this.kind}.none`));
-      return withUniqueNames(entries);
+      return entries;
     } catch (error) {
       this.error('Error in onPairListDevices:', error);
       throw pairingError(this.homey, error);

@@ -1,19 +1,22 @@
 An app to control Viessmann devices. Control it with flows in Homey, check its status, and more.
 Get it set up:
-* Log in to Viessmann dev portal https://app.developer.viessmann-climatesolutions.com/ with your existing ViCare app user.
-* At the Viessmann dev portal add a new client to get a Viessmann Client ID. Name it Homey, ensure Google reCaptcha is turned off and set redirect URI to https://callback.athom.com/oauth2/callback. Viessmann allows only one client per account: if you already have one (for example for Home Assistant or ioBroker), use it and add this redirect URI to it.
-* After installation of the Viessmann ViCare Homey app go to settings of the app and enter the ‘Client ID’ generated in the step above.
-* Now add your new Viessmann device in Homey and log in with your ViCare app user when asked to.
+* Add a device in Homey and choose Viessmann ViCare. The first time, the app asks for a Viessmann Client ID and walks you through creating one (about five minutes, once):
+  * Log in to the Viessmann developer portal https://app.developer.viessmann-climatesolutions.com/ with your ViCare account.
+  * Add a new client, for example named Homey, with Google reCAPTCHA turned off and the redirect URI https://callback.athom.com/oauth2/callback (Homey shows it with a copy button). Viessmann allows only one client per account: if you already have one (for example for Home Assistant or ioBroker), use it and add this redirect URI to it.
+  * Paste the client's Client ID in Homey.
+* Log in with your ViCare account and pick your heating system.
+
+To change the Client ID later, open the app's settings in Homey (More > Apps > Viessmann ViCare).
 
 
-Heating circuits: the app uses heating circuit 1, or the first enabled circuit when the installation has no circuit 1. You can choose another circuit in the device's advanced settings. One ViCare device controls one heating circuit; to control each circuit separately, add a *Heating circuit (thermostat)* device for each (see below). Circuits are counted from 1, as in the ViCare app.
+Heating circuits: the app uses heating circuit 1, or the first enabled circuit when the installation has no circuit 1. You can choose another circuit in the device's advanced settings. One ViCare device controls one heating circuit; to control each circuit separately, add a *ViCare – heating circuit (add-on)* device for each (see below). Circuits are counted from 1, as in the ViCare app.
 
-Optional extra devices: in "Add device" the app also offers *Heating circuit (thermostat)*, *Hot water (thermostat)* and *Smart Climate room*. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice, or its own operating mode and program, forced modes included), hot water you want to control with Google Home or by voice, or the rooms of ViCare Smart Climate (read-only). They use the same Viessmann login and share the updates of the ViCare device, so heating circuits and hot water cost no extra API calls; rooms are read every 15 minutes. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#optional-extra-devices), and for Google Home the [Google Home and voice](docs/GOOGLE-HOME.md) guide.
+Optional extra devices: in "Add device" the app also offers *ViCare – heating circuit (add-on)*, *ViCare – hot water (add-on)* and *ViCare – Smart Climate room (add-on)*. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa, or its own operating mode and program, forced modes included), hot water you want to control with a voice assistant, or the rooms of ViCare Smart Climate (read-only). They use the same Viessmann login and share the updates of the ViCare device, so heating circuits and hot water cost no extra API calls; rooms are read every 15 minutes. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#optional-extra-devices), and for Google Home the [Google Home and voice](docs/GOOGLE-HOME.md) guide.
 
 ## Guides
 
 - [Google Home and voice](docs/GOOGLE-HOME.md): control the heating and hot water with Google Home and by voice (also in [Deutsch](docs/GOOGLE-HOME.de.md), [Nederlands](docs/GOOGLE-HOME.nl.md), [Français](docs/GOOGLE-HOME.fr.md), [Svenska](docs/GOOGLE-HOME.sv.md) and [Polski](docs/GOOGLE-HOME.pl.md)).
-- [Flow examples](docs/FLOW-EXAMPLES.md): hot water in the cheapest hours, solar surplus, away mode, a pump that follows the circulation pump.
+- [Flow examples](docs/FLOW-EXAMPLES.md): hot water in the cheapest hours, solar surplus, away mode, a pump that follows the circulation pump, a low water pressure.
 - [Supported values per model](docs/SUPPORTED-VALUES.md): what the app shows for each heating system it is tested with.
 - [Troubleshooting](docs/TROUBLESHOOTING.md): setup, common problems and how to send a useful report.
 

@@ -5,7 +5,8 @@
 /**
  * Checks the app package that `homey app build` writes to .homeybuild/: only runtime files may
  * end up in it. Fails when development files (tests, fixtures, docs, scripts, Markdown, local
- * dumps) or the dev twin's fixture mode are packaged, and prints the package size.
+ * dumps) or the dev twin's fixture mode are packaged, or when the built app is not the App Store
+ * app (a dev twin's ID, scripts/devTwin.js), and prints the package size.
  *
  *   npx homey app build && node scripts/checkPackage.js [buildDir]
  */
@@ -37,6 +38,8 @@ const FORBIDDEN = [
 
 // Text in a packaged file that only the dev twin's fixture mode has (scripts/devTwin.js)
 const FIXTURE_MARKER = 'vicare-dev-twin-fixture-mode';
+// The App Store app; the dev twins are se.forint.pelle.viessmann.dev and .fixture
+const APP_ID = 'se.forint.pelle.viessmann';
 const TEXT_FILE = /\.(js|json|html|txt)$/i;
 
 function listFiles(dir, base = dir) {
@@ -59,6 +62,17 @@ function dirSize(dir) {
   }, 0);
 }
 
+// The problem with the built app.json's app ID, if any
+function appIdProblem(buildDir) {
+  let id;
+  try {
+    ({ id } = JSON.parse(fs.readFileSync(path.join(buildDir, 'app.json'), 'utf8')));
+  } catch (error) {
+    return 'app.json (missing or not JSON)';
+  }
+  return id === APP_ID ? null : `app.json (app ID ${id}, not ${APP_ID})`;
+}
+
 function checkPackage(buildDir) {
   if (!fs.existsSync(buildDir)) throw new Error(`${buildDir} does not exist; run \`homey app build\` first`);
   const files = listFiles(buildDir);
@@ -70,6 +84,8 @@ function checkPackage(buildDir) {
       problems.push(`${rel} (dev twin fixture mode code)`);
     }
   }
+  const idProblem = appIdProblem(buildDir);
+  if (idProblem) problems.push(idProblem);
   const appBytes = files.reduce((sum, { size }) => sum + size, 0);
   const depBytes = dirSize(path.join(buildDir, 'node_modules'));
   return {
@@ -77,7 +93,9 @@ function checkPackage(buildDir) {
   };
 }
 
-module.exports = { checkPackage, FORBIDDEN, FIXTURE_MARKER };
+module.exports = {
+  checkPackage, FORBIDDEN, FIXTURE_MARKER, APP_ID,
+};
 
 if (require.main === module) {
   const buildDir = path.resolve(process.argv[2] || path.join(__dirname, '..', '.homeybuild'));
@@ -88,7 +106,7 @@ if (require.main === module) {
     const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
     console.log(`App package: ${fileCount} files, ${kb(appBytes)} + ${kb(depBytes)} dependencies`);
     if (problems.length > 0) {
-      console.error(`Files that must not be packaged (fix .homeyignore):\n  ${problems.join('\n  ')}`);
+      console.error(`Not an App Store package (fix .homeyignore, or build without the dev twin):\n  ${problems.join('\n  ')}`);
       process.exitCode = 1;
     }
   } catch (error) {

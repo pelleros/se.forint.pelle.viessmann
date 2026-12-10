@@ -10,6 +10,7 @@
 // eslint-disable-next-line global-require
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
+const { EventEmitter } = require('events');
 const { OAuth2Driver } = require('homey-oauth2app');
 const ViessmannDevice = require('../device');
 const { extraEntries } = require('../extraPairing');
@@ -34,23 +35,36 @@ const source = (deviceId = '0', modelId = 'E3_Vitocal_250') => ({
 const entries = (kind, fixture, deviceId) => extraEntries(kind, source(deviceId), findFixtureDevice(fixture).features, { t, version: APP_VERSION });
 const filters = (client) => client.getFeatures.mock.calls.map(([request]) => request.filter?.split(','));
 
-// The ViCare device of a fixture, on the same Homey and polled by the ViCare driver
-async function addMainDevice(setup, fixture, client) {
+// The ViCare device of a fixture, on the same Homey and polled by the ViCare driver. `onInit`:
+// started as Homey starts a device, the library's part first (the login's client from
+// `setup.homey.app`); otherwise onOAuth2Init with `client`
+async function addMainDevice(setup, fixture, client, { onInit = false, waitForPoll = true } = {}) {
   const { features } = findFixtureDevice(fixture);
   const device = new ViessmannDevice();
   device.driver = setup.vicare;
   device.homey = setup.homey;
   device.__store = clone({
-    ...IDS, roles: source().device.roles, ...setup.vicare._readDeviceMetadata(clone(features)), version: APP_VERSION, OAuth2SessionId: 'session-1',
+    ...IDS,
+    roles: source().device.roles,
+    ...setup.vicare._readDeviceMetadata(clone(features)),
+    version: APP_VERSION,
+    OAuth2SessionId: 'session-1',
+    ...(onInit ? { OAuth2ConfigId: 'default' } : {}),
   });
   device.__data = { id: KEY };
   device.__settings = { heatingCircuit: 'auto' };
   device.setWarning = jest.fn(async () => {});
   device.unsetWarning = jest.fn(async () => {});
   device.getName = () => 'Viessmann Vitocal 250';
-  device.oAuth2Client = client;
   setup.vicare.getDevices = () => [device];
-  await device.onOAuth2Init();
+  if (onInit) {
+    await device.onInit();
+  } else {
+    device.oAuth2Client = client;
+    await device.onOAuth2Init();
+  }
+  // Init does not wait for the first poll
+  if (waitForPoll) await device._firstPoll;
   return device;
 }
 
@@ -64,6 +78,221 @@ beforeEach(() => {
 afterEach(() => {
   random.mockRestore();
   jest.restoreAllMocks();
+});
+
+describe('devices added and deleted on a login that other devices share', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+  const EVENTS = ['save', 'destroy', 'expired'];
+  const counts = (client) => Object.fromEntries(EVENTS.map((event) => [event, client.listenerCount(event)]));
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  // The app's OAuth2 clients, as homey-oauth2app 3.7's OAuth2App: one per login, made on first
+  // use, with the app's own 'destroy' listener
+  function oAuth2App(makeClient) {
+    const clients = new Map();
+    const key = ({ sessionId, configId }) => `${configId}/${sessionId}`;
+    return {
+      hasOAuth2Client: (ids) => clients.has(key(ids)),
+      getOAuth2Client(ids) {
+        if (!clients.has(key(ids))) {
+          const client = makeClient();
+          client.on('destroy', () => clients.delete(key(ids)));
+          clients.set(key(ids), client);
+        }
+        return clients.get(key(ids));
+      },
+    };
+  }
+
+  // The ViCare device and the hot water device of one Viessmann device, on one login, started as
+  // Homey starts a device that was just paired (onInit)
+  async function oneLogin() {
+    const setup = extraHomey();
+    const client = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    setup.homey.app = oAuth2App(() => client);
+    const main = await addMainDevice(setup, FIXTURE, undefined, { onInit: true });
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], undefined, { onInit: true });
+    return {
+      setup, client, main, hotWater,
+    };
+  }
+
+  test('a new ViCare device and a new extra device start polling by themselves and share one poll', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    expect(main.oAuth2Client).toBe(client);
+    expect(hotWater.oAuth2Client).toBe(client);
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main, hotWater]);
+    // The ViCare device's first poll, and the hot water device takes its values from it
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(main.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(hotWater.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+  });
+
+  test('a deleted device removes only its own listeners from the login; the other keeps them and its poll', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    // Each device's three, and the app's own 'destroy' listener
+    expect(counts(client)).toEqual({ save: 2, destroy: 3, expired: 2 });
+
+    await hotWater.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 2, expired: 1 });
+    client.emit('expired');
+    await settle();
+    expect(main.setUnavailable).toHaveBeenCalledWith('The session has expired. Please re-authorize.');
+    expect(hotWater.setUnavailable).not.toHaveBeenCalled();
+
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main]);
+    client.getFeatures.mockClear();
+    await poller(setup).start();
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 0, destroy: 1, expired: 0 });
+    expect(poller(setup)).toBeUndefined();
+    // What stays is the app's own: a login removed later reaches no deleted device
+    main.setUnavailable.mockClear();
+    client.emit('destroy');
+    await settle();
+    expect(main.setUnavailable).not.toHaveBeenCalled();
+    expect(setup.homey.app.hasOAuth2Client({ sessionId: 'session-1', configId: 'default' })).toBe(false);
+    expect(main.error).not.toHaveBeenCalled();
+    expect(hotWater.error).not.toHaveBeenCalled();
+  });
+
+  test('a poll answered after the devices were deleted leaves them alone', async () => {
+    const {
+      setup, client, main, hotWater,
+    } = await oneLogin();
+    let answer;
+    client.getFeatures.mockImplementationOnce(() => new Promise((resolve) => {
+      answer = resolve;
+    }));
+    const onFeaturesUpdated = jest.spyOn(main, 'onFeaturesUpdated');
+    const onSharedFeatures = jest.spyOn(hotWater, 'onSharedFeatures');
+    const poll = poller(setup).start();
+
+    await hotWater.onDeleted();
+    const mainDeleted = main.onDeleted();
+    answer(clone(findFixtureDevice(FIXTURE).features));
+    await Promise.all([poll, mainDeleted]);
+    await settle();
+
+    expect(onFeaturesUpdated).not.toHaveBeenCalled();
+    expect(onSharedFeatures).not.toHaveBeenCalled();
+    expect(setup.vicare.error).not.toHaveBeenCalled();
+    expect(main.error).not.toHaveBeenCalled();
+    expect(hotWater.error).not.toHaveBeenCalled();
+    expect(counts(client)).toEqual({ save: 0, destroy: 1, expired: 0 });
+  });
+
+  test('a repaired device, deleted, removes the listeners it had on its first login', async () => {
+    const { client, main } = await oneLogin();
+    // The library's repair gives the device a new client and runs onOAuth2Init again
+    const repaired = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    main.oAuth2Client = repaired;
+    await main.onOAuth2Init();
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 2, expired: 1 });
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('where its own listeners cannot be told apart, a deleted device removes none and is deleted anyway', async () => {
+    const setup = extraHomey();
+    const client = Object.assign(new EventEmitter(), fixtureClient(findFixtureDevice(FIXTURE).features));
+    // Another version of the library, whose app cannot say whether a login has a client yet
+    setup.homey.app = { getOAuth2Client: () => client };
+    const main = await addMainDevice(setup, FIXTURE, undefined, { onInit: true });
+    expect(counts(client)).toEqual({ save: 1, destroy: 1, expired: 1 });
+    await main.onDeleted();
+    expect(counts(client)).toEqual({ save: 1, destroy: 1, expired: 1 });
+    expect(main.error).not.toHaveBeenCalled();
+    expect(poller(setup)).toBeUndefined();
+  });
+});
+
+describe('a device starts without waiting for Viessmann', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+  const { features } = findFixtureDevice(FIXTURE);
+  // A client whose next request is answered only when the test says so
+  const slowClient = () => {
+    const client = fixtureClient(features);
+    let answer;
+    client.getFeatures.mockImplementationOnce(() => new Promise((resolve) => {
+      answer = resolve;
+    }));
+    return { client, answer: () => answer(clone(features)) };
+  };
+
+  test('the ViCare device is started before its first poll is answered, and gets its values from it', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const main = await addMainDevice(setup, FIXTURE, client, { waitForPoll: false });
+    // Started, in the poll, and the request is out: the values come with the answer
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([main]);
+    expect(client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(main.getCapabilityValue('target_temperature')).toBeNull();
+
+    answer();
+    await main._firstPoll;
+    expect(main.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(main.getAvailable()).toBe(true);
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('deleted during its first poll, the ViCare device stops polling and the late answer is dropped', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const main = await addMainDevice(setup, FIXTURE, client, { waitForPoll: false });
+    const onFeaturesUpdated = jest.spyOn(main, 'onFeaturesUpdated');
+
+    const deleted = main.onOAuth2Deleted();
+    expect(poller(setup)).toBeUndefined();
+    answer();
+    await Promise.all([deleted, main._firstPoll]);
+    expect(onFeaturesUpdated).not.toHaveBeenCalled();
+    expect(main.getCapabilityValue('target_temperature')).toBeNull();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([]);
+    expect(main.error).not.toHaveBeenCalled();
+  });
+
+  test('a first poll that cannot start is logged, and the device is started anyway', async () => {
+    const setup = extraHomey();
+    const failure = new Error('cannot start');
+    setup.vicare._startPolling = jest.fn(async () => {
+      throw failure;
+    });
+    const main = await addMainDevice(setup, FIXTURE, fixtureClient(features), { waitForPoll: false });
+    await expect(main._firstPoll).resolves.toBeUndefined();
+    expect(main.error).toHaveBeenCalledWith('Could not start polling:', failure);
+  });
+
+  test('an extra device that starts the poll is started before the poll is answered; deleted meanwhile, it leaves it', async () => {
+    const setup = extraHomey();
+    const { client, answer } = slowClient();
+    const entry = entries('circuit', FIXTURE)[1];
+    const circuit = await addExtraDevice(setup, 'circuit', entry, client, { waitForPoll: false });
+    expect(poller(setup)).toBeDefined();
+    expect(setup.vicare.devicesSharingPoll(KEY)).toEqual([circuit]);
+    expect(circuit.getCapabilityValue('target_temperature')).toBeNull();
+    answer();
+    await circuit._firstPoll;
+    expect(circuit.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+
+    const second = slowClient();
+    const late = await addExtraDevice(extraHomey(), 'circuit', entry, second.client, { waitForPoll: false });
+    const onSharedFeatures = jest.spyOn(late, 'onSharedFeatures');
+    const deleted = late.onOAuth2Deleted();
+    second.answer();
+    await Promise.all([deleted, late._firstPoll]);
+    expect(late.pollHost()._devicePollers.get(KEY)).toBeUndefined();
+    expect(onSharedFeatures).not.toHaveBeenCalled();
+    expect(late.getCapabilityValue('target_temperature')).toBeNull();
+  });
 });
 
 describe('the shared poll', () => {
@@ -318,6 +547,153 @@ describe('writes', () => {
     expect(device.setWarning).toHaveBeenCalledWith(expect.stringContaining('25 °C'));
   });
 
+  test('the one-time charge as a toggle and the second set point it heats to', async () => {
+    const setup = extraHomey();
+    const { features } = findFixtureDevice('vitocal_222');
+    const dump = clone(features);
+    const client = fixtureClient(dump);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    await poller(setup).start();
+    expect(values(device)).toMatchObject({ 'target_temperature.hotWater2': 55, dhw_one_time_charge: false });
+    expect(device.hasCapability('onoff')).toBe(false);
+
+    await device.__listeners.get('dhw_one_time_charge')(true);
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({
+      feature: 'heating.dhw.oneTimeCharge', command: 'activate', body: {},
+    }));
+    expect(device.getCapabilityValue('dhw_one_time_charge')).toBe(true);
+    // The charge has ended by the next poll: the toggle follows
+    await poller(setup).start();
+    expect(device.getCapabilityValue('dhw_one_time_charge')).toBe(false);
+
+    await device.__listeners.get('target_temperature.hotWater2')(50);
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({
+      feature: 'heating.dhw.temperature.temp2', command: 'setTargetTemperature', body: { temperature: 50 },
+    }));
+    expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(50);
+    // The main set point stays the one Google Home and the Climate view use
+    expect(device.getCapabilityValue('target_temperature')).not.toBe(50);
+  });
+
+  // A hot water device added before it had temp 2 and the charge: nothing of them is stored
+  const pairedWithout = (paths) => {
+    const [entry] = entries('hotWater', 'vitocal_222');
+    const earlier = clone(entry);
+    earlier.capabilities = earlier.capabilities.filter((name) => !['target_temperature.hotWater2', 'dhw_one_time_charge'].includes(name));
+    earlier.store.features = earlier.store.features.filter((path) => !paths.includes(path));
+    for (const path of paths) {
+      delete earlier.store.constraints[path];
+      delete earlier.store.commandMetadata[path];
+    }
+    return earlier;
+  };
+  const NEW_PATHS = ['heating.dhw.temperature.temp2', 'heating.dhw.oneTimeCharge'];
+
+  test('a hot water device paired before gets temp 2 and the charge on its next poll, showing their values', async () => {
+    const setup = extraHomey();
+    const dump = clone(findFixtureDevice('vitocal_222').features);
+    dump.data.find((feature) => feature.feature === 'heating.dhw.oneTimeCharge').properties.active.value = true;
+    const client = fixtureClient(dump);
+    const device = await addExtraDevice(setup, 'hotWater', pairedWithout(NEW_PATHS), client);
+    await poller(setup).start();
+    expect(device.getCapabilities()).toEqual(['target_temperature', 'measure_temperature', 'target_temperature.hotWater2', 'dhw_one_time_charge']);
+    expect(values(device)).toMatchObject({ 'target_temperature.hotWater2': 55, dhw_one_time_charge: true });
+    expect(device.getStoreValue('features')).toEqual(expect.arrayContaining(NEW_PATHS));
+    // With the limits of its own command, set before Homey creates it, and only the value read
+    expect(device.getCapabilityOptions('target_temperature.hotWater2')).toMatchObject({ min: 10, max: 60 });
+    const order = (method, name) => device[method].mock.invocationCallOrder[device[method].mock.calls.findIndex(([id]) => id === name)];
+    expect(order('setCapabilityOptions', 'target_temperature.hotWater2')).toBeLessThan(order('addCapability', 'target_temperature.hotWater2'));
+    expect(device.setCapabilityValue.mock.calls.filter(([name]) => name === 'target_temperature.hotWater2').map(([, value]) => value)).toEqual([55]);
+  });
+
+  // Homey as seen on the dev twin: a capability without options gives none (reading them throws),
+  // and a set point is held to its limits without a word (Homey's own 4–35 °C without options)
+  const likeHomey = (device) => {
+    const set = device.setCapabilityValue.getMockImplementation();
+    device.getCapabilityOptions = (id) => {
+      if (!device.__values.has(id) || !device.__options.has(id)) throw new Error(`No options for ${id}`);
+      return device.__options.get(id);
+    };
+    device.setCapabilityValue.mockImplementation(async (id, value) => {
+      const options = device.__options.get(id) || {};
+      const [min, max] = id.startsWith('target_temperature') ? [options.min ?? 4, options.max ?? 35] : [-Infinity, Infinity];
+      return set(id, typeof value === 'number' ? Math.min(Math.max(value, min), max) : value);
+    });
+  };
+
+  test('a hot water device whose temp 2 was added without options shows its value after the next start', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    // As the device on the dev twin: temp 2 stored and added on an update, without options, at 35
+    const asOnTheTwin = (created) => {
+      likeHomey(created);
+      created.__options.delete('target_temperature.hotWater2');
+      created.__values.set('target_temperature.hotWater2', 35);
+    };
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: asOnTheTwin });
+    await poller(setup).start();
+    expect(device.getCapabilityOptions('target_temperature.hotWater2')).toMatchObject({
+      // No ViCare device shows it, so this device keeps its history
+      title: expect.objectContaining({ en: 'Hot water 2', sv: 'Varmvatten 2' }), min: 10, max: 60, preventInsights: false,
+    });
+    expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(55);
+    expect(device.error).not.toHaveBeenCalledWith(expect.stringContaining('[options]'), expect.anything());
+  });
+
+  test('a value Homey shows otherwise than set gets the options set again, and is logged', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: likeHomey });
+    // Options that limit it to 35 °C, as if Homey had kept its own
+    device.__options.set('target_temperature.hotWater2', { ...device.__options.get('target_temperature.hotWater2'), max: 35 });
+    device.__values.set('target_temperature.hotWater2', 35);
+    await poller(setup).start();
+    expect(device.error).toHaveBeenCalledWith('[options] Homey shows 35 instead of 55 for target_temperature.hotWater2, setting its options again:', expect.any(String));
+    expect(device.getCapabilityValue('target_temperature.hotWater2')).toBe(55);
+    expect(device.log).toHaveBeenCalledWith('[options] target_temperature.hotWater2 shows 55 after its options were set again');
+
+    // Once per run: shown otherwise again, it is only logged
+    device.__options.set('target_temperature.hotWater2', { ...device.__options.get('target_temperature.hotWater2'), max: 35 });
+    device.__values.set('target_temperature.hotWater2', 30);
+    device.setCapabilityOptions.mockClear();
+    await poller(setup).start();
+    expect(device.setCapabilityOptions).not.toHaveBeenCalledWith('target_temperature.hotWater2', expect.anything());
+    expect(device.error).toHaveBeenCalledWith('[options] Homey shows 35 instead of 55 for target_temperature.hotWater2');
+  });
+
+  test('options that do not take are logged with what Homey shows', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const optionsNotTaken = (created) => {
+      likeHomey(created);
+      created.setCapabilityOptions.mockImplementation(async (id, options) => {
+        if (id !== 'target_temperature.hotWater2') created.__options.set(id, options);
+      });
+      created.__options.delete('target_temperature.hotWater2');
+    };
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, { prepare: optionsNotTaken });
+    expect(device.error).toHaveBeenCalledWith('[options] The options of target_temperature.hotWater2 did not take: Homey shows', 'none');
+  });
+
+  test('a set point Viessmann fails to write (HTTP 500) gets the user\'s text, keeps the old value and is not sent again', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'pyvicare/Vitocal262A_T2H-R290')[0], client);
+    const before = device.getCapabilityValue('target_temperature');
+    const failure = apiError({
+      status: 500, statusText: 'Internal Server Error', body: { viErrorId: 'abc', errorType: 'INTERNAL_SERVER_ERROR', message: '' },
+    });
+    client.executeCommand.mockRejectedValueOnce(failure);
+
+    await expect(device.__listeners.get('target_temperature')(before === 45 ? 46 : 45))
+      .rejects.toThrow(/^Viessmann could not carry out the change right now\. Try again in a while\.$/);
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+    expect(device.getCapabilityValue('target_temperature')).toBe(before);
+    // The log keeps the status and Viessmann's error
+    expect(device.error).toHaveBeenCalledWith('Error executing command:', failure);
+    expect(failure.message).toBe('Viessmann HTTP 500: Internal Server Error — INTERNAL_SERVER_ERROR');
+  });
+
   test('hot water off and heat again, back to the mode it had', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);
@@ -342,6 +718,182 @@ describe('writes', () => {
       feature: 'heating.dhw.temperature.main', command: 'setTargetTemperature', body: { temperature: 50 },
     }));
     expect(device.getCapabilityValue('target_temperature')).toBe(50);
+  });
+});
+
+describe('a write shows at once on every device of the same Viessmann device', () => {
+  const TWO_CIRCUITS = 'pyvicare/Vitocal250A_TwoCircuits';
+
+  // The ViCare device (circuit 1), both heating circuits and hot water, after a poll; the
+  // listeners record their calls
+  async function family(fixture = TWO_CIRCUITS) {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(fixture).features);
+    const main = await addMainDevice(setup, fixture, client);
+    const circuits = [];
+    for (const entry of entries('circuit', fixture)) circuits.push(await addExtraDevice(setup, 'circuit', entry, client));
+    const [circuitOne, circuitTwo] = circuits;
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', fixture)[0], client);
+    await poller(setup).start();
+    client.executeCommand.mockClear();
+    const listened = [];
+    for (const device of [main, circuitOne, circuitTwo, hotWater].filter(Boolean)) {
+      for (const [name, listener] of device.__listeners) {
+        device.__listeners.set(name, async (value) => {
+          listened.push(name);
+          return listener(value);
+        });
+      }
+    }
+    return {
+      setup, client, main, circuitOne, circuitTwo, hotWater, listened,
+    };
+  }
+
+  test('a heating set point: the ViCare device shows it on both of its set points, the other circuit keeps its own', async () => {
+    const {
+      client, main, circuitOne, circuitTwo, listened,
+    } = await family();
+    const otherCircuit = circuitTwo.getCapabilityValue('target_temperature');
+    await circuitOne.__listeners.get('target_temperature')(23);
+    expect(main.getCapabilityValue('target_temperature')).toBe(23);
+    expect(main.getCapabilityValue('target_temperature.heating')).toBe(23);
+    expect(circuitTwo.getCapabilityValue('target_temperature')).toBe(otherCircuit);
+    // One command, no listener of another device called, nothing sent again
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+    expect(listened).toEqual(['target_temperature']);
+
+    // The other way round, and a bridge that repeats the new value sends nothing
+    await main.__listeners.get('target_temperature.heating')(21);
+    expect(circuitOne.getCapabilityValue('target_temperature')).toBe(21);
+    expect(main.getCapabilityValue('target_temperature')).toBe(21);
+    await circuitOne.__listeners.get('target_temperature')(21);
+    await main.__listeners.get('target_temperature')(21);
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+  });
+
+  test('the operating mode: off on the circuit is hot water only on the ViCare device, and back', async () => {
+    const {
+      client, main, circuitOne, listened,
+    } = await family('vitocal_222');
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({ command: 'setMode', body: { mode: 'dhw' } }));
+    expect(main.getCapabilityValue('thermostat_mode.heating')).toBe('dhw');
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('off');
+
+    await main.__listeners.get('thermostat_mode.heating')('dhwAndHeating');
+    expect(circuitOne.getCapabilityValue('thermostat_mode')).toBe('heat');
+    expect(main.getCapabilityValue('thermostat_mode')).toBe('heat');
+    expect(client.executeCommand).toHaveBeenCalledTimes(2);
+    expect(listened).toEqual(['thermostat_mode', 'thermostat_mode.heating']);
+  });
+
+  test('the program, hot water set points and the one-time charge', async () => {
+    const { main, circuitOne, hotWater } = await family();
+    // A heating system that lets the app switch on comfort now
+    main._commands['heating.circuits.0.operating.programs.comfortHeating'].activate.isExecutable = true;
+    await main.writeCapability('thermostat_mode.heatingProgram', 'comfort');
+    expect(main.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+
+    await hotWater.__listeners.get('target_temperature')(51);
+    expect(main.getCapabilityValue('target_temperature.hotWater')).toBe(51);
+    await main.__listeners.get('target_temperature.hotWater')(48);
+    expect(hotWater.getCapabilityValue('target_temperature')).toBe(48);
+
+    await hotWater.__listeners.get('dhw_one_time_charge')(true);
+    expect(main.getCapabilityValue('thermostat_mode.hotWaterOneTimeCharge')).toBe('activate');
+  });
+
+  test('hot water 2 shows on the hot water device', async () => {
+    const { main, hotWater } = await family('vitocal_222');
+    await main.__listeners.get('target_temperature.hotWater2')(52);
+    expect(hotWater.getCapabilityValue('target_temperature.hotWater2')).toBe(52);
+  });
+
+  test('a write that fails or is refused shows nowhere', async () => {
+    const {
+      client, main, circuitOne,
+    } = await family();
+    const before = main.getCapabilityValue('target_temperature');
+    client.executeCommand.mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error' }));
+    await expect(circuitOne.__listeners.get('target_temperature')(23)).rejects.toThrow();
+    await expect(circuitOne.__listeners.get('target_temperature')(80)).rejects.toThrow();
+    expect(main.getCapabilityValue('target_temperature')).toBe(before);
+    expect(main.getCapabilityValue('target_temperature.heating')).toBe(before);
+  });
+
+  test('only the device written through checks the write; the next poll decides for every device', async () => {
+    const {
+      setup, main, circuitOne,
+    } = await family();
+    const before = main.getCapabilityValue('target_temperature');
+    await circuitOne.__listeners.get('target_temperature')(23);
+    expect(main.getCapabilityValue('target_temperature')).toBe(23);
+    expect([...circuitOne.getMonitor().writes.writes.keys()]).toEqual(['target_temperature']);
+    expect(main.getMonitor().writes.writes.size).toBe(0);
+    // Viessmann still reports the old set point
+    await poller(setup).start();
+    expect(main.getCapabilityValue('target_temperature')).toBe(before);
+  });
+
+  // The device's lines of writes from Homey (writeLog.js)
+  const writeLines = (device) => device.log.mock.calls.map(([line]) => line).filter((line) => typeof line === 'string' && line.startsWith('[write]'));
+
+  test('one log line per write from Homey: what was asked and what was sent, or why nothing was', async () => {
+    const {
+      client, main, circuitOne, hotWater,
+    } = await family('vitocal_222');
+    for (const device of [main, circuitOne, hotWater]) device.log.mockClear();
+
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw']);
+    // The sibling that shows it logs no write of its own
+    expect(writeLines(main)).toEqual([]);
+
+    await circuitOne.__listeners.get('thermostat_mode')('off');
+    await main.__listeners.get('thermostat_mode.heating')('dhwAndHeating');
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw', '[write] thermostat_mode off: unchanged, nothing sent']);
+    expect(writeLines(main)).toEqual(['[write] thermostat_mode.heating dhwAndHeating → setMode dhwAndHeating']);
+
+    // A mode the heating system already has, while the device showed none: nothing sent
+    circuitOne.__values.set('thermostat_mode', null);
+    client.executeCommand.mockClear();
+    await circuitOne.__listeners.get('thermostat_mode')('heat');
+    expect(client.executeCommand).not.toHaveBeenCalled();
+    expect(writeLines(circuitOne).pop()).toBe('[write] thermostat_mode heat: already in effect, nothing sent');
+
+    await hotWater.__listeners.get('target_temperature')(48);
+    expect(writeLines(hotWater)).toEqual(['[write] target_temperature 48 → setTargetTemperature 48']);
+
+    // No ids in the lines
+    const logged = JSON.stringify([main, circuitOne, hotWater].flatMap(writeLines));
+    expect(logged).not.toContain(String(IDS.installationId));
+    expect(logged).not.toContain(IDS.gatewaySerial);
+  });
+
+  test('a failed or refused write logs what was tried and why; the error reaches the user as before', async () => {
+    const { client, circuitOne } = await family('vitocal_222');
+    circuitOne.log.mockClear();
+    client.executeCommand.mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error', body: {} }));
+    await expect(circuitOne.__listeners.get('thermostat_mode')('off')).rejects.toThrow(t('flow.command_failed_temporarily'));
+    expect(writeLines(circuitOne)).toEqual(['[write] thermostat_mode off → setMode dhw failed (command_failed_temporarily)']);
+
+    // Refused before anything is sent: a value the circuit cannot take
+    await expect(circuitOne.__listeners.get('target_temperature')(99)).rejects.toThrow();
+    expect(writeLines(circuitOne).pop()).toMatch(/^\[write\] target_temperature 99: nothing sent \(.+\)$/);
+    expect(client.executeCommand).toHaveBeenCalledTimes(1);
+  });
+
+  test('writes at the same time keep their own commands in their lines', async () => {
+    const { main, circuitOne, hotWater } = await family('vitocal_222');
+    for (const device of [main, circuitOne, hotWater]) device.log.mockClear();
+    await Promise.all([
+      circuitOne.__listeners.get('target_temperature')(22),
+      hotWater.__listeners.get('target_temperature')(47),
+    ]);
+    expect(writeLines(circuitOne)).toEqual(['[write] target_temperature 22 → setTemperature 22']);
+    expect(writeLines(hotWater)).toEqual(['[write] target_temperature 47 → setTargetTemperature 47']);
   });
 });
 
@@ -401,12 +953,12 @@ describe('pairing', () => {
     const setup = extraHomey();
     const client = pairingClient([heating, roomControl], { 0: 'pyvicare/Vitocal250A_TwoCircuits', 'RoomControl-1': 'pyvicare/RoomControlOne' });
     const circuits = await setup.extra.circuit.onPairListDevices({ oAuth2Client: client });
-    expect(circuits.map((entry) => entry.name)).toEqual(['Vitocal 250 heating circuit 1', 'Vitocal 250 heating circuit 2']);
+    expect(circuits.map((entry) => entry.name)).toEqual(['Heating circuit 1', 'Heating circuit 2']);
     expect(client.getFeatures).toHaveBeenCalledTimes(1);
     const rooms = await setup.extra.room.onPairListDevices({ oAuth2Client: client });
     expect(rooms.map((entry) => entry.data.id)).toEqual(['0', '1', '2'].map((room) => `${pollingKey(ROOM_IDS)}-room-${room}`));
     const [hotWater] = await setup.extra.hotWater.onPairListDevices({ oAuth2Client: client });
-    expect(hotWater.name).toBe('Vitocal 250 hot water');
+    expect(hotWater.name).toBe('Hot water');
     // The log names models and counts, no ids
     expect(JSON.stringify(setup.extra.circuit.log.mock.calls)).not.toContain(IDS.gatewaySerial);
   });
@@ -438,10 +990,12 @@ describe('pairing', () => {
     expect([...handlers.keys()]).toEqual(expect.arrayContaining(['extra_intro', 'get_client_id', 'save_client_id']));
     const intro = await handlers.get('extra_intro')();
     expect(intro.title).toBe('Hot water as a thermostat');
-    expect(intro.paragraphs[0]).toContain('Google Home');
-    expect(intro.paragraphs[1]).toContain('no extra API calls');
-    expect(setup.extra.room.introTexts().paragraphs[1]).toContain('every 15 minutes');
-    expect(setup.extra.circuit.introTexts().paragraphs[0]).toContain('another zone');
+    // First that it is an add-on, and that the heat pump or boiler itself is added as ViCare
+    expect(intro.paragraphs[0]).toBe('This is an optional add-on to the ViCare device. To add your heat pump or boiler, also a heat pump for hot water only, choose ViCare.');
+    expect(intro.paragraphs[1]).toContain('Google Home');
+    expect(intro.paragraphs[2]).toContain('no extra API calls');
+    expect(setup.extra.room.introTexts().paragraphs[2]).toContain('every 15 minutes');
+    expect(setup.extra.circuit.introTexts().paragraphs[1]).toContain('another zone');
   });
 
   test('a failing pairing is logged and rethrown', async () => {
@@ -482,6 +1036,18 @@ test('the extra drivers\' pairing views are byte-identical copies of their canon
   if (stale.length > 0) throw new Error(`Pairing views out of date:\n  ${stale.join('\n  ')}`);
 });
 
+test('an extra device paired with the longer set point titles gets the short ones on its next start', async () => {
+  const setup = extraHomey();
+  const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features);
+  const [entry] = entries('hotWater', 'pyvicare/Vitocal250A_TwoCircuits');
+  const paired = JSON.parse(JSON.stringify(entry));
+  paired.capabilitiesOptions.target_temperature.title = { en: 'Hot water set point', sv: 'Börvärde varmvatten' };
+  const device = await addExtraDevice(setup, 'hotWater', paired, client);
+  expect(device.getCapabilityOptions('target_temperature').title).toMatchObject({ en: 'Hot water', sv: 'Varmvatten' });
+  const [circuit] = entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
+  expect(circuit.capabilitiesOptions.target_temperature.title).toMatchObject({ en: 'Room', sv: 'Rum' });
+});
+
 test('a hot water write that did not take is reported with its unit', async () => {
   const setup = extraHomey();
   const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal262A_T2H-R290').features);
@@ -495,6 +1061,56 @@ test('a hot water write that did not take is reported with its unit', async () =
   }
   expect(device.setWarning).toHaveBeenCalledWith(expect.stringMatching(/55 °C instead of 50 °C/));
   expect(device.getMonitor().writeProblem('thermostat_mode.unknown', 1, 2).options).toEqual({});
+});
+
+describe('history (Insights) kept once', () => {
+  const insights = (device) => Object.fromEntries(device.getCapabilities()
+    .filter((name) => name.startsWith('target_temperature') || name.startsWith('measure_temperature'))
+    .map((name) => [name, device.getCapabilityOptions(name).preventInsights === false]));
+
+  test('two circuits: the one the ViCare device follows logs there, the other one on its own device', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features);
+    const main = await addMainDevice(setup, 'pyvicare/Vitocal250A_TwoCircuits', client);
+    expect(main.getStoreValue('heatingCircuitId')).toBe('0');
+    const [circuitZero, circuitOne] = entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
+    const zero = await addExtraDevice(setup, 'circuit', circuitZero, client);
+    const one = await addExtraDevice(setup, 'circuit', circuitOne, client);
+    expect(insights(zero)).toEqual({ target_temperature: false });
+    expect(insights(one)).toEqual({ target_temperature: true });
+    expect([zero.getStoreValue('ownHistory'), one.getStoreValue('ownHistory')]).toEqual([undefined, true]);
+  });
+
+  test('without a ViCare device the extra devices keep their history; once they do, they keep it', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
+
+    // A ViCare device added later: logged twice rather than a history ended
+    await addMainDevice(setup, 'vitocal_222', client);
+    await device.onOAuth2Init();
+    expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
+  });
+
+  test('hot water with a ViCare device logs there only; nothing is decided while the ViCare driver is not ready', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    await addMainDevice(setup, 'vitocal_222', client);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(insights(device)).toEqual({ target_temperature: false, measure_temperature: false, 'target_temperature.hotWater2': false });
+
+    const early = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, {
+      prepare: (created) => {
+        // eslint-disable-next-line no-param-reassign
+        created.pollHost = () => {
+          throw new Error('Driver not initialized');
+        };
+      },
+    });
+    expect(early.getStoreValue('ownHistory')).toBeUndefined();
+    expect(early.getCapabilityOptions('target_temperature').preventInsights).toBe(true);
+  });
 });
 
 describe('health on the settings page', () => {
@@ -512,8 +1128,8 @@ describe('health on the settings page', () => {
 
     let health = await api.getHealth({ homey: setup.homey });
     expect(health.devices.map(({ name, intervalMinutes }) => [name, intervalMinutes])).toEqual([
-      ['Vitocal 250 heating circuit 1', 2],
-      ['Smart Climate room 1', 15],
+      ['Heating circuit 1', 2],
+      ['Room 1', 15],
     ]);
     expect(health.devices[0]).toMatchObject({
       account: 1, available: true, eventLogMinutes: 0, lastUpdateAt: expect.any(Number),
@@ -524,7 +1140,7 @@ describe('health on the settings page', () => {
     await addMainDevice(setup, 'pyvicare/Vitocal250A_TwoCircuits', heatPump);
     await addExtraDevice(setup, 'circuit', circuitOne, heatPump);
     health = await api.getHealth({ homey: setup.homey });
-    expect(health.devices.map(({ name }) => name)).toEqual(['Viessmann Vitocal 250', 'Smart Climate room 1']);
+    expect(health.devices.map(({ name }) => name)).toEqual(['Viessmann Vitocal 250', 'Room 1']);
     expect(health.accounts[0].plannedPerDay).toBe(720 + 96);
   });
 });

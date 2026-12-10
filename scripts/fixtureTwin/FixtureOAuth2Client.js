@@ -7,7 +7,8 @@
  *
  * The dev twin's OAuth client in fixture mode (`npm run homey:twin -- <command> --fixture <name>`,
  * see docs/TESTING.md). It answers from one bundled fixture instead of the Viessmann API: any
- * user name and password log in, the installation and features come from the fixture, and
+ * login is accepted (the twin's own login view sends made-up credentials, scripts/devTwin.js), the
+ * installation and features come from the fixture, and
  * commands change the fixture's values locally. Nothing reaches Viessmann, so no account and no
  * API quota are needed.
  *
@@ -74,12 +75,21 @@ function createFixtureClient(BaseClient, fixture) {
       this.log(`Fixture mode: answering from fixture "${fixture.name}", nothing is sent to Viessmann`);
     }
 
+    // The fixture twin's Client ID is a placeholder Viessmann does not know: no check
+    static async checkClientId() {
+      return 'ok';
+    }
+
+    // A fixture login works with any Client ID: like a real login, it marks the saved one as
+    // working, so that adding a device skips the Client ID step afterwards (older refs lack this)
     async onGetTokenByCredentials() {
       this._token = token();
+      this.rememberVerifiedClientId?.(this.homey?.settings?.get('clientId'));
       return this.getToken();
     }
 
     async onGetTokenByCode() {
+      this.rememberVerifiedClientId?.(this.homey?.settings?.get('clientId'));
       return token();
     }
 

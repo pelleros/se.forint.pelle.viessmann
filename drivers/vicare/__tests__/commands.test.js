@@ -14,6 +14,7 @@ const {
 } = require('../commands');
 const { getCapability, PATHS } = require('../config');
 const { ApiQuota, DAILY_LIMIT } = require('../../../lib/apiQuota');
+const sv = require('../../../locales/sv.json');
 
 const CURVE = 'heating.circuits.0.heating.curve';
 const METADATA = {
@@ -95,7 +96,7 @@ describe('sendFeatureCommand', () => {
       },
     })).rejects.toThrow('Error executing command: not on this circuit');
     await expect(sendFeatureCommand(target, CURVE, 'setCurve', { slope: 9, shift: 0 }))
-      .rejects.toThrow('Error executing command: slope is outside the supported range');
+      .rejects.toThrow('The value of slope is outside the range the heating system accepts.');
     expect(target.oAuth2Client.executeCommand).not.toHaveBeenCalled();
     expect(target.error).toHaveBeenCalledWith('Error executing command:', expect.any(Error));
   });
@@ -109,7 +110,7 @@ describe('sendFeatureCommand', () => {
   test('the account\'s refusal is the user\'s text as it is, after the checks, and nothing is sent', async () => {
     const { target } = exhaustedDevice();
     await expect(sendFeatureCommand(target, CURVE, 'setCurve', { slope: 9, shift: 0 }))
-      .rejects.toThrow('Error executing command: slope is outside the supported range');
+      .rejects.toThrow('The value of slope is outside the range the heating system accepts.');
     const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 1, shift: 0 }).catch((caught) => caught);
     expect(error.code).toBe('write_quota_reserved');
     expect(error.message).toMatch(/^The Viessmann account has only 0 API calls left today/);
@@ -141,6 +142,52 @@ describe('sendFeatureCommand', () => {
     const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 1, shift: 0 }).catch((caught) => caught);
     expect(error.message).toBe('Viessmann refused the change (Viessmann HTTP 403). This is sometimes a temporary fault at Viessmann; try again later.');
     expect(error.status).toBe(403);
+  });
+
+  test('a failure on Viessmann\'s side (5xx) asks to try again later, in the user\'s language; the log keeps the details', async () => {
+    for (const status of [500, 502, 503, 504]) {
+      const target = device();
+      const apiError = Object.assign(new Error(`Viessmann HTTP ${status}: Internal Server Error — INTERNAL_SERVER_ERROR`), { status });
+      target.oAuth2Client.executeCommand.mockRejectedValueOnce(apiError);
+      const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 1, shift: 0 }).catch((caught) => caught);
+      expect(error).toEqual(expect.objectContaining({
+        message: 'Viessmann could not carry out the change right now. Try again in a while.',
+        code: 'command_failed_temporarily',
+        status,
+        cause: apiError,
+      }));
+      expect(error.message).not.toMatch(/HTTP|INTERNAL_SERVER_ERROR/);
+      expect(target.error).toHaveBeenCalledWith('Error executing command:', apiError);
+      // Not sent again by itself
+      expect(target.oAuth2Client.executeCommand).toHaveBeenCalledTimes(1);
+    }
+
+    const swedish = device();
+    swedish.homey = { __: (key) => key.split('.').reduce((node, part) => node?.[part], sv) };
+    swedish.oAuth2Client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('Viessmann HTTP 500'), { status: 500 }));
+    await expect(sendFeatureCommand(swedish, CURVE, 'setCurve', { slope: 1, shift: 0 }))
+      .rejects.toThrow('Viessmann kunde inte genomföra ändringen just nu. Försök igen om en stund.');
+  });
+
+  test('a parameter the command does not take is refused in the user\'s language, naming it; the log keeps the detail', async () => {
+    const target = device();
+    const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 9, shift: 0 }).catch((caught) => caught);
+    expect(error).toEqual(expect.objectContaining({
+      message: 'The value of slope is outside the range the heating system accepts.', code: 'parameter_out_of_range',
+    }));
+    expect(error.cause.message).toBe('slope is outside the supported range');
+    expect(target.error).toHaveBeenCalledWith('Error executing command:', error.cause);
+    expect(target.oAuth2Client.executeCommand).not.toHaveBeenCalled();
+
+    // Homey fills in the tags of the user's text
+    const swedish = device();
+    swedish.homey = {
+      __: (key, tags = {}) => Object.entries(tags).reduce(
+        (text, [tag, value]) => text.split(`__${tag}__`).join(String(value)),
+        key.split('.').reduce((node, part) => node?.[part], sv),
+      ),
+    };
+    await expect(sendFeatureCommand(swedish, CURVE, 'setCurve', { shift: 0 })).rejects.toThrow('Kommandot behöver ett värde för slope.');
   });
 
   test('an API error keeps its cause, status and Retry-After', async () => {

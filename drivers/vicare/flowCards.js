@@ -40,8 +40,13 @@ const { PATHS, getCapability } = require('./config');
  * @property {string} [kind] how a card that does more than read or write its capability runs
  *   (see flowHandlers.js); cards without a kind read or write the capability directly
  * @property {string} [argument] the card's argument that a kind compares the value with
- *   (`equals`) or takes the value from (`chooseValue`)
+ *   (`equals`; `compare`, whose argument is `temperature` without one) or takes the value from
+ *   (`chooseValue`)
+ * @property {boolean} [choosable] an action's autocomplete offers only the values the device can
+ *   be set to now (a derived capability's `choices`), not every value it can show
  * @property {string} [token] the token that carries the new value (trigger kind `valueChanged`)
+ * @property {string} [titleToken] a second token with the new value's title in Homey's language
+ *   (trigger kind `valueChanged`; the title of the capability's enum value)
  * @property {boolean} [event] a trigger the app fires for an event (with its own tokens),
  *   not for a change of the capability's value; the capability is the card's $filter
  */
@@ -58,6 +63,10 @@ const FLOW_CONDITIONS = {
   BURNER_RUNNING: {
     id: 'burner-is-running',
     capability: capabilityOf(PATHS.BURNER),
+  },
+  HEATING_ROD_RUNNING: {
+    id: 'heating-rod-is-running',
+    capability: capabilityOf(PATHS.HEATING_ROD),
   },
   // The cards below fail while the value is unknown instead of answering false
   CIRCULATION_PUMP_RUNNING: {
@@ -85,6 +94,12 @@ const FLOW_CONDITIONS = {
     capability: capabilityOf(PATHS.HOT_WATER_TEMP),
     kind: 'compare',
   },
+  SYSTEM_PRESSURE_IS: {
+    id: 'system-pressure-is',
+    capability: capabilityOf(PATHS.SYSTEM_PRESSURE),
+    kind: 'compare',
+    argument: 'pressure',
+  },
   // Any numeric Viessmann feature by name (featureCards.js); every device, also in standard Flows
   FEATURE_VALUE_IS: {
     id: 'feature-value-is',
@@ -101,10 +116,17 @@ const FLOW_CONDITIONS = {
     kind: 'equals',
     argument: 'state',
   },
-  HEATING_PROGRAM_IS: {
-    id: 'heating-program-is',
+  // The device's own operating modes, as the circuit's card and the action offer them
+  DEVICE_OPERATING_MODE_IS: {
+    id: 'device-operating-mode-is',
+    capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
+    kind: 'chooseValue',
+    argument: 'mode',
+  },
+  DEVICE_PROGRAM_IS: {
+    id: 'device-program-is',
     capability: 'thermostat_mode.heatingProgram',
-    kind: 'equals',
+    kind: 'chooseValue',
     argument: 'program',
   },
   HOLIDAY_ACTIVE: {
@@ -202,9 +224,12 @@ const FLOW_ACTIONS = {
     kind: 'chooseValue',
     argument: 'mode',
   },
-  SET_HEATING_PROGRAM: {
-    id: 'set-heating-program',
+  SET_DEVICE_PROGRAM: {
+    id: 'set-device-program',
     capability: 'thermostat_mode.heatingProgram',
+    kind: 'chooseValue',
+    argument: 'program',
+    choosable: true,
   },
   SET_HEATING_REDUCED_TEMPERATURE: {
     id: 'set-heating-reduced-thermostat',
@@ -225,7 +250,7 @@ const FLOW_ACTIONS = {
     kind: 'endHoliday',
   },
   SET_HOT_WATER_MODE: {
-    id: 'set-hot-water-mode',
+    id: 'set-device-hot-water-mode',
     capability: capabilityOf(PATHS.HOT_WATER_MODE),
     kind: 'chooseValue',
     argument: 'mode',
@@ -239,9 +264,11 @@ const FLOW_ACTIONS = {
 // Triggers fire when their capability changes (device.setCapabilityValueIfPossible). Cards
 // with a kind fire only on a change from a known value (see flowHandlers.js): `turnedOn` and
 // `turnedOff` on booleans, `changed` with the new value as the `temperature` token,
-// `valueChanged` with the new value as the mapping's `token`
+// `valueChanged` with the new value as the mapping's `token` (and its title in Homey's language
+// as `titleToken`)
 /** @type {Record<string, FlowCardMapping>} */
 const FLOW_TRIGGERS = {
+  // Fired by featureUpdates.js → showValue with the tokens `mode` and `modeText` (its title)
   HEATING_MODE_CHANGED: {
     id: 'heating-mode-changed',
     capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
@@ -261,12 +288,14 @@ const FLOW_TRIGGERS = {
     capability: 'measure_operating_state',
     kind: 'valueChanged',
     token: 'state',
+    titleToken: 'stateText',
   },
   HEATING_PROGRAM_CHANGED: {
     id: 'heating-program-changed',
     capability: 'thermostat_mode.heatingProgram',
     kind: 'valueChanged',
     token: 'program',
+    titleToken: 'programText',
   },
   CIRCULATION_PUMP_STARTED: {
     id: 'circulation-pump-started',
@@ -302,6 +331,12 @@ const FLOW_TRIGGERS = {
     id: 'hot-water-temperature-changed',
     capability: capabilityOf(PATHS.HOT_WATER_TEMP),
     kind: 'changed',
+  },
+  SYSTEM_PRESSURE_CHANGED: {
+    id: 'system-pressure-changed',
+    capability: capabilityOf(PATHS.SYSTEM_PRESSURE),
+    kind: 'valueChanged',
+    token: 'pressure',
   },
   // Events, fired by deviceMonitor.js (offered on every device: alarm_problem is on every device)
   FAULT_REPORTED: {
@@ -346,15 +381,15 @@ const CIRCUIT_FLOW_CARDS = {
       id: 'set-circuit-operating-mode', capability: OPERATING_MODE, kind: 'chooseValue', argument: 'mode',
     },
     SET_PROGRAM: {
-      id: 'set-circuit-program', capability: PROGRAM, kind: 'chooseValue', argument: 'program',
+      id: 'set-circuit-program', capability: PROGRAM, kind: 'chooseValue', argument: 'program', choosable: true,
     },
   },
   triggers: {
     OPERATING_MODE_CHANGED: {
-      id: 'circuit-operating-mode-changed', capability: OPERATING_MODE, kind: 'valueChanged', token: 'mode',
+      id: 'circuit-operating-mode-changed', capability: OPERATING_MODE, kind: 'valueChanged', token: 'mode', titleToken: 'modeText',
     },
     PROGRAM_CHANGED: {
-      id: 'circuit-program-changed', capability: PROGRAM, kind: 'valueChanged', token: 'program',
+      id: 'circuit-program-changed', capability: PROGRAM, kind: 'valueChanged', token: 'program', titleToken: 'programText',
     },
   },
 };

@@ -2,7 +2,7 @@
   "settings": {
     "title": "Viessmann-ontwikkelaarsaccount",
     "subtitle": "Viessmann Client ID",
-    "bodytext": "Met het gratis API-abonnement van Viessmann heeft elke gebruiker een eigen Client ID nodig. Dat kost ongeveer vijf minuten:",
+    "bodytext": "Met het gratis API-abonnement van Viessmann heeft elke gebruiker een eigen Client ID nodig. Homey vraagt erom wanneer je je eerste apparaat toevoegt; hier kun je hem later wijzigen. Aanmaken kost ongeveer vijf minuten:",
     "steps": {
       "portal": "Open het Viessmann-ontwikkelaarsportaal en log in met je ViCare-account (hetzelfde e-mailadres en wachtwoord als in de ViCare-app):",
       "client": "Voeg een nieuwe client toe en geef hem een naam, bijvoorbeeld Homey. Viessmann staat maar één client per account toe: heb je er al een (bijvoorbeeld voor Home Assistant), gebruik die dan en voeg de redirect URI uit stap 4 eraan toe.",
@@ -27,7 +27,7 @@
       },
       "no_devices": {
         "title": "Inloggen lukt, maar er worden geen apparaten gevonden of er verschijnt een onbekende fout",
-        "fix": "Controleer of je verwarming in de ViCare-app staat en online is. Zorg dat de Client ID hierboven was opgeslagen voordat je begon met het toevoegen van het apparaat. Heb je hem net pas opgeslagen of gewijzigd? Sluit dan het venster voor het toevoegen van apparaten en begin opnieuw."
+        "fix": "Controleer of je verwarming in de ViCare-app staat en online is. Heb je de Client ID hierboven opgeslagen of gewijzigd terwijl het venster voor het toevoegen van apparaten open was? Sluit dat venster dan en begin opnieuw."
       },
       "no_oauth2_client": {
         "title": "\"No OAuth2 Client Found\" bij het maken van het rapport",
@@ -45,7 +45,7 @@
     },
     "extra_devices": {
       "title": "Optionele extra apparaten",
-      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" Verwarmingscircuit (thermostaat), Warm water (thermostaat) en Smart Climate-kamer. Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, Google Home, spraak), warm water voor Google Home of spraak, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
+      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit (aanvulling), ViCare – warm water (aanvulling) en ViCare – Smart Climate-kamer (aanvulling). Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, spraakassistenten zoals Google Home of Amazon Alexa), warm water voor spraakassistenten, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
     },
     "health": {
       "title": "Status",
@@ -73,7 +73,6 @@
     }
   },
   "pair": {
-    "no_client_id": "Er is nog geen Viessmann Client ID opgeslagen. Open de instellingen van de app Viessmann ViCare, maak daar volgens de stappen een Client ID aan, sla hem op en voeg het apparaat daarna opnieuw toe.",
     "api_limit": "De limiet van de Viessmann-API is bereikt. Probeer het na __time__ opnieuw.",
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; probeer het later opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
     "no_installations": "Er is geen verwarming gevonden voor dit Viessmann-account. Controleer in de ViCare-app dat je verwarming is ingesteld voor het account waarmee je bent ingelogd.",
@@ -89,6 +88,9 @@
       "intro": "Het gratis API-abonnement van Viessmann heeft een eigen Client ID nodig. Het duurt ongeveer vijf minuten en hoeft maar één keer:",
       "step": "Sla de client op in het portaal, kopieer de Client ID en plak die hieronder.",
       "continue": "Opslaan en inloggen bij Viessmann",
+      "not_verified": "Met deze Client ID is nog geen inlog gelukt. Controleer of het de Client ID uit het portaal is en niet de naam van de client, en log opnieuw in.",
+      "unknown": "Viessmann kent deze Client ID niet. Controleer of je de Client ID van de client uit het portaal hebt gekopieerd en niet de naam.",
+      "redirect_uri": "Bij deze client ontbreekt de redirect URI. Voeg __uri__ toe aan de client in het Viessmann-ontwikkelaarsportaal, sla hem op en probeer het opnieuw.",
       "invalid": "Dit lijkt geen Client ID. Kopieer hem uit de client in het Viessmann-ontwikkelaarsportaal; hij bevat geen spaties."
     },
     "check": {
@@ -103,18 +105,21 @@
     },
     "extra": {
       "next": "Volgende",
-      "circuit_name": "__model__ verwarmingscircuit __circuit__",
-      "hot_water_name": "__model__ warm water",
-      "room_name": "Smart Climate-kamer __room__",
+      "addon": "Dit is een optionele aanvulling op het ViCare-apparaat. Kies ViCare voor je warmtepomp of ketel, ook voor een warmtepomp alleen voor warm water.",
+      "circuit_name": "Verwarmingscircuit __circuit__",
+      "circuit_name_model": "__model__ verwarmingscircuit __circuit__",
+      "hot_water_name": "Warm water",
+      "hot_water_name_model": "__model__ warm water",
+      "room_name": "Kamer __room__",
       "circuit": {
         "title": "Verwarmingscircuit als thermostaat",
-        "who": "Voeg dit toe voor elk verwarmingscircuit dat je als eigen thermostaat wilt: in een andere zone, in het klimaatoverzicht van Homey of om met Google Home of met spraak te bedienen. Anders heb je het niet nodig: het ViCare-apparaat toont en bedient de verwarming al.",
+        "who": "Voeg dit toe voor elk verwarmingscircuit dat je als eigen thermostaat wilt: in een andere zone, in het klimaatoverzicht van Homey of om te bedienen met spraakassistenten zoals Google Home of Amazon Alexa. Anders heb je het niet nodig: het ViCare-apparaat toont en bedient de verwarming al.",
         "shared": "Het gebruikt de Viessmann-aanmelding en de updates van het ViCare-apparaat: geen tweede aanmelding en geen extra API-aanroepen. Het werkt ook zonder het ViCare-apparaat.",
         "none": "Dit Viessmann-account heeft geen verwarmingscircuit dat de app als thermostaat kan toevoegen."
       },
       "hotWater": {
         "title": "Warm water als thermostaat",
-        "who": "Voeg dit toe als je warm water met Google Home of met spraak wilt bedienen, of in het klimaatoverzicht van Homey wilt zien: het verschijnt als thermostaat met de gewenste en de gemeten warmwatertemperatuur. Geef het een eigen zone en een duidelijke naam, zodat een opdracht voor alle thermostaten het niet verandert en de temperatuur niet als kamertemperatuur telt.",
+        "who": "Voeg dit toe als je warm water met spraakassistenten zoals Google Home of Amazon Alexa wilt bedienen, of in het klimaatoverzicht van Homey wilt zien: het verschijnt als thermostaat met de gewenste en de gemeten warmwatertemperatuur. Geef het een eigen zone en een duidelijke naam, zodat een opdracht voor alle thermostaten het niet verandert en de temperatuur niet als kamertemperatuur telt.",
         "shared": "Het gebruikt de Viessmann-aanmelding en de updates van het ViCare-apparaat: geen tweede aanmelding en geen extra API-aanroepen. Het werkt ook zonder het ViCare-apparaat.",
         "none": "Dit Viessmann-account heeft geen warm water met een gewenste temperatuur dat de app kan toevoegen."
       },
@@ -141,7 +146,16 @@
     "fault_notification": "__device__: de verwarming meldt storing __code__.",
     "frozen": "Viessmann heeft sinds __time__ geen nieuwe waarden gestuurd. Meestal helpt het om de internetmodule van de verwarming opnieuw te starten: haal de stekker van de Vitoconnect een minuut uit het stopcontact, of zet de verwarming uit en weer aan als de module ingebouwd is.",
     "write_not_applied": "De verwarming heeft de wijziging niet overgenomen: __capability__ is __actual__ in plaats van __wanted__.",
-    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw."
+    "write_not_applied_set_point": "De verwarming heeft de wijziging niet overgenomen: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
+    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw.",
+    "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
+    "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",
+    "refresh_failed": "__device__: de Viessmann-functies konden niet opnieuw worden ingelezen. __reason__",
+    "refresh_retry": "Probeer het over een paar minuten opnieuw.",
+    "sort_done": "__device__: de waarden zijn gesorteerd. Verplaatst: __count__.",
+    "sort_tile": "Toont de tegel geen waarde meer, kies die dan opnieuw in de instellingen van het apparaat.",
+    "sort_unchanged": "__device__: de waarden stonden al op volgorde.",
+    "sort_failed": "__device__: het sorteren van de waarden is gestopt. Een ontbrekende waarde komt terug wanneer de app opnieuw start."
   },
   "flow": {
     "value_unknown": "Nog geen actuele waarde van Viessmann. Probeer het opnieuw na de volgende update.",
@@ -158,6 +172,17 @@
     "write_burst": "Te veel wijzigingen voor dit Viessmann-account in korte tijd (hoogstens __limit__ per 10 minuten voor al zijn apparaten). Probeer het over __minutes__ minuten opnieuw.",
     "program_follows_schedule": "Normaal en verlaagd volgen het tijdprogramma van het apparaat en kunnen niet direct worden gekozen. De keuze beëindigt comfort of eco als een van beide aan staat.",
     "program_not_available": "Dit apparaat heeft dat programma niet.",
+    "command_not_executable": "De verwarming staat deze wijziging niet toe in de huidige bedrijfsmodus of het huidige programma.",
+    "command_not_supported": "De verwarming biedt deze wijziging niet aan.",
+    "command_failed_temporarily": "Viessmann kon de wijziging nu niet uitvoeren. Probeer het over een tijdje opnieuw.",
+    "parameter_missing": "De opdracht heeft een waarde nodig voor __parameter__.",
+    "parameter_wrong_type": "De waarde van __parameter__ heeft het verkeerde type.",
+    "parameter_value_not_supported": "De verwarming accepteert __value__ niet voor __parameter__.",
+    "parameter_out_of_range": "De waarde van __parameter__ valt buiten het bereik dat de verwarming accepteert.",
+    "parameter_step": "De waarde van __parameter__ moet in stappen van __step__ gaan.",
+    "parameter_length": "De waarde van __parameter__ is te lang of te kort.",
+    "program_not_switchable": "Bij deze verwarming kan de app dat programma niet inschakelen.",
+    "no_program_to_choose": "Het programma van deze verwarming volgt het tijdprogramma: een Flow kan het niet wisselen.",
     "mode_not_available": "Dit apparaat heeft daarvoor geen bedrijfsmodus.",
     "holiday_invalid_date": "Voer de vakantiedatums in als DD-MM-JJJJ.",
     "holiday_end_before_start": "Het vakantieprogramma moet na de start eindigen."

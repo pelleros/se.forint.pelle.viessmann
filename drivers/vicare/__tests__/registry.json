@@ -9,7 +9,8 @@
     "The extra devices' drivers (drivers) are guarded too: their id, class, data.id, capabilities and",
     "store keys are frozen once released.",
     "New identifiers: add them here in the same change. Deliberately retiring a capability: move it",
-    "from 'capabilities' to 'retiredCapabilities' with a note on why and what replaced it."
+    "from 'capabilities' to 'retiredCapabilities' with a note on why and what replaced it.",
+    "'unusableFlowCardIds' lists card ids no card may ever have, with a note on why."
   ],
   "capabilities": [
     "measure_burner_active",
@@ -80,6 +81,7 @@
     "measure_gas_yesterday.hotWater",
     "alarm_problem",
     "button.refreshFeatures",
+    "button.sortCapabilities",
     "target_temperature",
     "measure_temperature",
     "thermostat_mode",
@@ -102,12 +104,16 @@
     "measure_scop_number.dhw",
     "measure_spf_number.total",
     "measure_spf_number.heating",
-    "measure_spf_number.dhw"
+    "measure_spf_number.dhw",
+    "measure_pressure.system"
   ],
   "retiredCapabilities": {
     "measure_something_active.compressor": "Renamed to measure_compressor_active in commit d9a0906 (v1.0.11). Users lost their compressor Insights history at the time.",
     "measure_something_number.compressorHours": "Renamed to measure_compressor_number.compressorHours in commit d9a0906 (v1.0.11).",
     "measure_something_number.compressorStarts": "Renamed to measure_compressor_number.compressorStarts in commit d9a0906 (v1.0.11)."
+  },
+  "unusableFlowCardIds": {
+    "set-hot-water-mode": "Saved Flows already refer to this id for a card this app never had: a card with it would be bound to those Flows."
   },
   "flowCards": {
     "conditions": {
@@ -115,6 +121,9 @@
         "args": {}
       },
       "burner-is-running": {
+        "args": {}
+      },
+      "heating-rod-is-running": {
         "args": {}
       },
       "circulation-pump-is-running": {
@@ -156,6 +165,17 @@
           }
         }
       },
+      "system-pressure-is": {
+        "args": {
+          "comparison": {
+            "type": "dropdown",
+            "values": ["above", "below"]
+          },
+          "pressure": {
+            "type": "number"
+          }
+        }
+      },
       "feature-value-is": {
         "args": {
           "feature": {
@@ -181,11 +201,17 @@
           }
         }
       },
-      "heating-program-is": {
+      "device-operating-mode-is": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          }
+        }
+      },
+      "device-program-is": {
         "args": {
           "program": {
-            "type": "dropdown",
-            "values": ["normal", "reduced", "comfort", "eco"]
+            "type": "autocomplete"
           }
         }
       },
@@ -341,11 +367,10 @@
           }
         }
       },
-      "set-heating-program": {
+      "set-device-program": {
         "args": {
           "program": {
-            "type": "dropdown",
-            "values": ["normal", "reduced", "comfort", "eco"]
+            "type": "autocomplete"
           }
         }
       },
@@ -376,7 +401,7 @@
       "end-holiday": {
         "args": {}
       },
-      "set-hot-water-mode": {
+      "set-device-hot-water-mode": {
         "args": {
           "mode": {
             "type": "autocomplete"
@@ -409,7 +434,8 @@
       "heating-mode-changed": {
         "args": {},
         "tokens": {
-          "mode": "string"
+          "mode": "string",
+          "modeText": "string"
         }
       },
       "circulation-pump-started": {
@@ -440,6 +466,12 @@
         "args": {},
         "tokens": {
           "temperature": "number"
+        }
+      },
+      "system-pressure-changed": {
+        "args": {},
+        "tokens": {
+          "pressure": "number"
         }
       },
       "fault-reported": {
@@ -488,25 +520,29 @@
       "operating-state-changed": {
         "args": {},
         "tokens": {
-          "state": "string"
+          "state": "string",
+          "stateText": "string"
         }
       },
       "heating-program-changed": {
         "args": {},
         "tokens": {
-          "program": "string"
+          "program": "string",
+          "programText": "string"
         }
       },
       "circuit-operating-mode-changed": {
         "args": {},
         "tokens": {
-          "mode": "string"
+          "mode": "string",
+          "modeText": "string"
         }
       },
       "circuit-program-changed": {
         "args": {},
         "tokens": {
-          "program": "string"
+          "program": "string",
+          "programText": "string"
         }
       }
     }
@@ -533,13 +569,13 @@
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-circuit-<part>",
       "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "thermostat_mode.heating", "thermostat_mode.heatingProgram"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory"]
     },
     "hot-water": {
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-hotwater",
-      "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "version", "lastHotWaterMode"]
+      "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "target_temperature.hotWater2", "dhw_one_time_charge"],
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "version", "lastHotWaterMode", "ownHistory"]
     },
     "room": {
       "class": "sensor",

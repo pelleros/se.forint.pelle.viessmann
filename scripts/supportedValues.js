@@ -155,6 +155,9 @@ function render(matrix, extraMatrix) {
     '',
     '¹ Not shown on the device: used by Flows, voice assistants and Insights. The device shows the same setting once.',
     '',
+    'The COP values are long-term averages the heat pump works out itself and change slowly: use them to follow its '
+      + 'efficiency over months, not to control anything.',
+    '',
     '## Overview',
     '',
     '| Model | Values | Flow cards | Optional extra devices |',

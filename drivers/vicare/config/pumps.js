@@ -79,9 +79,9 @@ const FEATURES = {
       title: {
         en: 'Heating circulation pump',
         de: 'Heizkreispumpe',
-        nl: 'Circulatiepomp verwarming',
+        nl: 'Verwarmingspomp',
         fr: 'Circulateur chauffage',
-        sv: 'Cirkulationspump värme',
+        sv: 'Värmekretspump',
         pl: 'Pompa obiegu grzewczego',
       },
       insightsTitleTrue: {
@@ -109,7 +109,7 @@ const FEATURES = {
         de: 'Zirkulationspumpe Warmwasser',
         nl: 'Circulatiepomp warm water',
         fr: 'Pompe de bouclage eau chaude',
-        sv: 'Cirkulationspump varmvatten',
+        sv: 'VVC-pump',
         pl: 'Pompa cyrkulacyjna cwu',
       },
       insightsTitleTrue: {

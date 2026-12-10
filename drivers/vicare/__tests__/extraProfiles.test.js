@@ -8,9 +8,10 @@
 
 const {
   capabilitiesFor, optionsFor, pollPaths, responseFor, newPaths, valuesFor, writableCapability, shownFrom,
-  hotWaterModes, hotWaterModeFor, profileOf,
+  hotWaterModes, hotWaterModeFor, keepsOwnHistory, profileOf,
 } = require('../extraProfiles');
 const { readDeviceMetadata } = require('../deviceMetadata');
+const { PATHS } = require('../config');
 const { featureMapper } = require('../featureMapper');
 const { MODE_TITLES } = require('../config/modes');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
@@ -139,13 +140,42 @@ describe('hot water', () => {
   test('a set point with the API\'s limits, the cylinder temperature, and heat/off where hot water can be switched off', () => {
     const context = metadata('pyvicare/Vitocal262A_T2H-R290');
     expect(hotWaterModes(context)).toEqual(['efficient', 'off']);
-    expect(capabilitiesFor('hotWater', context)).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode']);
+    expect(capabilitiesFor('hotWater', context)).toEqual(['target_temperature', 'measure_temperature', 'thermostat_mode', 'dhw_one_time_charge']);
     const options = optionsFor('hotWater', context);
     expect(options.target_temperature).toMatchObject({ units: '°C', min: expect.any(Number), max: expect.any(Number) });
     expect(options.thermostat_mode.values.map((value) => value.id)).toEqual(['heat', 'off']);
     expect([options.target_temperature.preventInsights, options.measure_temperature.preventInsights]).toEqual([true, true]);
     // Without an off mode: no thermostat mode (heat only)
-    expect(capabilitiesFor('hotWater', metadata('vitocal_222'))).toEqual(['target_temperature', 'measure_temperature']);
+    expect(capabilitiesFor('hotWater', metadata('vitocal_222')))
+      .toEqual(['target_temperature', 'measure_temperature', 'target_temperature.hotWater2', 'dhw_one_time_charge']);
+  });
+
+  test('the second set point and the one-time charge, where the device has them', () => {
+    const context = metadata('vitocal_222');
+    const options = optionsFor('hotWater', context);
+    expect(options['target_temperature.hotWater2']).toMatchObject({
+      title: { en: 'Hot water 2', sv: 'Varmvatten 2' }, units: '°C', min: expect.any(Number), max: expect.any(Number), preventInsights: true,
+    });
+    expect(options.dhw_one_time_charge).toEqual({ title: expect.objectContaining({ en: 'One-time charge', sv: 'Engångsladdning' }) });
+    expect(Object.keys(options.dhw_one_time_charge.title).sort()).toEqual(['de', 'en', 'fr', 'nl', 'pl', 'sv']);
+    // Without temp 2 (a device that has the charge only)
+    expect(capabilitiesFor('hotWater', metadata('pyvicare/Vitocal250A'))).not.toContain('target_temperature.hotWater2');
+
+    const response = responseFor('hotWater', context, features('vitocal_222'));
+    const values = valuesFor('hotWater', context, response, readings(response));
+    expect(values.get('target_temperature.hotWater2').value).toBe(55);
+    expect(values.get('dhw_one_time_charge').value).toBe(false);
+    const charging = new Map([['thermostat_mode.hotWaterOneTimeCharge', { value: true, gone: false }]]);
+    expect(valuesFor('hotWater', context, response, charging).get('dhw_one_time_charge').value).toBe(true);
+
+    // Written through the ViCare device's charge: its command, shown at once
+    const toggle = writableCapability('hotWater', context, 'dhw_one_time_charge');
+    expect(toggle.source).toBe('thermostat_mode.hotWaterOneTimeCharge');
+    expect([true, false].map((value) => toggle.toSource(value, { current: undefined, context }))).toEqual(['activate', 'deactivate']);
+    expect(() => toggle.toSource('on', { current: undefined, context })).toThrow('Unknown one-time charge value');
+    expect(shownFrom('hotWater', context, 'thermostat_mode.hotWaterOneTimeCharge', 'activate')).toEqual([{ name: 'dhw_one_time_charge', value: true }]);
+    expect(shownFrom('hotWater', context, 'thermostat_mode.hotWaterOneTimeCharge', null)).toEqual([{ name: 'dhw_one_time_charge', value: null }]);
+    expect(writableCapability('hotWater', context, 'target_temperature.hotWater2').source).toBe('target_temperature.hotWater2');
   });
 
   test('values: off is off, every other mode heats', () => {
@@ -206,4 +236,25 @@ describe('room', () => {
 
 test('an unknown kind is refused', () => {
   expect(() => profileOf('boiler', {})).toThrow('Unknown kind');
+});
+
+describe('history kept once', () => {
+  test('a circuit or hot water keeps its own history where no ViCare device shows it; rooms always do', () => {
+    expect(keepsOwnHistory('circuit', '1', [{ heatingCircuitId: '0' }])).toBe(true);
+    expect(keepsOwnHistory('circuit', '0', [{ heatingCircuitId: '0' }])).toBe(false);
+    expect(keepsOwnHistory('circuit', '0', [])).toBe(true);
+    expect(keepsOwnHistory('hotWater', '0', [{ heatingCircuitId: '1' }])).toBe(false);
+    expect(keepsOwnHistory('hotWater', '0', [])).toBe(true);
+    expect(keepsOwnHistory('room', undefined, [{ heatingCircuitId: '0' }])).toBe(true);
+  });
+
+  test('the circuit\'s set point and room temperature log Insights exactly where decided', () => {
+    const context = { ...metadata('pyvicare/Vitocal250A_TwoCircuits'), features: [PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE] };
+    const logs = (ownHistory) => {
+      const options = optionsFor('circuit', { ...context, ownHistory });
+      return [options.target_temperature.preventInsights, options.measure_temperature.preventInsights];
+    };
+    expect(logs(true)).toEqual([false, false]);
+    expect(logs(false)).toEqual([true, true]);
+  });
 });

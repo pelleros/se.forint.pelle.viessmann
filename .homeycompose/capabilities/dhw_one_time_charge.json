@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "One-time charge",
+    "de": "Einmalige Warmwasserbereitung",
+    "nl": "Eenmalig opwarmen",
+    "fr": "Charge unique",
+    "sv": "Engångsladdning",
+    "pl": "Jednorazowy podgrzew"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "toggle",
+  "uiQuickAction": false,
+  "icon": "/assets/hotwater.svg"
+}

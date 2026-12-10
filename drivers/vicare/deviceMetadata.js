@@ -135,6 +135,7 @@ async function applyMetadata(device, metadata) {
   device._constraints = metadata.constraints;
   device._operatingModes = metadata.operatingModes;
   device._commands = metadata.commandMetadata;
+  device._commandsReadAt = Date.now();
   await device.initializeCapabilities();
   await device.updateCapabilityOptions();
   await device.initializeOperatingModes();

@@ -46,7 +46,7 @@ describe('Config funktioner', () => {
             },
           },
           capabilityOptions: {
-            title: { en: 'Hot water set point' },
+            title: { en: 'Hot water' },
             units: '°C',
             min: 10,
             max: 60,
@@ -66,7 +66,7 @@ describe('Config funktioner', () => {
             },
           },
           capabilityOptions: {
-            title: { en: 'Hot water set point 2' },
+            title: { en: 'Hot water 2' },
             units: '°C',
             min: 10,
             max: 60,
@@ -105,7 +105,7 @@ describe('Config funktioner', () => {
           },
           capabilityOptions: {
             title: {
-              en: 'Room target temperature',
+              en: 'Room',
               de: 'Raum-Solltemperatur',
               nl: 'Gewenste kamertemperatuur',
               fr: 'Température ambiante souhaitée',
@@ -131,7 +131,7 @@ describe('Config funktioner', () => {
             false: 'deactivate',
           },
           capabilityOptions: {
-            title: { en: 'Hot water one time charge' },
+            title: { en: 'Hot water one-time charge' },
             values: [{
               id: 'activate',
               title: { en: 'Active' },
@@ -267,7 +267,7 @@ describe('Config funktioner', () => {
             computed: 'startsToday',
             capabilityOptions: {
               title: {
-                en: 'Compressor starts today',
+                en: 'Starts today (compressor)',
                 de: 'Verdichterstarts heute',
                 nl: 'Compressorstarts vandaag',
                 fr: 'Démarrages du compresseur aujourd\'hui',
@@ -291,7 +291,7 @@ describe('Config funktioner', () => {
             computed: 'startsYesterday',
             capabilityOptions: {
               title: {
-                en: 'Compressor starts yesterday',
+                en: 'Starts yesterday (compressor)',
                 de: 'Verdichterstarts gestern',
                 nl: 'Compressorstarts gisteren',
                 fr: 'Démarrages du compresseur hier',
@@ -315,7 +315,7 @@ describe('Config funktioner', () => {
             computed: 'startsLastHour',
             capabilityOptions: {
               title: {
-                en: 'Compressor starts in the last hour',
+                en: 'Starts in the last hour (compressor)',
                 de: 'Verdichterstarts in der letzten Stunde',
                 nl: 'Compressorstarts in het afgelopen uur',
                 fr: 'Démarrages du compresseur dans la dernière heure',
@@ -339,7 +339,7 @@ describe('Config funktioner', () => {
             computed: 'runtimePerStartYesterday',
             capabilityOptions: {
               title: {
-                en: 'Compressor run time per start yesterday',
+                en: 'Run time per start yesterday (compressor)',
                 de: 'Verdichterlaufzeit pro Start gestern',
                 nl: 'Compressorlooptijd per start gisteren',
                 fr: 'Durée de marche du compresseur par démarrage hier',
@@ -407,7 +407,7 @@ describe('Config funktioner', () => {
             computed: 'startsToday',
             capabilityOptions: {
               title: {
-                en: 'Burner starts today',
+                en: 'Starts today (burner)',
                 de: 'Brennerstarts heute',
                 nl: 'Branderstarts vandaag',
                 fr: 'Démarrages du brûleur aujourd\'hui',
@@ -431,7 +431,7 @@ describe('Config funktioner', () => {
             computed: 'startsYesterday',
             capabilityOptions: {
               title: {
-                en: 'Burner starts yesterday',
+                en: 'Starts yesterday (burner)',
                 de: 'Brennerstarts gestern',
                 nl: 'Branderstarts gisteren',
                 fr: 'Démarrages du brûleur hier',
@@ -455,7 +455,7 @@ describe('Config funktioner', () => {
             computed: 'startsLastHour',
             capabilityOptions: {
               title: {
-                en: 'Burner starts in the last hour',
+                en: 'Starts in the last hour (burner)',
                 de: 'Brennerstarts in der letzten Stunde',
                 nl: 'Branderstarts in het afgelopen uur',
                 fr: 'Démarrages du brûleur dans la dernière heure',
@@ -479,7 +479,7 @@ describe('Config funktioner', () => {
             computed: 'runtimePerStartYesterday',
             capabilityOptions: {
               title: {
-                en: 'Burner run time per start yesterday',
+                en: 'Run time per start yesterday (burner)',
                 de: 'Brennerlaufzeit pro Start gestern',
                 nl: 'Branderlooptijd per start gisteren',
                 fr: 'Durée de marche du brûleur par démarrage hier',
@@ -560,7 +560,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.total',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP total' },
+            title: { en: 'COP total (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,
@@ -572,7 +572,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.heating',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP heating' },
+            title: { en: 'COP heating (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,
@@ -584,7 +584,7 @@ describe('Config funktioner', () => {
           capabilityName: 'measure_cop_number.dhw',
           propertyPath: 'value.value',
           capabilityOptions: {
-            title: { en: 'COP hot water' },
+            title: { en: 'COP hot water (average)' },
             decimals: 1,
             preventInsights: false,
             preventTag: false,
@@ -739,7 +739,7 @@ describe('Config funktioner', () => {
           command: { name: 'setTemperature', parameterMapping: { value: 'targetTemperature' } },
           capabilityOptions: {
             title: {
-              en: 'Reduced temperature', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur',
+              en: 'Reduced', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur',
             },
             units: '°C',
             min: 10,
@@ -756,7 +756,7 @@ describe('Config funktioner', () => {
           command: { name: 'setTemperature', parameterMapping: { value: 'targetTemperature' } },
           capabilityOptions: {
             title: {
-              en: 'Comfort temperature', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur',
+              en: 'Comfort', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur',
             },
             units: '°C',
             min: 10,
@@ -918,6 +918,20 @@ describe('Config funktioner', () => {
                 nl: 'Leest de datapunten van je verwarming opnieuw bij Viessmann in en voegt waarden toe die ze nu meldt. Er wordt niets verwijderd. Gebruikt enkele API-aanroepen.',
                 fr: 'Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu\'il signale maintenant. Rien n\'est supprimé. Utilise quelques appels API.',
                 sv: 'Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.',
+              },
+            },
+          },
+          {
+            capabilityName: 'button.sortCapabilities',
+            propertyPath: 'entries.value',
+            computed: 'action',
+            capabilityOptions: {
+              maintenanceAction: true,
+              title: { en: 'Sort values' },
+              desc: {
+                en: 'Puts the values in the order a newly added device has them, by removing each value that is out of place and adding it again '
+                  + 'with its settings and last value. Insights history and Flows are kept.'
+                  + ' If the tile stops showing a value, choose it again in the device\'s settings.',
               },
             },
           },
@@ -1105,6 +1119,19 @@ describe('Config funktioner', () => {
             },
           },
         ],
+      },
+      'heating.sensors.pressure.supply': {
+        capabilities: [{
+          capabilityName: 'measure_pressure.system',
+          propertyPath: 'value.value',
+          capabilityOptions: {
+            title: { en: 'System pressure' },
+            units: 'bar',
+            decimals: 1,
+            preventInsights: false,
+            preventTag: false,
+          },
+        }],
       },
     };
     // A fallback path with the capabilities of its main path

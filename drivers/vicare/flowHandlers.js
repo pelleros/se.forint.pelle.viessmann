@@ -44,6 +44,7 @@ const heatingCurve = require('./heatingCurve');
 const { boostsOf } = require('./boost');
 const featureCards = require('./featureCards');
 const { userError } = require('./userErrors');
+const { featureMapper } = require('./featureMapper');
 const holiday = require('./holiday');
 
 /** @typedef {import('./flowCards').FlowCardMapping} FlowCardMapping */
@@ -85,20 +86,32 @@ function compareNumber(value, comparison, limit) {
   return comparison === 'below' ? value < limit : value > limit;
 }
 
+// The only choice of an action whose device has no value it can be set to (choosable)
+const NOTHING_TO_CHOOSE = 'none';
+
 /**
  * The values of the card's capability on the device (an enum, such as its operating modes) as
- * autocomplete choices, titled in Homey's language and filtered by what the user typed.
+ * autocomplete choices, titled in Homey's language and filtered by what the user typed. With
+ * `choosable` (an action), only the values the device can be set to now (a derived capability's
+ * `choices`); when there are none, one entry that says why.
  * @param {any} device
  * @param {string} capabilityName
  * @param {string} query
+ * @param {{ choosable?: boolean }} [options]
  * @returns {{ id: string, name: string }[]}
  */
-function capabilityChoices(device, capabilityName, query) {
+function capabilityChoices(device, capabilityName, query, { choosable = false } = {}) {
   let values = [];
   try {
     values = device.getCapabilityOptions(capabilityName)?.values || [];
   } catch (error) {
     // no device, or it does not have the capability (any more): no choices
+  }
+  const derived = choosable ? featureMapper.derivedByName(capabilityName) : undefined;
+  if (derived?.choices && device && values.length > 0) {
+    const allowed = derived.choices(device.deviceContext());
+    values = values.filter((/** @type {{ id: string }} */ value) => allowed.includes(value.id));
+    if (values.length === 0) return [{ id: NOTHING_TO_CHOOSE, name: userError(device, 'no_program_to_choose').message }];
   }
   const language = device?.homeyLanguage?.() || 'en';
   const search = String(query || '').toLowerCase();
@@ -117,7 +130,9 @@ const CONDITIONS = {
   equals: (args, mapping) => knownValue(args.device, mapping) === args[/** @type {string} */ (mapping.argument)],
   // The value is the one chosen in the card's `argument` (an autocomplete of the device's values)
   chooseValue: (args, mapping) => knownValue(args.device, mapping) === chosenId(args, mapping),
-  compare: (args, mapping) => compareNumber(knownValue(args.device, mapping), args.comparison, Number(args.temperature)),
+  // Above or below the number in the card's `argument` (`temperature` on the temperature cards)
+  compare: (args, mapping) => compareNumber(knownValue(args.device, mapping), args.comparison,
+    Number(args[mapping.argument || 'temperature'])),
   // Any numeric feature of the device (featureCards.js), for standard Flows
   async compareFeature(args) {
     const { number } = await featureCards.readNumber(args.device, args.feature);
@@ -125,13 +140,39 @@ const CONDITIONS = {
   },
 };
 
-/** @type {Record<string, (value: any, previous: any, mapping: FlowCardMapping) => Record<string, any> | null>} */
+/**
+ * The title of an enum capability's value in Homey's language: from the device's options of the
+ * capability, else from the capability's definition in the app's manifest; the value itself when
+ * neither has it, and empty for no value.
+ * @param {any} device
+ * @param {string} capabilityName
+ * @param {any} value
+ * @returns {string}
+ */
+function valueTitle(device, capabilityName, value) {
+  if (value === null || value === undefined) return '';
+  let values;
+  try {
+    values = device.getCapabilityOptions(capabilityName)?.values;
+  } catch (error) {
+    // no options
+  }
+  if (!Array.isArray(values) || values.length === 0) values = device.homey?.manifest?.capabilities?.[capabilityName.split('.')[0]]?.values;
+  const entry = Array.isArray(values) ? values.find((/** @type {{ id: string }} */ candidate) => candidate.id === value) : undefined;
+  const language = device.homeyLanguage?.() || 'en';
+  return entry?.title?.[language] || entry?.title?.en || String(value);
+}
+
+/** @type {Record<string, (value: any, previous: any, mapping: FlowCardMapping, device: any) => Record<string, any> | null>} */
 const TRIGGERS = {
   turnedOn: (value) => (value === true ? {} : null),
   turnedOff: (value) => (value === false ? {} : null),
   changed: (value) => ({ temperature: value }),
-  // The new value as the card's `token`
-  valueChanged: (value, previous, mapping) => ({ [/** @type {string} */ (mapping.token)]: value }),
+  // The new value as the card's `token`, and its title in Homey's language as its `titleToken`
+  valueChanged: (value, previous, mapping, device) => ({
+    [/** @type {string} */ (mapping.token)]: value,
+    ...(mapping.titleToken ? { [mapping.titleToken]: valueTitle(device, /** @type {string} */ (mapping.capability), value) } : {}),
+  }),
 };
 
 /** @type {Record<string, (args: CardArgs, mapping: FlowCardMapping) => Promise<any>>} */
@@ -154,7 +195,9 @@ const ACTIONS = {
   runCommand: (args) => featureCards.runCommand(args.device, args.command, args.parameters),
   // Writes the capability value chosen in the card's `argument` (an autocomplete of the device's values)
   chooseValue: async (args, mapping) => {
-    await args.device.writeCapability(mapping.capability, chosenId(args, mapping));
+    const id = chosenId(args, mapping);
+    if (mapping.choosable && id === NOTHING_TO_CHOOSE) throw userError(args.device, 'no_program_to_choose');
+    await args.device.writeCapability(mapping.capability, id);
   },
   startHoliday: (args) => holiday.startHoliday(args.device, args.start, args.end),
   endHoliday: (args) => holiday.endHoliday(args.device),
@@ -169,7 +212,9 @@ const AUTOCOMPLETE = {
   readNumber: { arg: 'feature', choices: (device, query) => featureCards.valueChoices(device, query, { numbers: true }) },
   readText: { arg: 'feature', choices: (device, query) => featureCards.valueChoices(device, query) },
   runCommand: { arg: 'command', choices: (device, query) => featureCards.commandChoices(device, query) },
-  chooseValue: { choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query) },
+  chooseValue: {
+    choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query, { choosable: mapping.choosable }),
+  },
 };
 
 /**
@@ -236,7 +281,7 @@ async function fireValueTriggers(device, capabilityName, value, previous) {
   const triggers = device.driver?.getValueTriggers?.(capabilityName) || [];
   for (const { card, mapping } of triggers) {
     try {
-      const tokens = handlerFor(TRIGGERS, mapping)(value, previous, mapping);
+      const tokens = handlerFor(TRIGGERS, mapping)(value, previous, mapping, device);
       if (tokens) await card.trigger(device, tokens, {});
     } catch (error) {
       device.error(`Could not run the trigger ${mapping.id}:`, error);
@@ -336,6 +381,7 @@ module.exports = {
   checkCondition,
   runAction,
   fireValueTriggers,
+  valueTitle,
   valueTriggerCards,
   registerFlowCards,
   registerPlainFlowCards,

@@ -50,6 +50,7 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { enabledGroups } = require('./optionalGroups');
 const { pollFilter, pollingKey } = require('./pollPlan');
 const { boostsOf } = require('./boost');
+const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
 
 module.exports = class ViessmannDevice extends OAuth2Device {
 
@@ -57,6 +58,10 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   static PATHS = PATHS;
 
   async onOAuth2Init() {
+    // Before the first await: the listeners the library just added to the login's client for this
+    // device (clientListeners.js). A repair runs this again and keeps the ones noted first
+    this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
+    this._clientListenersBefore = undefined;
     // The polling key is known before the first await, so that onOAuth2Deleted and
     // onOAuth2Uninit can stop polling at any moment (pairings before 1.0.4 keep it in data)
     this._uninitialized = false;
@@ -104,11 +109,16 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     if (this._uninitialized) return;
     // Temporary changes from Flows that still have to be undone (boost.js)
     boostsOf(this).resume();
-    await this.driver._startPolling(this, this.getPollingKey());
+    // The first poll runs on its own: adding a device or starting the app does not wait for
+    // Viessmann. Its poller is registered before this returns, so stopUpdates stops it (and drops
+    // its result) at any moment; a failure is logged and the poller's backoff applies
+    this._firstPoll = this.driver._startPolling(this, this.getPollingKey())
+      .catch((error) => this.error('Could not start polling:', error));
     this.getMonitor().scheduleEventLog();
   }
 
   async onInit() {
+    this._clientListenersBefore = listenersBefore(this);
     await super.onInit();
     if (process.env.DEBUG) {
       this.log('[ViessmannDevice::onInit] called');
@@ -122,6 +132,9 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   async onOAuth2Deleted() {
     // Stop polling right away: a poll that runs after deletion fails with device_not_found
     await this.stopUpdates();
+    // The login's client no longer keeps the deleted device in memory
+    releaseClient(this, this._ownClientListeners);
+    this._ownClientListeners = null;
   }
 
   // Stops polling, the event log and the timers of temporary changes (the store keeps those)
@@ -167,6 +180,7 @@ module.exports = class ViessmannDevice extends OAuth2Device {
       features: Array.isArray(this._features) ? this._features : [],
       operatingModes: Array.isArray(this._operatingModes) ? this._operatingModes : [],
       commandMetadata: this._commands,
+      capabilities: this.getCapabilities(),
       language: this.homeyLanguage(),
       currentValue: (capabilityName) => (this.hasCapability(capabilityName) ? this.getCapabilityValue(capabilityName) : undefined),
     };
@@ -190,6 +204,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return pollingKey({ installationId: this._installationId, gatewaySerial: this._gatewaySerial, deviceId: this._deviceId });
   }
 
+  // The Homey devices that share this device's poll, this one included (driver.js)
+  sharingDevices() {
+    return this.driver?.devicesSharingPoll?.(this.getPollingKey()) || [];
+  }
+
   // What the device does with a poll beyond copying values: see deviceMonitor.js
   getMonitor() {
     if (!this._monitor) this._monitor = new DeviceMonitor(this);
@@ -205,6 +224,11 @@ module.exports = class ViessmannDevice extends OAuth2Device {
   // Options from the config and the API's limits, for the feature path the device has
   updateCapabilityOptions() {
     return capabilitySetup.updateCapabilityOptions(this);
+  }
+
+  // Options that follow the commands the device can run now, after a poll
+  followCommandOptions() {
+    return capabilitySetup.followCommandOptions(this);
   }
 
   initializeOperatingModes() {
@@ -244,7 +268,7 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     capabilityName => { value, gone }.
   */
   readCapabilityValues(response) {
-    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features });
+    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features, commandMetadata: this._commands });
   }
 
   // `trigger: false` updates the value without firing its trigger cards

@@ -2,7 +2,7 @@
     "settings": {
       "title": "Viessmann developer account",
       "subtitle": "Viessmann Client ID",
-      "bodytext": "Viessmann's free API plan requires every user to create their own Client ID. It takes about five minutes:",
+      "bodytext": "Viessmann's free API plan requires every user to create their own Client ID. Homey asks for it when you add your first device; here you can change it later. Creating one takes about five minutes:",
       "steps": {
         "portal": "Open the Viessmann developer portal and sign in with your ViCare account (the same email address and password as in the ViCare app):",
         "client": "Add a new client and give it a name, for example Homey. Viessmann allows only one client per account: if you already have one (for example for Home Assistant), use it and add the redirect URI from step 4 to it.",
@@ -27,7 +27,7 @@
         },
         "no_devices": {
           "title": "Login works, but no devices are found or an unknown error appears",
-          "fix": "Check that your heating system shows up and is online in the ViCare app. Make sure the Client ID above was saved before you started adding the device. If you saved or changed it just now, close the window for adding devices and start again."
+          "fix": "Check that your heating system shows up and is online in the ViCare app. If you saved or changed the Client ID above while the window for adding devices was open, close that window and start again."
         },
         "no_oauth2_client": {
           "title": "\"No OAuth2 Client Found\" when preparing the report",
@@ -45,7 +45,7 @@
       },
       "extra_devices": {
         "title": "Optional extra devices",
-        "text": "Besides ViCare, \"Add device\" offers Heating circuit (thermostat), Hot water (thermostat) and Smart Climate room. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, Google Home, voice), hot water for Google Home or voice, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
+        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
       },
       "health": {
         "title": "Status",
@@ -77,7 +77,6 @@
       "too_many_calls": "With this setting, this Viessmann account would need about __calls__ API calls a day for updates. Viessmann allows about 1,450 a day and the app keeps a few for other requests, so at most __limit__ are possible. Choose a longer interval here or on another device, or turn the event log off."
     },
     "pair": {
-      "no_client_id": "No Viessmann Client ID has been saved yet. Open the settings of the Viessmann ViCare app, follow the steps there to create and save a Client ID, then add the device again.",
       "api_limit": "The Viessmann API limit has been reached. Try again after __time__.",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; try again later. If it lasts, contact Viessmann's developer support.",
       "no_installations": "No heating system was found for this Viessmann account. Check in the ViCare app that your heating system is set up for the account you logged in with.",
@@ -93,6 +92,9 @@
         "intro": "Viessmann's free API plan needs a Client ID of your own. It takes about five minutes, and you only do it once:",
         "step": "Save the client in the portal, copy its Client ID and paste it below.",
         "continue": "Save and log in to Viessmann",
+        "not_verified": "No login with this Client ID has worked yet. Check that it is the Client ID from the portal, not the client's name, and log in again.",
+        "unknown": "Viessmann does not know this Client ID. Check that you copied the client's Client ID from the portal, not its name.",
+        "redirect_uri": "The redirect URI is missing from this client. Add __uri__ to the client in the Viessmann developer portal, save it, and try again.",
         "invalid": "This does not look like a Client ID. Copy it from the client in the Viessmann developer portal; it has no spaces."
       },
       "check": {
@@ -107,18 +109,21 @@
       },
       "extra": {
         "next": "Next",
-        "circuit_name": "__model__ heating circuit __circuit__",
-        "hot_water_name": "__model__ hot water",
-        "room_name": "Smart Climate room __room__",
+        "addon": "This is an optional add-on to the ViCare device. To add your heat pump or boiler, also a heat pump for hot water only, choose ViCare.",
+        "circuit_name": "Heating circuit __circuit__",
+        "circuit_name_model": "__model__ heating circuit __circuit__",
+        "hot_water_name": "Hot water",
+        "hot_water_name_model": "__model__ hot water",
+        "room_name": "Room __room__",
         "circuit": {
           "title": "Heating circuit as a thermostat",
-          "who": "Add this for each heating circuit you want as a thermostat of its own: in another zone, in Homey's Climate view, or to control with Google Home or by voice. You don't need it otherwise: the ViCare device already shows and controls the heating.",
+          "who": "Add this for each heating circuit you want as a thermostat of its own: in another zone, in Homey's Climate view, or to control with voice assistants such as Google Home or Amazon Alexa. You don't need it otherwise: the ViCare device already shows and controls the heating.",
           "shared": "It uses the Viessmann login and the updates of the ViCare device: no second login and no extra API calls. It also works without the ViCare device.",
           "none": "This Viessmann account has no heating circuit the app can add as a thermostat."
         },
         "hotWater": {
           "title": "Hot water as a thermostat",
-          "who": "Add this if you want to control hot water with Google Home or by voice, or see it in Homey's Climate view: it appears as a thermostat with the hot water set point and temperature. Give it a zone of its own and a clear name, so that a command for all thermostats does not change it and its temperature does not count as a room temperature.",
+          "who": "Add this if you want to control hot water with voice assistants such as Google Home or Amazon Alexa, or see it in Homey's Climate view: it appears as a thermostat with the hot water set point and temperature. Give it a zone of its own and a clear name, so that a command for all thermostats does not change it and its temperature does not count as a room temperature.",
           "shared": "It uses the Viessmann login and the updates of the ViCare device: no second login and no extra API calls. It also works without the ViCare device.",
           "none": "This Viessmann account has no hot water with a set point the app can add."
         },
@@ -141,7 +146,16 @@
       "fault_notification": "__device__: the heating system reports fault __code__.",
       "frozen": "Viessmann has sent no new values since __time__. Restarting the internet module of the heating system usually helps: unplug the Vitoconnect for a minute, or switch the heating system off and on again if the module is built in.",
       "write_not_applied": "The heating system did not take the change: __capability__ is __actual__ instead of __wanted__.",
-      "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes."
+      "write_not_applied_set_point": "The heating system did not take the change: the set point \"__capability__\" is __actual__ instead of __wanted__.",
+      "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes.",
+      "refresh_done": "__device__: the Viessmann features have been read again. There are no new values.",
+      "refresh_done_new": "__device__: the Viessmann features have been read again. New values: __count__.",
+      "refresh_failed": "__device__: the Viessmann features could not be read again. __reason__",
+      "refresh_retry": "Try again in a few minutes.",
+      "sort_done": "__device__: the values have been sorted. Moved: __count__.",
+      "sort_tile": "If the tile stops showing a value, choose it again in the device's settings.",
+      "sort_unchanged": "__device__: the values were already in order.",
+      "sort_failed": "__device__: sorting the values stopped. A value that is missing comes back when the app restarts."
     },
     "flow": {
       "value_unknown": "No current value from Viessmann yet. Try again after the next update.",
@@ -158,6 +172,17 @@
       "write_burst": "Too many changes to this Viessmann account in a short time (at most __limit__ per 10 minutes for all its devices). Try again in __minutes__ minutes.",
       "program_follows_schedule": "Normal and reduced follow the device's time program and cannot be chosen directly. Choosing one ends comfort or eco when one of them is on.",
       "program_not_available": "This device does not have that program.",
+      "command_not_executable": "The heating system does not allow this change in its current operating mode or program.",
+      "command_not_supported": "The heating system does not offer this change.",
+      "command_failed_temporarily": "Viessmann could not carry out the change right now. Try again in a while.",
+      "parameter_missing": "The command needs a value for __parameter__.",
+      "parameter_wrong_type": "The value of __parameter__ has the wrong type.",
+      "parameter_value_not_supported": "The heating system does not accept __value__ for __parameter__.",
+      "parameter_out_of_range": "The value of __parameter__ is outside the range the heating system accepts.",
+      "parameter_step": "The value of __parameter__ must go in steps of __step__.",
+      "parameter_length": "The value of __parameter__ is too long or too short.",
+      "program_not_switchable": "This heating system does not let the app switch on that program.",
+      "no_program_to_choose": "This heating system's program follows its time program: a Flow cannot switch it.",
       "mode_not_available": "This device has no operating mode for that.",
       "holiday_invalid_date": "Enter the holiday dates as DD-MM-YYYY.",
       "holiday_end_before_start": "The holiday program must end after it starts."

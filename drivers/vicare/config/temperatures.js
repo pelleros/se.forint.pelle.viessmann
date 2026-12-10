@@ -55,11 +55,11 @@ const PATHS = {
 
 const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
   en: 'Hot water middle temperature',
-  de: 'Warmwassertemperatur Mitte',
-  nl: 'Warmwatertemperatuur midden',
-  fr: 'Température eau chaude au milieu',
-  sv: 'Varmvattentemperatur mitten',
-  pl: 'Temperatura cwu pośrodku',
+  de: 'Warmwasser Mitte',
+  nl: 'Warm water midden',
+  fr: 'Eau chaude au milieu',
+  sv: 'Varmvatten mitten',
+  pl: 'Cwu pośrodku',
 }, {
   preventTag: true,
 });
@@ -101,21 +101,21 @@ const FEATURES = {
   [PATHS.RETURN_TEMP]: {
     capabilities: [createTemperatureCapability('return', {
       en: 'Heating return temperature',
-      de: 'Rücklauftemperatur Heizung',
-      nl: 'Retourtemperatuur verwarming',
-      fr: 'Température de retour chauffage',
-      sv: 'Returtemperatur värme',
-      pl: 'Temperatura powrotu ogrzewania',
+      de: 'Rücklauf Heizung',
+      nl: 'Retour verwarming',
+      fr: 'Retour chauffage',
+      sv: 'Retur värme',
+      pl: 'Powrót ogrzewania',
     })],
   },
   [PATHS.PRIMARY_CIRCUIT_SUPPLY_TEMP]: {
     capabilities: [createTemperatureCapability('supply', {
       en: 'Primary supply temperature',
-      de: 'Vorlauftemperatur Primärkreis',
-      nl: 'Aanvoertemperatuur primair circuit',
-      fr: 'Température de départ circuit primaire',
-      sv: 'Framledningstemperatur primärkrets',
-      pl: 'Temperatura zasilania obiegu pierwotnego',
+      de: 'Vorlauf Primärkreis',
+      nl: 'Aanvoer primair circuit',
+      fr: 'Départ primaire',
+      sv: 'Framledning primärkrets',
+      pl: 'Zasilanie obiegu pierwotnego',
     }, {
       preventTag: true,
     })],
@@ -123,11 +123,11 @@ const FEATURES = {
   [PATHS.PRIMARY_CIRCUIT_RETURN_TEMP]: {
     capabilities: [createTemperatureCapability('primaryReturn', {
       en: 'Primary return temperature',
-      de: 'Rücklauftemperatur Primärkreis',
-      nl: 'Retourtemperatuur primair circuit',
-      fr: 'Température de retour circuit primaire',
-      sv: 'Returtemperatur primärkrets',
-      pl: 'Temperatura powrotu obiegu pierwotnego',
+      de: 'Rücklauf Primärkreis',
+      nl: 'Retour primair circuit',
+      fr: 'Retour primaire',
+      sv: 'Retur primärkrets',
+      pl: 'Powrót obiegu pierwotnego',
     }, {
       preventTag: true,
     })],
@@ -135,11 +135,11 @@ const FEATURES = {
   [PATHS.SECONDARY_CIRCUIT_SUPPLY_TEMP]: {
     capabilities: [createTemperatureCapability('secondarySupply', {
       en: 'Secondary supply temperature',
-      de: 'Vorlauftemperatur Sekundärkreis',
-      nl: 'Aanvoertemperatuur secundair circuit',
-      fr: 'Température de départ circuit secondaire',
-      sv: 'Framledningstemperatur sekundärkrets',
-      pl: 'Temperatura zasilania obiegu wtórnego',
+      de: 'Vorlauf Sekundärkreis',
+      nl: 'Aanvoer secundair circuit',
+      fr: 'Départ secondaire',
+      sv: 'Framledning sekundärkrets',
+      pl: 'Zasilanie obiegu wtórnego',
     }, {
       preventTag: true,
     })],
@@ -166,11 +166,11 @@ const FEATURES = {
   [PATHS.FUEL_CELL_RETURN_TEMP]: {
     capabilities: [createTemperatureCapability('fuelCellReturn', {
       en: 'Fuel cell return temperature',
-      de: 'Rücklauftemperatur Brennstoffzelle',
-      nl: 'Retourtemperatuur brandstofcel',
-      fr: 'Température de retour pile à combustible',
-      sv: 'Returtemperatur bränslecell',
-      pl: 'Temperatura powrotu ogniwa paliwowego',
+      de: 'Rücklauf Brennstoffzelle',
+      nl: 'Retour brandstofcel',
+      fr: 'Retour pile à combustible',
+      sv: 'Retur bränslecell',
+      pl: 'Powrót ogniwa paliwowego',
     }, {
       preventTag: true,
     })],
@@ -178,11 +178,11 @@ const FEATURES = {
   [PATHS.FUEL_CELL_SUPPLY_TEMP]: {
     capabilities: [createTemperatureCapability('fuelCellSupply', {
       en: 'Fuel cell supply temperature',
-      de: 'Vorlauftemperatur Brennstoffzelle',
-      nl: 'Aanvoertemperatuur brandstofcel',
-      fr: 'Température de départ pile à combustible',
-      sv: 'Framledningstemperatur bränslecell',
-      pl: 'Temperatura zasilania ogniwa paliwowego',
+      de: 'Vorlauf Brennstoffzelle',
+      nl: 'Aanvoer brandstofcel',
+      fr: 'Départ pile à combustible',
+      sv: 'Framledning bränslecell',
+      pl: 'Zasilanie ogniwa paliwowego',
     }, {
       preventTag: true,
     })],
@@ -190,11 +190,11 @@ const FEATURES = {
   [PATHS.HOT_WATER_BOTTOM_TEMP]: {
     capabilities: [createTemperatureCapability('hotWaterBottom', {
       en: 'Hot water bottom temperature',
-      de: 'Warmwassertemperatur unten',
-      nl: 'Warmwatertemperatuur onder',
-      fr: 'Température eau chaude en bas',
-      sv: 'Varmvattentemperatur nedre',
-      pl: 'Temperatura cwu na dole',
+      de: 'Warmwasser unten',
+      nl: 'Warm water onder',
+      fr: 'Eau chaude en bas',
+      sv: 'Varmvatten nedre',
+      pl: 'Cwu na dole',
     }, {
       preventTag: true,
     })],
@@ -211,11 +211,11 @@ const FEATURES = {
     group: 'diagnostic',
     capabilities: [createTemperatureCapability('hotWaterTop', {
       en: 'Hot water top temperature',
-      de: 'Warmwassertemperatur oben',
-      nl: 'Warmwatertemperatuur boven',
-      fr: 'Température eau chaude en haut',
-      sv: 'Varmvattentemperatur övre',
-      pl: 'Temperatura cwu na górze',
+      de: 'Warmwasser oben',
+      nl: 'Warm water boven',
+      fr: 'Eau chaude en haut',
+      sv: 'Varmvatten övre',
+      pl: 'Cwu na górze',
     }, {
       preventTag: true,
     })],

@@ -23,7 +23,7 @@
 'use strict';
 
 // Adding a device: the views around Homey's login and device list (see driver.compose.json).
-// `client_id` asks for the Client ID when none is saved; after the login `pair_check` shows what
+// `client_id` asks for the Client ID until one is known to work; after the login `pair_check` shows what
 // the account has, or why nothing can be added, and offers a report for the developer, which needs
 // only the login. The device list reuses the check's result, so the API is read once. Also the
 // device list's entries (driver.onPairListDevices), the names new devices get, the checks with
@@ -32,6 +32,7 @@
 const { translate, apiStateMessage } = require('../../lib/errorMessages');
 const { apiErrorState } = require('../../lib/apiError');
 const { collectReport, summarizeReport } = require('../../lib/report');
+const { isVerifiedClientId } = require('../../lib/verifiedClientId');
 
 // Homey's redirect URI for OAuth logins, which the user enters in the Viessmann client
 const DEFAULT_REDIRECT_URI = 'https://callback.athom.com/oauth2/callback';
@@ -288,21 +289,47 @@ class PairSession {
     }
   }
 
+  /**
+   * What the Client ID view needs. It goes straight on to the login only with a Client ID that is
+   * known to work: a login has worked with it, or the app has a saved login (devices added before,
+   * also with 1.0.x), which pairing then uses without logging in again (homey-oauth2app keeps one
+   * login per app). Otherwise it asks, with a saved Client ID filled in, so that a wrong one can be
+   * corrected instead of leading to the same failing login every time.
+   * @returns {{ saved: boolean, verified: boolean, clientId: string, redirectUri: string }}
+   */
   getClientId() {
-    const clientId = this.homey.settings.get('clientId');
+    const { settings } = this.homey;
+    const clientId = settings.get('clientId');
+    const saved = typeof clientId === 'string' && clientId.trim() !== '';
+    const savedLogins = this.homey.app?.getSavedOAuth2Sessions?.() || {};
     return {
-      saved: typeof clientId === 'string' && clientId.trim() !== '',
+      saved,
+      verified: saved && (isVerifiedClientId(settings, clientId) || Object.keys(savedLogins).length > 0),
+      clientId: saved ? clientId : '',
       redirectUri: this.homey.app?.getConfig?.()?.redirectUrl || DEFAULT_REDIRECT_URI,
     };
   }
 
   /**
-   * Saves a plausible Client ID (no spaces, a sensible length).
+   * Saves a plausible Client ID (no spaces, a sensible length) that Viessmann does not refuse:
+   * the OAuth client's checkClientId asks Viessmann first, so that a wrong one gets a message here
+   * instead of Viessmann's error page in Homey's login. An unclear answer saves it.
    * @param {unknown} value
    */
-  saveClientId(value) {
+  async saveClientId(value) {
     const clientId = typeof value === 'string' ? value.trim() : '';
     if (!CLIENT_ID_PATTERN.test(clientId)) throw new Error(this.t('pair.client_id.invalid'));
+    const config = this.homey.app?.getConfig?.() || {};
+    const redirectUri = config.redirectUrl || DEFAULT_REDIRECT_URI;
+    let result = 'ok';
+    try {
+      result = (await config.client?.checkClientId?.(clientId, { redirectUri, authorizationUrl: config.authorizationUrl, scopes: config.scopes })) || 'ok';
+    } catch (error) {
+      this.driver.error('Could not check the Client ID:', error);
+    }
+    this.driver.log('Client ID check:', result);
+    if (result === 'unknown_client') throw new Error(this.t('pair.client_id.unknown'));
+    if (result === 'redirect_uri') throw new Error(this.t('pair.client_id.redirect_uri', { uri: redirectUri }));
     this.homey.settings.set('clientId', clientId);
     return true;
   }

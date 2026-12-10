@@ -3,7 +3,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { checkPackage, FIXTURE_MARKER } = require('../scripts/checkPackage');
+const { checkPackage, FIXTURE_MARKER, APP_ID } = require('../scripts/checkPackage');
 const devTwin = require('../scripts/devTwin');
 
 function makeBuild(files) {
@@ -20,7 +20,7 @@ describe('checkPackage', () => {
   test('accepts a package with runtime files only', () => {
     const dir = makeBuild({
       'app.js': 'x',
-      'app.json': '{}',
+      'app.json': JSON.stringify({ id: APP_ID }),
       'README.txt': 'store text',
       'drivers/vicare/device.js': 'x',
       'lib/anonymize.js': 'x',
@@ -35,6 +35,7 @@ describe('checkPackage', () => {
   test('reports development files', () => {
     const dir = makeBuild({
       'app.js': 'x',
+      'app.json': JSON.stringify({ id: APP_ID }),
       'test/fixtures/a_features.json': '{}',
       'drivers/vicare/__tests__/device.test.js': 'x',
       'docs/ROADMAP.md': 'x',
@@ -54,6 +55,7 @@ describe('checkPackage', () => {
 
   test('reports the dev twin\'s fixture mode and fixtures anywhere in the package', () => {
     const dir = makeBuild({
+      'app.json': JSON.stringify({ id: APP_ID }),
       'app.js': devTwin.FIXTURE_APP_JS,
       'app.store.js': 'x',
       'fixtureMode/FixtureOAuth2Client.js': 'x',
@@ -68,6 +70,16 @@ describe('checkPackage', () => {
       'app.js', 'app.store.js', 'drivers/vicare/vitocal_222_features.json', 'fixtureMode/FixtureOAuth2Client.js',
       'fixtureMode/fixture.json', 'lib/fixtures/x.json', 'lib/other.js',
     ]);
+  });
+
+  test('reports a build that is not the App Store app: a dev twin\'s ID, or no app.json', () => {
+    expect(APP_ID).toBe(devTwin.APP_ID);
+    for (const id of [devTwin.TWIN_ID, devTwin.FIXTURE_TWIN_ID]) {
+      expect(id).toMatch(/^se\.forint\.pelle\.viessmann\./);
+      const { problems } = checkPackage(makeBuild({ 'app.js': 'x', 'app.json': JSON.stringify({ id }) }));
+      expect(problems).toEqual([`app.json (app ID ${id}, not ${APP_ID})`]);
+    }
+    expect(checkPackage(makeBuild({ 'app.js': 'x' })).problems).toEqual(['app.json (missing or not JSON)']);
   });
 
   test('the marker is the one fixture mode writes', () => {

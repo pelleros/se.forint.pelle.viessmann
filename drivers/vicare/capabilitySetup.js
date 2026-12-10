@@ -34,6 +34,7 @@ const { hasRoleTags } = require('./roles');
 const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
+const { loggedWrite, logUnchanged } = require('./writeLog');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
@@ -108,6 +109,69 @@ async function updateCapabilityOptions(device) {
 }
 
 /**
+ * A capability's options as Homey has them, or null when Homey does not give them (a capability
+ * added without options may have none to give, and reading them can throw).
+ * @param {any} device
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function capabilityOptionsOf(device, capabilityName) {
+  try {
+    return device.getCapabilityOptions(capabilityName) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Whether the options Homey shows for a capability have what was set: its English title and its
+ * limits (other keys Homey may add or leave out). Pure.
+ * @param {Record<string, any> | null} shown
+ * @param {Record<string, any>} wanted
+ * @returns {boolean}
+ */
+function optionsTook(shown, wanted) {
+  if (!shown) return false;
+  return ['min', 'max'].every((key) => !(key in wanted) || shown[key] === wanted[key])
+    && (!wanted.title || shown.title?.en === wanted.title.en);
+}
+
+/**
+ * Whether options that follow the commands the device can run now (a derived capability's
+ * `followsCommands`, such as the program picker's `setable`) differ from the current ones.
+ * Pure.
+ * @param {string[] | undefined} keys the options that follow the commands
+ * @param {Record<string, any>} current the capability's options now
+ * @param {Record<string, any>} wanted its options for the device's last commands
+ * @returns {boolean}
+ */
+function commandOptionsChanged(keys, current, wanted) {
+  return (keys || []).some((key) => key in wanted && current[key] !== wanted[key]);
+}
+
+/**
+ * Sets the options of capabilities whose options follow the commands the device can run now
+ * again, after a response changed them (only then: setting options is expensive). Never throws:
+ * a failure is logged and the poll goes on.
+ * @param {any} device the ViessmannDevice
+ */
+async function followCommandOptions(device) {
+  try {
+    const context = device.deviceContext();
+    for (const capabilityName of device.getCapabilities()) {
+      const derived = featureMapper.derivedByName(capabilityName);
+      if (!derived?.followsCommands) continue;
+      const wanted = featureMapper.optionsFor(capabilityName, derived.sources[0], device._constraints, context);
+      if (commandOptionsChanged(derived.followsCommands, capabilityOptionsOf(device, capabilityName) || {}, wanted)) {
+        await device.setCapabilityOptions(capabilityName, wanted);
+      }
+    }
+  } catch (error) {
+    device.error('Could not update the options that follow the commands:', error);
+  }
+}
+
+/**
  * The device's operating modes, with the translated titles of the modes the app knows.
  * @param {unknown} operatingModes the stored operating modes
  * @returns {ModeValue[]}
@@ -115,6 +179,23 @@ async function updateCapabilityOptions(device) {
 function withModeTitles(operatingModes) {
   return (Array.isArray(operatingModes) ? operatingModes : [])
     .map((mode) => (MODE_TITLES[mode?.id] ? { id: mode.id, title: MODE_TITLES[mode.id] } : mode));
+}
+
+/**
+ * The options a start gives a capability: from the config and the API's limits
+ * (updateCapabilityOptions), and for the operating mode the device's own modes
+ * (initializeOperatingModes). Null for a capability no stored feature produces.
+ * @param {any} device the ViessmannDevice
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function configuredOptions(device, capabilityName) {
+  const path = optionsPath(capabilityName, device._features);
+  if (!path) return null;
+  const options = featureMapper.optionsFor(capabilityName, path, device._constraints, device.deviceContext());
+  const deviceModes = withModeTitles(device._operatingModes);
+  if (capabilityName !== getCapability(PATHS.HEATING_CIRCUIT_0_MODE).capabilityName || deviceModes.length === 0) return options;
+  return { ...options, values: mergeOperatingModes(Array.isArray(options.values) ? options.values : [], deviceModes) };
 }
 
 /**
@@ -132,7 +213,7 @@ async function initializeOperatingModes(device) {
     const { capabilityName } = getCapability(PATHS.HEATING_CIRCUIT_0_MODE);
     if (!device.hasCapability(capabilityName)) return;
 
-    const capabilityOptions = device.getCapabilityOptions(capabilityName) || {};
+    const capabilityOptions = capabilityOptionsOf(device, capabilityName) || {};
     const currentModes = Array.isArray(capabilityOptions.values) ? capabilityOptions.values : [];
     const values = mergeOperatingModes(currentModes, deviceModes);
 
@@ -164,12 +245,13 @@ async function registerCapabilityListeners(device) {
         device.log(`Capability ${capabilityName} not found, skipping listener registration`);
         continue;
       }
+      // One log line per write (writeLog.js)
       device.registerCapabilityListener(capabilityName, async (/** @type {any} */ value) => {
-        if (process.env.DEBUG) {
-          device.log(`${capabilityName}:`, value);
+        if (value === device.getCapabilityValue(capabilityName)) {
+          logUnchanged(device, capabilityName, value);
+          return;
         }
-        if (value === device.getCapabilityValue(capabilityName)) return;
-        await device.writeCapability(capabilityName, value);
+        await loggedWrite(device, capabilityName, value, () => device.writeCapability(capabilityName, value));
       });
       device._listeners.push(capabilityName);
     } catch (err) {
@@ -179,5 +261,15 @@ async function registerCapabilityListeners(device) {
 }
 
 module.exports = {
-  initializeCapabilities, updateCapabilityOptions, initializeOperatingModes, registerCapabilityListeners, optionsPath, withModeTitles,
+  initializeCapabilities,
+  updateCapabilityOptions,
+  followCommandOptions,
+  commandOptionsChanged,
+  capabilityOptionsOf,
+  configuredOptions,
+  optionsTook,
+  initializeOperatingModes,
+  registerCapabilityListeners,
+  optionsPath,
+  withModeTitles,
 };

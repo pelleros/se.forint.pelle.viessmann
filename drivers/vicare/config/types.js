@@ -32,6 +32,9 @@
  * @property {string} [computed] the device computes the value itself from the feature (see
  *   computedValues.js and deviceMonitor.js), e.g. a unit conversion or a counter difference;
  *   `readValues` leaves such capabilities out
+ * @property {string} [mirroredBy] a capability that shows the same value (a standard capability
+ *   of 2.0.0): on a device that has it, this one is hidden from the device view
+ *   (`uiComponent: null`) and stays for Flows, tags and Insights
  */
 
 /**
@@ -53,11 +56,14 @@
  */
 
 /**
- * What a derived capability can know about the device: its stored features and operating
- * modes, the readings of this response so far (capability name → value) and Homey's language.
+ * What a derived capability can know about the device: its stored features, operating modes
+ * and command metadata, the readings of this response so far (capability name → value) and
+ * Homey's language.
  * @typedef {object} DeviceContext
  * @property {string[]} [features]
  * @property {{ id: string }[]} [operatingModes]
+ * @property {Record<string, any>} [commandMetadata] the commands per feature path, as last read
+ * @property {string[]} [capabilities] the capabilities the device has
  * @property {Map<string, any>} [readings]
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value
@@ -86,6 +92,10 @@
  *   features for adding the capability
  * @property {(value: any, context: DeviceContext) => DerivedWrite} [write] makes the
  *   capability writable; throws a user-facing error for a value the device cannot take
+ * @property {string[]} [followsCommands] options that depend on the commands the device can run
+ *   now: set again after a poll that changed them
+ * @property {(context: DeviceContext) => string[]} [choices] the values a write can set now (a
+ *   Flow action's autocomplete offers only these); without it, every value
  */
 
 /**

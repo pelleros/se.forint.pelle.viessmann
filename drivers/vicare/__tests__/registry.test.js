@@ -32,7 +32,7 @@ const CUSTOM_CAPABILITIES_DIR = path.join(__dirname, '../../../.homeycompose/cap
 
 // Homey system capabilities this app builds sub-capabilities on
 // (https://apps-sdk-v3.developer.homey.app/tutorial-device-capabilities.html).
-const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity'];
+const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity', 'measure_pressure'];
 
 // Runtime mapping in flowCards.js per card group of a compose file, per driver: the ViCare
 // driver's, and each extra driver's own (by its kind)
@@ -208,6 +208,20 @@ describe('flow card registry', () => {
     );
   });
 
+  test('no flow card has an id that is listed as unusable, and each of those has a note', () => {
+    const unusable = Object.entries(registry.unusableFlowCardIds);
+    expect(unusable.length).toBeGreaterThan(0);
+    expectNone(
+      unusable.filter(([, note]) => typeof note !== 'string' || note.trim() === '').map(([id]) => id),
+      `Unusable flow card ids need a note in ${REGISTRY_FILE}:`,
+    );
+    const ids = Object.values(FLOW_COMPOSES).flatMap((compose) => Object.values(compose).flat().map((card) => card.id));
+    expectNone(
+      ids.filter((id) => Object.prototype.hasOwnProperty.call(registry.unusableFlowCardIds, id)),
+      `These flow card ids are listed in "unusableFlowCardIds" in ${REGISTRY_FILE} and may not be used:`,
+    );
+  });
+
   test('flow card ids are unique across the drivers (Homey knows them app-wide)', () => {
     const ids = Object.values(FLOW_COMPOSES).flatMap((compose) => Object.values(compose).flat().map((card) => card.id));
     expectNone(ids.filter((id, index) => ids.indexOf(id) !== index), 'These flow card ids are used more than once:');
@@ -258,7 +272,8 @@ describe('device settings registry', () => {
 describe('extra device drivers registry', () => {
   const kinds = Object.entries(EXTRA_DRIVERS);
   // Store keys the device writes itself, after pairing
-  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode'] };
+  // Written after pairing: the hot water mode before off, whether the device keeps its own history
+  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory'] };
   // A fixture with each kind: two heating circuits and hot water, rooms
   const FIXTURES = { circuit: 'pyvicare/Vitocal250A_TwoCircuits', hotWater: 'pyvicare/Vitocal250A_TwoCircuits', room: 'pyvicare/RoomControl' };
   const pairedStore = (kind) => {
@@ -297,8 +312,11 @@ describe('extra device drivers registry', () => {
   });
 
   test('the capabilities of the extra devices are Homey system capabilities or sub-capabilities of them', () => {
+    // Except the app's own controls that Google Home, the Matter bridge and "turn everything
+    // off" must not see: the hot water's one-time charge (as onoff it would read as the device)
+    const APP_ONLY = ['dhw_one_time_charge'];
     const all = Object.values(registry.drivers).flatMap((driver) => driver.capabilities);
-    expectNone(all.filter((id) => !HOMEY_SYSTEM_CAPABILITIES.includes(id.split('.')[0])),
+    expectNone(all.filter((id) => !HOMEY_SYSTEM_CAPABILITIES.includes(id.split('.')[0]) && !APP_ONLY.includes(id)),
       'Extra devices use Homey system capabilities (Google Home and the Matter bridge read only those):');
   });
 });

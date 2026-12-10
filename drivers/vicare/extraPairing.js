@@ -25,7 +25,7 @@
 // Adding extra devices (extraProfiles.js): which Viessmann devices of the account can have them
 // (heating devices for heating circuits and hot water, the ViCare Smart Climate device for rooms),
 // and the entries of the device list: one per enabled heating circuit, one for hot water, one per
-// room with a temperature sensor, each named clearly, with what the device stores. Pure;
+// room with a temperature sensor, each with a short name and what the device stores. Pure;
 // extraDriver.js reads the installations and each Viessmann device's features once.
 
 const { modelName, deviceName } = require('./pairSession');
@@ -38,6 +38,7 @@ const { profileOf, capabilitiesFor, optionsFor } = require('./extraProfiles');
 /** @typedef {import('./extraProfiles').ExtraKind} ExtraKind */
 /** @typedef {import('./extraProfiles').ExtraContext} ExtraContext */
 /** @typedef {(key: string, tags?: Record<string, unknown>) => string} Translate */
+/** @typedef {{ t: Translate, version: string, withModel?: boolean }} EntryOptions */
 
 // The driver of each kind (frozen once released: devices belong to their driver)
 const EXTRA_DRIVERS = { circuit: 'heating-circuit', hotWater: 'hot-water', room: 'room' };
@@ -151,44 +152,51 @@ function entryOf(kind, { gateway, device }, context, { name, part, version }) {
 
 /**
  * The heating circuits of a heating device that can be a thermostat: every enabled circuit with
- * a set point or an operating mode.
+ * a set point or an operating mode. Named "Heating circuit N", or the circuit's own name; with
+ * `withModel` (the account lists them for more than one heating device) the model comes first.
  * @param {{ gateway: any, device: any }} source
  * @param {{ data: any[] }} rawResponse the device's (unfiltered) features
- * @param {{ t: Translate, version: string }} options
+ * @param {EntryOptions} options
  */
-function circuitEntries(source, rawResponse, { t, version }) {
+function circuitEntries(source, rawResponse, { t, version, withModel }) {
   const data = featureEntries(rawResponse?.data);
   return enabledCircuits(data).flatMap((circuitId) => {
     const context = trimmed('circuit', readDeviceMetadata({ data }, circuitId));
     const capabilities = capabilitiesFor('circuit', context);
     if (!capabilities.includes('target_temperature') && !capabilities.includes('thermostat_mode')) return [];
     const ownName = circuitName(data, circuitId);
+    const model = withModel ? heatingDeviceName(source.device, t) : undefined;
     // Counted from 1, as in the ViCare app and the ViCare device's circuit setting
-    const name = t('pair.extra.circuit_name', { model: heatingDeviceName(source.device, t), circuit: circuitNumber(circuitId) })
-      + (ownName ? ` (${ownName})` : '');
+    const numbered = { model, circuit: circuitNumber(circuitId) };
+    let name;
+    if (ownName) name = model ? `${model} ${ownName}` : ownName;
+    else name = t(model ? 'pair.extra.circuit_name_model' : 'pair.extra.circuit_name', numbered);
     return [entryOf('circuit', source, context, { name, part: circuitId, version })];
   });
 }
 
 /**
- * The hot water of a heating device, when it has a hot water set point.
+ * The hot water of a heating device, when it has a hot water set point. Named "Hot water"; with
+ * `withModel` the model comes first.
  * @param {{ gateway: any, device: any }} source
  * @param {{ data: any[] }} rawResponse
- * @param {{ t: Translate, version: string }} options
+ * @param {EntryOptions} options
  */
-function hotWaterEntries(source, rawResponse, { t, version }) {
+function hotWaterEntries(source, rawResponse, { t, version, withModel }) {
   const data = featureEntries(rawResponse?.data);
   const context = trimmed('hotWater', readDeviceMetadata({ data }, 'auto'));
   if (!capabilitiesFor('hotWater', context).includes('target_temperature')) return [];
-  const name = t('pair.extra.hot_water_name', { model: heatingDeviceName(source.device, t) });
+  const name = withModel
+    ? t('pair.extra.hot_water_name_model', { model: heatingDeviceName(source.device, t) })
+    : t('pair.extra.hot_water_name');
   return [entryOf('hotWater', source, context, { name, version })];
 }
 
 /**
- * The rooms of a ViCare Smart Climate device that report a temperature.
+ * The rooms of a ViCare Smart Climate device that report a temperature, named "Room N".
  * @param {{ gateway: any, device: any }} source
  * @param {{ data: any[] }} rawResponse
- * @param {{ t: Translate, version: string }} options
+ * @param {EntryOptions} options
  */
 function roomEntries(source, rawResponse, { t, version }) {
   const data = featureEntries(rawResponse?.data);
@@ -227,13 +235,32 @@ function withUniqueNames(entries) {
  * @param {ExtraKind} kind
  * @param {{ gateway: any, device: any }} source
  * @param {{ data: any[] }} rawResponse the Viessmann device's features
- * @param {{ t: Translate, version: string }} options
+ * @param {EntryOptions} options
  * @returns {any[]}
  */
 function extraEntries(kind, source, rawResponse, options) {
   return ENTRIES[kind](source, rawResponse, options);
 }
 
+/**
+ * The device list of a kind of extra device: the entries of every Viessmann device read. The
+ * names are short; the model is added only when entries come from more than one heating device
+ * (rooms never: they have one Smart Climate device), and names that still clash get a number.
+ * @param {ExtraKind} kind
+ * @param {{ source: { gateway: any, device: any }, rawResponse: { data: any[] } }[]} reads
+ * @param {EntryOptions} options
+ * @returns {any[]}
+ */
+function deviceList(kind, reads, options) {
+  const listed = reads
+    .map((read) => ({ ...read, entries: extraEntries(kind, read.source, read.rawResponse, { ...options, withModel: false }) }))
+    .filter(({ entries }) => entries.length > 0);
+  const entries = listed.length > 1 && kind !== 'room'
+    ? listed.flatMap(({ source, rawResponse }) => extraEntries(kind, source, rawResponse, { ...options, withModel: true }))
+    : listed.flatMap((read) => read.entries);
+  return withUniqueNames(entries);
+}
+
 module.exports = {
-  extraDataId, sourceDevices, extraEntries, withUniqueNames, circuitName, heatingDeviceName, EXTRA_DRIVERS, SOURCE_TYPES,
+  extraDataId, sourceDevices, extraEntries, deviceList, withUniqueNames, circuitName, heatingDeviceName, EXTRA_DRIVERS, SOURCE_TYPES,
 };

@@ -45,9 +45,13 @@ const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
+const { loggedWrite, logUnchanged } = require('./writeLog');
+const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
+const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
 const profiles = require('./extraProfiles');
+const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
 
 // The driver that polls every Viessmann device
 const POLL_DRIVER = 'vicare';
@@ -81,7 +85,7 @@ class ExtraDeviceMonitor extends DeviceMonitor {
     let options = {};
     try {
       options = this.device.hasCapability(capabilityName)
-        ? this.device.getCapabilityOptions(capabilityName) || {}
+        ? capabilityOptionsOf(this.device, capabilityName) || {}
         : featureMapper.configuredOptions(capabilityName);
     } catch (error) {
       // no options
@@ -104,12 +108,27 @@ class ExtraDevice extends OAuth2Device {
   /** @type {Map<string, { value: any, gone: boolean }>} the configured capabilities' last readings */
   _readings = new Map();
 
+  /** @type {Set<string>} capabilities whose options were set again after Homey refused a value */
+  _optionsRetried = new Set();
+
+  /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
+  _ownHistory = false;
+
   /** @returns {import('./extraProfiles').ExtraKind} */
   get kind() {
     return /** @type {any} */ (this.constructor).KIND;
   }
 
+  async onInit() {
+    this._clientListenersBefore = listenersBefore(this);
+    await super.onInit();
+  }
+
   async onOAuth2Init() {
+    // Before the first await: the listeners the library just added to the login's client for this
+    // device (clientListeners.js). A repair runs this again and keeps the ones noted first
+    this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
+    this._clientListenersBefore = undefined;
     this._uninitialized = false;
     this._installationId = this.getStoreValue('installationId');
     this._gatewaySerial = this.getStoreValue('gatewaySerial');
@@ -125,10 +144,15 @@ class ExtraDevice extends OAuth2Device {
     this._readings = new Map();
     this._listeners = [];
 
-    await this.setUpCapabilities();
+    this._ownHistory = await this.decideOwnHistory();
+    // Every start sets the options again, as the ViCare device does: a capability added while the
+    // app ran may not have taken them
+    await this.setUpCapabilities({ always: true });
     this.registerListeners();
     if (this._uninitialized) return;
-    await this.joinPoll();
+    // Joins the shared poll without waiting for it, as the ViCare device does: the device is in the
+    // poll before this returns (stopUpdates leaves it), and a first poll of its own runs on its own
+    this._firstPoll = this.joinPoll();
   }
 
   async onOAuth2Uninit() {
@@ -137,6 +161,9 @@ class ExtraDevice extends OAuth2Device {
 
   async onOAuth2Deleted() {
     await this.stopUpdates();
+    // The login's client no longer keeps the deleted device in memory
+    releaseClient(this, this._ownClientListeners);
+    this._ownClientListeners = null;
   }
 
   /* The device's part of the Viessmann device */
@@ -151,7 +178,38 @@ class ExtraDevice extends OAuth2Device {
       commandMetadata: this._commands,
       operatingModes: this._operatingModes,
       language: this.homeyLanguage(),
+      ownHistory: this._ownHistory === true,
     };
+  }
+
+  /*
+    Whether the device keeps the history of its temperatures (extraProfiles.keepsOwnHistory):
+    decided on every start from the ViCare devices of the same Viessmann device, and kept once it
+    does (store key ownHistory): logging a value twice is better than ending a history, which
+    turning Insights off again might. While the ViCare driver is not ready, nothing is decided
+    (no history of its own this start).
+  */
+  async decideOwnHistory() {
+    if (this.getStoreValue('ownHistory') === true) return true;
+    let mains;
+    try {
+      const key = this.getPollingKey();
+      mains = this.pollHost().getDevices().filter((device) => pollingKey({
+        installationId: device.getStoreValue('installationId'),
+        gatewaySerial: device.getStoreValue('gatewaySerial'),
+        deviceId: device.getStoreValue('deviceId'),
+      }) === key);
+    } catch (error) {
+      this.log('Insights: the ViCare devices are not known yet, deciding on the next start');
+      return false;
+    }
+    const own = profiles.keepsOwnHistory(this.kind, this._heatingCircuitId, mains.map((device) => ({
+      heatingCircuitId: device.getStoreValue('heatingCircuitId'),
+    })));
+    this.log(own ? 'Insights: keeps the history of its temperatures (no ViCare device shows them)'
+      : 'Insights: the ViCare device keeps the history of its temperatures');
+    if (own) await this.setStoreValue('ownHistory', true);
+    return own;
   }
 
   homeyLanguage() {
@@ -167,28 +225,79 @@ class ExtraDevice extends OAuth2Device {
     return effectiveRoles(this._roles, inferRoles(this._features));
   }
 
-  // Adds the capabilities the stored features give (never removes one) and sets their options
-  async setUpCapabilities() {
+  /*
+    Adds the capabilities the stored features give (never removes one) and sets their options: a
+    new capability before it is added too, as on the ViCare device (with Homey's own options a set
+    point would be held to 4–35 °C), and every capability on `always` (each start), when Homey
+    gives no options for it, or when they differ. Every step that fails is logged with its
+    capability; one never stops the others.
+  */
+  async setUpCapabilities({ always = false } = {}) {
     const context = this.extraContext();
     const options = profiles.optionsFor(this.kind, context);
     for (const name of profiles.capabilitiesFor(this.kind, context)) {
+      const added = !this.hasCapability(name);
+      if (added) {
+        try {
+          await this.setCapabilityOptions(name, options[name]);
+        } catch (error) {
+          this.log(`[options] ${name}: options before adding not taken:`, error instanceof Error ? error.message : error);
+        }
+        try {
+          await this.addCapability(name);
+          this.log(`Added ${name}`);
+        } catch (error) {
+          this.error(`Could not add ${name}:`, error);
+          continue;
+        }
+      }
+      const current = capabilityOptionsOf(this, name);
+      if (added || always || !current || JSON.stringify(current) !== JSON.stringify(options[name])) await this.applyOptions(name, options[name]);
+    }
+  }
+
+  // Sets a capability's options and checks that Homey shows them; a failure is logged
+  async applyOptions(name, options) {
+    try {
+      await this.setCapabilityOptions(name, options);
+    } catch (error) {
+      this.error(`[options] Could not set the options of ${name}:`, error);
+      return false;
+    }
+    const shown = capabilityOptionsOf(this, name);
+    if (optionsTook(shown, options)) return true;
+    this.error(`[options] The options of ${name} did not take: Homey shows`, shown === null ? 'none' : JSON.stringify(shown));
+    return false;
+  }
+
+  // Options that follow the commands the Viessmann device can run now (the program picker's
+  // `setable`), set again after a poll that changed them; a failure is logged
+  async followCommandOptions() {
+    const context = this.extraContext();
+    const options = profiles.optionsFor(this.kind, context);
+    for (const { name, source } of profiles.profileOf(this.kind, context)) {
+      const keys = source ? featureMapper.derivedByName(source)?.followsCommands : undefined;
+      if (!this.hasCapability(name)) continue;
+      if (!keys || !options[name]) continue;
       try {
-        if (!this.hasCapability(name)) await this.addCapability(name);
-        const current = this.getCapabilityOptions(name) || {};
-        if (JSON.stringify(current) !== JSON.stringify(options[name])) await this.setCapabilityOptions(name, options[name]);
+        if (commandOptionsChanged(keys, capabilityOptionsOf(this, name) || {}, options[name])) await this.setCapabilityOptions(name, options[name]);
       } catch (error) {
-        this.error(`Could not set up ${name}:`, error);
+        this.error(`Could not update the options of ${name}:`, error);
       }
     }
   }
 
-  // A listener per writable capability; a value that equals the current one sends nothing
+  // A listener per writable capability; a value that equals the current one sends nothing. One
+  // log line per write (writeLog.js)
   registerListeners() {
     for (const name of this.getCapabilities()) {
       if (this._listeners.includes(name) || !profiles.writableCapability(this.kind, this.extraContext(), name)) continue;
       this.registerCapabilityListener(name, async (value) => {
-        if (sameValue(value, this.getCapabilityValue(name))) return;
-        await this.writeCapability(name, value);
+        if (sameValue(value, this.getCapabilityValue(name))) {
+          logUnchanged(this, name, value);
+          return;
+        }
+        await loggedWrite(this, name, value, () => this.writeCapability(name, value));
       });
       this._listeners.push(name);
     }
@@ -204,6 +313,16 @@ class ExtraDevice extends OAuth2Device {
   // Key of the Viessmann device's poller
   getPollingKey() {
     return pollingKey({ installationId: this._installationId, gatewaySerial: this._gatewaySerial, deviceId: this._deviceId });
+  }
+
+  // The Homey devices that share this device's poll, this one included (driver.js); none when the
+  // poll driver is not ready
+  sharingDevices() {
+    try {
+      return this.pollHost().devicesSharingPoll(this.getPollingKey());
+    } catch (error) {
+      return [];
+    }
   }
 
   // Shares the poll of the Viessmann device; tries again later when the poll driver is not ready
@@ -271,10 +390,18 @@ class ExtraDevice extends OAuth2Device {
   */
   async onSharedFeatures(rawResponse) {
     if (this._uninitialized) return false;
+    // The poll's triggers fire after all of its values (pollTriggers.js)
+    return applyingPoll(() => this.applySharedFeatures(rawResponse),
+      (error) => this.error('Could not run a trigger of the poll:', error));
+  }
+
+  async applySharedFeatures(rawResponse) {
     try {
       const response = profiles.responseFor(this.kind, this.extraContext(), rawResponse);
       if (!response) return false;
       this._commands = featureMapper.updatedCommands(response, this._commands);
+      this._commandsReadAt = Date.now();
+      await this.followCommandOptions();
       recordFeatures(this, response);
       await this.addNewPaths(response);
 
@@ -330,11 +457,44 @@ class ExtraDevice extends OAuth2Device {
       if (!this.hasCapability(name)) return;
       const previous = this.getCapabilityValue(name);
       if (previous === value) return;
-      await this.setCapabilityValue(name, value);
-      await fireValueTriggers(this, name, value, previous);
+      await this.setValueWithOptions(name, value);
+      // During a poll, after all of its values (pollTriggers.js)
+      await fireAfterPoll(() => fireValueTriggers(this, name, value, previous));
     } catch (error) {
       this.error(`Failed to set capability ${name}:`, error);
     }
+  }
+
+  /*
+    Sets a value and reads it back. When Homey refuses it, or shows another value (it holds a value
+    to the capability's limits without a word, e.g. 55 °C as 35 °C with its own options), the
+    capability's options are set again and the value once more, the first time this run; what
+    still does not show is logged.
+  */
+  async setValueWithOptions(name, value) {
+    /** @type {unknown} */
+    let refused;
+    try {
+      await this.setCapabilityValue(name, value);
+    } catch (error) {
+      refused = error;
+    }
+    const shown = refused ? undefined : this.getCapabilityValue(name);
+    if (!refused && sameValue(shown, value)) return;
+    const problem = refused ? `refused ${value}` : `shows ${shown} instead of ${value}`;
+    const options = profiles.optionsFor(this.kind, this.extraContext())[name];
+    if (this._optionsRetried.has(name) || !options) {
+      this.error(`[options] Homey ${problem} for ${name}`);
+      if (refused) throw refused;
+      return;
+    }
+    this._optionsRetried.add(name);
+    this.error(`[options] Homey ${problem} for ${name}, setting its options again:`, refused || JSON.stringify(options));
+    await this.applyOptions(name, options);
+    await this.setCapabilityValue(name, value);
+    const after = this.getCapabilityValue(name);
+    if (sameValue(after, value)) this.log(`[options] ${name} shows ${value} after its options were set again`);
+    else this.error(`[options] ${name} still shows ${after} instead of ${value}`);
   }
 
   /* Writes: the same path as the ViCare device's (capabilityWrites.js) */
@@ -380,7 +540,7 @@ class ExtraDevice extends OAuth2Device {
   }
 
   readCapabilityValues(response) {
-    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features });
+    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features, commandMetadata: this._commands });
   }
 
   // A written value of a configured capability: remembered, and shown where the device shows it

@@ -26,8 +26,9 @@
 // (computedValues.js), faults and logbook entries (faultLog.js), values that stopped updating
 // (frozenValues.js) and writes that did not take (writeChecks.js), shown as alarm_problem, a
 // warning (statusMessages.js), Flow triggers and notifications; the event log (eventLog.js), the
-// health for the settings page and the maintenance action "Refresh Viessmann features". The logic
-// is in those modules; nothing here may stop a poll: every failure is logged.
+// health for the settings page and the maintenance actions "Refresh Viessmann features" and "Sort
+// values" (capabilitySort.js). The logic is in those modules; nothing here may stop a poll: every
+// failure is logged.
 
 const { ComputedValues } = require('./computedValues');
 const { FaultLog } = require('./faultLog');
@@ -39,14 +40,17 @@ const {
 const { warningText, writeMessage } = require('./statusMessages');
 const { featureMapper } = require('./featureMapper');
 const { FEATURES } = require('./config');
-const { translate, timeZoneOf } = require('../../lib/errorMessages');
+const { translate, timeZoneOf, readErrorMessage } = require('../../lib/errorMessages');
+const { planFor, moveCapabilities, STEP_PAUSE } = require('./capabilitySort');
 const { maskText } = require('../../lib/logPrivacy');
+const { fireAfterPoll } = require('./pollTriggers');
 
 /** @typedef {import('./featureMapper').FeaturesResponse} FeaturesResponse */
 
 const MINUTE = 60 * 1000;
 const PROBLEM_CAPABILITY = 'alarm_problem';
 const REFRESH_CAPABILITY = 'button.refreshFeatures';
+const SORT_CAPABILITY = 'button.sortCapabilities';
 // "Refresh Viessmann features" reads all features once: at most this often (API quota)
 const REFRESH_INTERVAL = 10 * MINUTE;
 // A message about a write that did not take stays this long, unless a poll shows the value took
@@ -76,8 +80,14 @@ class DeviceMonitor {
     this.warning = undefined;
     /** @type {{ lastUpdateAt: number | null, lastError: { message: string, at: number } | null }} */
     this.health = { lastUpdateAt: null, lastError: null };
+    // When the maintenance action last read and applied the features; a failed one does not count
     this.lastRefreshAt = 0;
-    this.refreshListener = false;
+    /** @type {Promise<void> | null} the maintenance action's read while it runs */
+    this.refreshing = null;
+    /** @type {Promise<void> | null} "Sort values" while it runs */
+    this.sorting = null;
+    /** @type {Set<string>} the maintenance actions whose listener is registered */
+    this.maintenanceListeners = new Set();
     /** @type {any} */
     this.eventTimer = null;
   }
@@ -117,11 +127,19 @@ class DeviceMonitor {
     }
   }
 
-  // The maintenance action's listener (the button capability itself comes from the config)
+  // The maintenance actions' listeners (the button capabilities themselves come from the config)
   registerListeners() {
-    if (!this.device.hasCapability(REFRESH_CAPABILITY) || this.refreshListener) return;
-    this.refreshListener = true;
-    this.device.registerCapabilityListener(REFRESH_CAPABILITY, async () => this.refreshFeatures());
+    /** @type {[string, () => Promise<boolean>][]} */
+    const actions = [[REFRESH_CAPABILITY, () => this.refreshFeatures()], [SORT_CAPABILITY, () => this.sortCapabilities()]];
+    for (const [name, action] of actions) {
+      if (!this.device.hasCapability(name) || this.maintenanceListeners.has(name)) continue;
+      try {
+        this.device.registerCapabilityListener(name, async () => action());
+        this.maintenanceListeners.add(name);
+      } catch (error) {
+        this.device.error(`Could not register the listener of ${name}:`, error);
+      }
+    }
   }
 
   /**
@@ -279,7 +297,8 @@ class DeviceMonitor {
    * @param {Record<string, unknown>} [state]
    */
   async trigger(id, tokens, state = tokens) {
-    await this.safely(`trigger ${id}`, () => this.device.driver?.triggerEvent?.(id, this.device, tokens, state));
+    // During a poll, after all of its values (pollTriggers.js)
+    await fireAfterPoll(() => this.safely(`trigger ${id}`, () => this.device.driver?.triggerEvent?.(id, this.device, tokens, state)));
   }
 
   /** @param {string} excerpt */
@@ -333,30 +352,130 @@ class DeviceMonitor {
   }
 
   /**
-   * The maintenance action: reads all features once (one API call), merges them into the stored
-   * metadata (the feature list only grows, nothing is removed), adds the capabilities of new
-   * features and shows the values from the same read. Polling pauses meanwhile and keeps its
-   * backoff. At most once per REFRESH_INTERVAL, because it uses the API quota.
+   * The maintenance action's listener. It answers at once and reads in the background
+   * (refreshInBackground): Homey's apps give a capability listener about 10 seconds, and a read
+   * with its options and values can take longer. Refused with the user's text when the last
+   * refresh that worked is less than REFRESH_INTERVAL ago (it uses the API quota); a press while
+   * one runs starts no second read.
+   * @returns {Promise<boolean>}
    */
   async refreshFeatures() {
+    if (this.refreshing) return true;
     const now = Date.now();
     if (now - this.lastRefreshAt < REFRESH_INTERVAL) {
       const minutes = Math.ceil((REFRESH_INTERVAL - (now - this.lastRefreshAt)) / MINUTE);
       throw new Error(translate(this.homey, 'status.refresh_too_soon', { minutes }));
     }
-    this.lastRefreshAt = now;
-    const { device } = this;
-    const response = await device.getFeatures();
-    const metadata = device.mergeRefreshedMetadata(device.driver._readDeviceMetadata(response, device.getSetting?.('heatingCircuit') || 'auto'));
-    await device.driver._pausePolling(device.getPollingKey());
-    try {
-      await device.applyCircuitMetadata(metadata);
-      await device.onFeaturesUpdated(response, false);
-    } finally {
-      device.resumePolling();
-    }
-    device.log('Features refreshed:', metadata.features.length);
+    this.refreshing = this.refreshInBackground().finally(() => {
+      this.refreshing = null;
+    });
     return true;
+  }
+
+  /**
+   * Reads all features once (one API call), merges them into the stored metadata (the feature
+   * list only grows, nothing is removed), adds the capabilities of new features and shows the
+   * values from the same read. Polling pauses meanwhile and keeps its backoff. The user gets the
+   * outcome as a notification: how many values were added, or why it failed (then the action can
+   * be used again right away). Never rejects.
+   * @returns {Promise<void>}
+   */
+  async refreshInBackground() {
+    const { device } = this;
+    try {
+      const before = new Set(device.getCapabilities());
+      const response = await device.getFeatures();
+      const metadata = device.mergeRefreshedMetadata(device.driver._readDeviceMetadata(response, device.getSetting?.('heatingCircuit') || 'auto'));
+      await device.driver._pausePolling(device.getPollingKey());
+      try {
+        await device.applyCircuitMetadata(metadata);
+        await device.onFeaturesUpdated(response, false);
+      } finally {
+        device.resumePolling();
+      }
+      this.lastRefreshAt = Date.now();
+      const added = device.getCapabilities().filter((/** @type {string} */ name) => !before.has(name)).length;
+      device.log('Features refreshed:', metadata.features.length, 'new capabilities:', added);
+      await this.notify(translate(this.homey, added > 0 ? 'status.refresh_done_new' : 'status.refresh_done', { device: this.deviceName(), count: added }));
+    } catch (error) {
+      device.error('Could not refresh the features:', error);
+      await this.notify(translate(this.homey, 'status.refresh_failed', { device: this.deviceName(), reason: readErrorMessage(this.homey, error) }));
+    }
+  }
+
+  /**
+   * "Sort values", the listener: answers at once and sorts in the background (sortInBackground).
+   * A press while it runs starts nothing.
+   * @returns {Promise<boolean>}
+   */
+  async sortCapabilities() {
+    if (this.sorting) return true;
+    this.sorting = this.sortInBackground().finally(() => {
+      this.sorting = null;
+    });
+    return true;
+  }
+
+  /**
+   * Gives the device the capability order of a newly added device (capabilitySort.js): nothing
+   * when the order is right; otherwise polling pauses, the capabilities from the first one out of
+   * place on are moved one at a time, the listeners of the moved ones are registered again and
+   * polling resumes. The user gets the outcome as a notification. Never rejects; logs each step.
+   * @param {{ pause?: number }} [options]
+   * @returns {Promise<void>}
+   */
+  async sortInBackground({ pause = STEP_PAUSE } = {}) {
+    const { device } = this;
+    /** @type {string[]} */
+    let plan = [];
+    try {
+      const planned = planFor(device);
+      plan = planned.plan;
+      device.log('Sort values: order now', planned.current);
+      device.log('Sort values: order wanted', planned.target);
+      if (plan.length === 0) {
+        device.log('Sort values: already in order, nothing to do');
+        await this.notify(translate(this.homey, 'status.sort_unchanged', { device: this.deviceName() }));
+        return;
+      }
+      device.log(`Sort values: moving ${plan.length} of ${planned.current.length} capabilities, from ${plan[0]} on`);
+      await device.driver._pausePolling(device.getPollingKey());
+      let moved = [];
+      try {
+        moved = await moveCapabilities(device, plan, { pause });
+      } finally {
+        await this.listenAgain(plan);
+        device.resumePolling();
+      }
+      device.log('Sort values: done, order now', device.getCapabilities());
+      // Homey may forget the value the tile shows when its capability is added again; the app
+      // cannot choose it (no SDK call), the user can
+      const tile = moved.length > 0 ? ` ${translate(this.homey, 'status.sort_tile')}` : '';
+      await this.notify(`${translate(this.homey, 'status.sort_done', { device: this.deviceName(), count: moved.length })}${tile}`);
+    } catch (error) {
+      device.error('Sort values failed:', error);
+      const missing = plan.filter((name) => !device.hasCapability(name));
+      if (missing.length > 0) device.error('Sort values: missing until the next start:', missing);
+      await this.notify(translate(this.homey, 'status.sort_failed', { device: this.deviceName() }));
+    }
+  }
+
+  /**
+   * Registers the listeners of moved capabilities again: the writable ones and the maintenance
+   * actions (Homey may drop a listener with its capability). Failures are logged.
+   * @param {string[]} moved
+   */
+  async listenAgain(moved) {
+    const { device } = this;
+    try {
+      if (Array.isArray(device._listeners)) device._listeners = device._listeners.filter((/** @type {string} */ name) => !moved.includes(name));
+      await device.registerCapabilityListeners();
+      for (const name of moved) this.maintenanceListeners.delete(name);
+      this.registerListeners();
+      device.log('Sort values: listeners registered again');
+    } catch (error) {
+      device.error('Sort values: could not register the listeners again:', error);
+    }
   }
 
 }

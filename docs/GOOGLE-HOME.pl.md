@@ -15,36 +15,42 @@ urządzenia, tymczasowe podniesienia) zostaje w Homey, gdzie mogą z tego korzys
 | | Integracja Google w Homey | Aplikacja Matter Bridge |
 | --- | --- | --- |
 | Co to jest | Akcja Homey w aplikacji Google Home („Works with Google”) | Aplikacja *Matter Bridge* od Athom na twoim Homey, wersja **0.9.2 lub nowsza** |
-| Które urządzenia Viessmann | Opcjonalne urządzenia *Obieg grzewczy (termostat)* i *Ciepła woda użytkowa (termostat)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
+| Które urządzenia Viessmann | Opcjonalne urządzenia *ViCare – obieg grzewczy (dodatek)* i *ViCare – ciepła woda użytkowa (dodatek)* | Samo urządzenie *ViCare* i urządzenia opcjonalne |
 | Czego potrzebujesz | Konta Google połączonego z Homey | Urządzenia Google Home działającego jako hub Matter, na przykład Google Home Speaker lub Nest Hub |
 
 **Integracja Google w Homey** pokazuje tylko termostaty. Twoje urządzenie *ViCare* to instalacja
 grzewcza z wieloma wartościami, a nie termostat. Dlatego dodaj urządzenia opcjonalne dla tego, co
-chcesz mieć w Google Home: w Homey wybierz *Nowe urządzenie* › *Viessmann ViCare* › *Obieg grzewczy
-(termostat)* dla każdego obiegu grzewczego oraz *Ciepła woda użytkowa (termostat)* dla ciepłej wody
+chcesz mieć w Google Home: w Homey wybierz *Nowe urządzenie* › *Viessmann ViCare* › *ViCare – obieg grzewczy (dodatek)* dla każdego obiegu grzewczego oraz *ViCare – ciepła woda użytkowa (dodatek)* dla ciepłej wody
 użytkowej.
 Korzystają z logowania i aktualizacji twojego urządzenia ViCare i nie zużywają dodatkowych wywołań
 API.
 
 **Matter Bridge** udostępnia samo urządzenie *ViCare* jako termostat: wymaganą temperaturę
 pomieszczenia, grzanie lub wyłączenie oraz temperaturę pomieszczenia, jeśli twoja instalacja ma
-czujnik pokojowy. Zainstaluj *Matter Bridge* z Homey App Store, wybierz urządzenia do udostępnienia
-i dodaj mostek w aplikacji Google Home. Google Home poinformuje, że mostek jest niecertyfikowanym
-urządzeniem; to normalne, po prostu kontynuuj.
+czujnik pokojowy. Zainstaluj *Matter Bridge* z Homey App Store i najpierw dodaj mostek w aplikacji
+Google Home, skanując kod, który pokazuje aplikacja Matter Bridge. Google Home poinformuje, że
+mostek jest niecertyfikowanym urządzeniem; to normalne, po prostu kontynuuj. Potem wybierz
+urządzenia do udostępnienia na karcie urządzeń mostka: nic nie jest udostępniane, dopóki tego nie
+wybierzesz. Jeśli aplikacja Google Home nie znajduje mostka albo urządzenia pozostają offline,
+zobacz [Troubleshooting](TROUBLESHOOTING.md#google-home-and-voice) (po angielsku).
 
 ## Cztery ważne rzeczy
 
-1. **Jedna droga na urządzenie.** Udostępnij każde urządzenie przez integrację Google w Homey
-   *albo* przez Matter Bridge, nie przez obie, bo inaczej pojawi się w Google Home dwa razy. Na
-   przykład: urządzenie *ViCare* przez Matter Bridge i nic z niego przez integrację Google w Homey.
+1. **Jedna droga na urządzenie, jeden termostat na obieg grzewczy.** Udostępnij każde urządzenie
+   przez integrację Google w Homey *albo* przez Matter Bridge, nie przez obie, bo inaczej pojawi się
+   w Google Home dwa razy. Udostępnij też urządzenie *ViCare* *albo* urządzenie *ViCare – obieg
+   grzewczy (dodatek)* dla tego samego obiegu, nie oba: zmieniają tę samą wymaganą temperaturę
+   pomieszczenia, więc Google pokaże dwa termostaty dla jednego ogrzewania, a „ustaw ogrzewanie na
+   22 stopnie” stanie się niejednoznaczne. Przy jednym obiegu grzewczym działa jedno i drugie:
+   urządzenie *ViCare* przez Matter Bridge albo urządzenie obiegu dowolną drogą. Przy kilku obiegach
+   udostępnij jedno urządzenie obiegu na każdy obieg.
 2. **Uruchom ponownie Matter Bridge po aktualizacji tej aplikacji.** Mostek odczytuje, co ma
    urządzenie, przy uruchomieniu. Po aktualizacji aplikacji Viessmann ViCare uruchom mostek ponownie
    (aplikacja Homey › Więcej › Aplikacje › Matter Bridge › Uruchom ponownie) albo usuń urządzenie z
    mostka i udostępnij je jeszcze raz.
 3. **Jasne nazwy.** Nadaj każdemu urządzeniu nazwę, która mówi, czym jest, na przykład „Ogrzewanie
    parter” albo „Ciepła woda”. Google używa nazw z Homey.
-4. **Osobna strefa dla ciepłej wody użytkowej.** Umieść urządzenie *Ciepła woda użytkowa
-   (termostat)* w osobnej strefie, na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie
+4. **Osobna strefa dla ciepłej wody użytkowej.** Umieść urządzenie *ViCare – ciepła woda użytkowa (dodatek)* w osobnej strefie, na przykład „Pomieszczenie gospodarcze”. Wtedy „ustaw ogrzewanie
    na 21 stopni” nie zmieni ciepłej wody użytkowej, a jej temperatura nie będzie liczona jako
    temperatura pomieszczenia.
 
@@ -53,13 +59,22 @@ urządzeniem; to normalne, po prostu kontynuuj.
 - „Ustaw ogrzewanie na 21 stopni.” Wymagana temperatura pozostaje w granicach twojej instalacji.
 - „Wyłącz ogrzewanie.” Grzanie się zatrzymuje; ciepła woda użytkowa pozostaje włączona, jeśli twoja
   instalacja na to pozwala.
-- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *Ciepła woda użytkowa (termostat)* nazwanym
+- „Ustaw ciepłą wodę na 50 stopni.” (z urządzeniem *ViCare – ciepła woda użytkowa (dodatek)* nazwanym
   „Ciepła woda”)
+- „Jaka jest temperatura [nazwa urządzenia ciepłej wody]?” Google poda wymaganą temperaturę ciepłej
+  wody. Temperatury w zasobniku Google nie poda głosowo, a na pytanie „Jaka jest temperatura ciepłej
+  wody?” może odpowiedzieć, że nie ma dostępu do instalacji grzewczej. Dlatego pytaj nazwą
+  urządzenia.
 - „Jaka jest temperatura w salonie?” Google poda temperaturę pomieszczenia, jeśli twoja instalacja
   ma czujnik pokojowy.
 
 ## Dobrze wiedzieć
 
+- W aplikacji Google Home urządzenie *ViCare – ciepła woda użytkowa (dodatek)* pokazuje temperaturę
+  wody w zasobniku jako temperaturę wewnętrzną. Tak Google nazywa bieżącą temperaturę termostatu; to
+  nie jest temperatura pomieszczenia.
+- Temperatura zewnętrzna w aplikacji Google Home pochodzi z prognozy pogody Google dla twojego
+  adresu, a nie z czujnika zewnętrznego instalacji grzewczej.
 - Programy (komfortowy, eko, zredukowany), program wakacyjny i własne tryby pracy urządzenia są w Homey: w
   urządzeniu *ViCare* lub w jego kartach Flow, na przykład we Flow uruchamianym przez rutynę Google
   Home.

@@ -29,8 +29,9 @@
 //             a real room sensor), Homey's standard mode (heat, off; cool and auto only where
 //             the circuit can cool), and, as on the ViCare device, every operating mode the
 //             circuit has (forced normal and reduced too) and its program
-//   hotWater  hot water as a thermostat: its set point, the cylinder temperature, and heat/off
-//             where the hot water can be switched off
+//   hotWater  hot water as a thermostat: its set point, the cylinder temperature, heat/off where
+//             the hot water can be switched off, and where the device has them the second set
+//             point and the one-time charge that heats to it
 //   room      a room of ViCare Smart Climate, read-only: temperature, humidity and set point
 // Pure: which capabilities an extra device gets, their options, the values of a poll response,
 // what a write sends and the paths a poll needs. The circuit and hot water devices read the same
@@ -58,6 +59,8 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  * @property {Record<string, any>} [commandMetadata]
  * @property {{ id: string }[]} [operatingModes] the heating circuit's operating modes
  * @property {string} [language]
+ * @property {boolean} [ownHistory] the device keeps the history (Insights) of its temperatures
+ *   itself: no ViCare device shows them (keepsOwnHistory)
  */
 
 /**
@@ -88,22 +91,45 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  */
 
 const TEMPERATURE = { units: '°C', decimals: 1 };
-// Values the ViCare device shows too: their history stays there, so no second graph of them
-const NO_SECOND_HISTORY = { preventInsights: true };
 // Values only an extra device shows (rooms): their history is here
 const OWN_HISTORY = { preventInsights: false };
+
+/**
+ * Insights of a temperature a circuit or hot water device shows: the history is kept once, on the
+ * ViCare device where it shows the value too, else on this device (keepsOwnHistory).
+ * @param {ExtraContext} context
+ */
+const history = (context) => ({ preventInsights: !context.ownHistory });
+
+/**
+ * Whether an extra device keeps the history of its temperatures itself: when no ViCare device of
+ * the same Viessmann device shows them, as there is none, or (for a heating circuit) it follows
+ * another circuit. Rooms always do: no other device shows them. Pure.
+ * @param {ExtraKind} kind
+ * @param {string | undefined} heatingCircuitId the extra device's circuit
+ * @param {{ heatingCircuitId?: unknown }[]} mains the ViCare devices of the same Viessmann device
+ * @returns {boolean}
+ */
+function keepsOwnHistory(kind, heatingCircuitId, mains) {
+  if (kind === 'room') return true;
+  if (kind === 'hotWater') return mains.length === 0;
+  return !mains.some((main) => String(main.heatingCircuitId) === String(heatingCircuitId));
+}
 
 const TITLES = {
   roomTemperature: {
     en: 'Room temperature', de: 'Raumtemperatur', nl: 'Kamertemperatuur', fr: 'Température ambiante', sv: 'Rumstemperatur', pl: 'Temperatura pomieszczenia',
   },
   hotWaterTarget: {
-    en: 'Hot water set point',
-    de: 'Warmwasser-Solltemperatur',
-    nl: 'Gewenste warmwatertemperatuur',
-    fr: 'Consigne eau chaude',
-    sv: 'Börvärde varmvatten',
-    pl: 'Wymagana temperatura cwu',
+    en: 'Hot water',
+    de: 'Warmwasser',
+    nl: 'Warm water',
+    fr: 'Eau chaude',
+    sv: 'Varmvatten',
+    pl: 'Cwu',
+  },
+  oneTimeCharge: {
+    en: 'One-time charge', de: 'Einmalige Warmwasserbereitung', nl: 'Eenmalig opwarmen', fr: 'Charge unique', sv: 'Engångsladdning', pl: 'Jednorazowy podgrzew',
   },
   hotWaterTemperature: {
     en: 'Hot water temperature', de: 'Warmwassertemperatur', nl: 'Warmwatertemperatuur', fr: 'Température eau chaude', sv: 'Varmvattentemperatur', pl: 'Temperatura cwu',
@@ -127,6 +153,30 @@ const TITLES = {
 
 // Hot water heats (any of its modes) or is off; only where its mode command has `off`
 const HOT_WATER_OFF = 'off';
+// The one-time charge's values: as polled (whether it runs) and as written (its command)
+const CHARGE_ON = [true, 'activate'];
+const CHARGE_OFF = [false, 'deactivate'];
+
+/**
+ * The one-time charge toggle's value for the charge's value as read or written.
+ * @param {unknown} value
+ * @returns {unknown}
+ */
+function chargeShown(value) {
+  if (CHARGE_ON.includes(/** @type {any} */ (value))) return true;
+  if (CHARGE_OFF.includes(/** @type {any} */ (value))) return false;
+  return value;
+}
+
+/**
+ * The one-time charge's command for the toggle's value.
+ * @param {unknown} value
+ * @returns {string}
+ */
+function chargeCommand(value) {
+  if (typeof value !== 'boolean') throw new Error(`Unknown one-time charge value: ${value}`);
+  return value ? 'activate' : 'deactivate';
+}
 const standardTitle = (/** @type {string} */ id) => STANDARD_MODES.find((mode) => mode.id === id)?.title;
 
 /**
@@ -181,14 +231,14 @@ const CONFIGURED = {
       source: 'target_temperature',
       paths: [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_TARGET_E3],
       writable: true,
-      options: (context) => ({ ...sourceOptions('target_temperature', context), ...NO_SECOND_HISTORY }),
+      options: (context) => ({ ...sourceOptions('target_temperature', context), ...history(context) }),
     },
     {
       // Only a real room sensor: Homey uses it as the temperature of the device's zone
       name: 'measure_temperature',
       source: 'measure_temperature',
       paths: [PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE],
-      options: () => ({ title: TITLES.roomTemperature, ...TEMPERATURE, ...NO_SECOND_HISTORY }),
+      options: (context) => ({ title: TITLES.roomTemperature, ...TEMPERATURE, ...history(context) }),
     },
     {
       name: 'thermostat_mode',
@@ -233,14 +283,14 @@ const CONFIGURED = {
       paths: [PATHS.HOT_WATER_TARGET],
       writable: true,
       options: (context) => ({
-        title: TITLES.hotWaterTarget, units: '°C', ...limitsOf('target_temperature.hotWater', context), ...NO_SECOND_HISTORY,
+        title: TITLES.hotWaterTarget, units: '°C', ...limitsOf('target_temperature.hotWater', context), ...history(context),
       }),
     },
     {
       name: 'measure_temperature',
       source: 'measure_temperature.hotWater',
       paths: [PATHS.HOT_WATER_TEMP],
-      options: () => ({ title: TITLES.hotWaterTemperature, ...TEMPERATURE, ...NO_SECOND_HISTORY }),
+      options: (context) => ({ title: TITLES.hotWaterTemperature, ...TEMPERATURE, ...history(context) }),
     },
     {
       name: 'thermostat_mode',
@@ -260,6 +310,32 @@ const CONFIGURED = {
         values: ['heat', 'off'].map((id) => ({ id, title: standardTitle(id) })),
         preventInsights: true,
       }),
+    },
+    {
+      // The second set point: the temperature the one-time charge heats to, so the two follow
+      // each other. A sub-capability: target_temperature stays the main set point for Google
+      // Home and Homey's Climate view
+      name: 'target_temperature.hotWater2',
+      source: 'target_temperature.hotWater2',
+      paths: [PATHS.HOT_WATER_TARGET_2],
+      writable: true,
+      options: (context) => ({
+        title: featureMapper.configuredOptions('target_temperature.hotWater2').title,
+        units: '°C',
+        ...limitsOf('target_temperature.hotWater2', context),
+        ...history(context),
+      }),
+    },
+    {
+      // The one-time charge as a toggle of its own, not onoff: Google Home and "turn everything
+      // off" would take onoff for the device itself
+      name: 'dhw_one_time_charge',
+      source: 'thermostat_mode.hotWaterOneTimeCharge',
+      fromSource: chargeShown,
+      toSource: chargeCommand,
+      paths: [PATHS.HOT_WATER_CHARGE],
+      writable: true,
+      options: () => ({ title: TITLES.oneTimeCharge }),
     },
   ],
 };
@@ -473,5 +549,6 @@ module.exports = {
   shownFrom,
   hotWaterModes,
   hotWaterModeFor,
+  keepsOwnHistory,
   HOT_WATER_OFF,
 };

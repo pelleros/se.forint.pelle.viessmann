@@ -1,12 +1,12 @@
 {
   "id": "room",
   "name": {
-    "en": "Smart Climate room",
-    "de": "Smart Climate Raum",
-    "nl": "Smart Climate-kamer",
-    "fr": "Pièce Smart Climate",
-    "sv": "Smart Climate-rum",
-    "pl": "Pomieszczenie Smart Climate"
+    "en": "ViCare – Smart Climate room (add-on)",
+    "de": "ViCare – Smart Climate Raum (Zusatz)",
+    "nl": "ViCare – Smart Climate-kamer (aanvulling)",
+    "fr": "ViCare – pièce Smart Climate (complément)",
+    "sv": "ViCare – Smart Climate-rum (tillägg)",
+    "pl": "ViCare – pomieszczenie Smart Climate (dodatek)"
   },
   "class": "sensor",
   "capabilities": [],
@@ -24,16 +24,12 @@
   },
   "pair": [
     {
-      "id": "intro",
-      "navigation": {
-        "next": "client_id"
-      }
+      "id": "intro"
     },
     {
       "id": "client_id",
       "navigation": {
-        "prev": "intro",
-        "next": "login_oauth2"
+        "prev": "intro"
       }
     },
     {

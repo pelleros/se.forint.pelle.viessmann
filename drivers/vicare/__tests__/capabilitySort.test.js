@@ -133,6 +133,35 @@ describe('Sort values on a device added on an older version', () => {
     expect(device.__listeners.has('button.sortCapabilities')).toBe(true);
   });
 
+  test.each([
+    ['throws', () => {
+      throw new Error('Invalid Capability');
+    }],
+    ['gives nothing', () => null],
+  ])('keeps the options when reading them %s: those a start gives, never empty ones', async (name, unreadable) => {
+    const device = await deviceOf('vitocal_222', OLD_ORDER);
+    const before = snapshot(device);
+    const read = jest.spyOn(device, 'getCapabilityOptions').mockImplementation(unreadable);
+    device.setCapabilityOptions.mockClear();
+
+    await sort(device);
+
+    expect(device.setCapabilityOptions.mock.calls.filter(([, options]) => Object.keys(options || {}).length === 0)).toEqual([]);
+    read.mockRestore();
+    // Title, limits and enum values (the device's own operating modes too) as before
+    expect(snapshot(device)).toEqual(before);
+    expect(device.getCapabilityOptions('thermostat_mode.heating').values.length).toBeGreaterThan(0);
+  });
+
+  test('a capability without options in the config gets none set when Homey gives none', async () => {
+    const device = new ViessmannDevice();
+    device.__values.set('measure_unknown', 1);
+    jest.spyOn(device, 'getCapabilityOptions').mockImplementation(() => null);
+    expect(await moveCapabilities(device, ['measure_unknown'], { pause: 0 })).toEqual(['measure_unknown']);
+    expect(device.setCapabilityOptions).not.toHaveBeenCalled();
+    expect(device.getCapabilityValue('measure_unknown')).toBe(1);
+  });
+
   test('moves only what is out of place', async () => {
     const wanted = (await deviceOf('vitocal_222')).getCapabilities();
     // Added on an older version with the first eight in place already

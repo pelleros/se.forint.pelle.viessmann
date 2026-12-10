@@ -160,6 +160,9 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
     // During a poll, after all of its values (pollTriggers.js)
     await fireAfterPoll(async () => {
       await fireValueTriggers(device, capabilityName, displayed, currentValue);
+      // Like the value triggers: not for a first value (after adding the device), a value that
+      // comes back after a gap, or a value that is gone
+      if (currentValue === null || currentValue === undefined || displayed === null || displayed === undefined) return;
       try {
         const triggerCard = device.driver.getTriggerCard(capabilityName);
         if (triggerCard) {

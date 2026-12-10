@@ -115,6 +115,23 @@ describe('showing a value', () => {
     expect(device.triggerCard.trigger).toHaveBeenCalledWith(device, { mode: 'on', modeText: 'true' }, {});
   });
 
+  test('the capability\'s trigger card fires only for a change from a known value to a known value', async () => {
+    // The first value, as after adding the device
+    const device = fakeDevice({ capabilities: { [PUMP]: null } });
+    await showValue(device, PUMP, 'on');
+    expect(device.shown.get(PUMP)).toBe(true);
+    // A value that is gone
+    await showValue(device, PUMP, null);
+    expect(device.shown.get(PUMP)).toBeNull();
+    expect(device.triggerCard.trigger).not.toHaveBeenCalled();
+
+    const unset = fakeDevice({ capabilities: { [PUMP]: undefined } });
+    await showValue(unset, PUMP, 'off');
+    expect(unset.triggerCard.trigger).not.toHaveBeenCalled();
+    // The value triggers skip these too (fireValueTriggers)
+    expect(unset.driver.getValueTriggers).not.toHaveBeenCalled();
+  });
+
   test('the same value sets nothing; `trigger: false` sets the value without firing anything', async () => {
     const device = fakeDevice({ capabilities: { [PUMP]: true, [OUTSIDE]: 1 } });
     await showValue(device, PUMP, 'on');

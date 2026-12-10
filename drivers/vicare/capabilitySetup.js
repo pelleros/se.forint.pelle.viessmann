@@ -170,6 +170,19 @@ function deviceOptions(capabilityName, stored, context) {
 }
 
 /**
+ * The options a start gives a capability (deviceOptions, from the device's stored metadata), or
+ * null for a capability no stored feature produces. "Sort values" gives them to a capability
+ * whose options Homey does not give (capabilitySort.js).
+ * @param {any} device the ViessmannDevice
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function configuredOptions(device, capabilityName) {
+  const stored = { features: device._features, constraints: device._constraints, operatingModes: device._operatingModes };
+  return deviceOptions(capabilityName, stored, device.deviceContext()) || null;
+}
+
+/**
  * Sets every capability's options again where they differ from what Homey has, from the config
  * and the API's limits (deviceOptions), so that devices that already have a capability get
  * changed options without a new pairing; an unchanged device sets none (each call costs Homey
@@ -339,6 +352,7 @@ module.exports = {
   followCommandOptions,
   commandOptionsChanged,
   capabilityOptionsOf,
+  configuredOptions,
   optionsTook,
   initializeOperatingModes,
   registerCapabilityListeners,

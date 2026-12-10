@@ -182,6 +182,23 @@ function withModeTitles(operatingModes) {
 }
 
 /**
+ * The options a start gives a capability: from the config and the API's limits
+ * (updateCapabilityOptions), and for the operating mode the device's own modes
+ * (initializeOperatingModes). Null for a capability no stored feature produces.
+ * @param {any} device the ViessmannDevice
+ * @param {string} capabilityName
+ * @returns {Record<string, any> | null}
+ */
+function configuredOptions(device, capabilityName) {
+  const path = optionsPath(capabilityName, device._features);
+  if (!path) return null;
+  const options = featureMapper.optionsFor(capabilityName, path, device._constraints, device.deviceContext());
+  const deviceModes = withModeTitles(device._operatingModes);
+  if (capabilityName !== getCapability(PATHS.HEATING_CIRCUIT_0_MODE).capabilityName || deviceModes.length === 0) return options;
+  return { ...options, values: mergeOperatingModes(Array.isArray(options.values) ? options.values : [], deviceModes) };
+}
+
+/**
  * Sets the values of the operating mode capability to the device's modes: the values it offers
  * that the device has (in their order), then the device's other modes. Without known device
  * modes the capability keeps what it offers. A failure is not that bad: the capability keeps
@@ -249,6 +266,7 @@ module.exports = {
   followCommandOptions,
   commandOptionsChanged,
   capabilityOptionsOf,
+  configuredOptions,
   optionsTook,
   initializeOperatingModes,
   registerCapabilityListeners,

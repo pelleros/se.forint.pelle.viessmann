@@ -31,7 +31,7 @@
 const { featureMapper } = require('./featureMapper');
 const { capabilityRank } = require('./derivedCapabilities');
 const { CAPABILITY_ORDER } = require('./config');
-const { capabilityOptionsOf } = require('./capabilitySetup');
+const { capabilityOptionsOf, configuredOptions } = require('./capabilitySetup');
 
 // The pause after each capability moved: many changes at once are said to make apps crash
 const STEP_PAUSE = 500;
@@ -97,6 +97,25 @@ function wait(device, ms) {
 }
 
 /**
+ * The options a start gives a capability whose options Homey does not give, or null when there
+ * are none (it then keeps Homey's own). Logged.
+ * @param {any} device the ViessmannDevice
+ * @param {string} name
+ * @param {string} step the log prefix
+ * @returns {Record<string, any> | null}
+ */
+function startOptions(device, name, step) {
+  try {
+    const options = configuredOptions(device, name);
+    device.log(step, options ? 'options not readable, using the configured ones' : 'options not readable and none configured');
+    return options;
+  } catch (error) {
+    device.error(step, 'options not readable and not configurable:', error);
+    return null;
+  }
+}
+
+/**
  * Moves the capabilities of the plan one at a time: removes it, adds it again (last), and gives
  * it back its options (before adding too, as a new capability gets them) and its last value
  * (without firing the app's triggers). A capability that cannot be added again is tried once
@@ -115,14 +134,18 @@ async function moveCapabilities(device, plan, { pause = STEP_PAUSE } = {}) {
       break;
     }
     const step = `Sort values ${index + 1}/${plan.length} ${name}:`;
-    const options = capabilityOptionsOf(device, name) || {};
+    // The options Homey has, else those a start gives it; never empty options, which would drop
+    // its title, limits and values until the next start
+    const options = capabilityOptionsOf(device, name) || startOptions(device, name, step);
     const value = device.getCapabilityValue(name);
     device.log(step, 'removing');
     await device.removeCapability(name);
-    try {
-      await device.setCapabilityOptions(name, options);
-    } catch (error) {
-      device.log(step, 'options before adding not taken:', error instanceof Error ? error.message : error);
+    if (options) {
+      try {
+        await device.setCapabilityOptions(name, options);
+      } catch (error) {
+        device.log(step, 'options before adding not taken:', error instanceof Error ? error.message : error);
+      }
     }
     device.log(step, 'adding');
     try {
@@ -132,7 +155,7 @@ async function moveCapabilities(device, plan, { pause = STEP_PAUSE } = {}) {
       await wait(device, pause);
       await device.addCapability(name);
     }
-    await device.setCapabilityOptions(name, options);
+    if (options) await device.setCapabilityOptions(name, options);
     if (value !== null && value !== undefined) await device.setCapabilityValue(name, value);
     device.log(step, 'done', value === null || value === undefined ? '(no value)' : '(value restored)');
     moved.push(name);

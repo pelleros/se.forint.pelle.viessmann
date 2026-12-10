@@ -179,9 +179,10 @@ async function applyMetadata(device, metadata) {
 
 /**
  * Stores the features that an extended (unfiltered) poll reports as enabled but the device does
- * not know yet, then adds their capabilities and listeners. A feature that is missing or
- * notConnected in one response is kept. Failures are logged and retried on the next extended
- * poll; they must not make the device unavailable.
+ * not know yet, with their limits and commands (merged with the stored ones), then adds their
+ * capabilities and listeners. A feature that is missing or notConnected in one response is kept.
+ * Failures are logged and retried on the next extended poll; they must not make the device
+ * unavailable.
  * @param {any} device the ViessmannDevice
  * @param {FeaturesResponse} response circuit-normalized
  */
@@ -192,9 +193,21 @@ async function addNewFeatures(device, response) {
     if (newFeatures.length === 0) return;
 
     device.log('New features found:', newFeatures);
-    const features = [...knownFeatures, ...newFeatures];
-    await device.setStoreValue('features', features);
-    device._features = features;
+    // Their limits and commands are stored too, so that their capabilities keep the API's limits
+    // after a restart
+    const found = featureMapper.deviceMetadata({ data: response.data.filter((feature) => newFeatures.includes(feature.feature)) });
+    const merged = mergeMetadata(
+      { features: knownFeatures, constraints: device.getStoreValue('constraints'), operatingModes: device.getStoreValue('operatingModes') },
+      { features: newFeatures, constraints: found.constraints, operatingModes: found.operatingModes },
+    );
+    const commandMetadata = { ...device.getStoreValue('commandMetadata'), ...found.commandMetadata };
+    await device.setStoreValue('features', merged.features);
+    await device.setStoreValue('constraints', merged.constraints);
+    await device.setStoreValue('commandMetadata', commandMetadata);
+    if (found.operatingModes.length > 0) await device.setStoreValue('operatingModes', merged.operatingModes);
+    device._features = merged.features;
+    device._constraints = merged.constraints;
+    if (found.operatingModes.length > 0) device._operatingModes = merged.operatingModes;
 
     await device.initializeCapabilities();
     await device.registerCapabilityListeners();

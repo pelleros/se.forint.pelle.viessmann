@@ -40,6 +40,7 @@ function fakeDevice({ capabilities = {}, readings = new Map(), heatingCircuitId 
     setCapabilityValueIfPossible: jest.fn(async () => {}),
     readCapabilityValues: jest.fn(() => readings),
     getMonitor: () => monitor,
+    getStoreValue: jest.fn(() => undefined),
     setStoreValue: jest.fn(async () => {}),
     initializeCapabilities: jest.fn(async () => {}),
     registerCapabilityListeners: jest.fn(async () => {}),

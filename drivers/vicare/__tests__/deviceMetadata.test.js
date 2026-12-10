@@ -184,6 +184,20 @@ describe('features and roles found while polling', () => {
     expect(device.registerCapabilityListeners).toHaveBeenCalled();
   });
 
+  test('stores the limits and commands of the features it finds, with the stored ones, for after a restart', async () => {
+    const HOT_WATER_2 = 'heating.dhw.temperature.temp2';
+    const limits = { temperature: { min: 10, max: 60, stepping: 1 } };
+    const commands = { setTargetTemperature: { isExecutable: true, params: { temperature: { type: 'number', constraints: limits.temperature } } } };
+    const device = fakeDevice({
+      features: ['a'], store: { features: ['a'], constraints: { a: { mode: { enum: ['x'] } } }, commandMetadata: { a: { setMode: {} } } },
+    });
+    await addNewFeatures(device, { data: [enabled('a'), { ...enabled(HOT_WATER_2, { value: { value: 50 } }), commands }] });
+    expect(device.stored.features).toEqual(['a', HOT_WATER_2]);
+    expect(device.stored.constraints).toEqual({ a: { mode: { enum: ['x'] } }, [HOT_WATER_2]: limits });
+    expect(device.stored.commandMetadata).toEqual({ a: { setMode: {} }, [HOT_WATER_2]: commands });
+    expect(device._constraints).toEqual(device.stored.constraints);
+  });
+
   test('nothing new changes nothing; a failure is logged and keeps the device running', async () => {
     const device = fakeDevice({ features: ['a'] });
     await addNewFeatures(device, { data: [enabled('a')] });

@@ -367,11 +367,14 @@ class DeviceMonitor {
     this.eventTimer = null;
   }
 
-  // Reads the new entries of the installation's event log and fires their triggers
+  // Reads the new entries of the installation's event log and fires their triggers. Not while the
+  // device is unavailable, or its poller waits after failed polls or for a Retry-After: the read
+  // would fail as the polls do, and use calls (and the login) the updates wait for
   async readEventLog() {
     await this.safely('event log', async () => {
       const minutes = eventLogMinutes(this.device.getPollSetting?.('eventLog'));
       if (!minutes) return;
+      if (this.device.getAvailable?.() === false || this.device.driver?._pollerWaiting?.(this.device.getPollingKey?.())) return;
       const now = Date.now();
       const position = startPosition(this.eventPosition, now - minutes * MINUTE);
       const response = await this.device.oAuth2Client.getEventsHistory({

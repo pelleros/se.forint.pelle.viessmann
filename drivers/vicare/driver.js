@@ -365,6 +365,12 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     await poller.stop();
   }
 
+  // Whether the poller of a key waits after failed polls (backoff) or for a Retry-After
+  _pollerWaiting(deviceKey) {
+    const poller = this._devicePollers.get(deviceKey);
+    return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
+  }
+
   // Keeps the poller (and its backoff and Retry-After state) while it is paused
   async _pausePolling(deviceKey) {
     await this._devicePollers.get(deviceKey)?.pause();

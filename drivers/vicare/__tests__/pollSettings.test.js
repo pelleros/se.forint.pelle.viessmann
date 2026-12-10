@@ -228,6 +228,27 @@ describe('event log', () => {
     expect(device.error).toHaveBeenCalledWith('Could not update the event log:', expect.any(Error));
   });
 
+  test('reads nothing while the device is unavailable or its poller waits, and goes on afterwards', async () => {
+    const { device } = await deviceWithEventLog();
+    const poller = { failures: 0, retryAt: 0 };
+    device.driver._devicePollers.set(device.getPollingKey(), poller);
+    const read = () => device.getMonitor().readEventLog();
+
+    device.__available = false;
+    await read();
+    device.__available = true;
+    poller.failures = 2;
+    await read();
+    poller.failures = 0;
+    poller.retryAt = Date.now() + 10 * MINUTE;
+    await read();
+    expect(device.oAuth2Client.getEventsHistory).not.toHaveBeenCalled();
+
+    poller.retryAt = Date.now() - 1;
+    await read();
+    expect(device.oAuth2Client.getEventsHistory).toHaveBeenCalledTimes(1);
+  });
+
   test('stops with the device', async () => {
     const { device } = await deviceWithEventLog();
     device.driver._stopPolling = jest.fn(async () => {});

@@ -54,7 +54,7 @@ function checkUri(uri, at, problems) {
 
 function checkFeature(feature, at, problems) {
   const value = feature.properties?.value?.value;
-  if (feature.feature.endsWith('.serial') && value !== '' && !FAKE_PATTERNS.serial.test(String(value))) {
+  if (/\.(serial|etn)$/.test(feature.feature) && value !== '' && !FAKE_PATTERNS.serial.test(String(value))) {
     problems.push(`${at}.properties.value.value: ${feature.feature} is not a fake serial (${mask(value)})`);
   }
   const name = feature.properties?.name?.value;

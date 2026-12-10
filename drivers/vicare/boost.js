@@ -47,7 +47,8 @@
 // since: the device reports every change of the charge (valueChanged), and once it is seen
 // ended, the restore is done and a later charge is never touched. After a restart that cannot be
 // told any more, so a stored charge restore then lets the charge end by itself. A charge that
-// already runs when the card runs is not this boost's either.
+// already runs when the card runs is not this boost's either. A start that may have taken effect
+// without an answer counts as this boost's charge; only one Viessmann refused does not.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
@@ -317,11 +318,24 @@ class BoostController {
         takeWrite(this.device, 'hotWaterCharge', this.now);
       }
       await this.start('hotWaterCharge', { until: this.endTime(running, minutes) }, async () => {
-        if (!active) {
-          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
-          this.chargeStartedAt = this.now();
-        }
+        if (active) return; // This boost's own charge (see above): only the end time moves
+        // The charge is this boost's from before the write: one that may have taken effect
+        // without an answer keeps the restore (start), and the charge it may have started must
+        // then be stopped too. Only a write that certainly did not go through gives it back
+        const ownedBefore = this.owned.has('hotWaterCharge');
+        const startedBefore = this.chargeStartedAt;
         this.owned.add('hotWaterCharge');
+        this.chargeStartedAt = this.now();
+        try {
+          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+        } catch (error) {
+          if (!mayHaveTakenEffect(error)) {
+            if (!ownedBefore) this.owned.delete('hotWaterCharge');
+            this.chargeStartedAt = startedBefore;
+          }
+          throw error;
+        }
+        this.chargeStartedAt = this.now();
       });
     });
   }

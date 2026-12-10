@@ -547,6 +547,43 @@ describe('one-time hot water charge', () => {
     expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
   });
 
+  test('a charge whose start may have taken effect without an answer is still stopped after the minutes', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    expect(device.getStoreValue(STORE_KEY).hotWaterCharge).toBeDefined();
+    // It did start: a later poll shows it running
+    await later(timers, 5 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 40 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a charge start Viessmann refused is not this boost\'s: a charge started later is left alone', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    await later(timers, 5 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 40 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}]]);
+  });
+
+  test('a refused second start leaves the charge the first one started this boost\'s', async () => {
+    const { device, dump, timers } = await heatPump();
+    await boostsOf(device).boostHotWaterCharge(45);
+    clock.now += 20 * 1000;
+    await pollCharge(device, dump, false);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).boostHotWaterCharge(45)).rejects.toThrow();
+    await later(timers, 2 * MINUTE);
+    await pollCharge(device, dump, true);
+    await later(timers, 43 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['activate', {}], ['deactivate', {}]]);
+  });
+
   test('other capability changes leave the charge boost alone', async () => {
     const { device } = await heatPump();
     await boostsOf(device).boostHotWaterCharge(45);

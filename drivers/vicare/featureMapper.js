@@ -400,7 +400,9 @@ class FeatureMapper {
     const connectedPath = (path) => this.hasRequiredRole(path, roles) && isConnected(reported.get(path));
     /** @type {import('./config/types').FeatureReader} */
     const read = (path, propertyPath) => (connectedPath(path) ? readPropertyValue(reported.get(path)?.properties, propertyPath) : undefined);
-    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context, absenceCounts });
+    // Whether the response lists a feature at all (enabled or not)
+    const reports = (/** @type {string} */ path) => reported.has(path);
+    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context: { ...context, reports }, absenceCounts });
   }
 
   /**

@@ -130,12 +130,24 @@ const FEATURES = {
           pl: 'Odśwież funkcje Viessmann',
         },
         desc: {
-          en: 'Reads the datapoints of your heating system from Viessmann again and adds values it reports now. Nothing is removed. Uses a few API calls.',
-          de: 'Liest die Datenpunkte deiner Heizung erneut von Viessmann und ergänzt Werte, die sie jetzt meldet. Es wird nichts entfernt. Verbraucht einige API-Aufrufe.',
-          nl: 'Leest de datapunten van je verwarming opnieuw bij Viessmann in en voegt waarden toe die ze nu meldt. Er wordt niets verwijderd. Gebruikt enkele API-aanroepen.',
-          fr: 'Relit les points de données de votre chauffage chez Viessmann et ajoute les valeurs qu\'il signale maintenant. Rien n\'est supprimé. Utilise quelques appels API.',
-          sv: 'Läser in värmesystemets datapunkter från Viessmann igen och lägger till värden som det rapporterar nu. Inget tas bort. Använder några API-anrop.',
-          pl: 'Ponownie odczytuje z Viessmann punkty danych twojej instalacji grzewczej i dodaje wartości, które teraz raportuje. Nic nie jest usuwane. Zużywa kilka wywołań API.',
+          en: 'The app looks for new datapoints now and then by itself. This does it right away: reads all datapoints of your heating '
+            + 'system from Viessmann and adds values for any that are new, for example after an update or a new accessory. Nothing is '
+            + 'removed. Uses one API call.',
+          de: 'Die App sucht von selbst ab und zu nach neuen Datenpunkten. Dies tut es sofort: liest alle Datenpunkte deiner Heizung '
+            + 'von Viessmann ein und ergänzt Werte für neu hinzugekommene, zum Beispiel nach einem Update oder einem neuen Zubehör. Es '
+            + 'wird nichts entfernt. Verbraucht einen API-Aufruf.',
+          nl: 'De app zoekt zelf af en toe naar nieuwe datapunten. Dit doet het meteen: leest alle datapunten van je verwarming bij '
+            + 'Viessmann in en voegt waarden toe voor datapunten die nieuw zijn, bijvoorbeeld na een update of een nieuw accessoire. Er '
+            + 'wordt niets verwijderd. Gebruikt één API-aanroep.',
+          fr: 'L\'application cherche d\'elle-même de temps en temps de nouveaux points de données. Cette action le fait tout de suite '
+            + ': elle relit chez Viessmann tous les points de données de votre chauffage et ajoute des valeurs pour ceux qui sont '
+            + 'nouveaux, par exemple après une mise à jour ou un nouvel accessoire. Rien n\'est supprimé. Utilise un appel API.',
+          sv: 'Appen letar själv efter nya datapunkter då och då. Det här gör det direkt: läser in alla värmesystemets datapunkter från '
+            + 'Viessmann och lägger till värden för sådana som tillkommit, till exempel efter en uppdatering eller ett nytt tillbehör. '
+            + 'Inget tas bort. Använder ett API-anrop.',
+          pl: 'Aplikacja sama od czasu do czasu szuka nowych punktów danych. Ta czynność robi to od razu: odczytuje z Viessmann '
+            + 'wszystkie punkty danych twojej instalacji grzewczej i dodaje wartości dla tych, które są nowe, na przykład po '
+            + 'aktualizacji lub dodaniu nowego akcesorium. Nic nie jest usuwane. Zużywa jedno wywołanie API.',
         },
       },
     }, {

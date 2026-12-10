@@ -80,6 +80,17 @@ test('the first logbook is history; later entries are new, oldest first', () => 
     .logbook.map((entry) => entry.event)).toEqual(['D']);
 });
 
+test('a logbook that is empty when first seen: its first entry is new, also after a restart', () => {
+  const log = new FaultLog();
+  expect(log.read({ data: [logbook()] })).toMatchObject({ logbook: [], changed: true });
+  expect(log.read({ data: [logbook()] })).toMatchObject({ logbook: [], changed: false });
+  const restarted = new FaultLog(JSON.parse(JSON.stringify(log.state)));
+  const result = restarted.read({ data: [logbook(['2026-11-25T19:00:00.000Z', 'A'])] });
+  expect(result.logbook.map((entry) => entry.event)).toEqual(['A']);
+  // A response without the logbook says nothing about it
+  expect(new FaultLog().read({ data: [temperature] })).toMatchObject({ changed: false });
+});
+
 test('a broken stored state starts empty', () => {
   expect(new FaultLog({ faults: 'x', logbook: { at: 5, keys: [] } }).state).toEqual({ faults: [], logbook: null });
 });

@@ -50,11 +50,14 @@ Viessmann's free plan allows about 1,450 API calls per day per user. The app mak
 
 Checks that a user on a released version who updates to the release candidate keeps everything. Run it from both versions users have: 1.0.14 (commit `874e0df`), which most users still run, and 1.0.16 (commit `7acde3d`). Use `install` for both steps, never `run`, and don't uninstall the twin in between. The automated simulations cover both too (`upgrade.simulation.test.js` and `pyvicare.upgrade.test.js` from 1.0.14, `upgrade1016.simulation.test.js` from 1.0.16).
 
-1. Install the twin as the released version (`7acde3d` for 1.0.16):
+1. Install the twin as the released version you test from, one of:
 
    ```bash
-   npm run homey:twin -- install --ref 874e0df
+   npm run homey:twin -- install --ref 874e0df   # 1.0.14
+   npm run homey:twin -- install --ref 7acde3d   # 1.0.16
    ```
+
+   Installs need the Homey on your local network (or a VPN to it): over the cloud the CLI install fails.
 
 2. Enter the twin's Client ID in its app settings (first time only).
 3. Pair: *Devices* > *+* > *ViCare (dev)* > *ViCare*, log in with your ViCare account and add the device(s).

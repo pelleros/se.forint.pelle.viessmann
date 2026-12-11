@@ -14,11 +14,15 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CAPABILITIES_DIR = path.join(ROOT, '.homeycompose/capabilities');
 
+// Folders and JSON files only, so that files such as macOS's .DS_Store don't count
+const driverIds = fs.readdirSync(path.join(ROOT, 'drivers'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 const capabilityIcons = fs.readdirSync(CAPABILITIES_DIR)
+  .filter((file) => file.endsWith('.json'))
   .map((file) => JSON.parse(fs.readFileSync(path.join(CAPABILITIES_DIR, file), 'utf8')).icon)
   .filter(Boolean);
 const assetIcons = fs.readdirSync(path.join(ROOT, 'assets')).filter((file) => file.endsWith('.svg'));
-const driverIcons = fs.readdirSync(path.join(ROOT, 'drivers')).map((driver) => `drivers/${driver}/assets/icon.svg`);
+const driverIcons = driverIds.map((driver) => `drivers/${driver}/assets/icon.svg`);
 const allIcons = [...assetIcons.map((file) => `assets/${file}`), ...driverIcons];
 
 // Every SVG under assets/ and drivers/*/assets/, in subfolders too
@@ -30,7 +34,7 @@ const svgFilesIn = (dir) => (fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSyn
   });
 const allSvgs = [
   ...svgFilesIn('assets'),
-  ...fs.readdirSync(path.join(ROOT, 'drivers')).flatMap((driver) => svgFilesIn(`drivers/${driver}/assets`)),
+  ...driverIds.flatMap((driver) => svgFilesIn(`drivers/${driver}/assets`)),
 ];
 
 test('every capability icon exists', () => {

@@ -36,7 +36,11 @@
       "Vitovalor",
       "hot water",
       "heating",
-      "thermostat"
+      "thermostat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "oil boiler"
     ],
     "de": [
       "Viessmann",
@@ -50,7 +54,12 @@
       "Vitovalor",
       "Warmwasser",
       "Heizung",
-      "Thermostat"
+      "Thermostat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "Ölheizung",
+      "Gastherme"
     ],
     "nl": [
       "Viessmann",
@@ -64,7 +73,12 @@
       "Vitovalor",
       "warm water",
       "verwarming",
-      "thermostaat"
+      "thermostaat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "olieketel",
+      "hybride warmtepomp"
     ],
     "fr": [
       "Viessmann",
@@ -78,7 +92,12 @@
       "Vitovalor",
       "eau chaude",
       "chauffage",
-      "thermostat"
+      "thermostat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "chaudière fioul",
+      "PAC"
     ],
     "sv": [
       "Viessmann",
@@ -92,7 +111,11 @@
       "Vitovalor",
       "varmvatten",
       "värme",
-      "termostat"
+      "termostat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "oljepanna"
     ],
     "pl": [
       "Viessmann",
@@ -106,7 +129,12 @@
       "Vitovalor",
       "ciepła woda",
       "ogrzewanie",
-      "termostat"
+      "termostat",
+      "Vitoconnect",
+      "Vitocaldens",
+      "Vitoladens",
+      "kocioł olejowy",
+      "CWU"
     ]
   },
   "category": [

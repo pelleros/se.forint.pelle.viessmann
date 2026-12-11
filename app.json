@@ -160,6 +160,7 @@
       }
     ]
   },
+  "homepage": "https://github.com/pelleros/se.forint.pelle.viessmann#guides",
   "support": "https://community.homey.app/t/app-pro-viessmann-vicare-app-for-homey-pro/118749",
   "bugs": {
     "url": "https://github.com/pelleros/se.forint.pelle.viessmann/issues"

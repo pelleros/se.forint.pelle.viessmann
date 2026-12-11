@@ -37,6 +37,7 @@
         "title": "Appareil indisponible après des semaines ou des mois (« Échec de l'authentification » ou connexion perdue)",
         "fix": "Les courtes pannes chez Viessmann se résolvent d'elles-mêmes. Si l'appareil reste indisponible, votre connexion Viessmann a probablement expiré, par exemple après un changement de mot de passe. Ouvrez l'appareil, allez dans ses paramètres, choisissez Réparer et reconnectez-vous avec votre compte ViCare."
       },
+      "guides": "Guides : Google Home, exemples de Flows, valeurs prises en charge et dépannage",
       "report": "Le problème persiste ? Ouvrez l'app Viessmann ViCare dans Homey, envoyez un rapport de diagnostic et décrivez brièvement ce que vous avez fait et ce que vous avez vu."
     },
     "troubleshooting": {

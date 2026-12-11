@@ -37,6 +37,7 @@
         "title": "Urządzenie niedostępne po tygodniach lub miesiącach („Uwierzytelnianie nie powiodło się” albo utrata połączenia)",
         "fix": "Krótkie przerwy po stronie Viessmann rozwiązują się same. Jeśli urządzenie pozostaje niedostępne, twoje logowanie do Viessmann prawdopodobnie wygasło, na przykład po zmianie hasła. Otwórz urządzenie, przejdź do jego ustawień, wybierz Napraw i zaloguj się ponownie kontem ViCare."
       },
+      "guides": "Poradniki: Google Home, przykłady Flow, obsługiwane wartości i rozwiązywanie problemów",
       "report": "Nadal nie działa? Otwórz aplikację Viessmann ViCare w Homey, wyślij raport diagnostyczny i krótko opisz swoje kroki oraz to, co się pojawiło."
     },
     "troubleshooting": {

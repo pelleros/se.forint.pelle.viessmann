@@ -37,6 +37,7 @@
         "title": "Apparaat na weken of maanden niet beschikbaar (\"Aanmelden mislukt\" of verbinding verbroken)",
         "fix": "Korte storingen bij Viessmann lossen zichzelf op. Blijft het apparaat niet beschikbaar, dan is je Viessmann-login waarschijnlijk verlopen, bijvoorbeeld na een wachtwoordwijziging. Open het apparaat, ga naar de instellingen, kies Repareren en log opnieuw in met je ViCare-account."
       },
+      "guides": "Handleidingen: Google Home, Flow-voorbeelden, ondersteunde waarden en probleemoplossing",
       "report": "Kom je er niet uit? Open de app Viessmann ViCare in Homey, stuur een diagnoserapport en beschrijf kort wat je deed en wat je zag."
     },
     "troubleshooting": {

@@ -28,10 +28,15 @@ function translatedTexts(value, where) {
 const isSampleValue = (where, text) => /\.example$/.test(where)
   || (/\.placeholder$/.test(where) && Object.keys(text).length === 1);
 
+// Folders and JSON files only, so that files such as macOS's .DS_Store don't count
+const driverIds = fs.readdirSync(path.join(ROOT, 'drivers'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+const jsonFilesIn = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((file) => file.endsWith('.json'));
+
 const JSON_SOURCES = [
   '.homeycompose/app.json',
-  ...fs.readdirSync(path.join(ROOT, '.homeycompose/capabilities')).map((file) => `.homeycompose/capabilities/${file}`),
-  ...fs.readdirSync(path.join(ROOT, 'drivers')).map((driver) => `drivers/${driver}/driver.compose.json`),
+  ...jsonFilesIn('.homeycompose/capabilities').map((file) => `.homeycompose/capabilities/${file}`),
+  ...driverIds.map((driver) => `drivers/${driver}/driver.compose.json`),
   'drivers/vicare/driver.flow.compose.json',
   'drivers/vicare/__tests__/capabilityMatrix.json',
   'drivers/vicare/__tests__/extraDevicesMatrix.json',
@@ -40,7 +45,7 @@ const CONFIG_DIR = path.join(ROOT, 'drivers/vicare/config');
 const CONFIG_MODULES = fs.readdirSync(CONFIG_DIR).filter((file) => file.endsWith('.js'));
 
 test('the app languages are the ones with a locale file', () => {
-  const locales = fs.readdirSync(path.join(ROOT, 'locales')).map((file) => path.basename(file, '.json')).sort();
+  const locales = jsonFilesIn('locales').map((file) => path.basename(file, '.json')).sort();
   expect(locales).toEqual(APP_LANGUAGES);
 });
 

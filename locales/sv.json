@@ -37,6 +37,7 @@
         "title": "Enheten är otillgänglig efter veckor eller månader (\"Inloggningen misslyckades\" eller tappad anslutning)",
         "fix": "Korta driftstörningar hos Viessmann går över av sig själva. Om enheten förblir otillgänglig har din Viessmann-inloggning troligen gått ut, till exempel efter ett lösenordsbyte. Öppna enheten, gå till dess inställningar, välj Reparera och logga in med ditt ViCare-konto igen."
       },
+      "guides": "Guider: Google Home, Flow-exempel, värden som stöds och felsökning",
       "report": "Kommer du inte vidare? Öppna appen Viessmann ViCare i Homey, skicka en diagnostikrapport och beskriv kort vad du gjorde och vad som hände."
     },
     "troubleshooting": {

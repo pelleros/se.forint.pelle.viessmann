@@ -149,6 +149,9 @@
         <p class="problem-title" data-i18n="settings.problems.reauth.title"></p>
         <p class="homey-form-hint" data-i18n="settings.problems.reauth.fix"></p>
       </div>
+      <p>
+        <a class="setup-link external-link" href="https://github.com/pelleros/se.forint.pelle.viessmann#guides" target="_blank" rel="noopener" data-i18n="settings.problems.guides"></a>
+      </p>
       <p class="homey-form-hint" data-i18n="settings.problems.report"></p>
     </fieldset>
 
@@ -303,8 +306,8 @@
           });
         });
 
-        // Open the developer portal, the issue forms and the forum in the system browser; fall
-        // back to the plain link
+        // Open the developer portal, the guides, the issue forms and the forum in the system
+        // browser; fall back to the plain link
         Array.prototype.forEach.call(document.querySelectorAll("a.external-link"), function (link) {
           link.addEventListener("click", function (e) {
             if (typeof Homey.openURL !== "function") return;

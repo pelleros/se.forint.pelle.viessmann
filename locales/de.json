@@ -37,6 +37,7 @@
         "title": "Gerät nach Wochen oder Monaten nicht verfügbar („Anmeldung fehlgeschlagen“ oder Verbindung verloren)",
         "fix": "Kurze Störungen bei Viessmann beheben sich von selbst. Bleibt das Gerät nicht verfügbar, ist deine Viessmann-Anmeldung wahrscheinlich abgelaufen, zum Beispiel nach einer Passwortänderung. Öffne das Gerät, gehe zu den Einstellungen, wähle Reparieren und melde dich erneut mit deinem ViCare-Konto an."
       },
+      "guides": "Anleitungen: Google Home, Flow-Beispiele, unterstützte Werte und Fehlerbehebung",
       "report": "Kommst du nicht weiter? Öffne die App Viessmann ViCare in Homey, sende einen Diagnosebericht und beschreibe kurz, was du gemacht und was du gesehen hast."
     },
     "troubleshooting": {

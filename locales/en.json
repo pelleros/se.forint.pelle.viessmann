@@ -37,6 +37,7 @@
           "title": "Device unavailable after weeks or months (\"Authentication failed\" or connection lost)",
           "fix": "Short Viessmann outages fix themselves. If the device stays unavailable, your Viessmann login has probably expired, for example after a password change. Open the device, go to its settings, choose Repair and log in with your ViCare account again."
         },
+        "guides": "Guides: Google Home, Flow examples, supported values and troubleshooting",
         "report": "Still stuck? Open the Viessmann ViCare app in Homey, send a diagnostic report and briefly describe what you did and what you saw."
       },
       "troubleshooting": {

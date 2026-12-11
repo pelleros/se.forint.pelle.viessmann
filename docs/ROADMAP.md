@@ -10,7 +10,7 @@ What's planned for the Viessmann ViCare app for Homey. This is a hobby project m
 
 ## Next: 2.0.0 (test version first)
 
-- Optional thermostat devices for each heating circuit and for hot water, for Homey's Climate view, Google Home and voice assistants, and Smart Climate rooms where your ViCare account has them.
+- Optional thermostat devices for each heating circuit and for hot water, for Homey's Climate view and integrations such as Google Home, Alexa or Apple Home, and Smart Climate rooms where your ViCare account has them.
 - Homey Energy where your system measures its power, and Viessmann's own daily consumption figures.
 - Programs, holiday, comfort and eco, the heating curve and many more Flow cards, including temporary boosts for solar surplus or cheap hours.
 - Circulation pumps, more values, optional diagnostic values, faults and events as Flow triggers, and a plain-language status line.

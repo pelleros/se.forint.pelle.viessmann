@@ -45,7 +45,7 @@ const {
   PairSession, deviceName, checkInstallations, summarizeInstallations, heatingDevices, featureReadError, pairedDevice, pairingError,
 } = require('./pairSession');
 const {
-  pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, isExtendedPoll, pollingKey,
+  pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, isExtendedPoll, pollingKey, responseIsCurrent,
 } = require('./pollPlan');
 const { matchesEventCode } = require('./eventLog');
 const { maskId, maskDeviceKey } = require('../../lib/logPrivacy');
@@ -147,11 +147,13 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     followers keep polling.
   */
 
-  // The Homey devices of a polling key: { main, followers, lastResponse }
+  // The Homey devices of a polling key: { main, followers, lastResponse, lastResponseAt }
   _pollTarget(deviceKey) {
     let target = this._pollTargets.get(deviceKey);
     if (!target) {
-      target = { main: undefined, followers: new Set(), lastResponse: undefined };
+      target = {
+        main: undefined, followers: new Set(), lastResponse: undefined, lastResponseAt: 0,
+      };
       this._pollTargets.set(deviceKey, target);
     }
     return target;
@@ -252,9 +254,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   }
 
   // An extra device shares the poll of its Viessmann device: the poll starts when it is the first
-  // device of that Viessmann device; otherwise it gets the last response at once, and when that
-  // holds none of its values (another heating circuit, or no poll yet), the next poll comes soon
-  // (devices joining together share it)
+  // device of that Viessmann device; otherwise it gets the last response at once while that is
+  // current (_currentResponse), and when there is none or it holds none of its values (another
+  // heating circuit, or no poll yet), the next poll comes soon (devices joining together share it)
   async follow(deviceKey, follower) {
     const target = this._pollTarget(deviceKey);
     target.followers.add(follower);
@@ -263,10 +265,25 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       await this._startPoller(deviceKey);
       return;
     }
-    const used = target.lastResponse ? await this._handTo(follower, target.lastResponse) : false;
+    const response = this._currentResponse(deviceKey, poller);
+    const used = response ? await this._handTo(follower, response) : false;
     // Joined again on a poll that failed (Repair of an extra device): as for the ViCare device
     if (poller.failures > 0) await this._retryFailedPolls(follower);
     else if (!used) poller.pollSoon(JOIN_POLL_DELAY);
+  }
+
+  // The last response of a key's poll while it still shows the Viessmann device as it is
+  // (pollPlan.js → responseIsCurrent): not when a poll failed after it (a backoff or Retry-After,
+  // also after Repair forgot the failures) and not when the next poll is overdue (a long pause).
+  // Otherwise a follower that joins waits for the next poll instead of showing old values as
+  // current and marking itself seen
+  _currentResponse(deviceKey, poller) {
+    const target = this._pollTargets.get(deviceKey);
+    if (!target?.lastResponse) return undefined;
+    const current = responseIsCurrent({
+      receivedAt: target.lastResponseAt, failedAt: poller.failedAt, interval: this._groupInterval(deviceKey), now: Date.now(),
+    });
+    return current ? target.lastResponse : undefined;
   }
 
   // The Homey devices that share a poll (the main device and the extra devices of a polling
@@ -325,6 +342,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     // The device was deleted or its polling restarted while the request was running
     if (isStopped()) return;
     target.lastResponse = features;
+    target.lastResponseAt = Date.now();
     if (main && target.main === main) {
       if (!main.getAvailable()) {
         await this._setDeviceAvailability(main, deviceKey, true);
@@ -348,11 +366,17 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   }
 
   // The main device of the key stops (deleted or unloaded). Extra devices that share the poll
-  // keep it: the first of them makes the request from now on
+  // keep it: the first of them makes the request from now on. A pause belongs to the main device
+  // (circuit change, refresh, "Sort values"), which no longer resumes it once it has stopped, so
+  // the poll resumes now: otherwise the extra devices, and a ViCare device added later, would
+  // never be polled again
   async _stopPolling(deviceKey) {
     const target = this._pollTargets.get(deviceKey);
     if (target) target.main = undefined;
-    if (target?.followers.size) return;
+    if (target?.followers.size) {
+      this._resumePolling(deviceKey);
+      return;
+    }
     await this._stopPoller(deviceKey);
   }
 
@@ -371,8 +395,12 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
   }
 
-  // Keeps the poller (and its backoff and Retry-After state) while it is paused
-  async _pausePolling(deviceKey) {
+  // Pauses the poller for a maintenance action of `device` (circuit change, refresh, "Sort
+  // values") and keeps its backoff and Retry-After state. Only the key's main device pauses it,
+  // and only while it runs: a device that stopped meanwhile (deleted or uninitialised while the
+  // action read its features) never resumes the poller, and _stopPolling has already run
+  async _pausePolling(deviceKey, device) {
+    if (!device || device._uninitialized || this._pollTargets.get(deviceKey)?.main !== device) return;
     await this._devicePollers.get(deviceKey)?.pause();
   }
 

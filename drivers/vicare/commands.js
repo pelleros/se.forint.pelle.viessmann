@@ -34,12 +34,14 @@
 // listeners and Flow cards get it alike: the account's allowance (writeQuota.js) and confirming
 // the written values on a later poll (deviceMonitor.js). A command the metadata says cannot run
 // now is refused with the user's text, unless the metadata may be older than a write to the
-// device: then it is sent, and Viessmann's refusal gets the same text.
+// device: then it is sent, and Viessmann's refusal gets the same text. A write of several
+// commands checks the allowance for all of them before the first, and when a later one fails
+// after an earlier one went through, the user's text says that the change was only partly made.
 
 const validateCommand = require('../../lib/commandValidation');
 const { resolveCircuitPath } = require('./heatingCircuit');
 const { translate } = require('../../lib/errorMessages');
-const { takeAccountWrite } = require('./writeQuota');
+const { checkAccountWrites, takeAccountWrite } = require('./writeQuota');
 const { userError, userErrorFrom, isUserError } = require('./userErrors');
 const { noteCommand } = require('./writeLog');
 
@@ -249,10 +251,28 @@ async function sendCapabilityValue(device, path, capability, value, { check, res
 }
 
 /**
+ * The error of a write of several commands that stopped after an earlier command went through:
+ * the user's text says the change was only partly made, followed by the failed command's text;
+ * its status and Retry-After are kept.
+ * @param {CommandDevice} device
+ * @param {unknown} error the failed command's error (from sendFeatureCommand)
+ * @returns {Error & { code: string, status?: number, retryAfterMs?: number }}
+ */
+function partlyDoneError(device, error) {
+  const reason = error instanceof Error ? error.message : String(error);
+  return Object.assign(userError(device, 'command_partly_done', { reason }), {
+    cause: error, status: /** @type {any} */ (error)?.status, retryAfterMs: /** @type {any} */ (error)?.retryAfterMs,
+  });
+}
+
+/**
  * Sends commands in order, each with sendFeatureCommand, and stops at the first that fails (a
  * write of a derived capability, such as a program switch that ends one program before it
- * starts another). `check` can refuse each command before it is sent. Once the last one
- * succeeded, a later poll checks the values in `confirm` (capability name → value).
+ * starts another). The account's allowance is checked for all of them before the first is sent,
+ * so that it does not stop the write halfway (writeQuota.js); each still takes its own when it is
+ * sent. `check` can refuse each command before it is sent. A command that fails after an earlier
+ * one went through gets partlyDoneError. Once the last one succeeded, a later poll checks the
+ * values in `confirm` (capability name → value).
  * @param {CommandDevice} device
  * @param {{ path: string, command: string, parameters: Record<string, any> }[]} commands
  * @param {{ check?: (command: { path: string, command: string, parameters: Record<string, any> }) => void,
@@ -260,11 +280,25 @@ async function sendCapabilityValue(device, path, capability, value, { check, res
  * @returns {Promise<void>}
  */
 async function sendCommands(device, commands, { check, confirm = {} } = {}) {
+  if (commands.length > 1) {
+    try {
+      checkAccountWrites(device, commands.length);
+    } catch (error) {
+      device.error('Write refused:', error instanceof Error ? error.message : error);
+      throw error;
+    }
+  }
   for (const [index, entry] of commands.entries()) {
-    await sendFeatureCommand(device, entry.path, entry.command, entry.parameters, {
-      check: check && (() => check(entry)),
-      confirm: index === commands.length - 1 ? confirm : {},
-    });
+    try {
+      await sendFeatureCommand(device, entry.path, entry.command, entry.parameters, {
+        check: check && (() => check(entry)),
+        confirm: index === commands.length - 1 ? confirm : {},
+      });
+    } catch (error) {
+      if (index === 0) throw error;
+      device.error(`Write stopped after ${index} of ${commands.length} commands`);
+      throw partlyDoneError(device, error);
+    }
   }
 }
 

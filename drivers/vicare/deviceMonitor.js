@@ -430,7 +430,7 @@ class DeviceMonitor {
       const before = new Set(device.getCapabilities());
       const response = await device.getFeatures();
       const metadata = device.mergeRefreshedMetadata(device.driver._readDeviceMetadata(response, device.getSetting?.('heatingCircuit') || 'auto'));
-      await device.driver._pausePolling(device.getPollingKey());
+      await device.driver._pausePolling(device.getPollingKey(), device);
       try {
         await device.applyCircuitMetadata(metadata);
         await device.onFeaturesUpdated(response, false);
@@ -483,7 +483,7 @@ class DeviceMonitor {
         return;
       }
       device.log(`Sort values: moving ${plan.length} of ${planned.current.length} capabilities, from ${plan[0]} on`);
-      await device.driver._pausePolling(device.getPollingKey());
+      await device.driver._pausePolling(device.getPollingKey(), device);
       let moved = [];
       try {
         moved = await moveCapabilities(device, plan, { pause });

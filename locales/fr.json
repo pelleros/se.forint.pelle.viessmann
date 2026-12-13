@@ -181,6 +181,7 @@
     "command_not_executable": "Le chauffage n'autorise pas cette modification dans son mode de fonctionnement ou son programme actuel.",
     "command_not_supported": "Le chauffage ne propose pas cette modification.",
     "command_failed_temporarily": "Viessmann n'a pas pu effectuer la modification pour le moment. Réessayez dans un moment.",
+    "command_partly_done": "La modification n'a été effectuée qu'en partie : la première étape a abouti, la suivante non. __reason__",
     "parameter_missing": "La commande a besoin d'une valeur pour __parameter__.",
     "parameter_wrong_type": "La valeur de __parameter__ n'a pas le bon type.",
     "parameter_value_not_supported": "Le chauffage n'accepte pas __value__ pour __parameter__.",

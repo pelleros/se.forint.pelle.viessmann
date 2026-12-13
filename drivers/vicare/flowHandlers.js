@@ -42,7 +42,9 @@
 //
 // An action refused by a limit on writes (writeLimits.js, writeQuota.js) also tells the user in a
 // notification (withRefusalNotice), at most once an hour per device and limit: a card's error only
-// shows in the Flow's history. The card still fails with the error.
+// shows in the Flow's history. So does a write of several commands that a limit stopped after its
+// first step (commands.js, command_partly_done with the refusal as its cause). The card still
+// fails with the error.
 
 const heatingCurve = require('./heatingCurve');
 const { boostsOf } = require('./boost');
@@ -60,6 +62,17 @@ const LIMIT_REFUSALS = Object.freeze(['rate_limited', 'write_burst', 'write_quot
 const REFUSAL_NOTICE_INTERVAL = 60 * 60 * 1000;
 
 /**
+ * The limit that refused a write: the error's own code, or that of its cause (a write of several
+ * commands that the limit stopped after its first step, commands.js); undefined for other errors.
+ * @param {unknown} error
+ * @returns {string | undefined}
+ */
+function refusalCode(error) {
+  const { code, cause } = /** @type {any} */ (error) || {};
+  return [code, cause?.code].find((candidate) => LIMIT_REFUSALS.includes(candidate));
+}
+
+/**
  * Tells the user in a notification, with the device's name first, that a limit refused a write
  * from a Flow card: the error's own text, at most once per REFUSAL_NOTICE_INTERVAL per device and
  * kind of refusal (kept in memory). Other errors tell nothing. Never throws.
@@ -68,8 +81,8 @@ const REFUSAL_NOTICE_INTERVAL = 60 * 60 * 1000;
  * @param {number} [now]
  */
 async function noticeRefusal(device, error, now = Date.now()) {
-  const code = /** @type {any} */ (error)?.code;
-  if (!device || !LIMIT_REFUSALS.includes(code)) return;
+  const code = refusalCode(error);
+  if (!device || !code) return;
   if (!(device._refusalNotices instanceof Map)) device._refusalNotices = new Map();
   const last = device._refusalNotices.get(code);
   if (last !== undefined && now - last < REFUSAL_NOTICE_INTERVAL) return;

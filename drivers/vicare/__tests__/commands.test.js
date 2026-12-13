@@ -13,7 +13,7 @@ const {
   capabilityCommand, sendFeatureCommand, sendCapabilityValue, sendCommands,
 } = require('../commands');
 const { getCapability, PATHS } = require('../config');
-const { ApiQuota, DAILY_LIMIT } = require('../../../lib/apiQuota');
+const { ApiQuota, DAILY_LIMIT, WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 const sv = require('../../../locales/sv.json');
 
 const CURVE = 'heating.circuits.0.heating.curve';
@@ -254,6 +254,73 @@ describe('sendCommands', () => {
       },
     })).rejects.toThrow('not now');
     expect(sent(refusing)).toEqual([]);
+  });
+
+  test('the account must be able to spare every command before the first is sent', async () => {
+    const target = Object.assign(device({ commands: null }), {
+      homey: { __: (key) => key },
+      getStoreValue: (key) => (key === 'OAuth2SessionId' ? 'session' : undefined),
+      driver: { plannedCallsPerDay: () => 0 },
+    });
+    const window = ApiQuota.for(target.homey).writeWindow('session');
+    for (let i = 0; i < WRITE_BURST_LIMIT - 1; i++) window.take();
+    const plan = [
+      { path: `${PROGRAMS}.comfort`, command: 'deactivate', parameters: {} },
+      { path: `${PROGRAMS}.eco`, command: 'activate', parameters: {} },
+    ];
+
+    const error = await sendCommands(target, plan).catch((caught) => caught);
+    expect(error.code).toBe('write_burst');
+    expect(sent(target)).toEqual([]);
+    expect(window.times).toHaveLength(WRITE_BURST_LIMIT - 1);
+    expect(target.error).toHaveBeenCalledWith('Write refused:', error.message);
+
+    // A single command needs only its own write
+    await sendCommands(target, plan.slice(1));
+    expect(sent(target)).toEqual([`${PROGRAMS}.eco activate`]);
+  });
+
+  test('a command that fails after an earlier one went through says the change was only partly made', async () => {
+    const target = device({ commands: null });
+    const remembered = [];
+    target.getMonitor = () => ({ rememberWrite: (...args) => remembered.push(args) });
+    const apiError = Object.assign(new Error('Viessmann HTTP 503'), { status: 503, retryAfterMs: 30000 });
+    target.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(apiError);
+    const plan = [
+      { path: `${PROGRAMS}.comfort`, command: 'deactivate', parameters: {} },
+      { path: `${PROGRAMS}.eco`, command: 'activate', parameters: {} },
+    ];
+
+    const error = await sendCommands(target, plan, { confirm: { 'thermostat_mode.heatingProgram': 'eco' } }).catch((caught) => caught);
+    expect(error).toEqual(expect.objectContaining({
+      message: 'The change was only partly made: its first step went through, the next one did not. '
+        + 'Viessmann could not carry out the change right now. Try again in a while.',
+      code: 'command_partly_done',
+      status: 503,
+      retryAfterMs: 30000,
+    }));
+    expect(error.cause).toEqual(expect.objectContaining({ code: 'command_failed_temporarily', cause: apiError }));
+    expect(sent(target)).toEqual([`${PROGRAMS}.comfort deactivate`, `${PROGRAMS}.eco activate`]);
+    expect(target.error).toHaveBeenCalledWith('Write stopped after 1 of 2 commands');
+    expect(remembered).toEqual([]);
+
+    // In the user's language, with the failed command's text
+    const swedish = device({ commands: null });
+    swedish.homey = {
+      __: (key, tags = {}) => Object.entries(tags).reduce(
+        (text, [tag, value]) => text.split(`__${tag}__`).join(String(value)),
+        key.split('.').reduce((node, part) => node?.[part], sv),
+      ),
+    };
+    swedish.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockResolvedValueOnce({ data: { success: false, reason: 'busy' } });
+    await expect(sendCommands(swedish, plan)).rejects.toThrow(
+      'Ändringen genomfördes bara delvis: det första steget gick igenom, nästa gjorde det inte. '
+      + 'Error executing command: Viessmann rejected command: busy',
+    );
   });
 
   test('no commands send nothing', async () => {

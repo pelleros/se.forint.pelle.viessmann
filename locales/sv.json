@@ -181,6 +181,7 @@
     "command_not_executable": "Värmesystemet tillåter inte den här ändringen i sitt nuvarande driftläge eller program.",
     "command_not_supported": "Värmesystemet erbjuder inte den här ändringen.",
     "command_failed_temporarily": "Viessmann kunde inte genomföra ändringen just nu. Försök igen om en stund.",
+    "command_partly_done": "Ändringen genomfördes bara delvis: det första steget gick igenom, nästa gjorde det inte. __reason__",
     "parameter_missing": "Kommandot behöver ett värde för __parameter__.",
     "parameter_wrong_type": "Värdet för __parameter__ har fel typ.",
     "parameter_value_not_supported": "Värmesystemet tar inte emot __value__ för __parameter__.",

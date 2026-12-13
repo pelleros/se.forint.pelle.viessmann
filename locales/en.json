@@ -181,6 +181,7 @@
       "command_not_executable": "The heating system does not allow this change in its current operating mode or program.",
       "command_not_supported": "The heating system does not offer this change.",
       "command_failed_temporarily": "Viessmann could not carry out the change right now. Try again in a while.",
+      "command_partly_done": "The change was only partly made: its first step went through, the next one did not. __reason__",
       "parameter_missing": "The command needs a value for __parameter__.",
       "parameter_wrong_type": "The value of __parameter__ has the wrong type.",
       "parameter_value_not_supported": "The heating system does not accept __value__ for __parameter__.",

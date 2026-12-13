@@ -176,7 +176,7 @@ async function changeHeatingCircuit(device, newSettings) {
   if (metadata.heatingCircuitId !== device._heatingCircuitId) await device._boosts?.endCircuitBoosts();
   // Pausing (not replacing) the poller keeps its backoff and Retry-After; a poll still in
   // progress for the old circuit is dropped
-  await device.driver._pausePolling(device.getPollingKey());
+  await device.driver._pausePolling(device.getPollingKey(), device);
   const previous = {
     heatingCircuitId: device._heatingCircuitId,
     // The feature list only grows, also when the switch is rolled back

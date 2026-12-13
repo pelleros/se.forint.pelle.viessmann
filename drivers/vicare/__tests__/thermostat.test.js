@@ -565,6 +565,38 @@ describe('writes and the account\'s allowance', () => {
     expect(commandsSent(device)).toHaveLength(WRITE_BURST_LIMIT);
     expect(device.getCapabilityValue('target_temperature')).toBe(10 + ((WRITE_BURST_LIMIT - 1) % 20));
   });
+
+  test('a program switch of two commands is refused whole when the account can spare only one write', async () => {
+    const { device } = await pairedDevice('vitocal_222');
+    for (let i = 0; i < WRITE_BURST_LIMIT - 1; i++) await device.writeCapability('target_temperature.heating', 10 + (i % 20));
+    device.__values.set('thermostat_mode.heatingProgram', 'comfort');
+
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toMatchObject({ code: 'write_burst' });
+    expect(commandsSent(device)).toHaveLength(WRITE_BURST_LIMIT - 1);
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+
+    // Ending comfort is one command: the write left is enough
+    await device.writeCapability('thermostat_mode.heatingProgram', 'normal');
+    expect(commandsSent(device).at(-1)).toEqual(['heating.circuits.0.operating.programs.comfort', 'deactivate', {}]);
+  });
+
+  test('a program switch that stops after ending the program says so', async () => {
+    const { device } = await pairedDevice('vitocal_222');
+    device.__values.set('thermostat_mode.heatingProgram', 'comfort');
+    device.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(Object.assign(new Error('Viessmann HTTP 503'), { status: 503 }));
+
+    await expect(device.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toMatchObject({
+      code: 'command_partly_done', cause: expect.objectContaining({ code: 'command_failed_temporarily' }),
+    });
+    expect(commandsSent(device)).toEqual([
+      ['heating.circuits.0.operating.programs.comfort', 'deactivate', {}],
+      [ECO_PROGRAM, 'activate', {}],
+    ]);
+    // Nothing is shown as written: the next poll shows the program in effect
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+  });
 });
 
 describe('capability order of new devices', () => {

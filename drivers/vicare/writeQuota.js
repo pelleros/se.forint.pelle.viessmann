@@ -30,8 +30,10 @@
 //   plan that cannot fit would refuse every write all day), so that the updates keep running; or
 // - the account has sent WRITE_BURST_LIMIT writes in the last 10 minutes.
 // Normal use comes nowhere near either. Undoing a temporary change (boost.js) is never refused.
-// commands.js runs this for every write, after the command has passed its own checks; the
-// per-device hourly limits for Flow cards are in writeLimits.js.
+// commands.js runs this for every write, after the command has passed its own checks, and for a
+// write of several commands (a program switch) checks first that the account can spare all of
+// them, so that the allowance does not stop it halfway; the per-device hourly limits for Flow
+// cards are in writeLimits.js.
 
 const {
   ApiQuota, DAILY_LIMIT, PLANNED_LIMIT, WRITE_BURST_LIMIT, nextReset,
@@ -58,21 +60,22 @@ function plannedUntilReset(plannedPerDay, now) {
 }
 
 /**
- * Why the account cannot spare a call for a write now, or null when it can. A plan of more than
- * PLANNED_LIMIT calls a day counts as PLANNED_LIMIT.
+ * Why the account cannot spare the calls for `count` writes now, or null when it can. A plan of
+ * more than PLANNED_LIMIT calls a day counts as PLANNED_LIMIT.
  * @param {object} account
  * @param {number} account.usedToday the account's calls today (UTC)
  * @param {number} account.plannedPerDay the calls a day planned for its updates
- * @param {number} account.burstWaitMs time until its recent writes allow another one (0: now)
+ * @param {number} account.burstWaitMs time until its recent writes allow `count` more (0: now)
  * @param {number} account.now
+ * @param {number} [account.count] the writes asked for
  * @returns {WriteRefusal | null}
  */
 function writeRefusal({
-  usedToday, plannedPerDay, burstWaitMs, now,
+  usedToday, plannedPerDay, burstWaitMs, now, count = 1,
 }) {
   const left = Math.max(0, DAILY_LIMIT - usedToday);
   const reserved = plannedUntilReset(Math.min(plannedPerDay, PLANNED_LIMIT), now);
-  if (left - 1 < reserved) return { reason: 'quota', left, resetsAt: nextReset(now) };
+  if (left - count < reserved) return { reason: 'quota', left, resetsAt: nextReset(now) };
   if (burstWaitMs > 0) return { reason: 'burst', waitMs: burstWaitMs };
   return null;
 }
@@ -99,6 +102,28 @@ function refusalError(device, refusal) {
 }
 
 /**
+ * Throws the user's text, taking nothing, when the account cannot spare `count` writes now. A
+ * write of several commands (commands.js → sendCommands) checks for all of them before it sends
+ * the first; each command still takes its own write when it is sent.
+ * @param {AccountDevice} device
+ * @param {number} count
+ * @param {{ now?: () => number }} [options]
+ */
+function checkAccountWrites(device, count, { now = () => Date.now() } = {}) {
+  const sessionId = device.getStoreValue?.('OAuth2SessionId');
+  const quota = ApiQuota.for(device.homey);
+  const time = now();
+  const refusal = writeRefusal({
+    usedToday: quota.usedToday(sessionId, time),
+    plannedPerDay: device.driver?.plannedCallsPerDay?.(sessionId) ?? 0,
+    burstWaitMs: quota.writeWindow(sessionId, now).waitTime(count),
+    now: time,
+    count,
+  });
+  if (refusal) throw refusalError(device, refusal);
+}
+
+/**
  * Takes one write from the account's allowance, or throws the user's text (taking nothing) when
  * the account cannot spare the call. A `restoring` write is never refused; it is counted when
  * the window has room.
@@ -106,20 +131,10 @@ function refusalError(device, refusal) {
  * @param {{ restoring?: boolean, now?: () => number }} [options]
  */
 function takeAccountWrite(device, { restoring = false, now = () => Date.now() } = {}) {
-  const sessionId = device.getStoreValue?.('OAuth2SessionId');
-  const quota = ApiQuota.for(device.homey);
-  const window = quota.writeWindow(sessionId, now);
-  if (!restoring) {
-    const time = now();
-    const refusal = writeRefusal({
-      usedToday: quota.usedToday(sessionId, time),
-      plannedPerDay: device.driver?.plannedCallsPerDay?.(sessionId) ?? 0,
-      burstWaitMs: window.waitTime(),
-      now: time,
-    });
-    if (refusal) throw refusalError(device, refusal);
-  }
-  window.take();
+  if (!restoring) checkAccountWrites(device, 1, { now });
+  ApiQuota.for(device.homey).writeWindow(device.getStoreValue?.('OAuth2SessionId'), now).take();
 }
 
-module.exports = { writeRefusal, plannedUntilReset, takeAccountWrite };
+module.exports = {
+  writeRefusal, plannedUntilReset, checkAccountWrites, takeAccountWrite,
+};

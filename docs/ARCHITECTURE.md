@@ -351,7 +351,7 @@ Users share the report, so it is anonymized with `lib/anonymize.js` (`TROUBLESHO
 - `npm run test:coverage` (CI) fails below the coverage threshold in `jest.config.js`; `npm run typecheck` checks the files with `// @ts-check`.
 - `config.test.js` is a golden copy of `FEATURES` (texts compared in English); update it when the config changes. It also checks that the texts of the running states (`measure_*_active`) are translated into every app language and match their definitions in `.homeycompose/capabilities/`, and that the statistics counters log Insights.
 - `flowHandlers.test.js` (registration, value triggers from polls, conditions), `commands.test.js`, `heatingCurve.test.js`, `boost.test.js` (restores after time and after a restart, retries, values changed meanwhile), `featureCards.test.js` (reads from the poll or the API, autocomplete, command checks), `optionalGroups.test.js`, `userErrors.test.js`, `writeLimits.test.js` and `lib/__tests__/rateLimiter.test.js`. `test/helpers/polledFixtureDevice.js` gives a device that has polled a fixture, with recorded commands and timers.
-- `drivers/vicare/__tests__/capabilityOptions.upgrade.test.js`: a device paired on 1.0.14, with the options 1.0.14 set on its running and statistics capabilities, gets the current options from the config on its first start; so does a heat pump paired on 2.0.1 with the earlier titles of its hot water modes.
+- `drivers/vicare/__tests__/capabilityOptions.upgrade.test.js`: a device paired on 1.0.14, with the options 1.0.14 set on its running and statistics capabilities, gets the current options from the config on its first start; so do devices that show earlier titles of values (a heat pump's hot water modes, the forced operating modes in Dutch).
 
 ## Versions and migrations
 

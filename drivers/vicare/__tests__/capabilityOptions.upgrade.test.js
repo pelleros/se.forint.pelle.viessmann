@@ -14,6 +14,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const ViessmannDriver = require('../driver');
 const ViessmannDevice = require('../device');
 const { getCapabilityOptions } = require('../config');
+const { MODE_TITLES } = require('../config/modes');
 const { loadPyViCareFixtures, identityOf } = require('../../../test/helpers/pyvicareFixtures');
 const { pairedStore1014, capabilitiesFor1014, respond } = require('../../../test/helpers/upgradeFrom1014');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
@@ -237,4 +238,24 @@ test('a heat pump paired on 2.0.1 shows its hot water modes as Comfort and Eco a
   const titleOf = (id) => getCapabilityOptions(MODE).values.find((mode) => mode.id === id).title;
   expect(values.map((mode) => mode.title)).toEqual([titleOf('comfort'), titleOf('eco'), off.title]);
   expect(values.map((mode) => mode.title.sv)).toEqual(['Komfort', 'Eko', 'Av']);
+});
+
+test('a boiler paired with the earlier Dutch names of the forced modes gets the new ones on its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitodens300W.json');
+  const device = deviceFrom1014(dump);
+  const MODE = 'thermostat_mode.heating';
+  expect(device.hasCapability(MODE)).toBe(true);
+  const EARLIER = { forcedNormal: 'Geforceerd normaal', forcedReduced: 'Geforceerd verlaagd' };
+  const { values } = device.getCapabilityOptions(MODE) || {};
+  device.__options.set(MODE, {
+    ...getCapabilityOptions(MODE),
+    values: (values || getCapabilityOptions(MODE).values)
+      .map((mode) => (EARLIER[mode.id] ? { id: mode.id, title: { ...MODE_TITLES[mode.id], nl: EARLIER[mode.id] } } : mode)),
+  });
+
+  await device.onOAuth2Init();
+
+  const shown = device.getCapabilityOptions(MODE).values;
+  expect(shown.find((mode) => mode.id === 'forcedNormal').title.nl).toBe('Dagwerking');
+  expect(shown.find((mode) => mode.id === 'forcedReduced').title.nl).toBe('Nachtwerking');
 });

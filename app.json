@@ -227,7 +227,7 @@
             "example": {
               "en": "Forced normal",
               "de": "Erzwungen normal",
-              "nl": "Geforceerd normaal",
+              "nl": "Dagwerking",
               "fr": "Normal forcé",
               "sv": "Tvingad normal",
               "pl": "Wymuszony normalny"
@@ -2413,7 +2413,7 @@
                 "title": {
                   "en": "Forced normal",
                   "de": "Erzwungen normal",
-                  "nl": "Geforceerd normaal",
+                  "nl": "Dagwerking",
                   "fr": "Normal forcé",
                   "sv": "Tvingad normal",
                   "pl": "Wymuszony normalny"
@@ -2424,7 +2424,7 @@
                 "title": {
                   "en": "Forced reduced",
                   "de": "Erzwungen reduziert",
-                  "nl": "Geforceerd verlaagd",
+                  "nl": "Nachtwerking",
                   "fr": "Réduit forcé",
                   "sv": "Tvingad sänkt",
                   "pl": "Wymuszony zredukowany"

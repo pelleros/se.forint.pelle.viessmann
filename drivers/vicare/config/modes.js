@@ -47,10 +47,10 @@ const MODE_TITLES = {
     en: 'Standby', de: 'Standby', nl: 'Stand-by', fr: 'Veille', sv: 'Standby', pl: 'Czuwanie',
   },
   forcedNormal: {
-    en: 'Forced normal', de: 'Erzwungen normal', nl: 'Geforceerd normaal', fr: 'Normal forcé', sv: 'Tvingad normal', pl: 'Wymuszony normalny',
+    en: 'Forced normal', de: 'Erzwungen normal', nl: 'Dagwerking', fr: 'Normal forcé', sv: 'Tvingad normal', pl: 'Wymuszony normalny',
   },
   forcedReduced: {
-    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Geforceerd verlaagd', fr: 'Réduit forcé', sv: 'Tvingad sänkt', pl: 'Wymuszony zredukowany',
+    en: 'Forced reduced', de: 'Erzwungen reduziert', nl: 'Nachtwerking', fr: 'Réduit forcé', sv: 'Tvingad sänkt', pl: 'Wymuszony zredukowany',
   },
   normalStandby: {
     en: 'Normal standby', de: 'Normal-Standby', nl: 'Normaal stand-by', fr: 'Veille normale', sv: 'Normal standby', pl: 'Normalne czuwanie',

@@ -50,19 +50,19 @@ test('gets the middle cylinder temperature, the heating rod, the heat output and
   expect(value('measure_heatingrod_number.heatingRodStarts')).toBe(14);
   expect(value('measure_heatingrod_number.heatingRodHours')).toBe(6.5);
   expect(value('measure_heat_output')).toBe(0);
-  expect([value('measure_scop_number.total'), value('measure_scop_number.dhw')]).toEqual([2.8, 2.8]);
   expect([value('measure_spf_number.total'), value('measure_spf_number.dhw')]).toEqual([2.8, 2.8]);
+  // heating.scop.* is deprecated (replaced by heating.spf.*) and not read
+  expect(device.getCapabilities().filter((name) => name.startsWith('measure_scop_number'))).toEqual([]);
 });
 
 test('a part that has not run yet reports 0, which shows as no value until it has run', async () => {
   const { device, dump } = await heatPump();
-  expect(device.hasCapability('measure_scop_number.heating')).toBe(true);
-  expect(device.getCapabilityValue('measure_scop_number.heating')).toBeNull();
+  expect(device.hasCapability('measure_spf_number.heating')).toBe(true);
   expect(device.getCapabilityValue('measure_spf_number.heating')).toBeNull();
 
-  feature(dump, 'heating.scop.heating').properties.value.value = 3.1;
+  feature(dump, 'heating.spf.heating').properties.value.value = 3.1;
   await device.onFeaturesUpdated(dump, false);
-  expect(device.getCapabilityValue('measure_scop_number.heating')).toBe(3.1);
+  expect(device.getCapabilityValue('measure_spf_number.heating')).toBe(3.1);
 });
 
 test('the heat output is shown in W, and never as the power the device uses', async () => {

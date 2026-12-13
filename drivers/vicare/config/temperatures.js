@@ -60,8 +60,6 @@ const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
   fr: 'Eau chaude au milieu',
   sv: 'Varmvatten mitten',
   pl: 'Cwu pośrodku',
-}, {
-  preventTag: true,
 });
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
@@ -116,8 +114,6 @@ const FEATURES = {
       fr: 'Départ primaire',
       sv: 'Framledning primärkrets',
       pl: 'Zasilanie obiegu pierwotnego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.PRIMARY_CIRCUIT_RETURN_TEMP]: {
@@ -128,8 +124,6 @@ const FEATURES = {
       fr: 'Retour primaire',
       sv: 'Retur primärkrets',
       pl: 'Powrót obiegu pierwotnego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.SECONDARY_CIRCUIT_SUPPLY_TEMP]: {
@@ -140,8 +134,6 @@ const FEATURES = {
       fr: 'Départ secondaire',
       sv: 'Framledning sekundärkrets',
       pl: 'Zasilanie obiegu wtórnego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.BOILER_COMMON_SUPPLY_TEMP]: {
@@ -153,8 +145,6 @@ const FEATURES = {
       fr: 'Température de sortie chaudière',
       sv: 'Pannans utgående temperatur',
       pl: 'Temperatura na wyjściu z kotła',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.BOILER_TEMPERATURE_MAIN]: {
@@ -171,8 +161,6 @@ const FEATURES = {
       fr: 'Retour pile à combustible',
       sv: 'Retur bränslecell',
       pl: 'Powrót ogniwa paliwowego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.FUEL_CELL_SUPPLY_TEMP]: {
@@ -183,8 +171,6 @@ const FEATURES = {
       fr: 'Départ pile à combustible',
       sv: 'Framledning bränslecell',
       pl: 'Zasilanie ogniwa paliwowego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.HOT_WATER_BOTTOM_TEMP]: {
@@ -195,8 +181,6 @@ const FEATURES = {
       fr: 'Eau chaude en bas',
       sv: 'Varmvatten nedre',
       pl: 'Cwu na dole',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.HOT_WATER_MIDDLE_TEMP]: {

@@ -45,7 +45,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | defrost | tile | Abtauen | ontdooien | dégivrage | avfrostning | odszranianie |
 | starts, runtime (hours) | tile | Starts, Laufzeit | starts, looptijd | démarrages, durée de marche | starter, drifttid | starty, godziny pracy |
 | hysteresis | tile, Flow | Hysterese | hysterese | hystérésis | hysteres | histereza |
-| COP, SCOP, SPF | tile | COP, SCOP, JAZ | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF | COP, SCOP, SPF |
+| COP, SPF | tile | COP, JAZ | COP, SPF | COP, SPF | COP, SPF | COP, SPF |
 | (COP) average | tile | (Mittelwert) | (gemiddeld) | (moyenne) | (medel) | (średnia) |
 
 ### Short tile titles
@@ -65,7 +65,7 @@ points).
 | heating circulation pump, hot water circulation pump | Heizkreispumpe, Zirkulationspumpe Warmwasser | Verwarmingspomp, Circulatiepomp warm water | Circulateur chauffage, Pompe de bouclage eau chaude | Värmekretspump, VVC-pump | Pompa obiegu grzewczego, Pompa cyrkulacyjna cwu |
 | one-time charge (on the hot water device) | Einmalige Warmwasserbereitung | Eenmalig opwarmen | Charge unique | Engångsladdning | Jednorazowy podgrzew |
 | COP total, heating, hot water (average): long-term averages the heat pump works out itself, which change slowly; a measure of its health over months, not something to control with | COP gesamt, Heizen, Warmwasser (Mittelwert) | COP totaal, verwarming, warm water (gemiddeld) | COP total, chauffage, eau chaude (moyenne) | COP totalt, värme, varmvatten (medel) | COP systemu, dla ogrzewania, dla cwu (średnia) |
-| SCOP / SPF total, heating, hot water | SCOP / JAZ gesamt, Heizen, Warmwasser | SCOP / SPF totaal, verwarming, warm water | SCOP / SPF total, chauffage, eau chaude | SCOP / SPF totalt, värme, varmvatten | SCOP / SPF, dla ogrzewania, dla cwu |
+| SPF total, heating, hot water | JAZ gesamt, Heizen, Warmwasser | SPF totaal, verwarming, warm water | SPF total, chauffage, eau chaude | SPF totalt, värme, varmvatten | SPF, dla ogrzewania, dla cwu |
 
 ## Homey
 

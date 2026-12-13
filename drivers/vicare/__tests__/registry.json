@@ -99,9 +99,6 @@
     "measure_heatingrod_number.heatingRodHours",
     "measure_heatingrod_number.heatingRodStarts",
     "measure_heat_output",
-    "measure_scop_number.total",
-    "measure_scop_number.heating",
-    "measure_scop_number.dhw",
     "measure_spf_number.total",
     "measure_spf_number.heating",
     "measure_spf_number.dhw",
@@ -120,7 +117,10 @@
   "retiredCapabilities": {
     "measure_something_active.compressor": "Renamed to measure_compressor_active in commit d9a0906 (v1.0.11). Users lost their compressor Insights history at the time.",
     "measure_something_number.compressorHours": "Renamed to measure_compressor_number.compressorHours in commit d9a0906 (v1.0.11).",
-    "measure_something_number.compressorStarts": "Renamed to measure_compressor_number.compressorStarts in commit d9a0906 (v1.0.11)."
+    "measure_something_number.compressorStarts": "Renamed to measure_compressor_number.compressorStarts in commit d9a0906 (v1.0.11).",
+    "measure_scop_number.total": "Only in the 2.0.0 test build. heating.scop.* is deprecated in Viessmann's documentation and replaced by heating.spf.*, with the same values: measure_spf_number.total.",
+    "measure_scop_number.heating": "Only in the 2.0.0 test build. heating.scop.* is deprecated in Viessmann's documentation and replaced by heating.spf.*, with the same values: measure_spf_number.heating.",
+    "measure_scop_number.dhw": "Only in the 2.0.0 test build. heating.scop.* is deprecated in Viessmann's documentation and replaced by heating.spf.*, with the same values: measure_spf_number.dhw."
   },
   "unusableFlowCardIds": {
     "set-hot-water-mode": "Saved Flows already refer to this id for a card this app never had: a card with it would be bound to those Flows."

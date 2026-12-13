@@ -348,11 +348,17 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   }
 
   // The main device of the key stops (deleted or unloaded). Extra devices that share the poll
-  // keep it: the first of them makes the request from now on
+  // keep it: the first of them makes the request from now on. A pause belongs to the main device
+  // (circuit change, refresh, "Sort values"), which no longer resumes it once it has stopped, so
+  // the poll resumes now: otherwise the extra devices, and a ViCare device added later, would
+  // never be polled again
   async _stopPolling(deviceKey) {
     const target = this._pollTargets.get(deviceKey);
     if (target) target.main = undefined;
-    if (target?.followers.size) return;
+    if (target?.followers.size) {
+      this._resumePolling(deviceKey);
+      return;
+    }
     await this._stopPoller(deviceKey);
   }
 

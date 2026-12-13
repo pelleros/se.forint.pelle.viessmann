@@ -551,3 +551,110 @@ describe('Repair while extra devices share the poll', () => {
     expect(pollTimers(driver).pop().ms).toBeGreaterThan(55 * 60 * 1000);
   });
 });
+
+describe('A ViCare device that stops while its poll is paused', () => {
+  beforeEach(() => {
+    jest.spyOn(Math, 'random').mockReturnValue(REGULAR);
+  });
+
+  // A ViCare device with the real resumePolling and stopUpdates (device.js)
+  function createViCareDevice(driver) {
+    const device = new ViessmannDevice();
+    device.driver = driver;
+    device._installationId = 123456;
+    device._gatewaySerial = '0000000000000000';
+    device._deviceId = '0';
+    device.oAuth2Client = { getFeatures: jest.fn(async () => ({ data: [] })) };
+    device.getAvailable = jest.fn(() => true);
+    device.setAvailable = jest.fn(async () => {});
+    device.setUnavailable = jest.fn(async () => {});
+    device.onFeaturesUpdated = jest.fn(async () => {});
+    return device;
+  }
+  const createFollower = () => ({
+    pollPaths: jest.fn(() => []),
+    onSharedFeatures: jest.fn(async () => true),
+    getFeatures: jest.fn(async () => ({ data: [] })),
+  });
+
+  // The ViCare device polls with an extra device; a maintenance action ("Sort values", refresh,
+  // circuit change) pauses the poll, and the device is deleted before the action resumes it
+  async function deletedWhilePaused(driver, device, follower) {
+    await startPolling(driver, device);
+    await driver.follow(DEVICE_KEY, follower);
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY);
+    await device.onOAuth2Deleted();
+    // The action ends: a stopped device resumes nothing
+    device.resumePolling();
+    return poller;
+  }
+
+  test('the extra devices keep their poll, and it runs again', async () => {
+    const driver = createDriver();
+    const device = createViCareDevice(driver);
+    const follower = createFollower();
+    const poller = await deletedWhilePaused(driver, device, follower);
+    expect(driver._devicePollers.get(DEVICE_KEY)).toBe(poller);
+    expect(poller.paused).toBe(false);
+
+    const handed = follower.onSharedFeatures.mock.calls.length;
+    const timers = pollTimers(driver);
+    timers[timers.length - 1].callback();
+    await waitForPoll(poller);
+
+    expect(follower.getFeatures).toHaveBeenCalledTimes(1);
+    expect(follower.onSharedFeatures).toHaveBeenCalledTimes(handed + 1);
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(pollTimers(driver).pop().ms).toBe(POLL_INTERVAL);
+  });
+
+  test('a ViCare device added later takes over the poll and is polled at once', async () => {
+    const driver = createDriver();
+    const follower = createFollower();
+    const poller = await deletedWhilePaused(driver, createViCareDevice(driver), follower);
+
+    const added = createViCareDevice(driver);
+    await driver._startPolling(added, DEVICE_KEY);
+
+    expect(driver._devicePollers.get(DEVICE_KEY)).toBe(poller);
+    expect(added.oAuth2Client.getFeatures).toHaveBeenCalledTimes(1);
+    expect(added.onFeaturesUpdated).toHaveBeenCalledTimes(1);
+    expect(follower.getFeatures).not.toHaveBeenCalled();
+  });
+
+  test('a ViCare device repaired while paused is polled again, and the action resuming later changes nothing', async () => {
+    const driver = createDriver();
+    const device = createViCareDevice(driver);
+    const follower = createFollower();
+    await startPolling(driver, device);
+    await driver.follow(DEVICE_KEY, follower);
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY);
+    const calls = device.oAuth2Client.getFeatures.mock.calls.length;
+
+    // Repair: the library uninitialises the device and initialises it again
+    await device.onOAuth2Uninit();
+    device._uninitialized = false;
+    await driver._startPolling(device, DEVICE_KEY);
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(calls + 1);
+
+    device.resumePolling();
+    expect(poller.paused).toBe(false);
+    expect(device.oAuth2Client.getFeatures).toHaveBeenCalledTimes(calls + 1);
+  });
+
+  test('without extra devices, a device deleted while paused still stops its poller', async () => {
+    const driver = createDriver();
+    const device = createViCareDevice(driver);
+    await startPolling(driver, device);
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY);
+
+    await device.onOAuth2Deleted();
+    device.resumePolling();
+
+    expect(driver._devicePollers.has(DEVICE_KEY)).toBe(false);
+    expect(poller.stopped).toBe(true);
+  });
+});

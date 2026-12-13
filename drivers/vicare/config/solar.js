@@ -55,8 +55,6 @@ const FEATURES = {
       fr: 'Eau chaude (solaire)',
       sv: 'Varmvatten (sol)',
       pl: 'Cwu (solarna)',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.SOLAR_PUMP]: {

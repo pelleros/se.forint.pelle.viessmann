@@ -57,9 +57,6 @@ const PATHS = {
   GAS_HEATING: 'heating.gas.consumption.heating',
   GAS_DHW: 'heating.gas.consumption.dhw',
   HEAT_OUTPUT: 'heating.heat.production.current',
-  SCOP_TOTAL: 'heating.scop.total',
-  SCOP_HEATING: 'heating.scop.heating',
-  SCOP_DHW: 'heating.scop.dhw',
   SPF_TOTAL: 'heating.spf.total',
   SPF_HEATING: 'heating.spf.heating',
   SPF_DHW: 'heating.spf.dhw',
@@ -114,14 +111,14 @@ const HEAT_OUTPUT = {
 const NOT_RUN_YET = { 0: null };
 
 /**
- * A seasonal efficiency figure: `measure_<kind>_number.<part>`.
- * @param {'scop' | 'spf'} kind
+ * A seasonal performance factor: `measure_spf_number.<part>`. The app reads `heating.spf.*` only;
+ * Viessmann's documentation lists `heating.scop.*` as deprecated and replaced by these.
  * @param {'total' | 'heating' | 'dhw'} part
  * @param {Translated} title
  * @returns {CapabilityConfig}
  */
-const seasonalCapability = (kind, part, title) => ({
-  capabilityName: `measure_${kind}_number.${part}`,
+const seasonalCapability = (part, title) => ({
+  capabilityName: `measure_spf_number.${part}`,
   propertyPath: 'value.value',
   valueMapping: NOT_RUN_YET,
   capabilityOptions: {
@@ -132,32 +129,6 @@ const seasonalCapability = (kind, part, title) => ({
 });
 
 const SEASONAL_TITLES = {
-  scop: {
-    total: {
-      en: 'SCOP total',
-      de: 'SCOP gesamt',
-      nl: 'SCOP totaal',
-      fr: 'SCOP total',
-      sv: 'SCOP totalt',
-      pl: 'SCOP',
-    },
-    heating: {
-      en: 'SCOP heating',
-      de: 'SCOP Heizen',
-      nl: 'SCOP verwarming',
-      fr: 'SCOP chauffage',
-      sv: 'SCOP värme',
-      pl: 'SCOP dla ogrzewania',
-    },
-    dhw: {
-      en: 'SCOP hot water',
-      de: 'SCOP Warmwasser',
-      nl: 'SCOP warm water',
-      fr: 'SCOP eau chaude',
-      sv: 'SCOP varmvatten',
-      pl: 'SCOP dla cwu',
-    },
-  },
   spf: {
     total: {
       en: 'SPF total',
@@ -423,23 +394,14 @@ const FEATURES = {
   [PATHS.HEAT_OUTPUT]: {
     capabilities: [HEAT_OUTPUT],
   },
-  [PATHS.SCOP_TOTAL]: {
-    capabilities: [seasonalCapability('scop', 'total', SEASONAL_TITLES.scop.total)],
-  },
-  [PATHS.SCOP_HEATING]: {
-    capabilities: [seasonalCapability('scop', 'heating', SEASONAL_TITLES.scop.heating)],
-  },
-  [PATHS.SCOP_DHW]: {
-    capabilities: [seasonalCapability('scop', 'dhw', SEASONAL_TITLES.scop.dhw)],
-  },
   [PATHS.SPF_TOTAL]: {
-    capabilities: [seasonalCapability('spf', 'total', SEASONAL_TITLES.spf.total)],
+    capabilities: [seasonalCapability('total', SEASONAL_TITLES.spf.total)],
   },
   [PATHS.SPF_HEATING]: {
-    capabilities: [seasonalCapability('spf', 'heating', SEASONAL_TITLES.spf.heating)],
+    capabilities: [seasonalCapability('heating', SEASONAL_TITLES.spf.heating)],
   },
   [PATHS.SPF_DHW]: {
-    capabilities: [seasonalCapability('spf', 'dhw', SEASONAL_TITLES.spf.dhw)],
+    capabilities: [seasonalCapability('dhw', SEASONAL_TITLES.spf.dhw)],
   },
   [PATHS.HEATING_ROD_STATS]: {
     capabilities: HEATING_ROD_STATISTICS,

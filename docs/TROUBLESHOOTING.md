@@ -192,6 +192,23 @@ system is in a mode that overrides the setting, or when Viessmann does not pass 
 **Fix:** check the setting in the ViCare app and try again. The message goes away when the value
 shows up, or after a few hours.
 
+### A heating set point you change from Homey goes back after a few minutes
+
+**Cause:** your rooms are controlled by ViCare room thermostats (ViCare Smart Climate). The room
+control can set the heating circuit's temperature itself, so a set point changed from Homey or a
+Flow is replaced by its own value at the next update. The heating curve is not affected.
+
+**Fix:** change room temperatures in the ViCare app. From Homey, use the heating curve cards
+(*Set heating curve shift* or *Change heating curve shift for a while*) instead.
+
+### New values don't show in Home Assistant or another bridge after an update
+
+**Cause:** apps that pass Homey's devices on, such as an MQTT bridge, may only pick up the values a
+device had when they started.
+
+**Fix:** restart the bridge app. If the new values still don't show, restart Homey (*Settings* →
+*General* → *Restart Homey*).
+
 ### "Viessmann refused the change" (HTTP 403)
 
 **Cause:** Viessmann refused a command. This is sometimes a temporary fault at Viessmann. The app

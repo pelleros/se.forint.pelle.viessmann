@@ -49,8 +49,6 @@ const FEATURES = {
       fr: 'Consigne du circuit de chauffage',
       sv: 'Värmekretsens börvärde',
       pl: 'Wymagana temperatura obiegu grzewczego',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_SUPPLY_TEMPERATURE]: {
@@ -61,8 +59,6 @@ const FEATURES = {
       fr: 'Départ chauffage',
       sv: 'Framledning värme',
       pl: 'Zasilanie ogrzewania',
-    }, {
-      preventTag: true,
     })],
   },
   [PATHS.HEATING_CIRCUIT_0_ROOM_TEMPERATURE]: {

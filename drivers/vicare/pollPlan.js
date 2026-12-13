@@ -26,14 +26,16 @@
 // the device settings `pollInterval` ("auto", or minutes) and `eventLog` ("off", or minutes).
 // Also what a poll asks for (the polled paths on the device's heating circuit, the paths the
 // extra devices sharing the poll need, and now and then all features) and the key of a device's
-// poller. Pure; driver.js asks for a device's interval, and deviceSettings.js refuses settings
-// that plan too many calls (see lib/apiQuota.js). The wait after a failed poll is
-// lib/apiError.js → retryDelay.
+// poller, and whether a poll's last response is still current for an extra device that joins.
+// Pure; driver.js asks for a device's interval, and deviceSettings.js refuses settings that plan
+// too many calls (see lib/apiQuota.js). The wait after a failed poll is lib/apiError.js →
+// retryDelay.
 
 const { callsPerDay, PLANNED_LIMIT } = require('../../lib/apiQuota');
 const { PATHS } = require('./config');
 const { resolveCircuitPath } = require('./heatingCircuit');
 const { eventLogMinutes } = require('./eventLog');
+const { POLL_TIMEOUT } = require('../../lib/DevicePoller');
 
 // Automatic: every 2 minutes per device, about 720 calls a day for all devices together
 const AUTO_INTERVAL_PER_DEVICE = 2 * 60 * 1000;
@@ -122,6 +124,20 @@ function pollFilter(heatingCircuitId, extraPaths = []) {
 }
 
 /**
+ * Whether a poll's last response still shows the Viessmann device as it is now, so that an extra
+ * device that joins the poll may show it: no poll has failed since (a backoff or a Retry-After),
+ * and the next poll is not overdue (it comes an interval after the last one, which may take up to
+ * POLL_TIMEOUT). An older response would show old values as current.
+ * @param {{ receivedAt: number, failures: number, interval: number, now: number }} poll
+ * @returns {boolean}
+ */
+function responseIsCurrent({
+  receivedAt, failures, interval, now,
+}) {
+  return failures === 0 && now - receivedAt <= interval + POLL_TIMEOUT;
+}
+
+/**
  * The key of a device's poller in the driver.
  * @param {{ installationId: unknown, gatewaySerial: unknown, deviceId: unknown }} ids
  * @returns {string}
@@ -138,6 +154,7 @@ module.exports = {
   withinPlan,
   isExtendedPoll,
   pollFilter,
+  responseIsCurrent,
   pollingKey,
   AUTO_INTERVAL_PER_DEVICE,
   ROOM_POLL_INTERVAL,

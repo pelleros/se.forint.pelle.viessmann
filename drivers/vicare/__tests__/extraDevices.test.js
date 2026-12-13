@@ -17,6 +17,7 @@ const { extraEntries } = require('../extraPairing');
 const { translate } = require('../../../lib/errorMessages');
 const { apiError } = require('../../../lib/apiError');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('../pollPlan');
+const { POLL_TIMEOUT } = require('../../../lib/DevicePoller');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const {
   APP_VERSION, clone, extraHomey, addExtraDevice, fixtureClient,
@@ -1224,5 +1225,73 @@ describe('health on the settings page', () => {
     health = await api.getHealth({ homey: setup.homey });
     expect(health.devices.map(({ name }) => name)).toEqual(['Viessmann Vitocal 250', 'Room 1']);
     expect(health.accounts[0].plannedPerDay).toBe(720 + 96);
+  });
+});
+
+describe('an extra device that joins gets the last response only while it is current', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+  const RETRY_AFTER = apiError({ status: 429, headers: new Map([['retry-after', '3600']]) });
+
+  // The ViCare device polls once, then a poll is refused with a Retry-After of an hour
+  async function lockedOut(setup, client) {
+    await addMainDevice(setup, FIXTURE, client);
+    const getFeatures = client.getFeatures.getMockImplementation();
+    client.getFeatures.mockRejectedValueOnce(RETRY_AFTER);
+    await poller(setup).start();
+    expect(poller(setup).failures).toBe(1);
+    client.getFeatures.mockClear();
+    return getFeatures;
+  }
+
+  test('during a Retry-After it shows nothing and marks itself seen only with the next poll', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(FIXTURE).features);
+    const getFeatures = await lockedOut(setup, client);
+
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], client);
+
+    expect(hotWater.getCapabilityValue('target_temperature')).toBeNull();
+    expect(hotWater.setLastSeenAt).not.toHaveBeenCalled();
+    expect(hotWater.setAvailable).not.toHaveBeenCalled();
+    // The Retry-After stands: no request now, the next poll when it ends
+    expect(client.getFeatures).not.toHaveBeenCalled();
+    expect(setup.homey.setTimeout.mock.calls.at(-1)[1]).toBeGreaterThan(55 * MINUTE);
+
+    client.getFeatures.mockImplementation(getFeatures);
+    await poller(setup).start();
+    expect(hotWater.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(hotWater.setLastSeenAt).toHaveBeenCalledTimes(1);
+  });
+
+  test('after Repair forgot the failures, a response older than about an interval is not shown either', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(FIXTURE).features);
+    await lockedOut(setup, client);
+    // Repair gives the login a new token and forgets the failures; the Retry-After stands
+    await poller(setup).retryNow();
+    expect(poller(setup).failures).toBe(0);
+    const interval = setup.vicare._groupInterval(KEY);
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + interval + POLL_TIMEOUT + MINUTE);
+
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], client);
+
+    expect(hotWater.getCapabilityValue('target_temperature')).toBeNull();
+    expect(hotWater.setLastSeenAt).not.toHaveBeenCalled();
+    expect(client.getFeatures).not.toHaveBeenCalled();
+  });
+
+  test('a response from the last interval is shown at once, as before', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(FIXTURE).features);
+    await addMainDevice(setup, FIXTURE, client);
+    const interval = setup.vicare._groupInterval(KEY);
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + interval);
+    client.getFeatures.mockClear();
+
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], client);
+
+    expect(hotWater.getCapabilityValue('target_temperature')).toEqual(expect.any(Number));
+    expect(hotWater.setLastSeenAt).toHaveBeenCalledTimes(1);
+    expect(client.getFeatures).not.toHaveBeenCalled();
   });
 });

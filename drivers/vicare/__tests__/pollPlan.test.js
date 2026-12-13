@@ -7,8 +7,9 @@
 const { PATHS } = require('../config');
 const {
   pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, withinPlan, isExtendedPoll, pollFilter, pollingKey,
-  PLANNED_LIMIT, EXTENDED_POLL_SHARE, ROOM_POLL_INTERVAL,
+  responseIsCurrent, PLANNED_LIMIT, EXTENDED_POLL_SHARE, ROOM_POLL_INTERVAL,
 } = require('../pollPlan');
+const { POLL_TIMEOUT } = require('../../../lib/DevicePoller');
 
 const MINUTE = 60 * 1000;
 
@@ -64,4 +65,22 @@ test('extra devices polled on their own: the longest interval they ask for, else
   expect(followersInterval([{ pollInterval: () => ROOM_POLL_INTERVAL }, { pollInterval: () => 5 * MINUTE }])).toBe(15 * MINUTE);
   expect(sharedPollCallsPerDay([ROOM_POLL_INTERVAL, 2 * MINUTE])).toBe(96 + 720);
   expect(sharedPollCallsPerDay([])).toBe(0);
+});
+
+test('a poll\'s last response is current until the next poll is overdue, and not after a failed poll', () => {
+  const receivedAt = Date.UTC(2026, 11, 13, 12);
+  const interval = 2 * MINUTE;
+  const current = (now, failures = 0) => responseIsCurrent({
+    receivedAt, failures, interval, now,
+  });
+  expect(current(receivedAt)).toBe(true);
+  // The next poll comes an interval after the last one, which may take up to POLL_TIMEOUT
+  expect(current(receivedAt + interval + POLL_TIMEOUT)).toBe(true);
+  expect(current(receivedAt + interval + POLL_TIMEOUT + 1)).toBe(false);
+  // A poll failed since (a backoff or a Retry-After): the response may no longer be current
+  expect(current(receivedAt, 1)).toBe(false);
+  // A longer interval keeps the response current for longer
+  expect(responseIsCurrent({
+    receivedAt, failures: 0, interval: 60 * MINUTE, now: receivedAt + 30 * MINUTE,
+  })).toBe(true);
 });

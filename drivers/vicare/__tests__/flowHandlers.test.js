@@ -17,7 +17,8 @@ const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
-const { ApiQuota } = require('../../../lib/apiQuota');
+const { ApiQuota, WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
+const { sendCommands } = require('../commands');
 const {
   CONDITIONS, TRIGGERS, ACTIONS, AUTOCOMPLETE, checkCondition, fireValueTriggers, runAction, valueTitle,
 } = require('../flowHandlers');
@@ -487,6 +488,55 @@ describe('a write from a Flow card that a limit refuses', () => {
     const boiler = refusingDevice('Boiler', burst);
     await expect(run({ device: boiler, temperature: 50 })).rejects.toBe(burst);
     expect(notified(boiler)).toEqual([`Boiler: ${burst.message}`]);
+  });
+
+  test('a write of several commands that a limit stopped after its first step is told too', async () => {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    // A program switch on an account with room for its two writes; another write takes the last
+    // one while the first command is sent
+    const homey = { __: (key) => key };
+    const window = ApiQuota.for(homey).writeWindow('session');
+    for (let i = 0; i < WRITE_BURST_LIMIT - 2; i++) window.take();
+    const switching = {
+      homey,
+      getStoreValue: (key) => (key === 'OAuth2SessionId' ? 'session' : undefined),
+      driver: { plannedCallsPerDay: () => 0 },
+      _commands: null,
+      _installationId: 'installation',
+      _gatewaySerial: 'gateway',
+      _deviceId: '0',
+      error: jest.fn(),
+      oAuth2Client: {
+        executeCommand: jest.fn(async () => {
+          window.take();
+          return { data: { success: true } };
+        }),
+      },
+    };
+    const programs = 'heating.circuits.0.operating.programs';
+    const partly = await sendCommands(switching, [
+      { path: `${programs}.comfort`, command: 'deactivate', parameters: {} },
+      { path: `${programs}.eco`, command: 'activate', parameters: {} },
+    ]).catch((caught) => caught);
+    expect(partly).toMatchObject({ code: 'command_partly_done', cause: { code: 'write_burst' } });
+
+    const heatPump = refusingDevice('Heat pump', partly);
+    const { run } = cards['action/set-hot-water-thermostat'];
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(partly);
+    expect(notified(heatPump)).toEqual([`Heat pump: ${partly.message}`]);
+    expect(partly.message).toMatch(/^The change was only partly made: .*Too many changes to this Viessmann account/);
+    // Counted as the burst refusal it is: once an hour
+    await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(partly);
+    expect(notified(heatPump)).toHaveLength(1);
+
+    // A write that stopped halfway for another reason tells nothing
+    const failed = Object.assign(userError(undefined, 'command_partly_done', { reason: 'busy' }), {
+      cause: userError(undefined, 'command_failed_temporarily'),
+    });
+    const boiler = refusingDevice('Boiler', failed);
+    await expect(run({ device: boiler, temperature: 50 })).rejects.toBe(failed);
+    expect(notified(boiler)).toEqual([]);
   });
 
   test('other errors tell nothing', async () => {

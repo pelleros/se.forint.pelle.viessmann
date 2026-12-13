@@ -129,6 +129,8 @@ describe('takeAccountWrite', () => {
     expect(() => takeAccountWrite(device(), { now: clock }))
       .toThrow('Too many changes to this Viessmann account in a short time (at most 20 per 10 minutes for all its devices). Try again in 7 minutes.');
     expect(() => takeAccountWrite(device('other'), { now: clock })).not.toThrow();
+    now = NOON + 10 * MINUTE - 30 * 1000;
+    expect(() => takeAccountWrite(device(), { now: clock })).toThrow(/\. Try again in 1 minute\.$/);
     now = NOON + 10 * MINUTE;
     expect(() => takeAccountWrite(device(), { now: clock })).not.toThrow();
   });

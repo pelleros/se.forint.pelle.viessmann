@@ -28,6 +28,9 @@ test('counts per device and kind, and says when the next write is possible', () 
   }
   // At 48 minutes; the first write leaves the window at 60
   expect(() => takeWrite(first, 'hotWaterBoost', clock)).toThrow('(at most 12 per hour). Try again in 12 minutes.');
+  // Under a minute to wait: one minute, in the singular
+  now = 59 * 60 * 1000 + 30 * 1000;
+  expect(() => takeWrite(first, 'hotWaterBoost', clock)).toThrow('(at most 12 per hour). Try again in 1 minute.');
   now = 60 * 60 * 1000;
   expect(() => takeWrite(first, 'hotWaterBoost', clock)).not.toThrow();
   expect(() => takeWrite(first, 'hotWaterCharge', clock)).not.toThrow();

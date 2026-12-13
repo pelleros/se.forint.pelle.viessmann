@@ -445,6 +445,8 @@ describe('a write from a Flow card that a limit refuses', () => {
   // eslint-disable-next-line global-require
   const { userError } = require('../userErrors');
   // eslint-disable-next-line global-require
+  const { tryAgainIn } = require('../../../lib/errorMessages');
+  // eslint-disable-next-line global-require
   const { WRITE_LIMITS } = require('../writeLimits');
   const HOUR = 60 * 60 * 1000;
   let now;
@@ -468,7 +470,7 @@ describe('a write from a Flow card that a limit refuses', () => {
     const { driver, cards } = driverWithFlow();
     driver._registerFlowCards();
     const { run } = cards['action/set-hot-water-thermostat'];
-    const burst = userError(undefined, 'write_burst', { limit: 20, minutes: 4 });
+    const burst = userError(undefined, 'write_burst', { limit: 20, retry: tryAgainIn(undefined, 4 * 60 * 1000) });
     const heatPump = refusingDevice('Heat pump', burst);
 
     await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(burst);

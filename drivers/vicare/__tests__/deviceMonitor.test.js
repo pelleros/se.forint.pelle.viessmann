@@ -298,6 +298,8 @@ describe('the maintenance action', () => {
     expect(notifications(device)).toEqual(['Heat pump: the Viessmann features have been read again. New values: 1.']);
 
     await expect(press(device)).rejects.toThrow('The Viessmann features were read a moment ago. Try again in 10 minutes.');
+    jest.setSystemTime(NOW + REFRESH_INTERVAL - 30 * 1000);
+    await expect(press(device)).rejects.toThrow('The Viessmann features were read a moment ago. Try again in 1 minute.');
     jest.setSystemTime(NOW + REFRESH_INTERVAL);
     await press(device);
     await device.getMonitor().refreshing;

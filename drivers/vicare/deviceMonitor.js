@@ -40,7 +40,9 @@ const {
 const { warningText, writeMessage } = require('./statusMessages');
 const { featureMapper } = require('./featureMapper');
 const { FEATURES } = require('./config');
-const { translate, timeZoneOf, readErrorMessage } = require('../../lib/errorMessages');
+const {
+  translate, tryAgainIn, timeZoneOf, readErrorMessage,
+} = require('../../lib/errorMessages');
 const { planFor, moveCapabilities, STEP_PAUSE } = require('./capabilitySort');
 const { maskText } = require('../../lib/logPrivacy');
 const { fireAfterPoll } = require('./pollTriggers');
@@ -407,8 +409,8 @@ class DeviceMonitor {
     if (this.refreshing) return true;
     const now = Date.now();
     if (now - this.lastRefreshAt < REFRESH_INTERVAL) {
-      const minutes = Math.ceil((REFRESH_INTERVAL - (now - this.lastRefreshAt)) / MINUTE);
-      throw new Error(translate(this.homey, 'status.refresh_too_soon', { minutes }));
+      const retry = tryAgainIn(this.homey, REFRESH_INTERVAL - (now - this.lastRefreshAt));
+      throw new Error(translate(this.homey, 'status.refresh_too_soon', { retry }));
     }
     this.refreshing = this.refreshInBackground().finally(() => {
       this.refreshing = null;

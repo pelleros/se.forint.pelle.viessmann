@@ -25,7 +25,7 @@
 // The one place for errors that Flow cards and commands show to the user. Every such error is a
 // text `flow.<key>` in locales/*.json, in every app language (test/locales.test.js checks that);
 // lib/errorMessages.js translates it, with the English text as the fallback. Adding an error:
-// add the key to all five locale files and throw userError(device, '<key>', { tags }). A module
+// add the key to every locale file and throw userError(device, '<key>', { tags }). A module
 // without a device throws an error with the key as its `code`; its caller turns it into the
 // user's text with userErrorFrom.
 

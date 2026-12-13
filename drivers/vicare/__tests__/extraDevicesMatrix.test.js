@@ -13,6 +13,7 @@ const fs = require('fs');
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
 const { EXTRA_MATRIX_FILE, buildExtraMatrix, formatExtraMatrix } = require('../../../test/helpers/extraDevicesMatrix');
+const { sharedTitles } = require('../../../test/helpers/capabilityMatrix');
 const registry = require('./registry.json');
 
 const UPDATE = process.env.UPDATE_CAPABILITY_MATRIX === '1';
@@ -39,6 +40,14 @@ test('extra devices get only the registered capabilities of their driver', () =>
       }
     }
   }
+});
+
+test('no extra device shows two values of a capability with the same title, in any language', () => {
+  const shownTwice = Object.entries(matrix.devices).flatMap(([name, kinds]) => Object.values(kinds).flat()
+    .flatMap((device) => Object.entries(device.options)
+      .filter(([, options]) => sharedTitles(options.values).length > 0)
+      .map(([capability, options]) => `${name} ${device.id} ${capability}: ${sharedTitles(options.values).join(', ')}`)));
+  expect(shownTwice).toEqual([]);
 });
 
 test('the matrix has circuits, hot water and rooms', () => {

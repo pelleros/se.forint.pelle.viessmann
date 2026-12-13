@@ -506,7 +506,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -603,7 +603,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -658,7 +658,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -713,7 +713,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -769,7 +769,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating supply temperature
@@ -812,7 +812,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Outside temperature
 - Heating circuit target temperature
@@ -858,7 +858,7 @@ Optional extra devices: 1 heating circuit, hot water.
 
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, Off
+- Hot water mode: Eco, Off
 - Hot water temperature
 - Hot water middle temperature
 - Hot water bottom temperature
@@ -2105,7 +2105,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
-- Hot water mode: Efficient, min. comfort, Efficient, Off
+- Hot water mode: Comfort, Eco, Off
 - Hot water temperature
 - Heating circuit target temperature
 - Heating supply temperature

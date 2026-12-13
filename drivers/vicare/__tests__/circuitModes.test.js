@@ -153,7 +153,7 @@ describe('cards of the heating circuit driver', () => {
       { id: 'forcedReduced', name: MODE_TITLES.forcedReduced.sv },
       { id: 'forcedNormal', name: MODE_TITLES.forcedNormal.sv },
     ]);
-    expect((await choices('condition/circuit-program-is')).map((choice) => choice.name)).toEqual(['Normal', 'Sänkt', 'Komfort', 'Eko']);
+    expect((await choices('condition/circuit-program-is')).map((choice) => choice.name)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift']);
   });
 
   test('conditions answer from the circuit\'s own value, and fail while it is unknown', async () => {

@@ -138,7 +138,9 @@
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",
-    "command_refused": "Viessmann avvisade ändringen (__detail__). Det är ibland ett tillfälligt fel hos Viessmann; försök igen senare."
+    "command_refused": "Viessmann avvisade ändringen (__detail__). Det är ibland ett tillfälligt fel hos Viessmann; försök igen senare.",
+    "try_again_in_minutes": "Försök igen om __minutes__ minuter.",
+    "try_again_in_one_minute": "Försök igen om 1 minut."
   },
   "device_settings": {
     "heating_circuit_not_available": "Krets __circuit__ finns inte i den här anläggningen. Tillgängliga kretsar: __available__.",
@@ -153,7 +155,7 @@
     "restore_failed": "En tillfällig ändring kunde inte återställas: __capability__ är __actual__ i stället för __wanted__.",
     "restore_failed_set_point": "En tillfällig ändring kunde inte återställas: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
     "plan_exceeded": "__device__ har lagts till: enheterna på det här Viessmann-kontot planerar nu ungefär __calls__ API-anrop per dag för uppdateringar, fler än de __limit__ som kontot räcker till. Ändringar från Homey kan nekas senare under dagen. Välj ett längre uppdateringsintervall i en enhets inställningar.",
-    "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. Försök igen om __minutes__ minuter.",
+    "refresh_too_soon": "Viessmann-funktionerna lästes in nyss. __retry__",
     "refresh_done": "__device__: Viessmann-funktionerna har lästs in igen. Det finns inga nya värden.",
     "refresh_done_new": "__device__: Viessmann-funktionerna har lästs in igen. Nya värden: __count__.",
     "refresh_failed": "__device__: Viessmann-funktionerna kunde inte läsas in igen. __reason__",
@@ -165,7 +167,7 @@
   },
   "flow": {
     "value_unknown": "Inget aktuellt värde från Viessmann än. Försök igen efter nästa uppdatering.",
-    "rate_limited": "För många ändringar på kort tid (högst __limit__ per timme). Försök igen om __minutes__ minuter.",
+    "rate_limited": "För många ändringar på kort tid (högst __limit__ per timme). __retry__",
     "feature_not_reported": "Enheten rapporterar inte __feature__.",
     "property_not_reported": "__feature__ har inget värde __property__.",
     "not_a_number": "Värdet av __feature__ är inte ett tal.",
@@ -175,8 +177,8 @@
     "choose_from_list": "Välj en post i listan.",
     "mode_not_supported": "Driftläget \"__mode__\" stöds inte av den här värmekretsen.",
     "write_quota_reserved": "Viessmann-kontot har bara __left__ API-anrop kvar i dag, och de regelbundna uppdateringarna av dess enheter behöver dem tills dygnsräkningen börjar om (__time__). Försök igen då, eller välj ett längre uppdateringsintervall i enhetens inställningar.",
-    "write_burst": "För många ändringar för det här Viessmann-kontot på kort tid (högst __limit__ per 10 minuter för alla dess enheter). Försök igen om __minutes__ minuter.",
-    "program_follows_schedule": "Normal och sänkt följer enhetens tidsprogram och kan inte väljas direkt. Valet avslutar komfort eller eko om något av dem är på.",
+    "write_burst": "För många ändringar för det här Viessmann-kontot på kort tid (högst __limit__ per 10 minuter för alla dess enheter). __retry__",
+    "program_follows_schedule": "Normal och sänkt följer enhetens tidsprogram och kan inte väljas direkt. Valet avslutar komfortdrift eller spardrift om något av dem är på.",
     "program_not_available": "Enheten har inte det programmet.",
     "command_not_executable": "Värmesystemet tillåter inte den här ändringen i sitt nuvarande driftläge eller program.",
     "command_not_supported": "Värmesystemet erbjuder inte den här ändringen.",

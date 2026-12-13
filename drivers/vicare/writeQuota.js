@@ -38,7 +38,7 @@
 const {
   ApiQuota, DAILY_LIMIT, PLANNED_LIMIT, WRITE_BURST_LIMIT, nextReset,
 } = require('../../lib/apiQuota');
-const { formatDateTime } = require('../../lib/errorMessages');
+const { formatDateTime, tryAgainIn } = require('../../lib/errorMessages');
 const { userError } = require('./userErrors');
 
 const MINUTE = 60 * 1000;
@@ -98,7 +98,7 @@ function refusalError(device, refusal) {
   if (refusal.reason === 'quota') {
     return userError(device, 'write_quota_reserved', { left: refusal.left, time: formatDateTime(device.homey, refusal.resetsAt) });
   }
-  return userError(device, 'write_burst', { limit: WRITE_BURST_LIMIT, minutes: Math.ceil(refusal.waitMs / MINUTE) });
+  return userError(device, 'write_burst', { limit: WRITE_BURST_LIMIT, retry: tryAgainIn(device.homey, refusal.waitMs) });
 }
 
 /**

@@ -181,6 +181,7 @@
     "command_not_executable": "De verwarming staat deze wijziging niet toe in de huidige bedrijfsmodus of het huidige programma.",
     "command_not_supported": "De verwarming biedt deze wijziging niet aan.",
     "command_failed_temporarily": "Viessmann kon de wijziging nu niet uitvoeren. Probeer het over een tijdje opnieuw.",
+    "command_partly_done": "De wijziging is slechts gedeeltelijk uitgevoerd: de eerste stap is gelukt, de volgende niet. __reason__",
     "parameter_missing": "De opdracht heeft een waarde nodig voor __parameter__.",
     "parameter_wrong_type": "De waarde van __parameter__ heeft het verkeerde type.",
     "parameter_value_not_supported": "De verwarming accepteert __value__ niet voor __parameter__.",

@@ -181,6 +181,7 @@
     "command_not_executable": "Instalacja grzewcza nie pozwala na tę zmianę w obecnym trybie pracy lub programie.",
     "command_not_supported": "Instalacja grzewcza nie oferuje tej zmiany.",
     "command_failed_temporarily": "Viessmann nie mógł teraz wprowadzić zmiany. Spróbuj ponownie za chwilę.",
+    "command_partly_done": "Zmiana została wprowadzona tylko częściowo: pierwszy krok się powiódł, następny nie. __reason__",
     "parameter_missing": "Polecenie wymaga wartości parametru __parameter__.",
     "parameter_wrong_type": "Wartość parametru __parameter__ ma niewłaściwy typ.",
     "parameter_value_not_supported": "Instalacja grzewcza nie przyjmuje wartości __value__ dla parametru __parameter__.",

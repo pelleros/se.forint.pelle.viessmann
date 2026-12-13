@@ -181,6 +181,7 @@
     "command_not_executable": "Die Heizung lässt diese Änderung in der aktuellen Betriebsart oder im aktuellen Programm nicht zu.",
     "command_not_supported": "Die Heizung bietet diese Änderung nicht an.",
     "command_failed_temporarily": "Viessmann konnte die Änderung gerade nicht ausführen. Versuche es in Kürze erneut.",
+    "command_partly_done": "Die Änderung wurde nur teilweise ausgeführt: Der erste Schritt ist erfolgt, der nächste nicht. __reason__",
     "parameter_missing": "Der Befehl braucht einen Wert für __parameter__.",
     "parameter_wrong_type": "Der Wert von __parameter__ hat den falschen Typ.",
     "parameter_value_not_supported": "Die Heizung akzeptiert __value__ nicht für __parameter__.",

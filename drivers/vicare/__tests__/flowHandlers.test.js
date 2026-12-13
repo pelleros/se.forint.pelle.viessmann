@@ -370,8 +370,8 @@ describe('fireValueTriggers', () => {
     const withOptions = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'defrost', title: { sv: 'Egen titel' } }] }) };
     expect(TRIGGERS.valueChanged('defrost', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, withOptions).stateText).toBe('Egen titel');
     // A program's title comes from the device's options
-    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfort' } }] }) };
-    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfort' });
+    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfortdrift' } }] }) };
+    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfortdrift' });
     // No value has no title; cards without a title token keep one token
     expect(valueTitle(device, 'measure_operating_state', null)).toBe('');
     expect(TRIGGERS.valueChanged(1.6, 1.5, FLOW_TRIGGERS.SYSTEM_PRESSURE_CHANGED, device)).toEqual({ pressure: 1.6 });

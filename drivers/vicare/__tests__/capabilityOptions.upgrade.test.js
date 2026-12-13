@@ -237,7 +237,7 @@ test('a heat pump paired on 2.0.1 shows its hot water modes as Comfort and Eco a
   expect(values.map((mode) => mode.id)).toEqual(['efficientWithMinComfort', 'efficient', 'off']);
   const titleOf = (id) => getCapabilityOptions(MODE).values.find((mode) => mode.id === id).title;
   expect(values.map((mode) => mode.title)).toEqual([titleOf('comfort'), titleOf('eco'), off.title]);
-  expect(values.map((mode) => mode.title.sv)).toEqual(['Komfort', 'Eko', 'Av']);
+  expect(values.map((mode) => mode.title.sv)).toEqual(['Komfortdrift', 'Spardrift', 'Av']);
 });
 
 test('a boiler paired with the earlier Dutch names of the forced modes gets the new ones on its next start', async () => {
@@ -258,4 +258,28 @@ test('a boiler paired with the earlier Dutch names of the forced modes gets the 
   const shown = device.getCapabilityOptions(MODE).values;
   expect(shown.find((mode) => mode.id === 'forcedNormal').title.nl).toBe('Dagwerking');
   expect(shown.find((mode) => mode.id === 'forcedReduced').title.nl).toBe('Nachtwerking');
+});
+
+test('a device paired with the earlier Swedish program names gets the ViCare app\'s on its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitodens300W.json');
+  const device = deviceFrom1014(dump);
+  const PROGRAM = 'thermostat_mode.heatingProgram';
+  const EARLIER = { comfort: 'Komfort', eco: 'Eko' };
+  // The program picker as 2.0.1 gave it to this device
+  device.__values.set(PROGRAM, 'normal');
+  device.__options.set(PROGRAM, {
+    ...getCapabilityOptions(PROGRAM),
+    values: getCapabilityOptions(PROGRAM).values
+      .map((program) => (EARLIER[program.id] ? { id: program.id, title: { ...program.title, sv: EARLIER[program.id] } } : program)),
+  });
+
+  await device.onOAuth2Init();
+
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  expect(device.addCapability).not.toHaveBeenCalledWith(PROGRAM);
+  const shown = device.getCapabilityOptions(PROGRAM).values;
+  expect(shown.map((program) => program.id)).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+  expect(shown.map((program) => program.title.sv)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift']);
+  // The comfort set point keeps its name
+  expect(getCapabilityOptions('target_temperature.heatingComfort').title.sv).toBe('Komfort');
 });

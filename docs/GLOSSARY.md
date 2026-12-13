@@ -25,8 +25,8 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | hot water only / heating and hot water | tile | Nur Warmwasser / Warmwasser und Heizung | Alleen warm water / Warm water en verwarming | Eau chaude uniquement / Eau chaude et chauffage | Endast varmvatten / Varmvatten och värme | Tylko cwu / Ogrzewanie i cwu |
 | forced normal / forced reduced (operating modes) | tile, Flow | Erzwungen normal / Erzwungen reduziert | Dagwerking / Nachtwerking | Normal forcé / Réduit forcé | Tvingad normal / Tvingad sänkt | Wymuszony normalny / Wymuszony zredukowany |
 | standby | tile | Standby | Stand-by | Veille | Standby | Czuwanie ¹ |
-| program: normal, reduced, comfort, eco | tile, Flow | Normal, Reduziert, Komfort, Eco | Normaal, Verlaagd, Comfort, Eco | Normal, Réduit, Confort, Éco | Normal, Sänkt, Komfort, Eko | Normalny, Zredukowany, Komfortowy, Eko ¹ |
-| hot water mode: eco, comfort (on heat pumps efficient and efficientWithMinComfort, which ViCare calls the same) | tile, Flow | Eco, Komfort | Eco, Comfort | Éco, Confort | Eko, Komfort | Eko, Komfortowy |
+| program: normal, reduced, comfort, eco | tile, Flow | Normal, Reduziert, Komfort, Eco | Normaal, Verlaagd, Comfort, Eco | Normal, Réduit, Confort, Éco | Normal, Sänkt, Komfortdrift, Spardrift | Normalny, Zredukowany, Komfortowy, Eko ¹ |
+| hot water mode: eco, comfort (on heat pumps efficient and efficientWithMinComfort, which ViCare calls the same) | tile, Flow | Eco, Komfort | Eco, Comfort | Éco, Confort | Spardrift, Komfortdrift | Eko, Komfortowy |
 | holiday program | tile, Flow | Urlaubsprogramm | vakantieprogramma | programme vacances | semesterprogram | program wakacyjny |
 | set point | tile, Flow | Solltemperatur, Sollwert | gewenste temperatuur | consigne | börvärde | temperatura wymagana |
 | room temperature | tile | Raumtemperatur | kamertemperatuur | température ambiante | rumstemperatur | temperatura pomieszczenia |

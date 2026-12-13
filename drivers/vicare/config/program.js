@@ -91,7 +91,7 @@ const PROGRAMS = [
   {
     id: 'comfort',
     title: {
-      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
+      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfortdrift', pl: 'Komfortowy',
     },
     paths: [PATHS.HEATING_CIRCUIT_0_COMFORT, PATHS.HEATING_CIRCUIT_0_COMFORT_E3],
     active: ['comfort', 'comfortHeating'],
@@ -99,7 +99,7 @@ const PROGRAMS = [
   {
     id: 'eco',
     title: {
-      en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
+      en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Spardrift', pl: 'Eko',
     },
     paths: [ECO_PROGRAM],
     active: ['eco'],
@@ -310,25 +310,25 @@ const FEATURES = {
           en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge', pl: 'Tryb cwu',
         },
         // Heat pumps offer efficient and efficientWithMinComfort where other devices offer eco
-        // and comfort, and the ViCare app calls them Eco and Comfort too; no device offers both
-        // of a pair (capabilityMatrix.test.js checks that no device shows a title twice)
+        // and comfort, and the ViCare app names them the same; no device offers both of a pair
+        // (capabilityMatrix.test.js checks that no device shows a title twice)
         values: [
           {
             id: 'eco',
             title: {
-              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
+              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Spardrift', pl: 'Eko',
             },
           },
           {
             id: 'efficient',
             title: {
-              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
+              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Spardrift', pl: 'Eko',
             },
           },
           {
             id: 'efficientWithMinComfort',
             title: {
-              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
+              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfortdrift', pl: 'Komfortowy',
             },
           },
           {
@@ -340,7 +340,7 @@ const FEATURES = {
           {
             id: 'comfort',
             title: {
-              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
+              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfortdrift', pl: 'Komfortowy',
             },
           },
           {

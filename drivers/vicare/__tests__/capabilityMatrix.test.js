@@ -55,8 +55,8 @@ test('no device shows two values of a capability with the same title, in any lan
 
 test('shared titles are found in every language', () => {
   const value = (id, en, sv) => ({ id, title: { en, sv } });
-  expect(sharedTitles([value('eco', 'Eco', 'Eko'), value('comfort', 'Comfort', 'Komfort')])).toEqual([]);
-  expect(sharedTitles([value('eco', 'Eco', 'Eko'), value('efficient', 'Eco', 'Eko')])).toEqual(['en: Eco', 'sv: Eko']);
+  expect(sharedTitles([value('eco', 'Eco', 'Spardrift'), value('comfort', 'Comfort', 'Komfortdrift')])).toEqual([]);
+  expect(sharedTitles([value('eco', 'Eco', 'Spardrift'), value('efficient', 'Eco', 'Spardrift')])).toEqual(['en: Eco', 'sv: Spardrift']);
   expect(sharedTitles([value('a', 'A', 'Lika'), value('b', 'B', 'Lika')])).toEqual(['sv: Lika']);
   expect(sharedTitles(undefined)).toEqual([]);
 });

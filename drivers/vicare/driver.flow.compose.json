@@ -1817,7 +1817,7 @@
         "de": "Bietet nur die Programme an, auf die dieses Gerät wechseln kann. Komfort und Eco werden eingeschaltet; das eine beendet das andere. Normal und Reduziert folgen dem Zeitprogramm, die Auswahl beendet daher Komfort oder Eco.",
         "nl": "Biedt alleen de programma's waarnaar dit apparaat kan wisselen. Comfort en eco worden ingeschakeld; het ene beëindigt het andere. Normaal en verlaagd volgen het tijdprogramma, dus een van beide kiezen beëindigt comfort of eco.",
         "fr": "Propose uniquement les programmes vers lesquels cet appareil peut passer. Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire : en choisir un arrête confort ou éco.",
-        "sv": "Visar bara de program enheten kan byta till. Komfort och eko slås på; det ena avslutar det andra. Normal och sänkt följer tidsprogrammet, så att välja något av dem avslutar komfort eller eko.",
+        "sv": "Visar bara de program enheten kan byta till. Komfortdrift och spardrift slås på; det ena avslutar det andra. Normal och sänkt följer tidsprogrammet, så att välja något av dem avslutar komfortdrift eller spardrift.",
         "pl": "Pokazuje tylko programy, na które to urządzenie może przełączyć. Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego, więc wybranie jednego z nich kończy program komfortowy lub eko."
       }
     },
@@ -2898,7 +2898,7 @@
             "de": "Komfort",
             "nl": "Comfort",
             "fr": "Confort",
-            "sv": "Komfort",
+            "sv": "Komfortdrift",
             "pl": "Komfortowy"
           }
         }

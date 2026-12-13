@@ -355,7 +355,7 @@ describe('program picker', () => {
     const { device, cards } = await pairedDevice('vitocal_222', { language: 'sv' });
     await device.setCapabilityValueIfPossible('thermostat_mode.heatingProgram', 'comfort');
     await device.setCapabilityValueIfPossible('thermostat_mode.heating', 'dhw');
-    expect(cards['heating-program-changed'].trigger).toHaveBeenLastCalledWith(device, { program: 'comfort', programText: 'Komfort' }, {});
+    expect(cards['heating-program-changed'].trigger).toHaveBeenLastCalledWith(device, { program: 'comfort', programText: 'Komfortdrift' }, {});
     expect(cards['heating-mode-changed'].trigger).toHaveBeenLastCalledWith(device, { mode: 'dhw', modeText: 'Varmvatten' }, {});
   });
 });
@@ -503,11 +503,13 @@ describe('program cards of the device', () => {
   test('offer the programs the device can switch to and show its own', async () => {
     const { device, listeners } = await pairedDevice('vitocal_222', { language: 'sv' });
     expect(ids(await listeners['set-device-program:program']('', { device }))).toEqual(['normal', 'reduced', 'comfort', 'eco']);
-    expect(await listeners['device-program-is:program']('kom', { device })).toEqual([{ id: 'comfort', name: 'Komfort' }]);
+    // Named as the Swedish ViCare app names them
+    expect(await listeners['device-program-is:program']('kom', { device })).toEqual([{ id: 'comfort', name: 'Komfortdrift' }]);
+    expect(await listeners['device-program-is:program']('spar', { device })).toEqual([{ id: 'eco', name: 'Spardrift' }]);
 
-    await listeners['set-device-program']({ device, program: { id: 'comfort', name: 'Komfort' } });
+    await listeners['set-device-program']({ device, program: { id: 'comfort', name: 'Komfortdrift' } });
     expect(commandsSent(device)).toEqual([['heating.circuits.0.operating.programs.comfort', 'activate', {}]]);
-    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfort' } })).toBe(true);
+    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfortdrift' } })).toBe(true);
   });
 
   test('a device whose program only follows the time program offers no program to switch to, and says why', async () => {
@@ -529,7 +531,7 @@ describe('heating now, operating state and status text', () => {
     expect(device.getCapabilityValue('measure_status_text')).toBe('Värmer · kompressor 42 % · varmvatten 49,4 °C');
     expect(await listeners['heating-is-active']({ device })).toBe(true);
     expect(await listeners['operating-state-is']({ device, state: 'heating' })).toBe(true);
-    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfort' } })).toBe(false);
+    expect(await listeners['device-program-is']({ device, program: { id: 'comfort', name: 'Komfortdrift' } })).toBe(false);
     // The first values after pairing are no change
     expect(cards['heating-started'].trigger).not.toHaveBeenCalled();
     expect(cards['operating-state-changed'].trigger).not.toHaveBeenCalled();

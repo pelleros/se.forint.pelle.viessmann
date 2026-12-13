@@ -69,8 +69,9 @@ Google Home-appen inte hittar bryggan, eller om enheter förblir offline, se
   temperatur, inte en rumstemperatur.
 - Utomhustemperaturen i Google Home-appen kommer från Googles väder för din adress, inte från
   värmesystemets utegivare.
-- Program (komfort, eko, sänkt), semesterprogrammet och enhetens egna driftlägen finns i Homey: i
-  enheten *ViCare* eller dess Flow-kort, till exempel i ett Flow som en Google Home-rutin startar.
+- Program (komfortdrift, spardrift, sänkt), semesterprogrammet och enhetens egna driftlägen finns
+  i Homey: i enheten *ViCare* eller dess Flow-kort, till exempel i ett Flow som en Google
+  Home-rutin startar.
 - En panna som värmer till en inställd vattentemperatur, utan värmekurva och utan rumsgivare, har
   inget rumsbörvärde. Google Home kan slå på och av värmen; vattentemperaturen ställer du in i Homey
   (*Värmetermostat* i enheten *ViCare*).

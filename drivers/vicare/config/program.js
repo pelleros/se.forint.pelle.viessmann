@@ -309,6 +309,9 @@ const FEATURES = {
         title: {
           en: 'Hot water mode', de: 'Warmwassermodus', nl: 'Warmwatermodus', fr: 'Mode eau chaude', sv: 'Varmvattenläge', pl: 'Tryb cwu',
         },
+        // Heat pumps offer efficient and efficientWithMinComfort where other devices offer eco
+        // and comfort, and the ViCare app calls them Eco and Comfort too; no device offers both
+        // of a pair (capabilityMatrix.test.js checks that no device shows a title twice)
         values: [
           {
             id: 'eco',
@@ -319,18 +322,13 @@ const FEATURES = {
           {
             id: 'efficient',
             title: {
-              en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv', pl: 'Wydajny',
+              en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko', pl: 'Eko',
             },
           },
           {
             id: 'efficientWithMinComfort',
             title: {
-              en: 'Efficient, min. comfort',
-              de: 'Effizient, min. Komfort',
-              nl: 'Efficiënt, min. comfort',
-              fr: 'Efficace, confort min.',
-              sv: 'Effektiv, min. komfort',
-              pl: 'Wydajny, min. komfort',
+              en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowy',
             },
           },
           {

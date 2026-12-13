@@ -105,7 +105,7 @@
     "thermostat_mode.fuelCell": {"title":{"en":"Fuel cell mode","de":"Brennstoffzellen-Modus","nl":"Modus brandstofcel","fr":"Mode pile à combustible","sv":"Bränslecellens läge","pl":"Tryb ogniwa paliwowego"},"values":[{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}},{"id":"maintenance","title":{"en":"Maintenance","de":"Wartung","nl":"Onderhoud","fr":"Maintenance","sv":"Underhåll","pl":"Konserwacja"}},{"id":"heatControlled","title":{"en":"Heat controlled","de":"Wärmegeführt","nl":"Warmtegestuurd","fr":"Piloté par la chaleur","sv":"Värmestyrd","pl":"Sterowanie według ciepła"}},{"id":"economical","title":{"en":"Economical","de":"Wirtschaftlich","nl":"Economisch","fr":"Économique","sv":"Ekonomisk","pl":"Ekonomiczny"}},{"id":"ecological","title":{"en":"Ecological","de":"Ökologisch","nl":"Ecologisch","fr":"Écologique","sv":"Ekologisk","pl":"Ekologiczny"}}],"preventInsights":true},
     "thermostat_mode.heating": {"title":{"en":"Operating mode","de":"Betriebsart","nl":"Bedrijfsmodus","fr":"Mode de fonctionnement","sv":"Driftläge","pl":"Tryb pracy"},"values":[{"id":"dhw","title":{"en":"Hot water","de":"Warmwasser","nl":"Warm water","fr":"Eau chaude","sv":"Varmvatten","pl":"Tylko cwu"}},{"id":"dhwAndHeating","title":{"en":"Hot water and heating","de":"Warmwasser und Heizung","nl":"Warm water en verwarming","fr":"Eau chaude et chauffage","sv":"Varmvatten och värme","pl":"Ogrzewanie i cwu"}},{"id":"heating","title":{"en":"Heating","de":"Heizung","nl":"Verwarming","fr":"Chauffage","sv":"Värme","pl":"Ogrzewanie"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"preventInsights":true},
     "thermostat_mode.heatingProgram": {"title":{"en":"Program","de":"Programm","nl":"Programma","fr":"Programme","sv":"Program","pl":"Program"},"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}}],"preventInsights":true},
-    "thermostat_mode.hotWater": {"title":{"en":"Hot water mode","de":"Warmwassermodus","nl":"Warmwatermodus","fr":"Mode eau chaude","sv":"Varmvattenläge","pl":"Tryb cwu"},"values":[{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
+    "thermostat_mode.hotWater": {"title":{"en":"Hot water mode","de":"Warmwassermodus","nl":"Warmwatermodus","fr":"Mode eau chaude","sv":"Varmvattenläge","pl":"Tryb cwu"},"values":[{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"balanced","title":{"en":"Balanced","de":"Ausgewogen","nl":"Gebalanceerd","fr":"Équilibré","sv":"Balanserad","pl":"Zrównoważony"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}],"preventInsights":true},
     "thermostat_mode.hotWaterOneTimeCharge": {"title":{"en":"Hot water one-time charge","de":"Einmalige Warmwasserbereitung","nl":"Eenmalig warm water opwarmen","fr":"Charge unique d'eau chaude","sv":"Engångsladdning varmvatten","pl":"Jednorazowy podgrzew cwu"},"values":[{"id":"activate","title":{"en":"Active","de":"Aktiv","nl":"Actief","fr":"Activée","sv":"Aktiv","pl":"Aktywny"}},{"id":"deactivate","title":{"en":"Inactive","de":"Inaktiv","nl":"Inactief","fr":"Désactivée","sv":"Inaktiv","pl":"Nieaktywny"}}],"preventInsights":true}
   },
   "devices": {
@@ -1410,7 +1410,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/heating-rod-is-running",
@@ -2007,7 +2007,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2124,7 +2124,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
       },
       "flowCards": [
@@ -2245,7 +2245,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2363,7 +2363,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2473,7 +2473,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/compressor-is-running",
@@ -2582,7 +2582,7 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":3,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Efficient, min. comfort","de":"Effizient, min. Komfort","nl":"Efficiënt, min. comfort","fr":"Efficace, confort min.","sv":"Effektiv, min. komfort","pl":"Wydajny, min. komfort"}},{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
+        "thermostat_mode.hotWater": {"values":[{"id":"efficientWithMinComfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfort","pl":"Komfortowy"}},{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]},
         "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
       },
       "flowCards": [
@@ -2675,7 +2675,7 @@
         "button.sortCapabilities"
       ],
       "options": {
-        "thermostat_mode.hotWater": {"values":[{"id":"efficient","title":{"en":"Efficient","de":"Effizient","nl":"Efficiënt","fr":"Efficace","sv":"Effektiv","pl":"Wydajny"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
+        "thermostat_mode.hotWater": {"values":[{"id":"efficient","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Eko","pl":"Eko"}},{"id":"off","title":{"en":"Off","de":"Aus","nl":"Uit","fr":"Arrêt","sv":"Av","pl":"Wył"}}]}
       },
       "flowCards": [
         "condition/compressor-is-running",

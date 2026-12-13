@@ -13,7 +13,7 @@ const fs = require('fs');
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
 const {
-  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, optionDifferences,
+  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, optionDifferences, sharedTitles,
 } = require('../../../test/helpers/capabilityMatrix');
 const registry = require('./registry.json');
 
@@ -38,6 +38,38 @@ test('the matrix covers every fixture, and every device gets only registered cap
   expect(devices.length).toBeGreaterThan(50);
   for (const [, entry] of devices) {
     for (const capability of entry.capabilities) expect(registry.capabilities).toContain(capability);
+  }
+});
+
+// A capability's values on a device: its own where they differ from the configured ones
+const valuesOn = (entry, capability) => (entry.options[capability] && 'values' in entry.options[capability]
+  ? entry.options[capability].values
+  : matrix.configuredOptions[capability]?.values);
+
+test('no device shows two values of a capability with the same title, in any language', () => {
+  const shownTwice = Object.entries(matrix.devices).flatMap(([name, entry]) => entry.capabilities
+    .filter((capability) => sharedTitles(valuesOn(entry, capability)).length > 0)
+    .map((capability) => `${name} ${capability}: ${sharedTitles(valuesOn(entry, capability)).join(', ')}`));
+  expect(shownTwice).toEqual([]);
+});
+
+test('shared titles are found in every language', () => {
+  const value = (id, en, sv) => ({ id, title: { en, sv } });
+  expect(sharedTitles([value('eco', 'Eco', 'Eko'), value('comfort', 'Comfort', 'Komfort')])).toEqual([]);
+  expect(sharedTitles([value('eco', 'Eco', 'Eko'), value('efficient', 'Eco', 'Eko')])).toEqual(['en: Eco', 'sv: Eko']);
+  expect(sharedTitles([value('a', 'A', 'Lika'), value('b', 'B', 'Lika')])).toEqual(['sv: Lika']);
+  expect(sharedTitles(undefined)).toEqual([]);
+});
+
+test('heat pumps show their hot water modes as the ViCare app names them, with the same ids', () => {
+  const heatPumps = Object.values(matrix.devices)
+    .map((entry) => valuesOn(entry, 'thermostat_mode.hotWater'))
+    .filter((values) => values?.some((mode) => mode.id === 'efficientWithMinComfort'));
+  expect(heatPumps.length).toBeGreaterThan(5);
+  for (const values of heatPumps) {
+    const titles = Object.fromEntries(values.map((mode) => [mode.id, mode.title]));
+    expect(titles.efficientWithMinComfort).toEqual(matrix.configuredOptions['thermostat_mode.hotWater'].values.find((mode) => mode.id === 'comfort').title);
+    if (titles.efficient) expect(titles.efficient).toEqual(matrix.configuredOptions['thermostat_mode.hotWater'].values.find((mode) => mode.id === 'eco').title);
   }
 });
 

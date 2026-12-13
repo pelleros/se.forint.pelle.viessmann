@@ -198,3 +198,43 @@ test('a device paired with the circuit\'s room temperature shows it once after i
   expect(device.getCapabilityOptions(ROOM)).toMatchObject({ uiComponent: null, preventInsights: false, preventTag: false });
   expect(device.getCapabilityOptions('measure_temperature')).not.toHaveProperty('uiComponent');
 });
+
+test('a heat pump paired on 2.0.1 shows its hot water modes as Comfort and Eco after its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitocal250A.json');
+  const device = deviceFrom1014(dump);
+  const MODE = 'thermostat_mode.hotWater';
+  const off = getCapabilityOptions(MODE).values.find((mode) => mode.id === 'off');
+  // The hot water mode as 2.0.1 gave it to this device: the modes its command accepts, with the
+  // titles 2.0.1 had for them
+  device.__values.set(MODE, 'efficient');
+  device.__options.set(MODE, {
+    title: getCapabilityOptions(MODE).title,
+    values: [
+      {
+        id: 'efficientWithMinComfort',
+        title: {
+          en: 'Efficient, min. comfort', de: 'Effizient, min. Komfort', nl: 'Efficiënt, min. comfort', fr: 'Efficace, confort min.', sv: 'Effektiv, min. komfort', pl: 'Wydajny, min. komfort',
+        },
+      },
+      {
+        id: 'efficient',
+        title: {
+          en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv', pl: 'Wydajny',
+        },
+      },
+      off,
+    ],
+    preventInsights: true,
+  });
+
+  await device.onOAuth2Init();
+
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  expect(device.addCapability).not.toHaveBeenCalledWith(MODE);
+  const { values } = device.getCapabilityOptions(MODE);
+  // The same ids, so Flows that set a mode keep working; the titles of eco and comfort
+  expect(values.map((mode) => mode.id)).toEqual(['efficientWithMinComfort', 'efficient', 'off']);
+  const titleOf = (id) => getCapabilityOptions(MODE).values.find((mode) => mode.id === id).title;
+  expect(values.map((mode) => mode.title)).toEqual([titleOf('comfort'), titleOf('eco'), off.title]);
+  expect(values.map((mode) => mode.title.sv)).toEqual(['Komfort', 'Eko', 'Av']);
+});

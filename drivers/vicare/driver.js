@@ -394,8 +394,12 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
   }
 
-  // Keeps the poller (and its backoff and Retry-After state) while it is paused
-  async _pausePolling(deviceKey) {
+  // Pauses the poller for a maintenance action of `device` (circuit change, refresh, "Sort
+  // values") and keeps its backoff and Retry-After state. Only the key's main device pauses it,
+  // and only while it runs: a device that stopped meanwhile (deleted or uninitialised while the
+  // action read its features) never resumes the poller, and _stopPolling has already run
+  async _pausePolling(deviceKey, device) {
+    if (!device || device._uninitialized || this._pollTargets.get(deviceKey)?.main !== device) return;
     await this._devicePollers.get(deviceKey)?.pause();
   }
 

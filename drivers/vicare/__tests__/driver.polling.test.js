@@ -583,7 +583,8 @@ describe('A ViCare device that stops while its poll is paused', () => {
     await startPolling(driver, device);
     await driver.follow(DEVICE_KEY, follower);
     const poller = driver._devicePollers.get(DEVICE_KEY);
-    await driver._pausePolling(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY, device);
+    expect(poller.paused).toBe(true);
     await device.onOAuth2Deleted();
     // The action ends: a stopped device resumes nothing
     device.resumePolling();
@@ -630,7 +631,8 @@ describe('A ViCare device that stops while its poll is paused', () => {
     await startPolling(driver, device);
     await driver.follow(DEVICE_KEY, follower);
     const poller = driver._devicePollers.get(DEVICE_KEY);
-    await driver._pausePolling(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY, device);
+    expect(poller.paused).toBe(true);
     const calls = device.oAuth2Client.getFeatures.mock.calls.length;
 
     // Repair: the library uninitialises the device and initialises it again
@@ -649,12 +651,51 @@ describe('A ViCare device that stops while its poll is paused', () => {
     const device = createViCareDevice(driver);
     await startPolling(driver, device);
     const poller = driver._devicePollers.get(DEVICE_KEY);
-    await driver._pausePolling(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY, device);
+    expect(poller.paused).toBe(true);
 
     await device.onOAuth2Deleted();
     device.resumePolling();
 
     expect(driver._devicePollers.has(DEVICE_KEY)).toBe(false);
     expect(poller.stopped).toBe(true);
+  });
+
+  test('a pause asked for after the device stopped (its action was still reading) is not applied', async () => {
+    const driver = createDriver();
+    const device = createViCareDevice(driver);
+    const follower = createFollower();
+    await startPolling(driver, device);
+    await driver.follow(DEVICE_KEY, follower);
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+
+    // A refresh or circuit change reads the features first; the device is deleted meanwhile
+    await device.onOAuth2Deleted();
+    await driver._pausePolling(DEVICE_KEY, device);
+    device.resumePolling();
+
+    expect(poller.paused).toBe(false);
+    const timers = pollTimers(driver);
+    timers[timers.length - 1].callback();
+    await waitForPoll(poller);
+    expect(follower.getFeatures).toHaveBeenCalledTimes(1);
+  });
+
+  test('only the running main device of the key pauses its poller', async () => {
+    const driver = createDriver();
+    const device = createViCareDevice(driver);
+    await startPolling(driver, device);
+    const poller = driver._devicePollers.get(DEVICE_KEY);
+
+    await driver._pausePolling(DEVICE_KEY);
+    await driver._pausePolling(DEVICE_KEY, createViCareDevice(driver));
+    expect(poller.paused).toBe(false);
+    // Uninitialised (Repair) and not yet started again
+    device._uninitialized = true;
+    await driver._pausePolling(DEVICE_KEY, device);
+    expect(poller.paused).toBe(false);
+    device._uninitialized = false;
+    await driver._pausePolling(DEVICE_KEY, device);
+    expect(poller.paused).toBe(true);
   });
 });

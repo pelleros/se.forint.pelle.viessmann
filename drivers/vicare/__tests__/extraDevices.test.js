@@ -1228,6 +1228,33 @@ describe('health on the settings page', () => {
   });
 });
 
+describe('the ViCare device deleted during a maintenance action', () => {
+  const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
+
+  test('deleted while "Refresh" reads the features: the extra devices keep being polled', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(FIXTURE).features);
+    const main = await addMainDevice(setup, FIXTURE, client);
+    const circuit = await addExtraDevice(setup, 'circuit', entries('circuit', FIXTURE)[0], client);
+    const getFeatures = client.getFeatures.getMockImplementation();
+    let answer;
+    client.getFeatures.mockImplementationOnce((request) => new Promise((resolve) => {
+      answer = () => resolve(getFeatures(request));
+    }));
+
+    const refresh = main.getMonitor().refreshInBackground();
+    await main.onOAuth2Deleted();
+    setup.vicare.getDevices = () => [];
+    answer();
+    await refresh;
+
+    expect(poller(setup).paused).toBe(false);
+    client.getFeatures.mockClear();
+    await poller(setup).start();
+    expect(filters(client)).toEqual([circuit.pollPaths()]);
+  });
+});
+
 describe('an extra device that joins gets the last response only while it is current', () => {
   const FIXTURE = 'pyvicare/Vitocal250A_TwoCircuits';
   const RETRY_AFTER = apiError({ status: 429, headers: new Map([['retry-after', '3600']]) });

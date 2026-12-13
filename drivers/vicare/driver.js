@@ -273,14 +273,15 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   }
 
   // The last response of a key's poll while it still shows the Viessmann device as it is
-  // (pollPlan.js → responseIsCurrent): not after a failed poll (a backoff or Retry-After) and not
-  // when the next poll is overdue (a long pause). Otherwise a follower that joins waits for the
-  // next poll instead of showing old values as current and marking itself seen
+  // (pollPlan.js → responseIsCurrent): not when a poll failed after it (a backoff or Retry-After,
+  // also after Repair forgot the failures) and not when the next poll is overdue (a long pause).
+  // Otherwise a follower that joins waits for the next poll instead of showing old values as
+  // current and marking itself seen
   _currentResponse(deviceKey, poller) {
     const target = this._pollTargets.get(deviceKey);
     if (!target?.lastResponse) return undefined;
     const current = responseIsCurrent({
-      receivedAt: target.lastResponseAt, failures: poller.failures, interval: this._groupInterval(deviceKey), now: Date.now(),
+      receivedAt: target.lastResponseAt, failedAt: poller.failedAt, interval: this._groupInterval(deviceKey), now: Date.now(),
     });
     return current ? target.lastResponse : undefined;
   }

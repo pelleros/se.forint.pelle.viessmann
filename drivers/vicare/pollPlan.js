@@ -125,16 +125,18 @@ function pollFilter(heatingCircuitId, extraPaths = []) {
 
 /**
  * Whether a poll's last response still shows the Viessmann device as it is now, so that an extra
- * device that joins the poll may show it: no poll has failed since (a backoff or a Retry-After),
- * and the next poll is not overdue (it comes an interval after the last one, which may take up to
- * POLL_TIMEOUT). An older response would show old values as current.
- * @param {{ receivedAt: number, failures: number, interval: number, now: number }} poll
+ * device that joins the poll may show it: no poll has failed since it was received (a backoff or
+ * a Retry-After, also once Repair has forgotten the failures), and the next poll is not overdue
+ * (it comes an interval after the last one, which may take up to POLL_TIMEOUT). An older
+ * response would show old values as current.
+ * @param {{ receivedAt: number, failedAt: number, interval: number, now: number }} poll
+ *   `failedAt`: when a poll last failed (0: never)
  * @returns {boolean}
  */
 function responseIsCurrent({
-  receivedAt, failures, interval, now,
+  receivedAt, failedAt, interval, now,
 }) {
-  return failures === 0 && now - receivedAt <= interval + POLL_TIMEOUT;
+  return failedAt < receivedAt && now - receivedAt <= interval + POLL_TIMEOUT;
 }
 
 /**

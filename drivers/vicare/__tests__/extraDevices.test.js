@@ -1290,6 +1290,22 @@ describe('an extra device that joins gets the last response only while it is cur
     expect(hotWater.setLastSeenAt).toHaveBeenCalledTimes(1);
   });
 
+  test('after Repair forgot the failures during a Retry-After, the response from before is not shown', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice(FIXTURE).features);
+    await lockedOut(setup, client);
+    // Repair gives the login a new token and forgets the failures; the Retry-After stands
+    await poller(setup).retryNow();
+    expect(poller(setup).failures).toBe(0);
+
+    const hotWater = await addExtraDevice(setup, 'hotWater', entries('hotWater', FIXTURE)[0], client);
+
+    expect(hotWater.getCapabilityValue('target_temperature')).toBeNull();
+    expect(hotWater.setLastSeenAt).not.toHaveBeenCalled();
+    expect(hotWater.setAvailable).not.toHaveBeenCalled();
+    expect(client.getFeatures).not.toHaveBeenCalled();
+  });
+
   test('after Repair forgot the failures, a response older than about an interval is not shown either', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice(FIXTURE).features);

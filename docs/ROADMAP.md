@@ -8,7 +8,7 @@ What's planned for the Viessmann ViCare app for Homey. This is a hobby project m
 - **New sensors appear by themselves** when your installation reports them. You never need to remove and re-add a device.
 - **Every release goes to the test channel first:** <https://homey.app/a/se.forint.pelle.viessmann/test/>
 
-## Next: 2.0.0 (test version first)
+## Next: 2.0 (in the test channel)
 
 - Optional thermostat devices for each heating circuit and for hot water, for Homey's Climate view and integrations such as Google Home, Alexa or Apple Home, and Smart Climate rooms where your ViCare account has them.
 - Homey Energy where your system measures its power, and Viessmann's own daily consumption figures.
@@ -16,7 +16,7 @@ What's planned for the Viessmann ViCare app for Homey. This is a hobby project m
 - Circulation pumps, more values, optional diagnostic values, faults and events as Flow triggers, and a plain-language status line.
 - A setting for how often the app updates, the app in Polish, and new icons.
 
-From 2.0.0 the app requires Homey 13.5 or later. Homeys on older versions keep the app version they already have.
+From 2.0 the app requires Homey 13.5 or later. Homeys on older versions keep the app version they already have.
 
 ## Under consideration
 

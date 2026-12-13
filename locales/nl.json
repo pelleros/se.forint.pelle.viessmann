@@ -138,7 +138,9 @@
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; de app probeert het elk uur opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
     "gateway_offline": "De Viessmann-gateway is offline. Controleer of hij stroom en een internetverbinding heeft.",
     "api_limit": "Limiet van de Viessmann-API bereikt, updates worden om __time__ hervat.",
-    "command_refused": "Viessmann heeft de wijziging geweigerd (__detail__). Dit is soms een tijdelijke storing bij Viessmann; probeer het later opnieuw."
+    "command_refused": "Viessmann heeft de wijziging geweigerd (__detail__). Dit is soms een tijdelijke storing bij Viessmann; probeer het later opnieuw.",
+    "try_again_in_minutes": "Probeer het over __minutes__ minuten opnieuw.",
+    "try_again_in_one_minute": "Probeer het over 1 minuut opnieuw."
   },
   "device_settings": {
     "heating_circuit_not_available": "Circuit __circuit__ bestaat niet in deze installatie. Beschikbare circuits: __available__.",
@@ -153,7 +155,7 @@
     "restore_failed": "Een tijdelijke wijziging kon niet worden teruggedraaid: __capability__ is __actual__ in plaats van __wanted__.",
     "restore_failed_set_point": "Een tijdelijke wijziging kon niet worden teruggedraaid: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
     "plan_exceeded": "__device__ is toegevoegd: de apparaten van dit Viessmann-account plannen nu ongeveer __calls__ API-aanroepen per dag voor updates, meer dan de __limit__ die het account toestaat. Wijzigingen vanuit Homey kunnen later op de dag worden geweigerd. Kies in de instellingen van een apparaat een langer update-interval.",
-    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. Probeer het over __minutes__ minuten opnieuw.",
+    "refresh_too_soon": "De Viessmann-functies zijn net ingelezen. __retry__",
     "refresh_done": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Er zijn geen nieuwe waarden.",
     "refresh_done_new": "__device__: de Viessmann-functies zijn opnieuw ingelezen. Nieuwe waarden: __count__.",
     "refresh_failed": "__device__: de Viessmann-functies konden niet opnieuw worden ingelezen. __reason__",
@@ -165,7 +167,7 @@
   },
   "flow": {
     "value_unknown": "Nog geen actuele waarde van Viessmann. Probeer het opnieuw na de volgende update.",
-    "rate_limited": "Te veel wijzigingen in korte tijd (hoogstens __limit__ per uur). Probeer het over __minutes__ minuten opnieuw.",
+    "rate_limited": "Te veel wijzigingen in korte tijd (hoogstens __limit__ per uur). __retry__",
     "feature_not_reported": "Het apparaat meldt __feature__ niet.",
     "property_not_reported": "__feature__ heeft geen waarde __property__.",
     "not_a_number": "De waarde van __feature__ is geen getal.",
@@ -175,7 +177,7 @@
     "choose_from_list": "Kies een item uit de lijst.",
     "mode_not_supported": "Bedrijfsmodus \"__mode__\" wordt niet ondersteund door dit verwarmingscircuit.",
     "write_quota_reserved": "Het Viessmann-account heeft vandaag nog maar __left__ API-aanroepen over, en de regelmatige updates van de apparaten hebben die nodig tot de dagteller opnieuw begint (__time__). Probeer het daarna opnieuw, of kies een langer update-interval in de apparaatinstellingen.",
-    "write_burst": "Te veel wijzigingen voor dit Viessmann-account in korte tijd (hoogstens __limit__ per 10 minuten voor al zijn apparaten). Probeer het over __minutes__ minuten opnieuw.",
+    "write_burst": "Te veel wijzigingen voor dit Viessmann-account in korte tijd (hoogstens __limit__ per 10 minuten voor al zijn apparaten). __retry__",
     "program_follows_schedule": "Normaal en verlaagd volgen het tijdprogramma van het apparaat en kunnen niet direct worden gekozen. De keuze beëindigt comfort of eco als een van beide aan staat.",
     "program_not_available": "Dit apparaat heeft dat programma niet.",
     "command_not_executable": "De verwarming staat deze wijziging niet toe in de huidige bedrijfsmodus of het huidige programma.",

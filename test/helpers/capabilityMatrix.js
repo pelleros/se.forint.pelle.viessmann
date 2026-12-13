@@ -67,6 +67,26 @@ function optionDifferences(actual, configured) {
 }
 
 /**
+ * The titles that two or more of a capability's values share, as "language: title": a picker
+ * would show such a choice twice. Some values share a title on purpose, on the condition that no
+ * device offers both (a heat pump's hot water mode efficient is Eco, like eco on other devices).
+ * @param {{ title?: Record<string, string> }[] | undefined} values
+ * @returns {string[]}
+ */
+function sharedTitles(values) {
+  const seen = new Set();
+  const shared = [];
+  for (const value of values || []) {
+    for (const [language, title] of Object.entries(value.title || {})) {
+      const shown = `${language}: ${title}`;
+      if (seen.has(shown)) shared.push(shown);
+      seen.add(shown);
+    }
+  }
+  return shared;
+}
+
+/**
  * Pairs one fixture device the way pairing does today and starts it (including its first,
  * filtered poll), then reads what it has. With `fromList` (the default) Homey creates the device
  * with the capabilities and options of its device list entry, as pairing gives them; without, the
@@ -193,5 +213,5 @@ function formatMatrix({ configuredOptions, devices }) {
 }
 
 module.exports = {
-  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, flowCardsFor, optionDifferences, pairFixture,
+  MATRIX_FILE, buildMatrix, formatMatrix, matchesFilter, flowCardsFor, optionDifferences, pairFixture, sharedTitles,
 };

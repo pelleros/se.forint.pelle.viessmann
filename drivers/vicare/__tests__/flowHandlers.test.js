@@ -370,8 +370,8 @@ describe('fireValueTriggers', () => {
     const withOptions = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'defrost', title: { sv: 'Egen titel' } }] }) };
     expect(TRIGGERS.valueChanged('defrost', 'heating', FLOW_TRIGGERS.OPERATING_STATE_CHANGED, withOptions).stateText).toBe('Egen titel');
     // A program's title comes from the device's options
-    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfort' } }] }) };
-    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfort' });
+    const programs = { ...device, getCapabilityOptions: () => ({ values: [{ id: 'comfort', title: { en: 'Comfort', sv: 'Komfortdrift' } }] }) };
+    expect(TRIGGERS.valueChanged('comfort', 'normal', FLOW_TRIGGERS.HEATING_PROGRAM_CHANGED, programs)).toEqual({ program: 'comfort', programText: 'Komfortdrift' });
     // No value has no title; cards without a title token keep one token
     expect(valueTitle(device, 'measure_operating_state', null)).toBe('');
     expect(TRIGGERS.valueChanged(1.6, 1.5, FLOW_TRIGGERS.SYSTEM_PRESSURE_CHANGED, device)).toEqual({ pressure: 1.6 });
@@ -445,6 +445,8 @@ describe('a write from a Flow card that a limit refuses', () => {
   // eslint-disable-next-line global-require
   const { userError } = require('../userErrors');
   // eslint-disable-next-line global-require
+  const { tryAgainIn } = require('../../../lib/errorMessages');
+  // eslint-disable-next-line global-require
   const { WRITE_LIMITS } = require('../writeLimits');
   const HOUR = 60 * 60 * 1000;
   let now;
@@ -468,7 +470,7 @@ describe('a write from a Flow card that a limit refuses', () => {
     const { driver, cards } = driverWithFlow();
     driver._registerFlowCards();
     const { run } = cards['action/set-hot-water-thermostat'];
-    const burst = userError(undefined, 'write_burst', { limit: 20, minutes: 4 });
+    const burst = userError(undefined, 'write_burst', { limit: 20, retry: tryAgainIn(undefined, 4 * 60 * 1000) });
     const heatPump = refusingDevice('Heat pump', burst);
 
     await expect(run({ device: heatPump, temperature: 50 })).rejects.toBe(burst);

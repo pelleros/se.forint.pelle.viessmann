@@ -827,17 +827,13 @@ describe('Config funktioner', () => {
               {
                 id: 'efficient',
                 title: {
-                  en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv',
+                  en: 'Eco', de: 'Eco', nl: 'Eco', fr: 'Éco', sv: 'Eko',
                 },
               },
               {
                 id: 'efficientWithMinComfort',
                 title: {
-                  en: 'Efficient, min. comfort',
-                  de: 'Effizient, min. Komfort',
-                  nl: 'Efficiënt, min. comfort',
-                  fr: 'Efficace, confort min.',
-                  sv: 'Effektiv, min. komfort',
+                  en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort',
                 },
               },
               {

@@ -9,6 +9,8 @@ const {
 } = require('../config/modes');
 
 const { APP_LANGUAGES: LANGUAGES } = require('../../../test/helpers/languages');
+const vicareFlows = require('../driver.flow.compose.json');
+const circuitFlows = require('../../heating-circuit/driver.flow.compose.json');
 
 const MODE_PATH = 'heating.circuits.0.operating.modes.active';
 const modes = (...ids) => ids.map((id) => ({ id }));
@@ -18,6 +20,17 @@ test('every mode and standard value has a title in every app language', () => {
   for (const title of [...Object.values(MODE_TITLES), ...STANDARD_MODES.map((mode) => mode.title)]) {
     expect(Object.keys(title).sort()).toEqual(LANGUAGES);
   }
+});
+
+test('the forced modes have the Dutch ViCare app\'s names, also in the Flow cards that show them', () => {
+  expect(MODE_TITLES.forcedNormal.nl).toBe('Dagwerking');
+  expect(MODE_TITLES.forcedReduced.nl).toBe('Nachtwerking');
+  // The deprecated card's dropdown, which Flows that use it still show
+  const dropdown = vicareFlows.actions.find((card) => card.id === 'set-operating-mode').args[0].values;
+  for (const id of ['forcedNormal', 'forcedReduced']) expect(dropdown.find((value) => value.id === id).title).toEqual(MODE_TITLES[id]);
+  // The example of the heating circuit's mode trigger
+  const trigger = circuitFlows.triggers.find((card) => card.id === 'circuit-operating-mode-changed');
+  expect(trigger.tokens.find((token) => token.name === 'modeText').example).toEqual(MODE_TITLES.forcedNormal);
 });
 
 test('the Viessmann modes stand for heat, off, cool and auto', () => {

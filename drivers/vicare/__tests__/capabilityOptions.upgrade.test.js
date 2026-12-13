@@ -14,6 +14,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const ViessmannDriver = require('../driver');
 const ViessmannDevice = require('../device');
 const { getCapabilityOptions } = require('../config');
+const { MODE_TITLES } = require('../config/modes');
 const { loadPyViCareFixtures, identityOf } = require('../../../test/helpers/pyvicareFixtures');
 const { pairedStore1014, capabilitiesFor1014, respond } = require('../../../test/helpers/upgradeFrom1014');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
@@ -197,4 +198,88 @@ test('a device paired with the circuit\'s room temperature shows it once after i
   expect(device.removeCapability).not.toHaveBeenCalled();
   expect(device.getCapabilityOptions(ROOM)).toMatchObject({ uiComponent: null, preventInsights: false, preventTag: false });
   expect(device.getCapabilityOptions('measure_temperature')).not.toHaveProperty('uiComponent');
+});
+
+test('a heat pump paired on 2.0.1 shows its hot water modes as Comfort and Eco after its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitocal250A.json');
+  const device = deviceFrom1014(dump);
+  const MODE = 'thermostat_mode.hotWater';
+  const off = getCapabilityOptions(MODE).values.find((mode) => mode.id === 'off');
+  // The hot water mode as 2.0.1 gave it to this device: the modes its command accepts, with the
+  // titles 2.0.1 had for them
+  device.__values.set(MODE, 'efficient');
+  device.__options.set(MODE, {
+    title: getCapabilityOptions(MODE).title,
+    values: [
+      {
+        id: 'efficientWithMinComfort',
+        title: {
+          en: 'Efficient, min. comfort', de: 'Effizient, min. Komfort', nl: 'Efficiënt, min. comfort', fr: 'Efficace, confort min.', sv: 'Effektiv, min. komfort', pl: 'Wydajny, min. komfort',
+        },
+      },
+      {
+        id: 'efficient',
+        title: {
+          en: 'Efficient', de: 'Effizient', nl: 'Efficiënt', fr: 'Efficace', sv: 'Effektiv', pl: 'Wydajny',
+        },
+      },
+      off,
+    ],
+    preventInsights: true,
+  });
+
+  await device.onOAuth2Init();
+
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  expect(device.addCapability).not.toHaveBeenCalledWith(MODE);
+  const { values } = device.getCapabilityOptions(MODE);
+  // The same ids, so Flows that set a mode keep working; the titles of eco and comfort
+  expect(values.map((mode) => mode.id)).toEqual(['efficientWithMinComfort', 'efficient', 'off']);
+  const titleOf = (id) => getCapabilityOptions(MODE).values.find((mode) => mode.id === id).title;
+  expect(values.map((mode) => mode.title)).toEqual([titleOf('comfort'), titleOf('eco'), off.title]);
+  expect(values.map((mode) => mode.title.sv)).toEqual(['Komfortdrift', 'Spardrift', 'Av']);
+});
+
+test('a boiler paired with the earlier Dutch names of the forced modes gets the new ones on its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitodens300W.json');
+  const device = deviceFrom1014(dump);
+  const MODE = 'thermostat_mode.heating';
+  expect(device.hasCapability(MODE)).toBe(true);
+  const EARLIER = { forcedNormal: 'Geforceerd normaal', forcedReduced: 'Geforceerd verlaagd' };
+  const { values } = device.getCapabilityOptions(MODE) || {};
+  device.__options.set(MODE, {
+    ...getCapabilityOptions(MODE),
+    values: (values || getCapabilityOptions(MODE).values)
+      .map((mode) => (EARLIER[mode.id] ? { id: mode.id, title: { ...MODE_TITLES[mode.id], nl: EARLIER[mode.id] } } : mode)),
+  });
+
+  await device.onOAuth2Init();
+
+  const shown = device.getCapabilityOptions(MODE).values;
+  expect(shown.find((mode) => mode.id === 'forcedNormal').title.nl).toBe('Dagwerking');
+  expect(shown.find((mode) => mode.id === 'forcedReduced').title.nl).toBe('Nachtwerking');
+});
+
+test('a device paired with the earlier Swedish program names gets the ViCare app\'s on its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitodens300W.json');
+  const device = deviceFrom1014(dump);
+  const PROGRAM = 'thermostat_mode.heatingProgram';
+  const EARLIER = { comfort: 'Komfort', eco: 'Eko' };
+  // The program picker as 2.0.1 gave it to this device
+  device.__values.set(PROGRAM, 'normal');
+  device.__options.set(PROGRAM, {
+    ...getCapabilityOptions(PROGRAM),
+    values: getCapabilityOptions(PROGRAM).values
+      .map((program) => (EARLIER[program.id] ? { id: program.id, title: { ...program.title, sv: EARLIER[program.id] } } : program)),
+  });
+
+  await device.onOAuth2Init();
+
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  expect(device.addCapability).not.toHaveBeenCalledWith(PROGRAM);
+  const shown = device.getCapabilityOptions(PROGRAM).values;
+  expect(shown.map((program) => program.id)).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+  expect(shown.map((program) => program.title.sv)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift']);
+  // The comfort set point keeps its name
+  expect(getCapabilityOptions('target_temperature.heatingComfort').title.sv).toBe('Komfort');
 });

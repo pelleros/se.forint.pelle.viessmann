@@ -10,6 +10,7 @@ const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, '../locales');
 const { APP_LANGUAGES } = require('./helpers/languages');
+const { pollInterval } = require('../drivers/vicare/pollPlan');
 
 const locales = Object.fromEntries(fs.readdirSync(LOCALES_DIR)
   .filter((file) => file.endsWith('.json'))
@@ -45,6 +46,20 @@ describe.each(Object.keys(locales).filter((language) => language !== 'en'))('%s'
       .filter((key) => key in texts && placeholders(texts[key]).join() !== placeholders(english[key]).join());
     expect(different).toEqual([]);
   });
+});
+
+// Homey's __() has no plural forms, so a number of minutes that can be 1 goes through
+// lib/errorMessages.js → tryAgainIn, which has a text of its own for one minute. Only texts whose
+// number is never 1 may say "__minutes__ minutes"
+test('only texts whose number of minutes is never 1 have a minutes placeholder', () => {
+  const NEVER_ONE = [
+    'errors.try_again_in_minutes', // tryAgainIn uses errors.try_again_in_one_minute for 1
+    'settings.health.device', // a device's update interval: at least 2 minutes (pollPlan.js)
+  ];
+  const withMinutes = Object.keys(english).filter((key) => placeholders(english[key]).includes('minutes'));
+  expect(withMinutes.sort()).toEqual(NEVER_ONE.sort());
+  expect(pollInterval('1', 1)).toBeGreaterThanOrEqual(2 * 60 * 1000);
+  expect(pollInterval('auto', 1)).toBeGreaterThanOrEqual(2 * 60 * 1000);
 });
 
 test('every text is a non-empty string', () => {

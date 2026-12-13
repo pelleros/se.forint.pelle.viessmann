@@ -142,7 +142,9 @@
     "package_not_paid": "Viessmann odmawia dostępu do danych tego konta. Często jest to chwilowy problem po stronie Viessmann; aplikacja próbuje ponownie co godzinę. Jeśli to się utrzymuje, skontaktuj się z pomocą dla deweloperów Viessmann.",
     "gateway_offline": "Bramka Viessmann jest offline. Sprawdź, czy ma zasilanie i połączenie z internetem.",
     "api_limit": "Osiągnięto limit API Viessmann, aktualizacje zostaną wznowione o __time__.",
-    "command_refused": "Viessmann odrzucił zmianę (__detail__). Czasem jest to chwilowa usterka po stronie Viessmann; spróbuj ponownie później."
+    "command_refused": "Viessmann odrzucił zmianę (__detail__). Czasem jest to chwilowa usterka po stronie Viessmann; spróbuj ponownie później.",
+    "try_again_in_minutes": "Spróbuj ponownie za __minutes__ min.",
+    "try_again_in_one_minute": "Spróbuj ponownie za 1 minutę."
   },
   "status": {
     "fault": "Instalacja grzewcza zgłasza usterkę __codes__. Kod wyjaśnia instrukcja twojej instalacji grzewczej.",
@@ -153,7 +155,7 @@
     "restore_failed": "Nie udało się cofnąć tymczasowej zmiany: __capability__ wynosi __actual__ zamiast __wanted__.",
     "restore_failed_set_point": "Nie udało się cofnąć tymczasowej zmiany: temperatura wymagana „__capability__” wynosi __actual__ zamiast __wanted__.",
     "plan_exceeded": "Dodano __device__: urządzenia tego konta Viessmann planują teraz około __calls__ wywołań API dziennie na aktualizacje, więcej niż __limit__, na które pozwala konto. Zmiany z Homey mogą zostać odrzucone później w ciągu dnia. Wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia.",
-    "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. Spróbuj ponownie za __minutes__ min.",
+    "refresh_too_soon": "Funkcje Viessmann zostały odczytane przed chwilą. __retry__",
     "refresh_done": "__device__: funkcje Viessmann zostały odczytane ponownie. Brak nowych wartości.",
     "refresh_done_new": "__device__: funkcje Viessmann zostały odczytane ponownie. Nowe wartości: __count__.",
     "refresh_failed": "__device__: nie udało się ponownie odczytać funkcji Viessmann. __reason__",
@@ -165,7 +167,7 @@
   },
   "flow": {
     "value_unknown": "Brak jeszcze aktualnej wartości z Viessmann. Spróbuj ponownie po następnej aktualizacji.",
-    "rate_limited": "Za dużo zmian w krótkim czasie (najwyżej __limit__ na godzinę). Spróbuj ponownie za __minutes__ min.",
+    "rate_limited": "Za dużo zmian w krótkim czasie (najwyżej __limit__ na godzinę). __retry__",
     "feature_not_reported": "Urządzenie nie raportuje __feature__.",
     "property_not_reported": "__feature__ nie ma wartości __property__.",
     "not_a_number": "Wartość __feature__ nie jest liczbą.",
@@ -175,7 +177,7 @@
     "choose_from_list": "Wybierz pozycję z listy.",
     "mode_not_supported": "Ten obieg grzewczy nie obsługuje trybu pracy „__mode__”.",
     "write_quota_reserved": "Na koncie Viessmann zostało na dziś wywołań API: __left__, a regularne aktualizacje jego urządzeń potrzebują ich do wyzerowania dziennego licznika (__time__). Spróbuj ponownie później albo wybierz dłuższy odstęp aktualizacji w ustawieniach urządzenia.",
-    "write_burst": "Za dużo zmian na tym koncie Viessmann w krótkim czasie (najwyżej __limit__ na 10 minut dla wszystkich jego urządzeń). Spróbuj ponownie za __minutes__ min.",
+    "write_burst": "Za dużo zmian na tym koncie Viessmann w krótkim czasie (najwyżej __limit__ na 10 minut dla wszystkich jego urządzeń). __retry__",
     "program_follows_schedule": "Normalny i zredukowany działają według programu czasowego urządzenia i nie można ich wybrać bezpośrednio. Wybranie jednego z nich kończy program komfortowy lub eko, jeśli któryś z nich jest włączony.",
     "program_not_available": "To urządzenie nie ma tego programu.",
     "command_not_executable": "Instalacja grzewcza nie pozwala na tę zmianę w obecnym trybie pracy lub programie.",

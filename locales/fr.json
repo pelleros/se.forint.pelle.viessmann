@@ -138,7 +138,9 @@
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; l'app réessaie toutes les heures. Si cela persiste, contactez le support développeurs de Viessmann.",
     "gateway_offline": "La passerelle Viessmann est hors ligne. Vérifiez qu'elle est alimentée et connectée à Internet.",
     "api_limit": "Limite de l'API Viessmann atteinte, les mises à jour reprennent à __time__.",
-    "command_refused": "Viessmann a refusé la modification (__detail__). Il s'agit parfois d'une panne temporaire chez Viessmann ; réessayez plus tard."
+    "command_refused": "Viessmann a refusé la modification (__detail__). Il s'agit parfois d'une panne temporaire chez Viessmann ; réessayez plus tard.",
+    "try_again_in_minutes": "Réessayez dans __minutes__ minutes.",
+    "try_again_in_one_minute": "Réessayez dans 1 minute."
   },
   "device_settings": {
     "heating_circuit_not_available": "Le circuit __circuit__ n'existe pas dans cette installation. Circuits disponibles : __available__.",
@@ -153,7 +155,7 @@
     "restore_failed": "Une modification temporaire n'a pas pu être annulée : __capability__ vaut __actual__ au lieu de __wanted__.",
     "restore_failed_set_point": "Une modification temporaire n'a pas pu être annulée : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
     "plan_exceeded": "__device__ a été ajouté : les appareils de ce compte Viessmann prévoient maintenant environ __calls__ appels API par jour pour les mises à jour, plus que les __limit__ que le compte permet. Les modifications depuis Homey peuvent être refusées plus tard dans la journée. Choisissez un intervalle de mise à jour plus long dans les réglages d'un appareil.",
-    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. Réessayez dans __minutes__ minutes.",
+    "refresh_too_soon": "Les fonctions Viessmann viennent d'être lues. __retry__",
     "refresh_done": "__device__ : les fonctions Viessmann ont été relues. Il n'y a pas de nouvelles valeurs.",
     "refresh_done_new": "__device__ : les fonctions Viessmann ont été relues. Nouvelles valeurs : __count__.",
     "refresh_failed": "__device__ : les fonctions Viessmann n'ont pas pu être relues. __reason__",
@@ -165,7 +167,7 @@
   },
   "flow": {
     "value_unknown": "Pas encore de valeur actuelle de Viessmann. Réessayez après la prochaine mise à jour.",
-    "rate_limited": "Trop de modifications en peu de temps (au plus __limit__ par heure). Réessayez dans __minutes__ minutes.",
+    "rate_limited": "Trop de modifications en peu de temps (au plus __limit__ par heure). __retry__",
     "feature_not_reported": "L'appareil ne transmet pas __feature__.",
     "property_not_reported": "__feature__ n'a pas de valeur __property__.",
     "not_a_number": "La valeur de __feature__ n'est pas un nombre.",
@@ -175,7 +177,7 @@
     "choose_from_list": "Choisissez une entrée dans la liste.",
     "mode_not_supported": "Le mode de fonctionnement \"__mode__\" n'est pas pris en charge par ce circuit de chauffage.",
     "write_quota_reserved": "Il ne reste aujourd'hui que __left__ appels API au compte Viessmann, et les mises à jour régulières de ses appareils en ont besoin jusqu'à la remise à zéro du compteur quotidien (__time__). Réessayez ensuite, ou choisissez un intervalle de mise à jour plus long dans les réglages de l'appareil.",
-    "write_burst": "Trop de modifications pour ce compte Viessmann en peu de temps (au plus __limit__ par période de 10 minutes pour tous ses appareils). Réessayez dans __minutes__ minutes.",
+    "write_burst": "Trop de modifications pour ce compte Viessmann en peu de temps (au plus __limit__ par période de 10 minutes pour tous ses appareils). __retry__",
     "program_follows_schedule": "Normal et réduit suivent le programme horaire de l'appareil et ne peuvent pas être choisis directement. Ce choix arrête confort ou éco si l'un d'eux est actif.",
     "program_not_available": "Cet appareil n'a pas ce programme.",
     "command_not_executable": "Le chauffage n'autorise pas cette modification dans son mode de fonctionnement ou son programme actuel.",

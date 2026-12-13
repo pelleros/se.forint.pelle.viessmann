@@ -36,6 +36,7 @@
 // (writeQuota.js).
 
 const RateLimiter = require('../../lib/rateLimiter');
+const { tryAgainIn } = require('../../lib/errorMessages');
 const { userError } = require('./userErrors');
 
 const HOUR = 60 * 60 * 1000;
@@ -87,7 +88,7 @@ const WRITE_CHECKS = [];
 function takeWrite(device, kind, now = Date.now) {
   const limiter = limiterFor(device, kind, now);
   const wait = limiter.waitTime();
-  if (wait > 0) throw userError(device, 'rate_limited', { limit: WRITE_LIMITS[kind], minutes: Math.ceil(wait / 60000) });
+  if (wait > 0) throw userError(device, 'rate_limited', { limit: WRITE_LIMITS[kind], retry: tryAgainIn(device.homey, wait) });
   for (const check of WRITE_CHECKS) check(device, kind);
   limiter.take();
 }

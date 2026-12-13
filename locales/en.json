@@ -142,7 +142,9 @@
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; the app tries again every hour. If it lasts, contact Viessmann's developer support.",
       "gateway_offline": "The Viessmann gateway is offline. Check that it has power and an internet connection.",
       "api_limit": "Viessmann API limit reached, updates resume at __time__.",
-      "command_refused": "Viessmann refused the change (__detail__). This is sometimes a temporary fault at Viessmann; try again later."
+      "command_refused": "Viessmann refused the change (__detail__). This is sometimes a temporary fault at Viessmann; try again later.",
+      "try_again_in_minutes": "Try again in __minutes__ minutes.",
+      "try_again_in_one_minute": "Try again in 1 minute."
     },
     "status": {
       "fault": "The heating system reports fault __codes__. The manual of your heating system explains the code.",
@@ -153,7 +155,7 @@
       "restore_failed": "A temporary change could not be undone: __capability__ is __actual__ instead of __wanted__.",
       "restore_failed_set_point": "A temporary change could not be undone: the set point \"__capability__\" is __actual__ instead of __wanted__.",
       "plan_exceeded": "__device__ was added: the devices of this Viessmann account now plan about __calls__ API calls a day for updates, more than the __limit__ it can spare. Changes from Homey can be refused later in the day. Choose a longer update interval in a device's settings.",
-      "refresh_too_soon": "The Viessmann features were read a moment ago. Try again in __minutes__ minutes.",
+      "refresh_too_soon": "The Viessmann features were read a moment ago. __retry__",
       "refresh_done": "__device__: the Viessmann features have been read again. There are no new values.",
       "refresh_done_new": "__device__: the Viessmann features have been read again. New values: __count__.",
       "refresh_failed": "__device__: the Viessmann features could not be read again. __reason__",
@@ -165,7 +167,7 @@
     },
     "flow": {
       "value_unknown": "No current value from Viessmann yet. Try again after the next update.",
-      "rate_limited": "Too many changes in a short time (at most __limit__ per hour). Try again in __minutes__ minutes.",
+      "rate_limited": "Too many changes in a short time (at most __limit__ per hour). __retry__",
       "feature_not_reported": "The device does not report __feature__.",
       "property_not_reported": "__feature__ has no value __property__.",
       "not_a_number": "The value of __feature__ is not a number.",
@@ -175,7 +177,7 @@
       "choose_from_list": "Choose an entry from the list.",
       "mode_not_supported": "Operating mode \"__mode__\" is not supported by this heating circuit.",
       "write_quota_reserved": "The Viessmann account has only __left__ API calls left today, and the regular updates of its devices need them until the daily count resets (__time__). Try again then, or choose a longer update interval in the device settings.",
-      "write_burst": "Too many changes to this Viessmann account in a short time (at most __limit__ per 10 minutes for all its devices). Try again in __minutes__ minutes.",
+      "write_burst": "Too many changes to this Viessmann account in a short time (at most __limit__ per 10 minutes for all its devices). __retry__",
       "program_follows_schedule": "Normal and reduced follow the device's time program and cannot be chosen directly. Choosing one ends comfort or eco when one of them is on.",
       "program_not_available": "This device does not have that program.",
       "command_not_executable": "The heating system does not allow this change in its current operating mode or program.",

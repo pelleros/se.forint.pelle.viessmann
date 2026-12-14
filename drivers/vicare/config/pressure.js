@@ -28,8 +28,8 @@
 // measure_pressure (normally in mbar) with its unit set to bar. The app sets no limit of its
 // own: users choose theirs in the Flow condition.
 //
-// The volumetric flow of the heating water, in l/h, where the installation has a flow sensor
-// (heat pumps, some gas boilers and fuel cells). On its own base, not Homey's water flow, so that
+// In the diagnostic group, the volumetric flow of the heating water, in l/h, where the
+// installation has a flow sensor (heat pumps, some gas boilers and fuel cells). On its own base, not Homey's water flow, so that
 // Homey Energy does not count it as water used. Some devices give the unit as "liter"; the value
 // is the same flow per hour.
 
@@ -105,6 +105,7 @@ const FEATURES = {
     requireRole: 'type:heatpump', group: 'diagnostic', fallbackFor: PATHS.REFRIGERANT_LOW_PRESSURE, capabilities: [LOW_PRESSURE],
   },
   [PATHS.VOLUMETRIC_FLOW]: {
+    group: 'diagnostic',
     capabilities: [{
       capabilityName: 'measure_flow_number.volumetricFlow',
       propertyPath: 'value.value',
@@ -120,7 +121,7 @@ const FEATURES = {
         units: 'l/h',
         decimals: 0,
         preventInsights: false,
-        preventTag: false,
+        preventTag: true,
       },
     }],
   },

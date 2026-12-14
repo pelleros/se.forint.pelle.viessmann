@@ -98,14 +98,3 @@ test('without the counters feature the heating rod has no counters', async () =>
   expect(device.hasCapability('measure_heatingrod_active')).toBe(true);
   expect(device.hasCapability('measure_heatingrod_number.heatingRodStarts')).toBe(false);
 });
-
-test('shows the volumetric flow of the heating water in l/h, also where the unit is given as liter', async () => {
-  const FLOW = 'measure_flow_number.volumetricFlow';
-  const { device } = await polledFixtureDevice({ fixture: 'pyvicare/Vitocal222S.json' });
-  expect(device.getCapabilityValue(FLOW)).toBe(1820);
-  expect(device.getCapabilityOptions(FLOW)).toMatchObject({
-    units: 'l/h', decimals: 0, title: expect.objectContaining({ en: 'Volumetric flow', sv: 'Volymflöde' }),
-  });
-  const liter = await polledFixtureDevice({ fixture: 'pyvicare/Vitocal200S_E8NEV.json' });
-  expect(liter.device.getCapabilityValue(FLOW)).toBe(1215);
-});

@@ -341,6 +341,16 @@
           }
         }
       },
+      "boost-operating-mode": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        }
+      },
       "end-boosts": {
         "args": {}
       },
@@ -445,6 +455,19 @@
             "type": "autocomplete"
           }
         }
+      },
+      "boost-circuit-operating-mode": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        }
+      },
+      "end-circuit-boosts": {
+        "args": {}
       }
     },
     "triggers": {
@@ -592,7 +615,7 @@
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-circuit-<part>",
       "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "thermostat_mode.heating", "thermostat_mode.heatingProgram"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory", "boostRestores"]
     },
     "hot-water": {
       "class": "thermostat",

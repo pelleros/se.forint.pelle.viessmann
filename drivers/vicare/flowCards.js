@@ -201,12 +201,20 @@ const FLOW_ACTIONS = {
     capability: capabilityOf(PATHS.HOT_WATER_CHARGE),
     kind: 'boostHotWaterCharge',
   },
+  // The device's own operating modes, as set-device-operating-mode offers them
+  BOOST_OPERATING_MODE: {
+    id: 'boost-operating-mode',
+    capability: capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
+    kind: 'boostOperatingMode',
+    argument: 'mode',
+  },
   END_BOOSTS: {
     id: 'end-boosts',
     anyCapability: [
       capabilityOf(PATHS.HOT_WATER_TARGET),
       'measure_curve_number.circuit0Shift',
       capabilityOf(PATHS.HOT_WATER_CHARGE),
+      capabilityOf(PATHS.HEATING_CIRCUIT_0_MODE),
     ],
     kind: 'endBoosts',
   },
@@ -384,7 +392,8 @@ const FLOW_TRIGGERS = {
 };
 
 // The heating circuit devices' cards (drivers/heating-circuit/driver.flow.compose.json): the
-// circuit's own operating mode and program, each a choice of the circuit's own values
+// circuit's own operating mode and program, each a choice of the circuit's own values, and a
+// temporary change of the operating mode (boost.js) with the card that ends it
 const OPERATING_MODE = 'thermostat_mode.heating';
 const PROGRAM = 'thermostat_mode.heatingProgram';
 /** @type {{ conditions: Record<string, FlowCardMapping>, actions: Record<string, FlowCardMapping>, triggers: Record<string, FlowCardMapping> }} */
@@ -403,6 +412,12 @@ const CIRCUIT_FLOW_CARDS = {
     },
     SET_PROGRAM: {
       id: 'set-circuit-program', capability: PROGRAM, kind: 'chooseValue', argument: 'program', choosable: true,
+    },
+    BOOST_OPERATING_MODE: {
+      id: 'boost-circuit-operating-mode', capability: OPERATING_MODE, kind: 'boostOperatingMode', argument: 'mode',
+    },
+    END_BOOSTS: {
+      id: 'end-circuit-boosts', capability: OPERATING_MODE, kind: 'endBoosts',
     },
   },
   triggers: {

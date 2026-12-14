@@ -16,11 +16,15 @@ const {
 const { userError } = require('../userErrors');
 const { SHIFT } = require('../heatingCurve');
 const { WRITE_LIMITS } = require('../writeLimits');
+const { ACTIONS, AUTOCOMPLETE } = require('../flowHandlers');
+const { FLOW_ACTIONS } = require('../flowCards');
+const en = require('../../../locales/en.json');
 const { ApiQuota, DAILY_LIMIT } = require('../../../lib/apiQuota');
 
 const MINUTE = 60 * 1000;
 const TARGET = 'target_temperature.hotWater';
 const CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
+const MODE = 'thermostat_mode.heating';
 
 let clock;
 beforeEach(() => {
@@ -31,6 +35,8 @@ afterEach(() => jest.restoreAllMocks());
 
 // Vitocal 222: hot water target 45 °C (10–60), curve shift -8, no charge running
 const heatPump = () => polledFixtureDevice({ clock });
+// Vitodens 200 (2016): operating mode dhwAndHeating, with forced normal and forced reduced
+const boiler = () => polledFixtureDevice({ clock, fixture: 'vitodens_200_2016_features.json', roles: ['type:boiler'] });
 const sent = (device) => device.oAuth2Client.executeCommand.mock.calls
   .map(([request]) => [request.command, request.body]);
 // Viessmann refuses a command (it is not carried out), or fails on its side (it may be)
@@ -592,6 +598,170 @@ describe('one-time hot water charge', () => {
   });
 });
 
+describe('operating mode', () => {
+  const setMode = (mode) => ['setMode', { mode }];
+
+  test('changes the mode for a while, keeps the restore in the store and restores the previous mode', async () => {
+    const { device, timers } = await boiler();
+    expect(device.getCapabilityValue(MODE)).toBe('dhwAndHeating');
+    await boostsOf(device).boostOperatingMode('forcedNormal', 120);
+    expect(sent(device)).toEqual([setMode('forcedNormal')]);
+    expect(device.oAuth2Client.executeCommand.mock.calls[0][0].feature).toBe('heating.circuits.0.operating.modes.active');
+    expect(device.getCapabilityValue(MODE)).toBe('forcedNormal');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({
+      operatingMode: {
+        previous: 'dhwAndHeating', boosted: 'forcedNormal', until: clock.now + 120 * MINUTE, circuit: '0',
+      },
+    });
+
+    // The hourly limit and the account's calls do not hold back the restore
+    device._writeLimiters.operatingModeBoost.times.push(...Array(WRITE_LIMITS.operatingModeBoost - 1).fill(clock.now));
+    for (let i = 0; i < DAILY_LIMIT; i++) ApiQuota.for(device.homey).count(undefined, clock.now);
+    await later(timers, 119 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    await later(timers, MINUTE);
+    expect(sent(device)).toEqual([setMode('forcedNormal'), setMode('dhwAndHeating')]);
+    expect(device.getCapabilityValue(MODE)).toBe('dhwAndHeating');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+  });
+
+  test('a mode changed in the meantime is left as it is', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    device.__values.set(MODE, 'dhw');
+    await later(timers, 60 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.log).toHaveBeenCalledWith('Operating mode was changed in the meantime, leaving it as it is');
+  });
+
+  test('a new change while one runs keeps the original mode and extends the end', async () => {
+    const { device, timers } = await boiler();
+    const start = clock.now;
+    await boostsOf(device).boostOperatingMode('forcedNormal', 30);
+    // The same mode again right away: nothing is sent, the end moves
+    await boostsOf(device).boostOperatingMode('forcedNormal', 40);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY).operatingMode.until).toBe(start + 40 * MINUTE);
+    clock.now += 10 * MINUTE;
+    await boostsOf(device).boostOperatingMode('forcedReduced', 60);
+    expect(device.getStoreValue(STORE_KEY).operatingMode).toEqual({
+      previous: 'dhwAndHeating', boosted: 'forcedReduced', until: start + 70 * MINUTE, circuit: '0',
+    });
+    // A shorter one does not cut the running change short
+    await boostsOf(device).boostOperatingMode('forcedReduced', 5);
+    expect(device.getStoreValue(STORE_KEY).operatingMode.until).toBe(start + 70 * MINUTE);
+    expect(sent(device)).toEqual([setMode('forcedNormal'), setMode('forcedReduced')]);
+
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(setMode('dhwAndHeating'));
+  });
+
+  test('a new change after the mode was changed in the meantime starts from that mode', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    device.__values.set(MODE, 'dhw');
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    expect(device.getStoreValue(STORE_KEY).operatingMode).toMatchObject({ previous: 'dhw', boosted: 'forcedNormal' });
+    await later(timers, 60 * MINUTE);
+    expect(sent(device)).toEqual([setMode('forcedNormal'), setMode('forcedNormal'), setMode('dhw')]);
+  });
+
+  test('a mode the heating circuit does not have is refused before anything is stored or sent', async () => {
+    const { device } = await boiler();
+    device._operatingModes = [{ id: 'dhw' }, { id: 'dhwAndHeating' }, { id: 'standby' }];
+    await expect(boostsOf(device).boostOperatingMode('forcedNormal', 60))
+      .rejects.toThrow('Operating mode "forcedNormal" is not supported by this heating circuit.');
+    // Nor one the controller does not take
+    device._operatingModes = [];
+    await expect(boostsOf(device).boostOperatingMode('cooling', 60)).rejects.toThrow(expect.objectContaining({ code: 'parameter_value_not_supported' }));
+    expect(sent(device)).toEqual([]);
+    expect(boostsOf(device).restores()).toEqual({});
+  });
+
+  test('is refused while the mode is unknown; a restore then waits for it', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    device.__values.set(MODE, null);
+    await expect(boostsOf(device).boostOperatingMode('forcedReduced', 60)).rejects.toThrow('No current value from Viessmann yet');
+    await later(timers, 60 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY).operatingMode).toMatchObject({ boosted: 'forcedNormal', attempts: 1 });
+    device.__values.set(MODE, 'forcedNormal');
+    await later(timers, RETRY_MS);
+    expect(sent(device).at(-1)).toEqual(setMode('dhwAndHeating'));
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('at most 12 changes per hour', async () => {
+    const { device } = await boiler();
+    for (let i = 0; i < WRITE_LIMITS.operatingModeBoost; i++) {
+      await boostsOf(device).boostOperatingMode(i % 2 ? 'forcedReduced' : 'forcedNormal', 30);
+    }
+    await expect(boostsOf(device).boostOperatingMode('dhw', 30)).rejects.toThrow('at most 12 per hour');
+  });
+
+  test('after a restart the restore runs at its time', async () => {
+    const { device } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    const store = device.getStore();
+    boostsOf(device).stop();
+
+    clock.now += 20 * MINUTE;
+    const restarted = await boiler();
+    restarted.device.__store = { ...restarted.device.__store, ...store };
+    restarted.device.__values.set(MODE, 'forcedNormal');
+    boostsOf(restarted.device).resume();
+    await later(restarted.timers, 39 * MINUTE);
+    expect(sent(restarted.device)).toEqual([]);
+    await later(restarted.timers, MINUTE);
+    expect(sent(restarted.device)).toEqual([setMode('dhwAndHeating')]);
+  });
+
+  test('is restored on its own heating circuit before the device changes circuits, and never on another', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    await boostsOf(device).boostCurveShift(1, 60);
+    await boostsOf(device).endCircuitBoosts();
+    expect(sent(device).filter(([command]) => command === 'setMode')).toEqual([setMode('forcedNormal'), setMode('dhwAndHeating')]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    device._heatingCircuitId = '1';
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).filter(([command]) => command === 'setMode')).toHaveLength(3);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.log).toHaveBeenCalledWith('The operating mode was changed on another heating circuit, leaving it as it is');
+  });
+
+  test('a restore of a mode the circuit no longer has is given up at once, with the device\'s warning', async () => {
+    const { device } = await boiler();
+    watched(device);
+    await boostsOf(device).boostOperatingMode('forcedNormal', 60);
+    device._operatingModes = [{ id: 'forcedNormal' }];
+    await expect(boostsOf(device).endAll()).rejects.toThrow(expect.objectContaining({ code: 'mode_not_supported' }));
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.setWarning).toHaveBeenCalled();
+  });
+
+  test('the Flow card changes the chosen mode, from the device\'s own modes', async () => {
+    const { device, timers } = await boiler();
+    device.homeyLanguage = () => 'sv';
+    device._operatingModes = ['dhw', 'dhwAndHeating', 'forcedNormal', 'forcedReduced', 'standby'].map((id) => ({ id }));
+    await device.initializeOperatingModes();
+    const mapping = FLOW_ACTIONS.BOOST_OPERATING_MODE;
+    const choices = await AUTOCOMPLETE[mapping.kind].choices(device, 'tvingad', mapping);
+    expect(choices.map((choice) => choice.id).sort()).toEqual(['forcedNormal', 'forcedReduced']);
+    await ACTIONS[mapping.kind]({ device, mode: { id: 'forcedNormal', name: 'Tvingad normal' }, minutes: '90' }, mapping);
+    expect(sent(device)).toEqual([setMode('forcedNormal')]);
+    await expect(ACTIONS[mapping.kind]({ device, mode: 'forcedNormal', minutes: 90 }, mapping)).rejects.toThrow(en.flow.choose_from_list);
+    await later(timers, 90 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(setMode('dhwAndHeating'));
+  });
+});
+
 describe('ending boosts', () => {
   test('restores everything right away', async () => {
     const { device, timers } = await heatPump();
@@ -614,6 +784,14 @@ describe('ending boosts', () => {
     await expect(boostsOf(device).endAll()).rejects.toThrow('HTTP 503');
     expect(Object.keys(device.getStoreValue(STORE_KEY))).toEqual(['hotWater']);
     expect([...timers.timers.values()].map((timer) => timer.at)).toEqual([clock.now + RETRY_MS]);
+  });
+
+  test('also restores the operating mode', async () => {
+    const { device } = await boiler();
+    await boostsOf(device).boostOperatingMode('forcedNormal', 30);
+    await boostsOf(device).endAll();
+    expect(sent(device)).toEqual([['setMode', { mode: 'forcedNormal' }], ['setMode', { mode: 'dhwAndHeating' }]]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
 
   test('with nothing running, nothing happens', async () => {

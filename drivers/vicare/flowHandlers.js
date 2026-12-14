@@ -257,6 +257,8 @@ const ACTIONS = {
   boostHotWater: (args) => boostsOf(args.device).boostHotWater(Number(args.temperature), Number(args.minutes)),
   boostCurveShift: (args) => boostsOf(args.device).boostCurveShift(Number(args.change), Number(args.minutes)),
   boostHotWaterCharge: (args) => boostsOf(args.device).boostHotWaterCharge(Number(args.minutes)),
+  // The mode chosen in the card's `argument` (an autocomplete of the device's own modes)
+  boostOperatingMode: async (args, mapping) => boostsOf(args.device).boostOperatingMode(chosenId(args, mapping), Number(args.minutes)),
   endBoosts: (args) => boostsOf(args.device).endAll(),
   readNumber: (args) => featureCards.readNumber(args.device, args.feature),
   readText: (args) => featureCards.readText(args.device, args.feature),
@@ -283,6 +285,9 @@ const AUTOCOMPLETE = {
   runCommand: { arg: 'command', choices: (device, query) => featureCards.commandChoices(device, query) },
   chooseValue: {
     choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query, { choosable: mapping.choosable }),
+  },
+  boostOperatingMode: {
+    choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query),
   },
 };
 

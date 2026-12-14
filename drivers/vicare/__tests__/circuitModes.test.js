@@ -322,6 +322,100 @@ describe('writes per circuit', () => {
   });
 });
 
+describe('a temporary operating mode on a heating circuit (boost.js)', () => {
+  const MINUTE = 60 * 1000;
+  const boost = (cards, device, mode, minutes) => cards['action/boost-circuit-operating-mode']
+    .run({ device, mode: { id: mode, name: mode }, minutes });
+  // Runs the restore timer the boost set (Homey's timers are recorded here, not run), and waits
+  // for the restore
+  const runRestoreTimer = async (setup, device, ms) => {
+    setup.homey.setTimeout.mock.calls.filter(([, delay]) => delay === ms).at(-1)[0]();
+    await device._boosts.queue;
+  };
+
+  beforeEach(() => {
+    const now = Date.parse('2026-12-14T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  test('changes the circuit\'s own mode for a while, offers its own modes, and restores the previous mode', async () => {
+    const {
+      setup, client, cards, devices: [first, second],
+    } = await twoCircuits(FORCED_MODES, { language: 'sv' });
+    const card = cards['action/boost-circuit-operating-mode'];
+    expect(card.autocomplete.arg).toBe('mode');
+    expect(await card.autocomplete.listener('tvingad', { device: second })).toEqual([
+      { id: 'forcedReduced', name: MODE_TITLES.forcedReduced.sv },
+      { id: 'forcedNormal', name: MODE_TITLES.forcedNormal.sv },
+    ]);
+
+    await boost(cards, second, 'forcedNormal', 60);
+    expect(sent(client)).toEqual([['heating.circuits.1.operating.modes.active', 'setMode', { mode: 'forcedNormal' }]]);
+    expect(modes(second)).toEqual({ thermostat_mode: 'heat', 'thermostat_mode.heating': 'forcedNormal' });
+    expect(second.getStoreValue('boostRestores')).toEqual({
+      operatingMode: {
+        previous: 'dhw', boosted: 'forcedNormal', until: Date.now() + 60 * MINUTE, circuit: '1',
+      },
+    });
+    expect(first.getStoreValue('boostRestores')).toBeUndefined();
+
+    await runRestoreTimer(setup, second, 60 * MINUTE);
+    expect(sent(client)[1]).toEqual(['heating.circuits.1.operating.modes.active', 'setMode', { mode: 'dhw' }]);
+    expect(modes(second)).toEqual({ thermostat_mode: 'off', 'thermostat_mode.heating': 'dhw' });
+    expect(second.getStoreValue('boostRestores')).toEqual({});
+    expect(modes(first)).toEqual({ thermostat_mode: 'off', 'thermostat_mode.heating': 'dhw' });
+  });
+
+  test('its end card restores right away; a mode changed in the meantime is left as it is', async () => {
+    const { client, cards, devices: [, second] } = await twoCircuits(FORCED_MODES);
+    await boost(cards, second, 'forcedReduced', 120);
+    await cards['action/end-circuit-boosts'].run({ device: second });
+    expect(sent(client)).toEqual([
+      ['heating.circuits.1.operating.modes.active', 'setMode', { mode: 'forcedReduced' }],
+      ['heating.circuits.1.operating.modes.active', 'setMode', { mode: 'dhw' }],
+    ]);
+    expect(second.getStoreValue('boostRestores')).toEqual({});
+
+    await boost(cards, second, 'forcedNormal', 120);
+    await second.__listeners.get('thermostat_mode.heating')('standby');
+    await cards['action/end-circuit-boosts'].run({ device: second });
+    expect(sent(client).map(([, , body]) => body.mode)).toEqual(['forcedReduced', 'dhw', 'forcedNormal', 'standby']);
+    expect(second.getStoreValue('boostRestores')).toEqual({});
+  });
+
+  test('a mode the circuit does not have is refused before anything is stored or sent', async () => {
+    const { client, cards, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
+    await expect(boost(cards, second, 'forcedNormal', 60)).rejects.toThrow(t('flow.mode_not_supported', { mode: 'forcedNormal' }));
+    await expect(cards['action/boost-circuit-operating-mode'].run({ device: second, mode: 'heating', minutes: 60 }))
+      .rejects.toThrow(en.flow.choose_from_list);
+    expect(client.executeCommand).not.toHaveBeenCalled();
+    expect(second.getStoreValue('boostRestores')).toBeUndefined();
+  });
+
+  test('stopping the device stops its timer; the next start schedules the restore again', async () => {
+    const {
+      setup, client, cards, dump, poll, devices: [, second],
+    } = await twoCircuits(FORCED_MODES);
+    await boost(cards, second, 'forcedNormal', 60);
+    // The heating system reports the mode from now on
+    setValue(dump, 'heating.circuits.1.operating.modes.active', 'value', 'forcedNormal');
+    const stop = jest.spyOn(second._boosts, 'stop');
+    await second.onOAuth2Uninit();
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(second.getStoreValue('boostRestores').operatingMode).toBeDefined();
+
+    setup.homey.setTimeout.mockClear();
+    await second.onOAuth2Init();
+    await second._firstPoll;
+    await poll();
+    expect(modes(second)['thermostat_mode.heating']).toBe('forcedNormal');
+    await runRestoreTimer(setup, second, 60 * MINUTE);
+    expect(sent(client).at(-1)).toEqual(['heating.circuits.1.operating.modes.active', 'setMode', { mode: 'dhw' }]);
+    expect(second.getStoreValue('boostRestores')).toEqual({});
+  });
+});
+
 describe('program commands follow the program running', () => {
   afterEach(() => {
     jest.restoreAllMocks();

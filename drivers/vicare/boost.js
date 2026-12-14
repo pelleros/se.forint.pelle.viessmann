@@ -28,6 +28,8 @@
 //   curveShift      the heating curve shift, restored to the previous shift
 //   hotWaterCharge  a one-time hot water charge, stopped if the charge this boost started still
 //                   runs
+//   operatingMode   the heating circuit's operating mode, restored to the previous mode (on the
+//                   ViCare device and on a heating circuit device, each for its own circuit)
 //
 // What has to be restored is kept in the store (key `boostRestores`) before the change is
 // sent, so a restart of Homey or the app does not lose it: on start, every pending restore is
@@ -36,11 +38,11 @@
 // the controller), it is left as it is. A new boost of the same kind while one is in effect keeps
 // the original previous value and extends the end time; once the value was changed in the
 // meantime, a new boost starts from the value as it is. A boost whose write may have taken effect
-// (Viessmann failed on its side, or no answer) keeps its restore. A curve shift is restored on the
-// heating circuit it was made on: a circuit change restores it first. A restore that fails is
-// retried with a growing delay (and after a Retry-After) while Viessmann may still take it, for a
-// day from the first failure; one it refuses, or one that fails for a day, is given up with a
-// notification and the device's warning.
+// (Viessmann failed on its side, or no answer) keeps its restore. A curve shift and an operating
+// mode are restored on the heating circuit they were made on: a circuit change restores them
+// first. A restore that fails is retried with a growing delay (and after a Retry-After) while
+// Viessmann may still take it, for a day from the first failure; one it refuses, or one that
+// fails for a day, is given up with a notification and the device's warning.
 //
 // A charge ends by itself, and another one can start later (by the controller, the user or a
 // Flow), so the charge boost stops only the charge it started itself and has seen running ever
@@ -69,20 +71,24 @@ const STARTUP_DELAY_MS = 2 * MINUTE;
 
 const HOT_WATER_TARGET = 'target_temperature.hotWater';
 const HOT_WATER_CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
+const OPERATING_MODE = 'thermostat_mode.heating';
+// The boosts that belong to the heating circuit they were made on
+const CIRCUIT_KINDS = ['curveShift', 'operatingMode'];
 
 /**
- * A pending restore: the value before the boost and the boosted value, when the boost ends, the
- * heating circuit of a curve shift, and since when (and how often) restoring has failed.
- * @typedef {{ previous?: number, boosted?: number, until: number, circuit?: string,
+ * A pending restore: the value before the boost and the boosted value (a number, or an operating
+ * mode), when the boost ends, the heating circuit of a curve shift or an operating mode, and since
+ * when (and how often) restoring has failed.
+ * @typedef {{ previous?: number | string, boosted?: number | string, until: number, circuit?: string,
  *   failedSince?: number, attempts?: number }} Restore
  * @typedef {Record<string, Restore>} Restores
  */
 
 // Errors of a command that Viessmann will not take later either: not a valid command for the
-// device (lib/commandValidation.js)
+// device (lib/commandValidation.js), or an operating mode its heating circuit does not have
 const INVALID_COMMAND = new Set([
   'command_not_supported', 'parameter_missing', 'parameter_wrong_type', 'parameter_value_not_supported',
-  'parameter_out_of_range', 'parameter_step', 'parameter_length',
+  'parameter_out_of_range', 'parameter_step', 'parameter_length', 'mode_not_supported',
 ]);
 
 /**
@@ -128,6 +134,7 @@ function retryDelay(attempts, error) {
  *   getStoreValue: (key: string) => any,
  *   setStoreValue: (key: string, value: any) => Promise<any>,
  *   executeCommand: (path: string, capability: any, value: any, options?: { restoring?: boolean }) => Promise<any>,
+ *   checkOperatingMode?: (path: string, mode: any) => void,
  *   log: (...args: any[]) => void,
  *   homey: { setTimeout: (fn: () => void, ms: number) => any, clearTimeout: (timer: any) => void,
  *     __?: (key: string, tags?: Record<string, any>) => any },
@@ -145,6 +152,13 @@ function capabilityWrite(capabilityName, value) {
   if (!target) throw new Error(`${capabilityName} cannot be written`);
   return { path: target.path, capability: target.capability, ...capabilityCommand(target.capability, value) };
 }
+
+/**
+ * The heating circuit a boost of the device is made on (the API's index, as a string).
+ * @param {BoostDevice} device
+ * @returns {string}
+ */
+const circuitOf = (device) => String(device._heatingCircuitId ?? '0');
 
 /**
  * Writes a capability through the device (which checks, sends and then shows the value).
@@ -191,6 +205,19 @@ const UNDO = {
       await writeCapability(device, HOT_WATER_CHARGE, 'deactivate', { restoring: true });
     }
   },
+  async operatingMode(device, restore) {
+    if (restore.circuit !== undefined && String(restore.circuit) !== circuitOf(device)) {
+      device.log('The operating mode was changed on another heating circuit, leaving it as it is');
+      return;
+    }
+    const current = device.getCapabilityValue(OPERATING_MODE);
+    if (current == null) throw userError(device, 'value_unknown');
+    if (current !== restore.boosted) {
+      device.log('Operating mode was changed in the meantime, leaving it as it is');
+    } else if (restore.previous !== restore.boosted) {
+      await writeCapability(device, OPERATING_MODE, restore.previous, { restoring: true });
+    }
+  },
 };
 
 // The capability, the value a restore wanted and the value it has, for the user's message when
@@ -200,6 +227,7 @@ const RESTORED = {
   hotWater: (device, restore) => ({ capabilityName: HOT_WATER_TARGET, wanted: restore.previous }),
   curveShift: (device, restore) => ({ capabilityName: heatingCurve.SHIFT, wanted: restore.previous }),
   hotWaterCharge: () => ({ capabilityName: HOT_WATER_CHARGE, wanted: 'deactivate' }),
+  operatingMode: (device, restore) => ({ capabilityName: OPERATING_MODE, wanted: restore.previous }),
 };
 
 class BoostController {
@@ -286,7 +314,7 @@ class BoostController {
       const stored = this.restores().curveShift;
       const running = stored && current === stored.boosted && (stored.circuit === undefined || stored.circuit === circuit)
         && typeof stored.previous === 'number' ? stored : undefined;
-      const previous = running?.previous ?? current;
+      const previous = typeof running?.previous === 'number' ? running.previous : current;
       const boosted = heatingCurve.roundToStep(previous + change, this.device._commands?.[heatingCurve.CURVE_PATH]
         ?.setCurve?.params?.shift?.constraints);
       await this.start('curveShift', {
@@ -341,6 +369,39 @@ class BoostController {
   }
 
   /**
+   * Changes the heating circuit's operating mode to `mode` for `minutes`, then restores the
+   * previous mode. The mode must be one the circuit has.
+   * @param {string} mode
+   * @param {number} minutes
+   */
+  async boostOperatingMode(mode, minutes) {
+    return this.exclusive(async () => {
+      const current = this.device.getCapabilityValue(OPERATING_MODE);
+      const circuit = circuitOf(this.device);
+      // A boost still in effect (on this circuit) is extended; after a change in the meantime this
+      // one starts anew
+      const stored = this.restores().operatingMode;
+      const running = stored && current === stored.boosted && (stored.circuit === undefined || stored.circuit === circuit)
+        ? stored : undefined;
+      const previous = running ? running.previous : current;
+      if (typeof previous !== 'string' || typeof current !== 'string') throw userError(this.device, 'value_unknown');
+      const write = capabilityWrite(OPERATING_MODE, mode);
+      // The mode shown may be behind the heating system: then it is sent (and restores nothing)
+      const changes = current !== mode || !shownIsCurrent(this.device, [OPERATING_MODE]);
+      if (changes) {
+        this.device.checkOperatingMode?.(write.path, mode);
+        checkFeatureCommand(this.device, write.path, write.command, write.parameters);
+        takeWrite(this.device, 'operatingModeBoost', this.now);
+      }
+      await this.start('operatingMode', {
+        previous, boosted: mode, until: this.endTime(running, minutes), circuit,
+      }, async () => {
+        if (changes) await writeCapability(this.device, OPERATING_MODE, mode);
+      });
+    });
+  }
+
+  /**
    * Called by the device for every change of a capability value. A charge seen ended after
    * this boost started it ends the charge boost: there is nothing left to stop. A poll within
    * WRITE_CHECK_AFTER of starting the charge may not show it yet, and counts for nothing.
@@ -377,16 +438,18 @@ class BoostController {
   }
 
   /**
-   * Restores the boosts of the heating circuit (the curve shift) right away, before the device
-   * changes its heating circuit. A restore that fails is logged and stays for its circuit.
+   * Restores the boosts of the heating circuit (the curve shift and the operating mode) right
+   * away, before the device changes its heating circuit. A restore that fails is logged and stays
+   * for its circuit.
    */
   async endCircuitBoosts() {
     return this.exclusive(async () => {
-      if (!this.restores().curveShift) return;
-      try {
-        await this.runRestore('curveShift');
-      } catch (error) {
-        // Logged by runRestore; the restore is never written to another circuit
+      for (const kind of CIRCUIT_KINDS.filter((name) => this.restores()[name])) {
+        try {
+          await this.runRestore(kind);
+        } catch (error) {
+          // Logged by runRestore; the restore is never written to another circuit
+        }
       }
     });
   }

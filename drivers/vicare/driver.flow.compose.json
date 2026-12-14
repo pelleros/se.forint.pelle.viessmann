@@ -1526,6 +1526,71 @@
       }
     },
     {
+      "id": "boost-operating-mode",
+      "title": {
+        "en": "Change operating mode for a while",
+        "de": "Betriebsart vorübergehend ändern",
+        "nl": "Bedrijfsmodus tijdelijk wijzigen",
+        "fr": "Changer temporairement le mode de fonctionnement",
+        "sv": "Byt driftläge tillfälligt",
+        "pl": "Tymczasowo zmień tryb pracy"
+      },
+      "titleFormatted": {
+        "en": "Change operating mode to [[mode]] for [[minutes]] minutes",
+        "de": "Betriebsart für [[minutes]] Minuten auf [[mode]] ändern",
+        "nl": "Bedrijfsmodus [[minutes]] minuten wijzigen naar [[mode]]",
+        "fr": "Changer le mode de fonctionnement en [[mode]] pendant [[minutes]] minutes",
+        "sv": "Byt driftläge till [[mode]] i [[minutes]] minuter",
+        "pl": "Zmień tryb pracy: [[mode]] na [[minutes]] min"
+      },
+      "$filter": "capabilities=thermostat_mode.heating",
+      "args": [
+        {
+          "name": "mode",
+          "type": "autocomplete",
+          "title": {
+            "en": "Mode",
+            "de": "Modus",
+            "nl": "Modus",
+            "fr": "Mode",
+            "sv": "Läge",
+            "pl": "Tryb"
+          },
+          "placeholder": {
+            "en": "Choose a mode",
+            "de": "Modus wählen",
+            "nl": "Kies een modus",
+            "fr": "Choisir un mode",
+            "sv": "Välj ett läge",
+            "pl": "Wybierz tryb"
+          }
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "min": 1,
+          "max": 1440,
+          "step": 1,
+          "title": {
+            "en": "Minutes",
+            "de": "Minuten",
+            "nl": "Minuten",
+            "fr": "Minutes",
+            "sv": "Minuter",
+            "pl": "Minuty"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Restores the previous mode afterwards, also after a restart of Homey. If the mode was changed in the meantime, it is left as it is. A new change extends the running one. Offers only the modes this device has, including cooling where it can cool. At most 12 per hour.",
+        "de": "Stellt danach die vorherige Betriebsart wieder her, auch nach einem Neustart von Homey. Wurde die Betriebsart inzwischen geändert, bleibt sie unverändert. Eine neue Änderung verlängert die laufende. Bietet nur die Betriebsarten dieses Geräts an, auch Kühlen, wenn es kühlen kann. Höchstens 12 pro Stunde.",
+        "nl": "Zet daarna de vorige modus terug, ook na een herstart van Homey. Is de modus intussen gewijzigd, dan blijft die staan. Een nieuwe wijziging verlengt de lopende. Biedt alleen de modi van dit apparaat, ook koelen als het kan koelen. Hoogstens 12 per uur.",
+        "fr": "Rétablit ensuite le mode précédent, même après un redémarrage de Homey. Si le mode a été modifié entre-temps, il est conservé. Une nouvelle modification prolonge celle en cours. Propose uniquement les modes de cet appareil, y compris le refroidissement s'il peut refroidir. Au plus 12 par heure.",
+        "sv": "Återställer sedan det tidigare driftläget, även efter en omstart av Homey. Har driftläget ändrats under tiden lämnas det som det är. En ny ändring förlänger den pågående. Visar bara de lägen enheten har, även kyla om den kan kyla. Högst 12 per timme.",
+        "pl": "Potem przywraca poprzedni tryb, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono tryb, pozostaje on bez zmian. Nowa zmiana wydłuża trwającą. Pokazuje tylko tryby, które ma to urządzenie, także chłodzenie, jeśli urządzenie potrafi chłodzić. Najwyżej 12 na godzinę."
+      }
+    },
+    {
       "id": "end-boosts",
       "title": {
         "en": "End temporary changes",
@@ -1543,7 +1608,7 @@
         "sv": "Avsluta tillfälliga ändringar",
         "pl": "Zakończ tymczasowe zmiany"
       },
-      "$filter": "capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge",
+      "$filter": "capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge|thermostat_mode.heating",
       "args": [],
       "hint": {
         "en": "Restores right away what the temporary cards changed. Settings that were changed in the meantime are left as they are.",

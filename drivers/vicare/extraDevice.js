@@ -52,6 +52,7 @@ const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 const { commandOptionsChanged, capabilityOptionsOf, optionsTook } = require('./capabilitySetup');
 const { userErrorFrom } = require('./userErrors');
 const { fireValueTriggers } = require('./flowHandlers');
+const { boostsOf } = require('./boost');
 const profiles = require('./extraProfiles');
 const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
 
@@ -122,6 +123,9 @@ class ExtraDevice extends OAuth2Device {
   /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
   _ownHistory = false;
 
+  /** @type {import('./boost').BoostController | undefined} temporary changes from Flows (boost.js) */
+  _boosts = undefined;
+
   /** @returns {import('./extraProfiles').ExtraKind} */
   get kind() {
     return /** @type {any} */ (this.constructor).KIND;
@@ -158,6 +162,8 @@ class ExtraDevice extends OAuth2Device {
     await this.setUpCapabilities({ always: true });
     this.registerListeners();
     if (this._uninitialized) return;
+    // Temporary changes from Flows that still have to be undone (boost.js), as on the ViCare device
+    boostsOf(/** @type {any} */ (this)).resume();
     // Joins the shared poll without waiting for it, as the ViCare device does: the device is in the
     // poll before this returns (stopUpdates leaves it), and a first poll of its own runs on its own
     this._firstPoll = this.joinPoll();
@@ -356,6 +362,7 @@ class ExtraDevice extends OAuth2Device {
 
   async stopUpdates() {
     this._uninitialized = true;
+    this._boosts?.stop();
     if (this._joinTimer) this.homey.clearTimeout(this._joinTimer);
     this._joinTimer = null;
     try {

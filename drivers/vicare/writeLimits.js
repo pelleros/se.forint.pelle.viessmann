@@ -50,6 +50,7 @@ const WRITE_LIMITS = Object.freeze({
   hotWaterBoost: 12,
   hotWaterCharge: 12,
   hotWaterHygiene: 12,
+  operatingModeBoost: 12,
   command: 30,
 });
 

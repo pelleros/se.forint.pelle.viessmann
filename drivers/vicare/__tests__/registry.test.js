@@ -21,6 +21,7 @@ const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
 const { profileOf } = require('../extraProfiles');
+const { RETIRED_CAPABILITIES } = require('../capabilitySetup');
 const { extraDataId, extraEntries, EXTRA_DRIVERS } = require('../extraPairing');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 
@@ -175,6 +176,10 @@ describe('capability registry', () => {
       retired.filter(([id]) => registry.capabilities.includes(id)).map(([id]) => id),
       `Capabilities listed both as active and retired in ${REGISTRY_FILE}:`,
     );
+  });
+
+  test('the retired capabilities are the ones a device removes at start (capabilitySetup.js)', () => {
+    expect([...RETIRED_CAPABILITIES].sort()).toEqual(Object.keys(registry.retiredCapabilities).sort());
   });
 
   test('every capability is based on a Homey system capability or a custom capability', () => {

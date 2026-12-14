@@ -33,6 +33,7 @@
 
 const { OAuth2Driver } = require('homey-oauth2app');
 const { translate } = require('../../lib/errorMessages');
+const { PLANNED_LIMIT } = require('../../lib/apiQuota');
 const {
   PairSession, summarizeInstallations, featureReadError, pairingError,
 } = require('./pairSession');
@@ -82,9 +83,15 @@ class ExtraDriver extends OAuth2Driver {
     return this.homey.drivers.getDriver(POLL_DRIVER);
   }
 
-  // The API calls a day the account's devices plan, for the write allowance (writeQuota.js)
+  // The API calls a day the account's devices plan, for the write allowance (writeQuota.js); the
+  // largest plan the allowance reserves for while the ViCare driver is not ready
   plannedCallsPerDay(sessionId) {
-    return this.pollHost().plannedCallsPerDay(sessionId);
+    try {
+      return this.pollHost().plannedCallsPerDay(sessionId);
+    } catch (error) {
+      this.log('The planned API calls are not known yet:', error instanceof Error ? error.message : error);
+      return PLANNED_LIMIT;
+    }
   }
 
   // The intro view's texts: who needs this device and what it shares with the ViCare device

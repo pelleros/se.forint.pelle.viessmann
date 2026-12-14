@@ -58,8 +58,10 @@ const { listenersBefore, ownListeners, releaseClient } = require('./clientListen
 
 // The driver that polls every Viessmann device
 const POLL_DRIVER = 'vicare';
-// When the poll driver is not ready yet at start, try again after this long
-const JOIN_RETRY = 30 * 1000;
+// When the poll driver is not ready yet at start, joining is tried again: after 2 s at first, then
+// twice as long each time, at most every 30 s
+const JOIN_RETRY_FIRST = 2 * 1000;
+const JOIN_RETRY_MAX = 30 * 1000;
 
 /**
  * What an extra device does with a poll beyond its values: only checking that its writes took,
@@ -123,6 +125,9 @@ class ExtraDevice extends OAuth2Device {
   /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
   _ownHistory = false;
 
+  /** @type {boolean} this run has decided whether it keeps its history (settleOwnHistory) */
+  _historyDecided = false;
+
   /** @type {import('./boost').BoostController | undefined} temporary changes from Flows (boost.js) */
   _boosts = undefined;
 
@@ -156,7 +161,10 @@ class ExtraDevice extends OAuth2Device {
     this._readings = new Map();
     this._listeners = [];
 
-    this._ownHistory = await this.decideOwnHistory();
+    // As stored until the device has joined the poll and knows the ViCare devices
+    // (settleOwnHistory)
+    this._ownHistory = this.kind === 'room' || this.getStoreValue('ownHistory') === true;
+    this._historyDecided = false;
     // Every start sets the options again, as the ViCare device does: a capability added while the
     // app ran may not have taken them
     await this.setUpCapabilities({ always: true });
@@ -203,32 +211,43 @@ class ExtraDevice extends OAuth2Device {
 
   /*
     Whether the device keeps the history of its temperatures (extraProfiles.keepsOwnHistory):
-    decided on every start from the ViCare devices of the same Viessmann device, and kept once it
-    does (store key ownHistory): logging a value twice is better than ending a history, which
-    turning Insights off again might. While the ViCare driver is not ready, nothing is decided
-    (no history of its own this start).
+    decided on every start, once the device has joined the poll (the ViCare driver and its devices
+    are known then), from the ViCare devices of the same Viessmann device; kept once it does
+    (store key ownHistory): logging a value twice is better than ending a history, which turning
+    Insights off again might. The log line says what was found.
   */
-  async decideOwnHistory() {
+  async decideOwnHistory(host) {
     if (this.getStoreValue('ownHistory') === true) return true;
-    let mains;
-    try {
-      const key = this.getPollingKey();
-      mains = this.pollHost().getDevices().filter((device) => pollingKey({
-        installationId: device.getStoreValue('installationId'),
-        gatewaySerial: device.getStoreValue('gatewaySerial'),
-        deviceId: device.getStoreValue('deviceId'),
-      }) === key);
-    } catch (error) {
-      this.log('Insights: the ViCare devices are not known yet, deciding on the next start');
-      return false;
-    }
+    if (typeof host.ready === 'function') await host.ready();
+    const key = this.getPollingKey();
+    const all = host.getDevices();
+    const mains = all.filter((device) => pollingKey({
+      installationId: device.getStoreValue('installationId'),
+      gatewaySerial: device.getStoreValue('gatewaySerial'),
+      deviceId: device.getStoreValue('deviceId'),
+    }) === key);
     const own = profiles.keepsOwnHistory(this.kind, this._heatingCircuitId, mains.map((device) => ({
       heatingCircuitId: device.getStoreValue('heatingCircuitId'),
     })));
-    this.log(own ? 'Insights: keeps the history of its temperatures (no ViCare device shows them)'
-      : 'Insights: the ViCare device keeps the history of its temperatures');
+    this.log(`${own ? 'Insights: keeps the history of its temperatures (no ViCare device shows them)'
+      : 'Insights: the ViCare device keeps the history of its temperatures'}; ViCare devices: ${mains.length} of this Viessmann device, ${all.length} in all`);
     if (own) await this.setStoreValue('ownHistory', true);
     return own;
+  }
+
+  // Decides once a run whether the device keeps its history, and sets the options again when the
+  // answer differs from the one it started with. A failure is logged and tried on the next start
+  async settleOwnHistory(host) {
+    if (this._historyDecided || this._uninitialized) return;
+    this._historyDecided = true;
+    try {
+      const own = await this.decideOwnHistory(host);
+      if (own === this._ownHistory || this._uninitialized) return;
+      this._ownHistory = own;
+      await this.setUpCapabilities();
+    } catch (error) {
+      this.error('Insights: could not decide where the history is kept:', error);
+    }
   }
 
   homeyLanguage() {
@@ -345,19 +364,24 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
-  // Shares the poll of the Viessmann device; tries again later when the poll driver is not ready
-  async joinPoll() {
+  // Shares the poll of the Viessmann device, then decides where its history is kept; tries again
+  // later when the poll driver is not ready
+  async joinPoll(attempt = 0) {
+    let host;
     try {
-      await this.pollHost().follow(this.getPollingKey(), this);
+      host = this.pollHost();
+      await host.follow(this.getPollingKey(), this);
     } catch (error) {
       this.error('Could not join the poll, trying again:', error);
       if (!this._uninitialized) {
         this._joinTimer = this.homey.setTimeout(() => {
           this._joinTimer = null;
-          if (!this._uninitialized) this.joinPoll().catch((retryError) => this.error('Could not join the poll:', retryError));
-        }, JOIN_RETRY);
+          if (!this._uninitialized) this.joinPoll(attempt + 1).catch((retryError) => this.error('Could not join the poll:', retryError));
+        }, Math.min(JOIN_RETRY_FIRST * 2 ** attempt, JOIN_RETRY_MAX));
       }
+      return;
     }
+    await this.settleOwnHistory(host);
   }
 
   async stopUpdates() {

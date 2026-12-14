@@ -80,6 +80,7 @@
     },
     "pair": {
       "api_limit": "The Viessmann API limit has been reached. Try again after __time__.",
+      "login_failed": "Viessmann did not accept the login. If you have already added a Viessmann device, open it, choose Repair and then try again. Otherwise close this window and add the device again to log in anew.",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; try again later. If it lasts, contact Viessmann's developer support.",
       "no_installations": "No heating system was found for this Viessmann account. Check in the ViCare app that your heating system is set up for the account you logged in with.",
       "no_heating_device": "This Viessmann account has no heating device the app can add (found: __types__). A report for the developer helps to add support for it.",

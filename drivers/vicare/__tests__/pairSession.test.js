@@ -409,4 +409,15 @@ describe('the device list', () => {
     const other = new Error('other');
     expect(pairingError(homey, other)).toBe(other);
   });
+
+  test.each(['en', 'de', 'nl', 'fr', 'sv', 'pl'])('a login Viessmann does not accept is told in the user\'s language (%s), not with the API\'s text', (language) => {
+    // eslint-disable-next-line global-require, import/no-dynamic-require
+    const texts = require(`../../../locales/${language}.json`);
+    const homey = { __: (key) => key.split('.').reduce((node, part) => node?.[part], texts) };
+    const rejected = apiError({ status: 401, body: { errorType: 'TOKEN_EXPIRED', message: 'Token expired' } });
+    const error = pairingError(homey, rejected);
+    expect(error.message).toBe(texts.pair.login_failed);
+    expect(error.message).not.toContain('401');
+    expect(error).toMatchObject({ cause: rejected, status: 401, authenticationFailed: true });
+  });
 });

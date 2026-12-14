@@ -13,6 +13,7 @@ const ViessmannDevice = require('../device');
 const { PATHS } = require('../config');
 const { FROZEN_AFTER } = require('../frozenValues');
 const { REFRESH_INTERVAL } = require('../deviceMonitor');
+const pl = require('../../../locales/pl.json');
 
 const MINUTE = 60 * 1000;
 const NOW = Date.parse('2026-11-26T11:00:00Z');
@@ -280,6 +281,13 @@ test('the health shows the last update and the last error', async () => {
   device.recordPollError(new Error('Viessmann HTTP 502: Bad gateway'));
   await device.onFeaturesUpdated({ data: [temperature(45)] });
   expect(device.getMonitor().health).toEqual({ lastUpdateAt: NOW, lastError: { message: 'Viessmann HTTP 502: Bad gateway', at: NOW } });
+});
+
+test('the health says Repair in Homey\'s language when only a new login helps', async () => {
+  const { device } = await createDevice();
+  device.homey.__ = (key) => key.split('.').reduce((node, part) => node?.[part], pl);
+  device.recordPollError(Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 }));
+  expect(device.getMonitor().health.lastError.message).toBe(pl.errors.repair);
 });
 
 describe('the maintenance action', () => {

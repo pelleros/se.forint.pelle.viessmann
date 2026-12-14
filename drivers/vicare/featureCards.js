@@ -41,6 +41,7 @@
 const { resolveCircuitPath, normalizeCircuitFeatures } = require('./heatingCircuit');
 const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
+const { repairError } = require('../../lib/errorMessages');
 const { takeWrite } = require('./writeLimits');
 const { withWrittenValues } = require('./derivedCapabilities');
 
@@ -135,6 +136,9 @@ function fetchFeatures(device, paths) {
         filter,
       });
       recordFeatures(device, normalizeCircuitFeatures(response, device._heatingCircuitId), { complete: !paths });
+    } catch (error) {
+      // A Flow card shows it: an expired login says Repair in the user's language
+      throw repairError(device.homey, error);
     } finally {
       reading.delete(key);
     }

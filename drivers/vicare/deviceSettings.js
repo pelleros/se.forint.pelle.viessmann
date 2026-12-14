@@ -33,7 +33,7 @@
 const { FEATURES } = require('./config');
 const { isGroupSetting, enabledGroups } = require('./optionalGroups');
 const { withinPlan, PLANNED_LIMIT } = require('./pollPlan');
-const { translate } = require('../../lib/errorMessages');
+const { translate, repairError } = require('../../lib/errorMessages');
 const { circuitNumber } = require('./heatingCircuit');
 
 /**
@@ -160,7 +160,13 @@ async function clearValuesNotReportedBy(device, reportedFeatures = []) {
  */
 async function changeHeatingCircuit(device, newSettings) {
   const selectedCircuit = circuitSetting(newSettings.heatingCircuit);
-  const response = await device.getFeatures();
+  let response;
+  try {
+    response = await device.getFeatures();
+  } catch (error) {
+    // Homey shows the message: an expired login says Repair in the user's language
+    throw repairError(device.homey, error);
+  }
   let fresh;
   try {
     fresh = device.driver._readDeviceMetadata(response, selectedCircuit);

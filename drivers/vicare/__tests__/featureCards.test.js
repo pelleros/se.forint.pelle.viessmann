@@ -10,6 +10,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const featureCards = require('../featureCards');
+const nl = require('../../../locales/nl.json');
 
 const MINUTE = 60 * 1000;
 
@@ -57,6 +58,15 @@ describe('reading a value', () => {
     await featureCards.readNumber(device, overheat);
     expect(apiReads(device)).toHaveLength(2);
     expect(device.driver._calculatePollInterval).toHaveBeenCalledWith(device);
+  });
+
+  test('a read refused for an expired login says Repair in Homey\'s language', async () => {
+    const { device } = await heatPump();
+    device.homey.__ = (key) => key.split('.').reduce((node, part) => node?.[part], nl);
+    const expired = Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 });
+    device.oAuth2Client.getFeatures.mockRejectedValueOnce(expired);
+    const error = await featureCards.readNumber(device, choice('heating.evaporators.0.sensors.temperature.overheat')).catch((caught) => caught);
+    expect(error).toEqual(expect.objectContaining({ message: nl.errors.repair, status: 401, cause: expired }));
   });
 
   test('reads any property of a feature, also on the device\'s other heating circuit', async () => {

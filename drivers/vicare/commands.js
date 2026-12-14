@@ -28,8 +28,9 @@
 // values at once) or the generic command card. A command is checked against the device's
 // command metadata before it is sent, goes to the device's heating circuit, and a response with
 // `success: false` is an error. Errors keep the API's reason, status and Retry-After; a failure
-// on Viessmann's side (5xx) shows the user a text to try again later, the details stay in the
-// log, and the write is not sent again by itself. Anything
+// on Viessmann's side (5xx) shows the user a text to try again later, and an expired login the
+// Repair message in their language; the details stay in the log, and the write is not sent again
+// by itself. Anything
 // that must happen around every write belongs in sendFeatureCommand, so that capability
 // listeners and Flow cards get it alike: the account's allowance (writeQuota.js) and confirming
 // the written values on a later poll (deviceMonitor.js). A command the metadata says cannot run
@@ -40,7 +41,7 @@
 
 const validateCommand = require('../../lib/commandValidation');
 const { resolveCircuitPath } = require('./heatingCircuit');
-const { translate } = require('../../lib/errorMessages');
+const { translate, repairError } = require('../../lib/errorMessages');
 const { checkAccountWrites, takeAccountWrite } = require('./writeQuota');
 const { userError, userErrorFrom, isUserError } = require('./userErrors');
 const { noteCommand } = require('./writeLog');
@@ -152,7 +153,8 @@ const isServerError = (status) => typeof status === 'number' && status >= 500 &&
  * Viessmann error type/message), status and Retry-After. A refused write (403) can be a temporary
  * fault at Viessmann: nothing is removed for it. A failure on Viessmann's side (5xx) gets the
  * user's text that asks to try again later, and is not sent again by itself (a change that took
- * effect later would surprise); the log keeps the status and Viessmann's error.
+ * effect later would surprise); the log keeps the status and Viessmann's error. When only a new
+ * login helps, the user reads the Repair message in their language.
  * @param {CommandDevice} device
  * @param {unknown} error
  * @returns {Error & { status?: number, retryAfterMs?: number }}
@@ -160,6 +162,8 @@ const isServerError = (status) => typeof status === 'number' && status >= 500 &&
 function commandError(device, error) {
   device.error('Error executing command:', /** @type {any} */ (error)?.cause instanceof Error ? /** @type {any} */ (error).cause : error);
   if (isUserError(error)) return /** @type {Error} */ (error);
+  const repair = repairError(device.homey, error);
+  if (repair !== error) return Object.assign(repair, { retryAfterMs: /** @type {any} */ (error)?.retryAfterMs });
   const reason = error instanceof Error ? error.message : String(error);
   const status = /** @type {any} */ (error)?.status;
   if (isServerError(status)) {

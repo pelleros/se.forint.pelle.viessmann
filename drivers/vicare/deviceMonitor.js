@@ -41,7 +41,7 @@ const { warningText, writeMessage } = require('./statusMessages');
 const { featureMapper } = require('./featureMapper');
 const { FEATURES } = require('./config');
 const {
-  translate, tryAgainIn, timeZoneOf, readErrorMessage,
+  translate, tryAgainIn, timeZoneOf, readErrorMessage, repairError,
 } = require('../../lib/errorMessages');
 const { planFor, moveCapabilities, STEP_PAUSE } = require('./capabilitySort');
 const { maskText } = require('../../lib/logPrivacy');
@@ -178,11 +178,12 @@ class DeviceMonitor {
 
   /**
    * A failed poll, for the settings page. Network errors can carry request URLs with ids: they are
-   * masked like in the log.
+   * masked like in the log. An expired login shows the Repair message in the user's language.
    * @param {unknown} error
    */
   onPollError(error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const shown = repairError(this.homey, error);
+    const message = shown instanceof Error ? shown.message : String(shown);
     this.health.lastError = { message: maskText(message).slice(0, 300), at: Date.now() };
   }
 

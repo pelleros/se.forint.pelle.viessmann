@@ -14,6 +14,7 @@ const { PATHS, getCapability } = require('../config');
 const {
   applySettings, circuitSetting, circuitNotAvailableMessage, circuitCapabilitiesNotReported,
 } = require('../deviceSettings');
+const de = require('../../../locales/de.json');
 
 test('the heating circuit setting is "auto" or a circuit number', () => {
   expect(circuitSetting('auto')).toBe('auto');
@@ -59,4 +60,16 @@ test('poll settings that plan too many calls are refused before anything else ch
   expect(device.getFeatures).not.toHaveBeenCalled();
   expect(device.applyEnabledGroups).not.toHaveBeenCalled();
   expect(device.driver._startPolling).not.toHaveBeenCalled();
+});
+
+test('a circuit change that cannot read the features for an expired login says Repair in the user\'s language', async () => {
+  const expired = Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 });
+  const device = {
+    homey: { __: (key) => key.split('.').reduce((node, part) => node?.[part], de) },
+    getFeatures: jest.fn(async () => {
+      throw expired;
+    }),
+  };
+  await expect(applySettings(device, { newSettings: { heatingCircuit: '1' }, changedKeys: ['heatingCircuit'] }))
+    .rejects.toEqual(expect.objectContaining({ message: de.errors.repair, cause: expired }));
 });

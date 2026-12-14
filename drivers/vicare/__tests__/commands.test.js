@@ -144,6 +144,25 @@ describe('sendFeatureCommand', () => {
     expect(error.status).toBe(403);
   });
 
+  test('an expired login says Repair in the user\'s language, also when the token refresh failed; the log keeps the details', async () => {
+    const swedish = { __: (key) => key.split('.').reduce((node, part) => node?.[part], sv) };
+    const failures = [
+      Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 }),
+      Object.assign(new Error('Viessmann login rejected (invalid_grant). Authentication failed, open the device and choose Repair'), {
+        status: 400, authenticationFailed: true,
+      }),
+    ];
+    for (const apiError of failures) {
+      const target = Object.assign(device(), { homey: swedish });
+      target.oAuth2Client.executeCommand.mockRejectedValueOnce(apiError);
+      const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 1, shift: 0 }).catch((caught) => caught);
+      expect(error).toEqual(expect.objectContaining({
+        message: sv.errors.repair, status: apiError.status, authenticationFailed: true, cause: apiError,
+      }));
+      expect(target.error).toHaveBeenCalledWith('Error executing command:', apiError);
+    }
+  });
+
   test('a failure on Viessmann\'s side (5xx) asks to try again later, in the user\'s language; the log keeps the details', async () => {
     for (const status of [500, 502, 503, 504]) {
       const target = device();

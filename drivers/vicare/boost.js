@@ -41,11 +41,12 @@
 // the controller), it is left as it is. A new boost of the same kind while one is in effect keeps
 // the original previous value and extends the end time; once the value was changed in the
 // meantime, a new boost starts from the value as it is. A boost whose write may have taken effect
-// (Viessmann failed on its side, or no answer) keeps its restore. A curve shift and an operating
-// mode are restored on the heating circuit they were made on: a circuit change restores them
-// first. A restore that fails is retried with a growing delay (and after a Retry-After) while
-// Viessmann may still take it, for a day from the first failure; one it refuses, or one that
-// fails for a day, is given up with a notification and the device's warning.
+// (Viessmann failed on its side, or no answer) keeps its restore, which at its time waits for a
+// poll that shows whether it did (waitsForPoll). A curve shift and an operating mode are restored
+// on the heating circuit they were made on: a circuit change restores them first. A restore that
+// fails is retried with a growing delay (and after a Retry-After) while Viessmann may still take
+// it, for a day from the first failure; one it refuses, or one that fails for a day, is given up
+// with a notification and the device's warning.
 //
 // A charge ends by itself, and another one can start later (by the controller, the user or a
 // Flow), so the charge boost stops only the charge it started itself and has seen running ever
@@ -84,6 +85,9 @@ const MAX_RETRY_MS = 60 * MINUTE;
 const GIVE_UP_MS = 24 * 60 * MINUTE;
 // After a start, wait for the first poll before restoring, so the comparison uses current values
 const STARTUP_DELAY_MS = 2 * MINUTE;
+// How often the restore of a change that may have taken effect looks again for a poll that
+// shows whether it did (waitsForPoll)
+const POLL_WAIT_MS = MINUTE;
 // A restore that a poll calls for runs once the poll has shown all of its values
 const AFTER_POLL_MS = 10 * 1000;
 
@@ -101,7 +105,7 @@ const CIRCUIT_KINDS = ['curveShift', 'operatingMode'];
  * mode), when the boost ends, the heating circuit of a curve shift or an operating mode, the set
  * point of heating hot water once, and since when (and how often) restoring has failed.
  * @typedef {{ previous?: number | string, boosted?: number | string, until: number, circuit?: string,
- *   capability?: string, failedSince?: number, attempts?: number }} Restore
+ *   capability?: string, failedSince?: number, attempts?: number, uncertainAt?: number }} Restore
  * @typedef {Record<string, Restore>} Restores
  */
 
@@ -189,6 +193,16 @@ const chargeSetPoint = (device) => (device.hasCapability?.(HOT_WATER_TARGET_2) ?
  * @returns {string}
  */
 const circuitOf = (device) => String(device._heatingCircuitId ?? '0');
+
+/**
+ * When the device last applied a poll (its monitor's health, as echoGuard.js reads it).
+ * @param {BoostDevice} device
+ * @returns {number | undefined}
+ */
+const lastPollAt = (device) => {
+  const at = /** @type {any} */ (device).getMonitor?.()?.health?.lastUpdateAt;
+  return typeof at === 'number' ? at : undefined;
+};
 
 /**
  * Writes a capability through the device (which checks, sends and then shows the value).
@@ -296,6 +310,9 @@ class BoostController {
     this.owned = new Set();
     // When this boost started a charge: a poll right after it may not show it yet
     this.chargeStartedAt = -Infinity;
+    // The kinds whose restore waits for a poll (waitsForPoll), so that it is logged once
+    /** @type {Set<string>} */
+    this.waiting = new Set();
     // The same for the charge of heating hot water once
     this.onceChargeStartedAt = -Infinity;
   }
@@ -616,6 +633,7 @@ class BoostController {
    * @param {{ replaces?: string | false }} [options]
    */
   async start(kind, restore, apply, { replaces } = {}) {
+    this.waiting.delete(kind);
     const before = this.restores()[kind];
     const replaced = replaces ? this.restores()[replaces] : undefined;
     const stored = { ...this.restores(), [kind]: restore };
@@ -633,13 +651,18 @@ class BoostController {
     } catch (error) {
       if (mayHaveTakenEffect(error)) {
         this.device.log(`The temporary change (${kind}) may have taken effect; its restore stays scheduled`);
+        // Until a poll shows whether it did, the device shows the value from before (waitsForPoll)
+        const uncertainAt = this.now();
+        const restores = { ...this.restores(), [kind]: { ...restore, uncertainAt } };
         // The set point may still show the replaced change's value (a partly made change has
         // already changed it, and keeps the take-over)
-        if (replaces && replaced && !partly) {
+        const putBack = Boolean(replaces && replaced && !partly);
+        if (replaces && replaced && putBack) {
           this.device.log(`The restore of ${replaces} stays scheduled too`);
-          await this.save({ ...this.restores(), [replaces]: replaced });
-          this.schedule(replaces, replaced.until);
+          restores[replaces] = { ...replaced, uncertainAt };
         }
+        await this.save(restores);
+        if (replaces && replaced && putBack) this.schedule(replaces, replaced.until);
         this.schedule(kind, restore.until);
         throw error;
       }
@@ -736,14 +759,44 @@ class BoostController {
   async restore(kind) {
     const restore = this.restores()[kind];
     if (!restore) return;
+    if (this.waitsForPoll(kind, restore)) return;
     await UNDO[kind]?.(this.device, restore, this.owned.has(kind));
     await this.drop(kind);
+  }
+
+  /**
+   * Whether the restore of a change that may have taken effect (`uncertainAt`: sending it got
+   * no clear answer) waits for a poll that shows whether it did. Until then the device shows the
+   * value from before the change, and the restore would take it for a change in the meantime and
+   * leave the boosted value in place. A poll counts from WRITE_CHECK_AFTER after the change
+   * (Viessmann needs a moment to show a write). The restore looks again every POLL_WAIT_MS, for
+   * at most GIVE_UP_MS after the change; then it goes by the value shown.
+   * @param {string} kind
+   * @param {Restore} restore
+   * @returns {boolean}
+   */
+  waitsForPoll(kind, restore) {
+    if (typeof restore.uncertainAt !== 'number') return false;
+    const polledAt = lastPollAt(this.device);
+    if (polledAt !== undefined && polledAt - restore.uncertainAt >= WRITE_CHECK_AFTER) return false;
+    const now = this.now();
+    if (now - restore.uncertainAt >= GIVE_UP_MS) {
+      this.device.log(`No poll has shown whether the temporary change (${kind}) took effect; restoring by the value shown`);
+      return false;
+    }
+    if (!this.waiting.has(kind)) {
+      this.device.log(`Waiting for a poll to show whether the temporary change (${kind}) took effect before restoring it`);
+      this.waiting.add(kind);
+    }
+    this.schedule(kind, now + POLL_WAIT_MS);
+    return true;
   }
 
   /** @param {string} kind */
   async drop(kind) {
     this.clearTimer(kind);
     this.owned.delete(kind);
+    this.waiting.delete(kind);
     const restores = this.restores();
     if (!(kind in restores)) return;
     delete restores[kind];
@@ -773,6 +826,7 @@ module.exports = {
   MAX_RETRY_MS,
   GIVE_UP_MS,
   STARTUP_DELAY_MS,
+  POLL_WAIT_MS,
   AFTER_POLL_MS,
   HEAT_ONCE_MAX_MINUTES,
 };

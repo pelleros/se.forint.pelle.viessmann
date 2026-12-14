@@ -12,7 +12,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const {
   BoostController, boostsOf, mayHaveTakenEffect, worthRetrying, retryDelay, STORE_KEY, RETRY_MS, MAX_RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
-  AFTER_POLL_MS, HEAT_ONCE_MAX_MINUTES,
+  AFTER_POLL_MS, HEAT_ONCE_MAX_MINUTES, POLL_WAIT_MS,
 } = require('../boost');
 const { userError } = require('../userErrors');
 const { SHIFT } = require('../heatingCurve');
@@ -57,6 +57,11 @@ async function later(timers, ms) {
   clock.now += ms;
   await timers.run();
 }
+
+// A poll has shown the values the test set: the device's monitor notes when (as onResponse does)
+const polled = (device) => {
+  device.getMonitor().health.lastUpdateAt = clock.now;
+};
 
 describe('hot water', () => {
   test('raises the target, keeps the restore in the store and restores after the minutes', async () => {
@@ -148,10 +153,16 @@ describe('hot water', () => {
     const { device, timers } = await heatPump();
     device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
     await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Viessmann could not carry out the change right now');
-    expect(device.getStoreValue(STORE_KEY)).toEqual({ hotWater: { previous: 45, boosted: 55, until: clock.now + 30 * MINUTE } });
+    expect(device.getStoreValue(STORE_KEY)).toEqual({
+      hotWater: {
+        previous: 45, boosted: 55, until: clock.now + 30 * MINUTE, uncertainAt: clock.now,
+      },
+    });
     // It took effect after all (the next poll shows it): restored at its time
+    clock.now += 5 * MINUTE;
     device.__values.set(TARGET, 55);
-    await later(timers, 30 * MINUTE);
+    polled(device);
+    await later(timers, 25 * MINUTE);
     expect(sent(device).at(-1)).toEqual(['setTargetTemperature', { temperature: 45 }]);
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
 
@@ -160,7 +171,9 @@ describe('hot water', () => {
     await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('network timeout');
     expect(device.getStoreValue(STORE_KEY).hotWater).toBeDefined();
     const count = sent(device).length;
-    await later(timers, 30 * MINUTE);
+    clock.now += 5 * MINUTE;
+    polled(device);
+    await later(timers, 25 * MINUTE);
     expect(sent(device)).toHaveLength(count);
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
   });
@@ -928,6 +941,8 @@ describe('heating hot water once', () => {
       .mockRejectedValueOnce(failedOnItsSide());
     await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
     expect(device.getStoreValue(STORE_KEY).hotWaterOnce).toMatchObject({ previous: 55, boosted: 60 });
+    await later(timers, 30 * MINUTE);
+    polled(device);
     await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
     expect(sent(device).at(-1)).toEqual(temperature(55));
   });
@@ -1102,14 +1117,19 @@ describe('heating hot water once and the hot water boost on the same target (no 
     device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
     await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
     expect(device.getStoreValue(STORE_KEY)).toEqual({
-      hotWater: { previous: 50, boosted: 55, until: start + 60 * MINUTE },
+      hotWater: {
+        previous: 50, boosted: 55, until: start + 60 * MINUTE, uncertainAt: start,
+      },
       hotWaterOnce: {
-        previous: 50, boosted: 60, until: start + HEAT_ONCE_MAX_MINUTES * MINUTE, capability: TARGET,
+        previous: 50, boosted: 60, until: start + HEAT_ONCE_MAX_MINUTES * MINUTE, capability: TARGET, uncertainAt: start,
       },
     });
     expect(device.log).toHaveBeenCalledWith('The restore of hotWater stays scheduled too');
     expect(device.getCapabilityValue(TARGET)).toBe(55);
-    await later(timers, 60 * MINUTE);
+    // The next poll shows that the raise did not take effect
+    clock.now += 5 * MINUTE;
+    polled(device);
+    await later(timers, 55 * MINUTE);
     expect(sent(device).at(-1)).toEqual(temperature(50));
     expect(device.getCapabilityValue(TARGET)).toBe(50);
     await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
@@ -1123,8 +1143,10 @@ describe('heating hot water once and the hot water boost on the same target (no 
     device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
     await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
     // The next poll shows that the raise took effect
+    clock.now += 5 * MINUTE;
     device.__values.set(TARGET, 60);
-    await later(timers, 60 * MINUTE);
+    polled(device);
+    await later(timers, 55 * MINUTE);
     expect(sent(device)).toHaveLength(2);
     expect(device.log).toHaveBeenCalledWith('Hot water target was changed in the meantime, leaving it as it is');
     await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
@@ -1140,7 +1162,9 @@ describe('heating hot water once and the hot water boost on the same target (no 
     await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Viessmann could not carry out the change right now');
     expect(Object.keys(device.getStoreValue(STORE_KEY)).sort()).toEqual(['hotWater', 'hotWaterOnce']);
     expect(device.getCapabilityValue(TARGET)).toBe(60);
-    await later(timers, 30 * MINUTE);
+    clock.now += 5 * MINUTE;
+    polled(device);
+    await later(timers, 25 * MINUTE);
     expect(device.getCapabilityValue(TARGET)).toBe(60);
     await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
     expect(sent(device).at(-1)).toEqual(temperature(50));
@@ -1157,6 +1181,8 @@ describe('heating hot water once and the hot water boost on the same target (no 
     await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
     expect(Object.keys(device.getStoreValue(STORE_KEY))).toEqual(['hotWaterOnce']);
     expect(device.getCapabilityValue(TARGET)).toBe(60);
+    clock.now += 5 * MINUTE;
+    polled(device);
     await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
     expect(sent(device).at(-1)).toEqual(temperature(50));
   });
@@ -1171,6 +1197,113 @@ describe('heating hot water once and the hot water boost on the same target (no 
     });
     await boostsOf(device).endAll();
     expect([device.getCapabilityValue(TARGET), device.getCapabilityValue(TARGET_2)]).toEqual([45, 55]);
+  });
+});
+
+describe('a restore after a change that may have taken effect (no clear answer)', () => {
+  // A poll that shows the features' properties as given: { path: { property: value } }
+  const pollWith = (device, dump, values) => {
+    const response = JSON.parse(JSON.stringify(dump));
+    for (const [path, properties] of Object.entries(values)) {
+      const feature = response.data.find((item) => item.feature === path);
+      for (const [name, value] of Object.entries(properties)) feature.properties[name].value = value;
+    }
+    return device.onFeaturesUpdated(response, false);
+  };
+  const HOT_WATER = 'heating.dhw.temperature.main';
+  const WAITING = (kind) => `Waiting for a poll to show whether the temporary change (${kind}) took effect before restoring it`;
+
+  test('a hot water boost that took effect without an answer waits for a poll at its time, then restores', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWater(55, 5)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(device.getCapabilityValue(TARGET)).toBe(45);
+    // A poll right after the change may not show it yet, and counts for nothing
+    clock.now += 30 * 1000;
+    await pollWith(device, dump, { [HOT_WATER]: { value: 45 } });
+    await later(timers, 4.5 * MINUTE);
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY).hotWater).toMatchObject({ previous: 45, boosted: 55 });
+    expect(device.log).toHaveBeenCalledWith(WAITING('hotWater'));
+    // The next poll shows that it took effect: restored right after it
+    clock.now += 5 * MINUTE;
+    await pollWith(device, dump, { [HOT_WATER]: { value: 55 } });
+    await later(timers, POLL_WAIT_MS);
+    expect(sent(device).at(-1)).toEqual(['setTargetTemperature', { temperature: 45 }]);
+    expect(device.getCapabilityValue(TARGET)).toBe(45);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+  });
+
+  test('a curve shift that took effect without an answer is restored once a poll shows it', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostCurveShift(3, 5)).rejects.toThrow();
+    expect(device.getCapabilityValue(SHIFT)).toBe(-8);
+    await later(timers, 5 * MINUTE);
+    expect(device.getStoreValue(STORE_KEY).curveShift).toMatchObject({ previous: -8, boosted: -5 });
+    clock.now += 5 * MINUTE;
+    await pollWith(device, dump, { 'heating.circuits.0.heating.curve': { shift: -5 } });
+    await later(timers, POLL_WAIT_MS);
+    expect(sent(device).at(-1)).toEqual(['setCurve', { slope: 0.9, shift: -8 }]);
+    expect(device.getCapabilityValue(SHIFT)).toBe(-8);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('an operating mode that took effect without an answer is restored once a poll shows it', async () => {
+    const { device, dump, timers } = await boiler();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostOperatingMode('forcedNormal', 5)).rejects.toThrow();
+    expect(device.getCapabilityValue(MODE)).toBe('dhwAndHeating');
+    await later(timers, 5 * MINUTE);
+    expect(device.getStoreValue(STORE_KEY).operatingMode).toMatchObject({ previous: 'dhwAndHeating', boosted: 'forcedNormal' });
+    clock.now += 5 * MINUTE;
+    await pollWith(device, dump, { 'heating.circuits.0.operating.modes.active': { value: 'forcedNormal' } });
+    await later(timers, POLL_WAIT_MS);
+    expect(sent(device).at(-1)).toEqual(['setMode', { mode: 'dhwAndHeating' }]);
+    expect(device.getCapabilityValue(MODE)).toBe('dhwAndHeating');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a short boost taking over heating once that took effect without an answer restores the target from before both', async () => {
+    const { device, dump, timers } = await boiler();
+    await boostsOf(device).heatHotWaterOnce(60);
+    clock.now += 10 * MINUTE;
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWater(55, 5)).rejects.toThrow();
+    // A failed write is not shown: the target still shows heating once's value at the boost's end
+    expect(device.getCapabilityValue(TARGET)).toBe(60);
+    await later(timers, 5 * MINUTE);
+    expect(Object.keys(device.getStoreValue(STORE_KEY)).sort()).toEqual(['hotWater', 'hotWaterOnce']);
+    clock.now += 5 * MINUTE;
+    await pollWith(device, dump, { [HOT_WATER]: { value: 55 }, 'heating.dhw.oneTimeCharge': { active: true } });
+    await later(timers, POLL_WAIT_MS);
+    expect(sent(device).at(-1)).toEqual(['setTargetTemperature', { temperature: 50 }]);
+    // The charge ends: heating once finds the target changed and leaves it
+    clock.now += 30 * MINUTE;
+    await pollWith(device, dump, { [HOT_WATER]: { value: 50 }, 'heating.dhw.oneTimeCharge': { active: false } });
+    await later(timers, AFTER_POLL_MS);
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+  });
+
+  test('without any poll the restore goes by the value shown after a day, and says so', async () => {
+    const { device, timers } = await heatPump();
+    const start = clock.now;
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWater(55, 5)).rejects.toThrow();
+    await later(timers, 5 * MINUTE);
+    await later(timers, 60 * MINUTE);
+    expect(device.getStoreValue(STORE_KEY).hotWater).toBeDefined();
+    expect(device.log.mock.calls.filter(([line]) => line === WAITING('hotWater'))).toHaveLength(1);
+    clock.now = start + GIVE_UP_MS;
+    await timers.run();
+    expect(device.log).toHaveBeenCalledWith('No poll has shown whether the temporary change (hotWater) took effect; restoring by the value shown');
+    expect(device.log).toHaveBeenCalledWith('Hot water target was changed in the meantime, leaving it as it is');
+    expect(sent(device)).toHaveLength(1);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
   });
 });
 

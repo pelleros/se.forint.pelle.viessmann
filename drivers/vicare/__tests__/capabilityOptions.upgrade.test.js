@@ -280,6 +280,47 @@ test('a device paired with the earlier Swedish program names gets the ViCare app
   const shown = device.getCapabilityOptions(PROGRAM).values;
   expect(shown.map((program) => program.id)).toEqual(['normal', 'reduced', 'comfort', 'eco']);
   expect(shown.map((program) => program.title.sv)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift']);
-  // The comfort set point keeps its name
-  expect(getCapabilityOptions('target_temperature.heatingComfort').title.sv).toBe('Komfort');
+  // The comfort set point is named for the room, not for the program
+  expect(getCapabilityOptions('target_temperature.heatingComfort').title.sv).toBe('Rum – Komfort');
+});
+
+test('a device paired before 2.1.0 shows its room set points as Room – Normal, Comfort and Reduced after its next start', async () => {
+  const { dump } = fixtures.find((fixture) => fixture.name === 'Vitodens300W.json');
+  const device = deviceFrom1014(dump);
+  // The titles 2.0.x gave the normal, comfort and reduced set points
+  const EARLIER = {
+    target_temperature: {
+      en: 'Room', de: 'Raum', nl: 'Kamer', fr: 'Ambiance', sv: 'Rum', pl: 'Pomieszczenie',
+    },
+    'target_temperature.heatingComfort': {
+      en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowa',
+    },
+    'target_temperature.heatingReduced': {
+      en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Zredukowana',
+    },
+  };
+  // As 2.0.x left them on this device
+  for (const [name, title] of Object.entries(EARLIER)) {
+    device.__options.set(name, { ...getCapabilityOptions(name), title });
+    device.__values.set(name, 20);
+  }
+
+  await device.onOAuth2Init();
+
+  expect(device.removeCapability).not.toHaveBeenCalled();
+  const titles = Object.fromEntries(Object.keys(EARLIER).map((name) => [name, device.getCapabilityOptions(name).title]));
+  expect(titles).toEqual({
+    target_temperature: {
+      en: 'Room – Normal', de: 'Raum – Normal', nl: 'Kamer – Normaal', fr: 'Ambiance – Normal', sv: 'Rum – Normal', pl: 'Pomieszczenie – Normalna',
+    },
+    'target_temperature.heatingComfort': {
+      en: 'Room – Comfort', de: 'Raum – Komfort', nl: 'Kamer – Comfort', fr: 'Ambiance – Confort', sv: 'Rum – Komfort', pl: 'Pomieszczenie – Komfortowa',
+    },
+    'target_temperature.heatingReduced': {
+      en: 'Room – Reduced', de: 'Raum – Reduziert', nl: 'Kamer – Verlaagd', fr: 'Ambiance – Réduit', sv: 'Rum – Sänkt', pl: 'Pomieszczenie – Zredukowana',
+    },
+  });
+  // The hot water and heating set points keep theirs
+  expect(device.getCapabilityOptions('target_temperature.heating').title.en).toBe('Heating thermostat');
+  expect(device.getCapabilityOptions('target_temperature.hotWater').title.en).toBe('Hot water');
 });

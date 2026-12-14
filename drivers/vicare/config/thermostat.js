@@ -97,13 +97,15 @@ const HEATING_TARGETS = [
     available: isRoomSetPoint,
     capabilityOptions: {
       ...HEATING_TARGET.capabilityOptions,
+      // The normal program's set point; the comfort and reduced ones are titled the same way
+      // (config/program.js)
       title: {
-        en: 'Room',
-        de: 'Raum',
-        nl: 'Kamer',
-        fr: 'Ambiance',
-        sv: 'Rum',
-        pl: 'Pomieszczenie',
+        en: 'Room – Normal',
+        de: 'Raum – Normal',
+        nl: 'Kamer – Normaal',
+        fr: 'Ambiance – Normal',
+        sv: 'Rum – Normal',
+        pl: 'Pomieszczenie – Normalna',
       },
     },
   },

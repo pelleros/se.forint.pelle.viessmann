@@ -62,11 +62,12 @@ const programTarget = (name, title) => createThermostatCapability(name, title, {
   max: 30,
 });
 
+// Titled like the normal program's room set point (target_temperature in config/thermostat.js)
 const REDUCED_TARGET = programTarget('heatingReduced', {
-  en: 'Reduced', de: 'Reduziert', nl: 'Verlaagd', fr: 'Réduit', sv: 'Sänkt', pl: 'Zredukowana',
+  en: 'Room – Reduced', de: 'Raum – Reduziert', nl: 'Kamer – Verlaagd', fr: 'Ambiance – Réduit', sv: 'Rum – Sänkt', pl: 'Pomieszczenie – Zredukowana',
 });
 const COMFORT_TARGET = programTarget('heatingComfort', {
-  en: 'Comfort', de: 'Komfort', nl: 'Comfort', fr: 'Confort', sv: 'Komfort', pl: 'Komfortowa',
+  en: 'Room – Comfort', de: 'Raum – Komfort', nl: 'Kamer – Comfort', fr: 'Ambiance – Confort', sv: 'Rum – Komfort', pl: 'Pomieszczenie – Komfortowa',
 });
 
 // The programs the picker offers, each with the feature paths that stand for it on a device

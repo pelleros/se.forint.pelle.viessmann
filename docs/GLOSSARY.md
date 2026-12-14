@@ -57,11 +57,13 @@ Titles that belong together start with what tells them apart where that reads na
 that the icon and the start of the title are enough on a tile cut short (large text on a
 phone); they are not shortened further, and use no abbreviations with a full stop. Set points
 in the thermostat picker carry only what they are for (the picker already says they are set
-points).
+points). The room set points of the heating programs are "Room – Normal", "Room – Comfort" and
+"Room – Reduced" (an en dash with a space on each side), so that they show together and are
+not read as the program itself.
 
 | English | de | nl | fr | sv | pl |
 | --- | --- | --- | --- | --- | --- |
-| set points: Room, Hot water, Hot water 2, Comfort, Reduced | Raum, Warmwasser, Warmwasser 2, Komfort, Reduziert | Kamer, Warm water, Warm water 2, Comfort, Verlaagd | Ambiance, Eau chaude, Eau chaude 2, Confort, Réduit | Rum, Varmvatten, Varmvatten 2, Komfort, Sänkt | Pomieszczenie, Cwu, Cwu 2, Komfortowa, Zredukowana ¹ |
+| set points: Room – Normal, Room – Comfort, Room – Reduced, Hot water, Hot water 2 | Raum – Normal, Raum – Komfort, Raum – Reduziert, Warmwasser, Warmwasser 2 | Kamer – Normaal, Kamer – Comfort, Kamer – Verlaagd, Warm water, Warm water 2 | Ambiance – Normal, Ambiance – Confort, Ambiance – Réduit, Eau chaude, Eau chaude 2 | Rum – Normal, Rum – Komfort, Rum – Sänkt, Varmvatten, Varmvatten 2 | Pomieszczenie – Normalna, Pomieszczenie – Komfortowa, Pomieszczenie – Zredukowana, Cwu, Cwu 2 ¹ |
 | Starts today / yesterday / in the last hour (compressor) | Starts heute / gestern / letzte Stunde (Verdichter) | Starts vandaag / gisteren / afgelopen uur (compressor) | Démarrages aujourd'hui / hier / dernière heure (compresseur) | Starter i dag / i går / senaste timmen (kompressor) | Starty dziś / wczoraj / w ostatniej godzinie (sprężarka) |
 | supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framledning / Retur … | Zasilanie / Powrót … |
 | hot water top / middle / bottom | Warmwasser oben / Mitte / unten | Warm water boven / midden / onder | Eau chaude haut / milieu / bas | Varmvatten övre / mitten / nedre | Cwu na górze / pośrodku / na dole |

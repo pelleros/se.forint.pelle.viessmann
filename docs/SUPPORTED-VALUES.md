@@ -82,13 +82,13 @@ The COP values are long-term averages the heat pump works out itself and change 
 
 ### Vitocal 111-S
 
-- Room
+- Room – Normal
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -128,13 +128,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 151-A
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Cool, Auto, Off ¹
 - Operating mode: Heating, Standby, Cooling, Heating and cooling
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
@@ -170,13 +170,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200
 
-- Room
+- Room – Normal
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -236,13 +236,13 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 
 ### Vitocal 200-S
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -279,13 +279,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S (AWB-M-E-AC-201.D10)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Outside temperature
 - Heating circuit target temperature
 - Heating return temperature
@@ -320,13 +320,13 @@ Optional extra devices: 2 heating circuits.
 
 ### Vitocal 200-S (E8NEV)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Off, Comfort, Eco
@@ -362,13 +362,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S with Vitovent 300-W
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -407,13 +407,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -455,13 +455,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222 (second system)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -499,13 +499,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222-S
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -552,13 +552,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 222-S with Vitovent
 
-- Room
+- Room – Normal
 - Thermostat mode: Auto, Off ¹
 - Operating mode: Hot water, Standby, Hot water, heating and cooling
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -597,13 +597,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 250-A
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -653,13 +653,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 250-A (noise reduction)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -709,13 +709,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocal 250-A (two heating circuits)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -766,13 +766,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocal 252
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -810,13 +810,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 252-A
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off
@@ -901,13 +901,13 @@ Optional extra devices: hot water.
 
 ### Vitocal 300-G (CU401B)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -951,13 +951,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 333-G
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -996,13 +996,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 333-G with Vitovent 300-F
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -1048,13 +1048,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitocaldens 222-F
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water 2
 - Hot water one-time charge: Active, Inactive
@@ -1100,13 +1100,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Biomass boiler (Ecotronic)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Outside temperature
 - Heating supply temperature
 - Heating return temperature
@@ -1134,13 +1134,13 @@ Optional extra devices: 1 heating circuit.
 
 ### Boiler with solar thermal
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water (solar)
@@ -1308,13 +1308,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 100-W (B1HC-26)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Room temperature
 - Room Temperature ¹
@@ -1337,13 +1337,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 111-W
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Room temperature
 - Room Temperature ¹
@@ -1366,13 +1366,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (2016)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced normal, Forced reduced
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Room temperature
@@ -1412,13 +1412,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (E3)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
@@ -1457,13 +1457,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200 (E3, second system)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
@@ -1503,13 +1503,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Outside temperature
@@ -1548,13 +1548,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W (second system)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Outside temperature
@@ -1591,13 +1591,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 200-W (B2HA)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Outside temperature
 - Heating supply temperature
@@ -1629,13 +1629,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 200-W (B2HF)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
@@ -1676,13 +1676,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 222-W
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Outside temperature
@@ -1721,13 +1721,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitodens 300-W
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Outside temperature
@@ -1763,13 +1763,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 300-W (B3HF-19)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
@@ -1812,13 +1812,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 333-F
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Outside temperature
@@ -1854,13 +1854,13 @@ Optional extra devices: 2 heating circuits, hot water.
 
 ### Vitodens 343-F (B3UF)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water (solar)
@@ -1899,13 +1899,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitola Uniferral
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced reduced, Forced normal
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Room temperature
 - Room Temperature ¹
@@ -1938,13 +1938,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitoladens 300-C (J3RA)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Hot water, Hot water and heating, Standby, Forced normal, Forced reduced
 - Program: Normal, Reduced, Comfort, Eco
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water temperature
 - Outside temperature
@@ -1979,13 +1979,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitovalor PT2
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Balanced, Off
@@ -2035,13 +2035,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitovalor PT2 (second system)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Fuel cell mode: Standby, Maintenance, Heat controlled, Economical, Ecological
 - Hot water
 - Hot water one-time charge: Active, Inactive
@@ -2114,13 +2114,13 @@ Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-A (system controller)
 
-- Room
+- Room – Normal
 - Thermostat mode: Heat, Off ¹
 - Operating mode: Heating, Standby
 - Program: Normal, Reduced, Comfort
 - Heating thermostat ¹
-- Comfort
-- Reduced
+- Room – Comfort
+- Room – Reduced
 - Hot water
 - Hot water one-time charge: Active, Inactive
 - Hot water mode: Comfort, Eco, Off

@@ -279,6 +279,7 @@ describe('extra device drivers registry', () => {
   // Store keys the device writes itself, after pairing
   // Written after pairing: the hot water mode before off, whether the device keeps its own history,
   // the temporary changes to restore (boost.js)
+  // The 2.0.2 simulation (upgrade202.simulation.test.js) also checks the keys of every device it starts
   const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory', 'boostRestores'], room: ['ownHistory'] };
   // A fixture with each kind: two heating circuits and hot water, rooms
   const FIXTURES = { circuit: 'pyvicare/Vitocal250A_TwoCircuits', hotWater: 'pyvicare/Vitocal250A_TwoCircuits', room: 'pyvicare/RoomControl' };

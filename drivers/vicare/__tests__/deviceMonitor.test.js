@@ -115,6 +115,29 @@ describe('faults', () => {
     expect(events).toEqual([]);
   });
 
+  test('a logbook that was empty when first seen fires the trigger for its first entry, once', async () => {
+    const { device, events } = await createDevice([PATHS.HOT_WATER_TEMP, PATHS.LOGBOOK]);
+    const logbook = (...entries) => ({
+      feature: PATHS.LOGBOOK,
+      isEnabled: true,
+      properties: {
+        entries: {
+          type: 'array',
+          value: entries.map(([timestamp, event]) => ({
+            timestamp, event, actor: 'SEK_PUMPE1', status: 1, circuit: 'Heizkreis',
+          })),
+        },
+      },
+    });
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook()] });
+    expect(events).toEqual([]);
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook(['2026-11-26T10:58:00.000Z', 'Start'])] });
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook(['2026-11-26T10:58:00.000Z', 'Start'])] });
+    expect(events).toEqual([['logbook-entry-added', {
+      event: 'Start', actor: 'SEK_PUMPE1', status: 1, circuit: 'Heizkreis',
+    }]]);
+  });
+
   test('without triggers (switching circuits) nothing is fired, but the alarm still shows; the next poll reports the fault', async () => {
     const { device, events } = await createDevice();
     await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] }, false, { triggers: false });

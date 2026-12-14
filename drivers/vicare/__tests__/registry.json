@@ -635,7 +635,7 @@
       "class": "sensor",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-room-<part>",
       "capabilities": ["measure_temperature", "measure_humidity", "measure_temperature.setPoint"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "roomId", "features", "constraints", "commandMetadata", "version"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "roomId", "features", "constraints", "commandMetadata", "version", "ownHistory"]
     }
   }
 }

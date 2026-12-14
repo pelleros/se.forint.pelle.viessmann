@@ -189,6 +189,17 @@
           }
         }
       },
+      "heating-curve-shift-is": {
+        "args": {
+          "comparison": {
+            "type": "dropdown",
+            "values": ["above", "below"]
+          },
+          "shift": {
+            "type": "number"
+          }
+        }
+      },
       "feature-value-is": {
         "args": {
           "feature": {

@@ -100,6 +100,13 @@ const FLOW_CONDITIONS = {
     kind: 'compare',
     argument: 'pressure',
   },
+  // The shift of the device's own heating circuit, the one the heating curve actions write
+  HEATING_CURVE_SHIFT_IS: {
+    id: 'heating-curve-shift-is',
+    capability: 'measure_curve_number.circuit0Shift',
+    kind: 'compare',
+    argument: 'shift',
+  },
   // Any numeric Viessmann feature by name (featureCards.js); every device, also in standard Flows
   FEATURE_VALUE_IS: {
     id: 'feature-value-is',

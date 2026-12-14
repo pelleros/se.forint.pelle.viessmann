@@ -17,6 +17,7 @@ const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
+const { flowCardsFor } = require('../../../test/helpers/capabilityMatrix');
 const { ApiQuota, WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 const { sendCommands } = require('../commands');
 const {
@@ -327,6 +328,83 @@ describe('the system pressure (Vitodens 200 E3 with TCU: 1.6 bar)', () => {
   });
 });
 
+describe('the heating curve shift condition', () => {
+  const SHIFT = 'measure_curve_number.circuit0Shift';
+  const CARD = 'heating-curve-shift-is';
+  const COMPOSE = JSON.parse(fs.readFileSync(path.join(__dirname, '../driver.flow.compose.json'), 'utf8'));
+  const sent = (device) => device.oAuth2Client.executeCommand.mock.calls.map(([request]) => request);
+  // The curve of one heating circuit in a fixture's features
+  const setShift = (dump, circuit, shift) => {
+    dump.data.find((item) => item.feature === `heating.circuits.${circuit}.heating.curve`).properties.shift.value = shift;
+  };
+
+  // A device that has polled a fixture, and the cards as the ViCare driver registers them
+  async function polledWithCards(options) {
+    const { driver, cards } = driverWithFlow();
+    driver._registerFlowCards();
+    const { device } = await polledFixtureDevice(options);
+    const run = (comparison, shift) => cards[`condition/${CARD}`].run({ device, comparison, shift });
+    return { device, cards, run };
+  }
+
+  test('answers above and below the shift the user chose (Vitocal 222: shift -8), without an API call', async () => {
+    const { device, run } = await polledWithCards();
+    expect(device.getCapabilityValue(SHIFT)).toBe(-8);
+    await expect(run('above', -9)).resolves.toBe(true);
+    await expect(run('above', -8)).resolves.toBe(false);
+    await expect(run('below', -7)).resolves.toBe(true);
+    await expect(run('below', -8)).resolves.toBe(false);
+    // Read-only: the last poll's value, nothing read or written
+    expect(device.oAuth2Client.getFeatures).not.toHaveBeenCalled();
+    expect(sent(device)).toEqual([]);
+  });
+
+  test('"is not" turns the same answer around: a shift at the limit is neither above nor below it', async () => {
+    // Homey inverts the card's answer for "is not", which every language offers
+    const card = COMPOSE.conditions.find((candidate) => candidate.id === CARD);
+    for (const title of Object.values(card.titleFormatted)) expect(title).toMatch(/!\{\{[^|]+\|[^}]+\}\} \[\[comparison\]\] \[\[shift\]\]$/);
+    // Kept between -11 and -7: at -7 the shift "is not above -7" and "is not below -11"
+    const { run } = await polledWithCards({ change: (dump) => setShift(dump, 0, -7) });
+    await expect(run('above', -7)).resolves.toBe(false);
+    await expect(run('below', -11)).resolves.toBe(false);
+    await expect(run('above', -8)).resolves.toBe(true);
+  });
+
+  test('reads the shift of the device\'s own heating circuit, the one the curve actions write (Vitocal 250-A, second circuit)', async () => {
+    const { device, cards, run } = await polledWithCards({
+      fixture: 'pyvicare/Vitocal250A_TwoCircuits.json',
+      heatingCircuitId: '1',
+      change: (dump) => {
+        setShift(dump, 0, 5);
+        setShift(dump, 1, -9);
+      },
+    });
+    expect(device.getCapabilityValue(SHIFT)).toBe(-9);
+    await expect(run('below', -8)).resolves.toBe(true);
+    await expect(run('above', 0)).resolves.toBe(false);
+
+    await cards['action/adjust-heating-curve-shift'].run({ device, change: 2 });
+    expect(sent(device)).toEqual([expect.objectContaining({ feature: 'heating.circuits.1.heating.curve', body: { slope: 0.3, shift: -7 } })]);
+    await expect(run('below', -8)).resolves.toBe(false);
+    await expect(run('above', -8)).resolves.toBe(true);
+  });
+
+  test('a device without the curve is not offered the card, and one without a known shift fails it', async () => {
+    const { device, run } = await polledWithCards({
+      change: (dump) => {
+        dump.data = dump.data.filter((item) => item.feature !== 'heating.circuits.0.heating.curve');
+      },
+    });
+    expect(device.hasCapability(SHIFT)).toBe(false);
+    expect(flowCardsFor(device.getCapabilities())).not.toContain(`condition/${CARD}`);
+    // The same as the other above/below cards on a value that is not known
+    await expect(run('above', 0)).rejects.toThrow('No current value from Viessmann yet');
+
+    const { device: withCurve } = await polledFixtureDevice();
+    expect(flowCardsFor(withCurve.getCapabilities())).toContain(`condition/${CARD}`);
+  });
+});
+
 describe('fireValueTriggers', () => {
   test('a failing trigger is logged and the others still run', async () => {
     const failing = {
@@ -395,6 +473,12 @@ describe('conditions', () => {
     expect(checkCondition({ device: device(5), comparison: 'above', temperature: 5 }, COMPARE)).toBe(false);
     expect(checkCondition({ device: device(5), comparison: 'below', temperature: 5.5 }, COMPARE)).toBe(true);
     expect(checkCondition({ device: device(-2), comparison: 'below', temperature: -2 }, COMPARE)).toBe(false);
+    // A card whose number has another name compares with that argument
+    const { HEATING_CURVE_SHIFT_IS } = FLOW_CONDITIONS;
+    expect(checkCondition({
+      device: device(-7), comparison: 'above', shift: -8, temperature: 0,
+    }, HEATING_CURVE_SHIFT_IS)).toBe(true);
+    expect(checkCondition({ device: device(-7), comparison: 'below', shift: -7 }, HEATING_CURVE_SHIFT_IS)).toBe(false);
   });
 
   test('equals compares the value with the card\'s argument', () => {

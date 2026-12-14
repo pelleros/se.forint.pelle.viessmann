@@ -470,6 +470,87 @@
       }
     },
     {
+      "id": "heating-curve-shift-is",
+      "title": {
+        "en": "Heating curve shift !{{is|is not}} above/below",
+        "de": "Niveau der Heizkennlinie !{{ist|ist nicht}} über/unter",
+        "nl": "Verschuiving van de stooklijn !{{is|is niet}} boven/onder",
+        "fr": "Le décalage de la courbe de chauffe !{{est|n'est pas}} au-dessus/en dessous",
+        "sv": "Värmekurvans förskjutning !{{är|är inte}} över/under",
+        "pl": "Poziom krzywej grzewczej !{{jest|nie jest}} powyżej/poniżej"
+      },
+      "titleFormatted": {
+        "en": "Heating curve shift !{{is|is not}} [[comparison]] [[shift]]",
+        "de": "Niveau der Heizkennlinie !{{ist|ist nicht}} [[comparison]] [[shift]]",
+        "nl": "Verschuiving van de stooklijn !{{is|is niet}} [[comparison]] [[shift]]",
+        "fr": "Le décalage de la courbe de chauffe !{{est|n'est pas}} [[comparison]] [[shift]]",
+        "sv": "Värmekurvans förskjutning !{{är|är inte}} [[comparison]] [[shift]]",
+        "pl": "Poziom krzywej grzewczej !{{jest|nie jest}} [[comparison]] [[shift]]"
+      },
+      "$filter": "capabilities=measure_curve_number.circuit0Shift",
+      "args": [
+        {
+          "name": "comparison",
+          "type": "dropdown",
+          "title": {
+            "en": "Comparison",
+            "de": "Vergleich",
+            "nl": "Vergelijking",
+            "fr": "Comparaison",
+            "sv": "Jämförelse",
+            "pl": "Porównanie"
+          },
+          "values": [
+            {
+              "id": "above",
+              "title": {
+                "en": "above",
+                "de": "über",
+                "nl": "boven",
+                "fr": "au-dessus de",
+                "sv": "över",
+                "pl": "powyżej"
+              }
+            },
+            {
+              "id": "below",
+              "title": {
+                "en": "below",
+                "de": "unter",
+                "nl": "onder",
+                "fr": "en dessous de",
+                "sv": "under",
+                "pl": "poniżej"
+              }
+            }
+          ]
+        },
+        {
+          "name": "shift",
+          "type": "number",
+          "min": -15,
+          "max": 40,
+          "step": 1,
+          "title": {
+            "en": "Shift",
+            "de": "Niveau",
+            "nl": "Verschuiving",
+            "fr": "Décalage",
+            "sv": "Förskjutning",
+            "pl": "Poziom"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Uses the last value Viessmann reported (updated every few minutes). The card fails while no value is known.",
+        "de": "Verwendet den zuletzt von Viessmann gemeldeten Wert (alle paar Minuten aktualisiert). Solange kein Wert bekannt ist, schlägt die Karte fehl.",
+        "nl": "Gebruikt de laatste waarde die Viessmann meldde (elke paar minuten bijgewerkt). Zolang er geen waarde bekend is, mislukt de kaart.",
+        "fr": "Utilise la dernière valeur transmise par Viessmann (mise à jour toutes les quelques minutes). La carte échoue tant qu'aucune valeur n'est connue.",
+        "sv": "Använder det senaste värdet från Viessmann (uppdateras med några minuters mellanrum). Kortet misslyckas så länge inget värde är känt.",
+        "pl": "Używa ostatniej wartości zgłoszonej przez Viessmann (aktualizowanej co kilka minut). Karta kończy się błędem, dopóki żadna wartość nie jest znana."
+      }
+    },
+    {
       "id": "feature-value-is",
       "title": {
         "en": "Viessmann value !{{is|is not}} above/below",

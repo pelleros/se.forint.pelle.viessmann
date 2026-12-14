@@ -30,7 +30,10 @@ minutes, also when Homey restarts in between. If you change the set point yourse
 meantime, your change stays.
 
 Prefer a single charge over a higher set point? Use **Heat hot water now for a while** instead: it
-starts a one-time hot water charge, which ends by itself when the cylinder is hot.
+starts a one-time hot water charge, which ends by itself when the cylinder is hot. **Heat hot water
+once to … °C** does both: it raises the temperature the charge heats to (hot water temperature 2
+where your heating system has it), starts the charge, and puts the temperature back when the
+charge has ended.
 
 ## Use your solar surplus
 

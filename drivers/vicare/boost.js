@@ -30,6 +30,9 @@
 //                   runs
 //   operatingMode   the heating circuit's operating mode, restored to the previous mode (on the
 //                   ViCare device and on a heating circuit device, each for its own circuit)
+//   hotWaterOnce    a one-time charge to a raised set point (hot water temperature 2 where the
+//                   device has it, else the hot water target): the set point is restored once the
+//                   charge is seen ended, or after HEAT_ONCE_MAX_MINUTES
 //
 // What has to be restored is kept in the store (key `boostRestores`) before the change is
 // sent, so a restart of Homey or the app does not lose it: on start, every pending restore is
@@ -51,6 +54,12 @@
 // told any more, so a stored charge restore then lets the charge end by itself. A charge that
 // already runs when the card runs is not this boost's either. A start that may have taken effect
 // without an answer counts as this boost's charge; only one Viessmann refused does not.
+//
+// Heating hot water once never stops a charge: it raises the set point the charge heats to and
+// starts a charge (or lets one that already runs heat to it), and restores the set point when a
+// charge is seen ended (valueChanged; also the first time after a restart) or after
+// HEAT_ONCE_MAX_MINUTES. When the set point was raised but the charge was refused, the set point
+// is restored right away.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
@@ -68,19 +77,24 @@ const MAX_RETRY_MS = 60 * MINUTE;
 const GIVE_UP_MS = 24 * 60 * MINUTE;
 // After a start, wait for the first poll before restoring, so the comparison uses current values
 const STARTUP_DELAY_MS = 2 * MINUTE;
+// A restore that a poll calls for runs once the poll has shown all of its values
+const AFTER_POLL_MS = 10 * 1000;
 
 const HOT_WATER_TARGET = 'target_temperature.hotWater';
 const HOT_WATER_CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
 const OPERATING_MODE = 'thermostat_mode.heating';
+const HOT_WATER_TARGET_2 = 'target_temperature.hotWater2';
+// The longest a raised set point of heating hot water once stays, when no charge is seen ending
+const HEAT_ONCE_MAX_MINUTES = 4 * 60;
 // The boosts that belong to the heating circuit they were made on
 const CIRCUIT_KINDS = ['curveShift', 'operatingMode'];
 
 /**
  * A pending restore: the value before the boost and the boosted value (a number, or an operating
- * mode), when the boost ends, the heating circuit of a curve shift or an operating mode, and since
- * when (and how often) restoring has failed.
+ * mode), when the boost ends, the heating circuit of a curve shift or an operating mode, the set
+ * point of heating hot water once, and since when (and how often) restoring has failed.
  * @typedef {{ previous?: number | string, boosted?: number | string, until: number, circuit?: string,
- *   failedSince?: number, attempts?: number }} Restore
+ *   capability?: string, failedSince?: number, attempts?: number }} Restore
  * @typedef {Record<string, Restore>} Restores
  */
 
@@ -135,6 +149,7 @@ function retryDelay(attempts, error) {
  *   setStoreValue: (key: string, value: any) => Promise<any>,
  *   executeCommand: (path: string, capability: any, value: any, options?: { restoring?: boolean }) => Promise<any>,
  *   checkOperatingMode?: (path: string, mode: any) => void,
+ *   hasCapability?: (capabilityName: string) => boolean,
  *   log: (...args: any[]) => void,
  *   homey: { setTimeout: (fn: () => void, ms: number) => any, clearTimeout: (timer: any) => void,
  *     __?: (key: string, tags?: Record<string, any>) => any },
@@ -152,6 +167,14 @@ function capabilityWrite(capabilityName, value) {
   if (!target) throw new Error(`${capabilityName} cannot be written`);
   return { path: target.path, capability: target.capability, ...capabilityCommand(target.capability, value) };
 }
+
+/**
+ * The set point a one-time charge heats to: hot water temperature 2 where the device has it,
+ * else the hot water target.
+ * @param {BoostDevice} device
+ * @returns {string}
+ */
+const chargeSetPoint = (device) => (device.hasCapability?.(HOT_WATER_TARGET_2) ? HOT_WATER_TARGET_2 : HOT_WATER_TARGET);
 
 /**
  * The heating circuit a boost of the device is made on (the API's index, as a string).
@@ -173,17 +196,28 @@ async function writeCapability(device, capabilityName, value, options = {}) {
   await device.executeCommand(write.path, write.capability, value, options);
 }
 
+/**
+ * Puts a set point back to the value before the boost, unless it was changed in the meantime.
+ * @param {BoostDevice} device
+ * @param {string} capabilityName
+ * @param {Restore} restore
+ * @param {string} changedText what the log says when it was changed in the meantime
+ */
+async function undoSetPoint(device, capabilityName, restore, changedText) {
+  const current = device.getCapabilityValue(capabilityName);
+  if (current == null) throw userError(device, 'value_unknown');
+  if (current !== restore.boosted) {
+    device.log(changedText);
+  } else if (restore.previous !== restore.boosted) {
+    await writeCapability(device, capabilityName, restore.previous, { restoring: true });
+  }
+}
+
 // How each kind of boost is undone, if it is still in effect
 /** @type {Record<string, (device: BoostDevice, restore: Restore, owns: boolean) => Promise<void>>} */
 const UNDO = {
   async hotWater(device, restore) {
-    const current = device.getCapabilityValue(HOT_WATER_TARGET);
-    if (current == null) throw userError(device, 'value_unknown');
-    if (current !== restore.boosted) {
-      device.log('Hot water target was changed in the meantime, leaving it as it is');
-    } else if (restore.previous !== restore.boosted) {
-      await writeCapability(device, HOT_WATER_TARGET, restore.previous, { restoring: true });
-    }
+    await undoSetPoint(device, HOT_WATER_TARGET, restore, 'Hot water target was changed in the meantime, leaving it as it is');
   },
   async curveShift(device, restore) {
     if (restore.circuit !== undefined && String(restore.circuit) !== String(device._heatingCircuitId)) {
@@ -218,6 +252,10 @@ const UNDO = {
       await writeCapability(device, OPERATING_MODE, restore.previous, { restoring: true });
     }
   },
+  async hotWaterOnce(device, restore) {
+    const capabilityName = restore.capability || HOT_WATER_TARGET;
+    await undoSetPoint(device, capabilityName, restore, `${capabilityName} was changed in the meantime, leaving it as it is`);
+  },
 };
 
 // The capability, the value a restore wanted and the value it has, for the user's message when
@@ -228,6 +266,7 @@ const RESTORED = {
   curveShift: (device, restore) => ({ capabilityName: heatingCurve.SHIFT, wanted: restore.previous }),
   hotWaterCharge: () => ({ capabilityName: HOT_WATER_CHARGE, wanted: 'deactivate' }),
   operatingMode: (device, restore) => ({ capabilityName: OPERATING_MODE, wanted: restore.previous }),
+  hotWaterOnce: (device, restore) => ({ capabilityName: restore.capability || HOT_WATER_TARGET, wanted: restore.previous }),
 };
 
 class BoostController {
@@ -250,6 +289,8 @@ class BoostController {
     this.owned = new Set();
     // When this boost started a charge: a poll right after it may not show it yet
     this.chargeStartedAt = -Infinity;
+    // The same for the charge of heating hot water once
+    this.onceChargeStartedAt = -Infinity;
   }
 
   /** @returns {Restores} */
@@ -402,14 +443,67 @@ class BoostController {
   }
 
   /**
+   * Heats hot water once to `temperature`: raises the set point the one-time charge heats to
+   * (chargeSetPoint) and starts a charge, or lets one that already runs heat to it. The set
+   * point is restored once a charge is seen ended (valueChanged), or after HEAT_ONCE_MAX_MINUTES.
+   * @param {number} temperature
+   */
+  async heatHotWaterOnce(temperature) {
+    return this.exclusive(async () => {
+      const capabilityName = chargeSetPoint(this.device);
+      const current = this.device.getCapabilityValue(capabilityName);
+      // One still in effect keeps the set point from before it; after a change in the meantime
+      // this one starts anew
+      const stored = this.restores().hotWaterOnce;
+      const running = stored && stored.capability === capabilityName && current === stored.boosted ? stored : undefined;
+      const previous = running ? running.previous : current;
+      if (typeof previous !== 'number' || typeof current !== 'number') throw userError(this.device, 'value_unknown');
+      const write = capabilityWrite(capabilityName, temperature);
+      const charge = capabilityWrite(HOT_WATER_CHARGE, 'activate');
+      // The set point shown may be behind the heating system: then it is sent (and restores nothing)
+      const raises = current !== temperature || !shownIsCurrent(this.device, [capabilityName]);
+      const charging = this.device.getCapabilityValue(HOT_WATER_CHARGE) === 'activate';
+      if (raises) checkFeatureCommand(this.device, write.path, write.command, write.parameters);
+      if (!charging) checkFeatureCommand(this.device, charge.path, charge.command, charge.parameters);
+      if (raises || !charging) takeWrite(this.device, 'hotWaterOnce', this.now);
+      await this.start('hotWaterOnce', {
+        previous, boosted: temperature, until: this.endTime(running, HEAT_ONCE_MAX_MINUTES), capability: capabilityName,
+      }, async (partlyMade) => {
+        if (raises) {
+          await writeCapability(this.device, capabilityName, temperature);
+          partlyMade();
+        }
+        if (charging) {
+          this.device.log('A one-time charge already runs; it heats to the raised set point');
+          return;
+        }
+        const startedBefore = this.onceChargeStartedAt;
+        this.onceChargeStartedAt = this.now();
+        try {
+          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+        } catch (error) {
+          if (!mayHaveTakenEffect(error)) this.onceChargeStartedAt = startedBefore;
+          throw error;
+        }
+        this.onceChargeStartedAt = this.now();
+      });
+    });
+  }
+
+  /**
    * Called by the device for every change of a capability value. A charge seen ended after
-   * this boost started it ends the charge boost: there is nothing left to stop. A poll within
-   * WRITE_CHECK_AFTER of starting the charge may not show it yet, and counts for nothing.
+   * this boost started it ends the charge boost: there is nothing left to stop. It also restores
+   * the set point of heating hot water once. A poll within WRITE_CHECK_AFTER of starting the
+   * charge may not show it yet, and counts for nothing.
    * @param {string} capabilityName
    * @param {any} value as the capability shows it
    */
   async valueChanged(capabilityName, value) {
-    if (capabilityName !== HOT_WATER_CHARGE || value === 'activate' || !this.restores().hotWaterCharge) return;
+    if (capabilityName !== HOT_WATER_CHARGE || value === 'activate') return;
+    if (this.restores().hotWaterOnce && this.now() - this.onceChargeStartedAt >= WRITE_CHECK_AFTER) {
+      this.schedule('hotWaterOnce', this.now() + AFTER_POLL_MS);
+    }
+    if (!this.restores().hotWaterCharge) return;
     if (this.now() - this.chargeStartedAt < WRITE_CHECK_AFTER) return;
     this.owned.delete('hotWaterCharge');
     try {
@@ -483,20 +577,29 @@ class BoostController {
    * Stores the restore, applies the change and schedules the restore. When the change fails,
    * the store goes back to what it was; except when the change may still have taken effect
    * (mayHaveTakenEffect): then the restore stays scheduled (it writes nothing when the boost
-   * never took effect).
+   * never took effect). A change of several writes calls `partlyMade` once a write went through:
+   * when a later one fails, the restore runs right away.
    * @param {string} kind
    * @param {Restore} restore
-   * @param {() => Promise<void>} apply
+   * @param {(partlyMade: () => void) => Promise<void>} apply
    */
   async start(kind, restore, apply) {
     const before = this.restores()[kind];
     await this.save({ ...this.restores(), [kind]: restore });
+    let partly = false;
     try {
-      await apply();
+      await apply(() => {
+        partly = true;
+      });
     } catch (error) {
       if (mayHaveTakenEffect(error)) {
         this.device.log(`The temporary change (${kind}) may have taken effect; its restore stays scheduled`);
         this.schedule(kind, restore.until);
+        throw error;
+      }
+      if (partly) {
+        this.device.log(`The temporary change (${kind}) was only partly made; restoring it`);
+        this.schedule(kind, this.now());
         throw error;
       }
       const restores = this.restores();
@@ -609,5 +712,16 @@ function boostsOf(device) {
 }
 
 module.exports = {
-  BoostController, boostsOf, mayHaveTakenEffect, worthRetrying, retryDelay, STORE_KEY, RETRY_MS, MAX_RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
+  BoostController,
+  boostsOf,
+  mayHaveTakenEffect,
+  worthRetrying,
+  retryDelay,
+  STORE_KEY,
+  RETRY_MS,
+  MAX_RETRY_MS,
+  GIVE_UP_MS,
+  STARTUP_DELAY_MS,
+  AFTER_POLL_MS,
+  HEAT_ONCE_MAX_MINUTES,
 };

@@ -257,6 +257,7 @@ const ACTIONS = {
   boostHotWater: (args) => boostsOf(args.device).boostHotWater(Number(args.temperature), Number(args.minutes)),
   boostCurveShift: (args) => boostsOf(args.device).boostCurveShift(Number(args.change), Number(args.minutes)),
   boostHotWaterCharge: (args) => boostsOf(args.device).boostHotWaterCharge(Number(args.minutes)),
+  heatHotWaterOnce: (args) => boostsOf(args.device).heatHotWaterOnce(Number(args.temperature)),
   // The mode chosen in the card's `argument` (an autocomplete of the device's own modes)
   boostOperatingMode: async (args, mapping) => boostsOf(args.device).boostOperatingMode(chosenId(args, mapping), Number(args.minutes)),
   endBoosts: (args) => boostsOf(args.device).endAll(),

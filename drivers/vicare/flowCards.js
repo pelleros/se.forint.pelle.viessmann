@@ -201,6 +201,12 @@ const FLOW_ACTIONS = {
     capability: capabilityOf(PATHS.HOT_WATER_CHARGE),
     kind: 'boostHotWaterCharge',
   },
+  // Raises the set point the charge heats to and starts a charge (boost.js → heatHotWaterOnce)
+  HEAT_HOT_WATER_ONCE: {
+    id: 'heat-hot-water-once',
+    capability: capabilityOf(PATHS.HOT_WATER_CHARGE),
+    kind: 'heatHotWaterOnce',
+  },
   // The device's own operating modes, as set-device-operating-mode offers them
   BOOST_OPERATING_MODE: {
     id: 'boost-operating-mode',

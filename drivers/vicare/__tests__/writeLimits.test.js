@@ -12,7 +12,7 @@ afterEach(() => WRITE_CHECKS.splice(0));
 
 test('the limits per hour stop runaway Flows, not a Flow every 5 minutes', () => {
   expect(WRITE_LIMITS).toEqual({
-    heatingCurve: 12, hotWaterBoost: 12, hotWaterCharge: 12, hotWaterHygiene: 12, operatingModeBoost: 12, command: 30,
+    heatingCurve: 12, hotWaterBoost: 12, hotWaterCharge: 12, hotWaterHygiene: 12, operatingModeBoost: 12, hotWaterOnce: 12, command: 30,
   });
 });
 

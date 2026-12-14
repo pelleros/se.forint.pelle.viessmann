@@ -1526,6 +1526,51 @@
       }
     },
     {
+      "id": "heat-hot-water-once",
+      "title": {
+        "en": "Heat hot water once",
+        "de": "Warmwasser einmalig aufheizen",
+        "nl": "Warm water eenmalig opwarmen",
+        "fr": "Chauffer l'eau chaude une fois",
+        "sv": "Värm varmvatten en gång",
+        "pl": "Podgrzej cwu jednorazowo"
+      },
+      "titleFormatted": {
+        "en": "Heat hot water once to [[temperature]] °C",
+        "de": "Warmwasser einmalig auf [[temperature]] °C aufheizen",
+        "nl": "Warm water eenmalig opwarmen tot [[temperature]] °C",
+        "fr": "Chauffer l'eau chaude une fois à [[temperature]] °C",
+        "sv": "Värm varmvatten en gång till [[temperature]] °C",
+        "pl": "Podgrzej cwu jednorazowo do [[temperature]] °C"
+      },
+      "$filter": "capabilities=thermostat_mode.hotWaterOneTimeCharge",
+      "args": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "min": 10,
+          "max": 70,
+          "step": 1,
+          "title": {
+            "en": "Temperature",
+            "de": "Temperatur",
+            "nl": "Temperatuur",
+            "fr": "Température",
+            "sv": "Temperatur",
+            "pl": "Temperatura"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Sets hot water temperature 2 (on devices without it, the hot water set point) and starts a one-time charge. Once the charge has ended, or after 4 hours at the latest, the previous temperature is put back, also after a restart of Homey; if it was changed in the meantime, it is left as it is. A charge that already runs heats to the new temperature. At most 12 per hour.",
+        "de": "Setzt Warmwasser 2 (bei Geräten ohne, den Warmwasser-Sollwert) und startet eine einmalige Warmwasserbereitung. Sobald sie beendet ist, spätestens nach 4 Stunden, wird die vorherige Temperatur wiederhergestellt, auch nach einem Neustart von Homey; wurde sie inzwischen geändert, bleibt sie unverändert. Eine Bereitung, die schon läuft, heizt auf die neue Temperatur. Höchstens 12 pro Stunde.",
+        "nl": "Stelt warm water 2 in (op apparaten zonder, de doelwaarde van warm water) en start eenmalig opwarmen. Zodra dat klaar is, uiterlijk na 4 uur, wordt de vorige temperatuur teruggezet, ook na een herstart van Homey; is die intussen gewijzigd, dan blijft die staan. Opwarmen dat al loopt, warmt op tot de nieuwe temperatuur. Hoogstens 12 per uur.",
+        "fr": "Règle l'eau chaude 2 (sur les appareils qui n'en ont pas, la consigne d'eau chaude) et lance une charge unique. Dès que la charge est terminée, au plus tard après 4 heures, la température précédente est rétablie, même après un redémarrage de Homey ; si elle a été modifiée entre-temps, elle est conservée. Une charge déjà en cours chauffe à la nouvelle température. Au plus 12 par heure.",
+        "sv": "Ställer in varmvatten 2 (på enheter utan det, varmvattnets börvärde) och startar en engångsladdning. När laddningen är klar, senast efter 4 timmar, återställs den tidigare temperaturen, även efter en omstart av Homey; har den ändrats under tiden lämnas den som den är. En laddning som redan pågår värmer till den nya temperaturen. Högst 12 per timme.",
+        "pl": "Ustawia cwu 2 (w urządzeniach bez niej wymaganą temperaturę cwu) i uruchamia jednorazowy podgrzew. Po zakończeniu podgrzewu, najpóźniej po 4 godzinach, przywraca poprzednią temperaturę, także po ponownym uruchomieniu Homey; jeśli w międzyczasie ją zmieniono, pozostaje bez zmian. Podgrzew, który już trwa, grzeje do nowej temperatury. Najwyżej 12 na godzinę."
+      }
+    },
+    {
       "id": "boost-operating-mode",
       "title": {
         "en": "Change operating mode for a while",

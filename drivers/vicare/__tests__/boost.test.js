@@ -12,6 +12,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const {
   BoostController, boostsOf, mayHaveTakenEffect, worthRetrying, retryDelay, STORE_KEY, RETRY_MS, MAX_RETRY_MS, GIVE_UP_MS, STARTUP_DELAY_MS,
+  AFTER_POLL_MS, HEAT_ONCE_MAX_MINUTES,
 } = require('../boost');
 const { userError } = require('../userErrors');
 const { SHIFT } = require('../heatingCurve');
@@ -25,6 +26,7 @@ const MINUTE = 60 * 1000;
 const TARGET = 'target_temperature.hotWater';
 const CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
 const MODE = 'thermostat_mode.heating';
+const TARGET_2 = 'target_temperature.hotWater2';
 
 let clock;
 beforeEach(() => {
@@ -759,6 +761,171 @@ describe('operating mode', () => {
     await expect(ACTIONS[mapping.kind]({ device, mode: 'forcedNormal', minutes: 90 }, mapping)).rejects.toThrow(en.flow.choose_from_list);
     await later(timers, 90 * MINUTE);
     expect(sent(device).at(-1)).toEqual(setMode('dhwAndHeating'));
+  });
+});
+
+describe('heating hot water once', () => {
+  // A poll with the charge running or not, and temperature 2 as given (the fixture's otherwise)
+  const poll = (device, dump, { active, temp2 }) => {
+    const response = JSON.parse(JSON.stringify(dump));
+    const feature = (path) => response.data.find((item) => item.feature === path);
+    feature('heating.dhw.oneTimeCharge').properties.active.value = active;
+    if (temp2 !== undefined) feature('heating.dhw.temperature.temp2').properties.value.value = temp2;
+    return device.onFeaturesUpdated(response, false);
+  };
+  const temperature = (value) => ['setTargetTemperature', { temperature: value }];
+  const ACTIVATE = ['activate', {}];
+  const features = (device) => device.oAuth2Client.executeCommand.mock.calls.map(([request]) => request.feature);
+
+  test('raises temperature 2, starts a charge, and puts temperature 2 back once the charge is seen ended', async () => {
+    const { device, dump, timers } = await heatPump();
+    expect(device.getCapabilityValue(TARGET_2)).toBe(55);
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE]);
+    expect(features(device)).toEqual(['heating.dhw.temperature.temp2', 'heating.dhw.oneTimeCharge']);
+    expect(device.getCapabilityValue(CHARGE)).toBe('activate');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({
+      hotWaterOnce: {
+        previous: 55, boosted: 60, until: clock.now + HEAT_ONCE_MAX_MINUTES * MINUTE, capability: TARGET_2,
+      },
+    });
+
+    clock.now += 20 * MINUTE;
+    await poll(device, dump, { active: true, temp2: 60 });
+    clock.now += 40 * MINUTE;
+    await poll(device, dump, { active: false, temp2: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE, temperature(55)]);
+    expect(features(device).at(-1)).toBe('heating.dhw.temperature.temp2');
+    expect(device.getCapabilityValue(TARGET_2)).toBe(55);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+  });
+
+  test('a poll right after the start that does not show the charge yet restores nothing', async () => {
+    const { device, dump, timers } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    clock.now += 30 * 1000;
+    await poll(device, dump, { active: false, temp2: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device)).toHaveLength(2);
+    clock.now += 10 * MINUTE;
+    await poll(device, dump, { active: true, temp2: 60 });
+    clock.now += 30 * MINUTE;
+    await poll(device, dump, { active: false, temp2: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device).at(-1)).toEqual(temperature(55));
+  });
+
+  test('without a charge seen ending, temperature 2 goes back after the longest time', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE - 1);
+    expect(sent(device)).toHaveLength(2);
+    await later(timers, 1);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE, temperature(55)]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('on a device without temperature 2 the hot water target is raised', async () => {
+    const { device, timers } = await boiler();
+    expect(device.hasCapability(TARGET_2)).toBe(false);
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE]);
+    expect(features(device)).toEqual(['heating.dhw.temperature.main', 'heating.dhw.oneTimeCharge']);
+    expect(device.getStoreValue(STORE_KEY).hotWaterOnce).toMatchObject({ previous: 50, boosted: 60, capability: TARGET });
+    await boostsOf(device).endAll();
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+    expect(timers.timers.size).toBe(0);
+  });
+
+  test('a charge that already runs heats to the raised temperature and is not started again', async () => {
+    const { device, dump, timers } = await heatPump();
+    device.__values.set(CHARGE, 'activate');
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(sent(device)).toEqual([temperature(60)]);
+    expect(device.log).toHaveBeenCalledWith('A one-time charge already runs; it heats to the raised set point');
+    clock.now += 30 * 1000;
+    await poll(device, dump, { active: false, temp2: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device)).toEqual([temperature(60), temperature(55)]);
+  });
+
+  test('when the charge is refused after temperature 2 was raised, temperature 2 goes back right away', async () => {
+    const { device, timers } = await heatPump();
+    device.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('HTTP 400');
+    expect(device.log).toHaveBeenCalledWith('The temporary change (hotWaterOnce) was only partly made; restoring it');
+    await later(timers, 0);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE, temperature(55)]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a refused raise sends no charge and keeps no restore; a charge that may have started keeps it', async () => {
+    const { device, timers } = await heatPump();
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('HTTP 400');
+    expect(sent(device)).toEqual([temperature(60)]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+
+    device.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(device.getStoreValue(STORE_KEY).hotWaterOnce).toMatchObject({ previous: 55, boosted: 60 });
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(55));
+  });
+
+  test('a second run while one is in effect keeps the temperature from before; a value outside the limits is refused', async () => {
+    const { device, timers } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    await boostsOf(device).heatHotWaterOnce(58);
+    // The first charge is shown running: not started again
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE, temperature(58)]);
+    expect(device.getStoreValue(STORE_KEY).hotWaterOnce).toMatchObject({ previous: 55, boosted: 58 });
+    await expect(boostsOf(device).heatHotWaterOnce(65)).rejects.toThrow('The value of temperature is outside the range the heating system accepts.');
+    expect(sent(device)).toHaveLength(3);
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(55));
+  });
+
+  test('a temperature changed in the meantime is left as it is', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    device.__values.set(TARGET_2, 50);
+    await boostsOf(device).endAll();
+    expect(sent(device)).toHaveLength(2);
+    expect(device.log).toHaveBeenCalledWith(`${TARGET_2} was changed in the meantime, leaving it as it is`);
+  });
+
+  test('after a restart, a charge seen ended puts temperature 2 back', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    const store = device.getStore();
+    boostsOf(device).stop();
+
+    clock.now += 30 * MINUTE;
+    const restarted = await heatPump();
+    restarted.device.__store = { ...restarted.device.__store, ...store };
+    restarted.device.__values.set(TARGET_2, 60);
+    restarted.device.__values.set(CHARGE, 'activate');
+    boostsOf(restarted.device).resume();
+    await poll(restarted.device, restarted.dump, { active: false, temp2: 60 });
+    await later(restarted.timers, AFTER_POLL_MS);
+    expect(sent(restarted.device)).toEqual([temperature(55)]);
+    expect(restarted.device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('the Flow card, and at most 12 per hour', async () => {
+    const { device } = await heatPump();
+    const mapping = FLOW_ACTIONS.HEAT_HOT_WATER_ONCE;
+    await ACTIONS[mapping.kind]({ device, temperature: '60' }, mapping);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE]);
+    for (let i = 1; i < WRITE_LIMITS.hotWaterOnce; i++) await boostsOf(device).heatHotWaterOnce(i % 2 ? 59 : 60);
+    await expect(boostsOf(device).heatHotWaterOnce(57)).rejects.toThrow('at most 12 per hour');
   });
 });
 

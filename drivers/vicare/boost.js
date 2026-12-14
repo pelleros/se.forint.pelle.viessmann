@@ -65,7 +65,8 @@
 // same set point. The one that starts while the other's restore is in effect (the set point shows
 // that restore's boosted value) takes the other's previous value and drops the other's restore,
 // so that one restore owns the set point and puts back the value from before either started
-// (handOver). When the new change is not made, the other's restore is put back as it was.
+// (handOver). When the new change is not made, the other's restore is put back as it was; when
+// it is not known whether it was made, both stay, and the one whose value shows restores it.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
@@ -605,6 +606,9 @@ class BoostController {
    * when a later one fails, the restore runs right away. `replaces`: the kind whose restore this
    * one takes over (handOver at the top), dropped with this one stored; when the change is not
    * made, or only partly, it is put back, and a partly made change is restored to its value.
+   * When it is not known whether the change took effect, it is put back as well, next to this
+   * one: each restore writes only while the set point shows its own boosted value, so the one
+   * whose change took effect restores it.
    * @param {string} kind
    * @param {Restore} restore
    * @param {(partlyMade: () => void) => Promise<void>} apply
@@ -628,6 +632,13 @@ class BoostController {
     } catch (error) {
       if (mayHaveTakenEffect(error)) {
         this.device.log(`The temporary change (${kind}) may have taken effect; its restore stays scheduled`);
+        // The set point may still show the replaced change's value (a partly made change has
+        // already changed it, and keeps the take-over)
+        if (replaces && replaced && !partly) {
+          this.device.log(`The restore of ${replaces} stays scheduled too`);
+          await this.save({ ...this.restores(), [replaces]: replaced });
+          this.schedule(replaces, replaced.until);
+        }
         this.schedule(kind, restore.until);
         throw error;
       }

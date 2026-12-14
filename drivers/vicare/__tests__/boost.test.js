@@ -1055,6 +1055,72 @@ describe('heating hot water once and the hot water boost on the same target (no 
     expect(device.getCapabilityValue(TARGET)).toBe(50);
   });
 
+  test('a take-over that may have taken effect keeps both restores; the boost restores its value when the write did not take', async () => {
+    const { device, timers } = await boiler();
+    const start = clock.now;
+    await boostsOf(device).boostHotWater(55, 60);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({
+      hotWater: { previous: 50, boosted: 55, until: start + 60 * MINUTE },
+      hotWaterOnce: {
+        previous: 50, boosted: 60, until: start + HEAT_ONCE_MAX_MINUTES * MINUTE, capability: TARGET,
+      },
+    });
+    expect(device.log).toHaveBeenCalledWith('The restore of hotWater stays scheduled too');
+    expect(device.getCapabilityValue(TARGET)).toBe(55);
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device)).toHaveLength(3);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a take-over that may have taken effect and did is restored by the change that took', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostHotWater(55, 60);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
+    // The next poll shows that the raise took effect
+    device.__values.set(TARGET, 60);
+    await later(timers, 60 * MINUTE);
+    expect(sent(device)).toHaveLength(2);
+    expect(device.log).toHaveBeenCalledWith('Hot water target was changed in the meantime, leaving it as it is');
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a boost taking over heating once that may have taken effect leaves heating once to restore its value', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).heatHotWaterOnce(60);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).boostHotWater(55, 30)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(Object.keys(device.getStoreValue(STORE_KEY)).sort()).toEqual(['hotWater', 'hotWaterOnce']);
+    expect(device.getCapabilityValue(TARGET)).toBe(60);
+    await later(timers, 30 * MINUTE);
+    expect(device.getCapabilityValue(TARGET)).toBe(60);
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a take-over whose raise went through keeps the take-over when the charge may have taken effect', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostHotWater(55, 60);
+    device.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(failedOnItsSide());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('Viessmann could not carry out the change right now');
+    expect(Object.keys(device.getStoreValue(STORE_KEY))).toEqual(['hotWaterOnce']);
+    expect(device.getCapabilityValue(TARGET)).toBe(60);
+    await later(timers, HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+  });
+
   test('with temperature 2 the two never take over from each other', async () => {
     const { device } = await heatPump();
     await boostsOf(device).boostHotWater(50, 60);

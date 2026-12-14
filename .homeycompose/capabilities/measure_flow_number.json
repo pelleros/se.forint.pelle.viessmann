@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Flow",
+    "de": "Durchfluss",
+    "nl": "Debiet",
+    "fr": "Débit",
+    "sv": "Flöde",
+    "pl": "Przepływ"
+  },
+  "units": {
+    "en": "l/h",
+    "de": "l/h",
+    "nl": "l/h",
+    "fr": "l/h",
+    "sv": "l/h",
+    "pl": "l/h"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "decimals": 0
+}

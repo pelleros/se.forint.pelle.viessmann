@@ -9,6 +9,7 @@ they need (see [Supported values per model](SUPPORTED-VALUES.md)).
 - [Hot water in the cheapest hours](#hot-water-in-the-cheapest-hours)
 - [Use your solar surplus](#use-your-solar-surplus)
 - [Away mode with the program picker](#away-mode-with-the-program-picker)
+- [Full heating once a week](#full-heating-once-a-week)
 - [Another pump that follows the circulation pump](#another-pump-that-follows-the-circulation-pump)
 - [A notification when the heating system reports a fault](#a-notification-when-the-heating-system-reports-a-fault)
 - [A notification when the water pressure drops](#a-notification-when-the-water-pressure-drops)
@@ -29,7 +30,10 @@ minutes, also when Homey restarts in between. If you change the set point yourse
 meantime, your change stays.
 
 Prefer a single charge over a higher set point? Use **Heat hot water now for a while** instead: it
-starts a one-time hot water charge, which ends by itself when the cylinder is hot.
+starts a one-time hot water charge, which ends by itself when the cylinder is hot. **Heat hot water
+once to … °C** does both: it raises the temperature the charge heats to (hot water temperature 2
+where your heating system has it), starts the charge, and puts the temperature back when the
+charge has ended.
 
 ## Use your solar surplus
 
@@ -66,6 +70,25 @@ Eco lowers the room temperature until you come back; choosing Normal ends eco an
 heating system's time program. The card offers only the programs your heating system lets a Flow
 switch to: where its program only follows the time program, it says so instead. For a longer trip, use **Start holiday program from … to …** with
 the dates of your trip, and **End holiday program** if you come back earlier.
+
+## Full heating once a week
+
+Heat the whole system through for a few hours once a week, for example together with a hot water
+hygiene run.
+
+| | Card |
+| --- | --- |
+| **When** | *Date & time* › The time is 02:00 |
+| **And** | *Date & time* › The day is Sunday |
+| **Then** | *ViCare* › **Change operating mode for a while**: Forced normal for 180 minutes |
+| **Then** | *ViCare* › **Run hot water hygiene now** |
+
+Forced normal heats to the normal room temperature whatever the time program says. After 180
+minutes the card puts the previous operating mode back, also when Homey restarts in between; if
+you change the mode yourself in the meantime, your change stays. The card offers only the modes
+your heating system has, and **End temporary changes** puts the mode back right away. A *ViCare –
+heating circuit (add-on)* device has the same cards for its own circuit. **Run hot water hygiene
+now** needs the hygiene function switched on in the ViCare app.
 
 ## Another pump that follows the circulation pump
 

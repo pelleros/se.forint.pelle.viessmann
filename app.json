@@ -1226,6 +1226,58 @@
           "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
           "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
         }
+      },
+      {
+        "id": "hot-water-hygiene-started",
+        "title": {
+          "en": "Hot water hygiene started",
+          "de": "Warmwasser-Hygiene gestartet",
+          "nl": "Hygiëne warm water gestart",
+          "fr": "Hygiène de l'eau chaude démarrée",
+          "sv": "Varmvattenhygienen startade",
+          "pl": "Higiena cwu rozpoczęła się"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_dhw_active.hygiene"
+          }
+        ],
+        "hint": {
+          "en": "The heating system started heating the hot water to its hygiene temperature.",
+          "de": "Die Heizung hat begonnen, das Warmwasser auf die Hygienetemperatur zu heizen.",
+          "nl": "De verwarming is begonnen het warme water op te warmen tot de hygiënetemperatuur.",
+          "fr": "Le chauffage a commencé à chauffer l'eau chaude à la température d'hygiène.",
+          "sv": "Värmesystemet började värma varmvattnet till hygientemperaturen.",
+          "pl": "Instalacja grzewcza zaczęła podgrzewać cwu do temperatury higieny."
+        }
+      },
+      {
+        "id": "hot-water-hygiene-stopped",
+        "title": {
+          "en": "Hot water hygiene stopped",
+          "de": "Warmwasser-Hygiene beendet",
+          "nl": "Hygiëne warm water gestopt",
+          "fr": "Hygiène de l'eau chaude terminée",
+          "sv": "Varmvattenhygienen slutade",
+          "pl": "Higiena cwu zakończyła się"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_dhw_active.hygiene"
+          }
+        ],
+        "hint": {
+          "en": "The hygiene run of the hot water ended.",
+          "de": "Der Hygienedurchlauf des Warmwassers ist zu Ende.",
+          "nl": "De hygiëneronde van het warme water is afgelopen.",
+          "fr": "Le cycle d'hygiène de l'eau chaude est terminé.",
+          "sv": "Varmvattnets hygienkörning är klar.",
+          "pl": "Cykl higieny cwu zakończył się."
+        }
       }
     ],
     "conditions": [
@@ -2227,6 +2279,40 @@
           "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
           "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
         }
+      },
+      {
+        "id": "hot-water-hygiene-is-running",
+        "title": {
+          "en": "Hot water hygiene !{{is|is not}} running",
+          "de": "Warmwasser-Hygiene !{{läuft|läuft nicht}}",
+          "nl": "Hygiëne warm water !{{loopt|loopt niet}}",
+          "fr": "L'hygiène de l'eau chaude !{{est|n'est pas}} en cours",
+          "sv": "Varmvattenhygienen !{{pågår|pågår inte}}",
+          "pl": "Higiena cwu !{{trwa|nie trwa}}"
+        },
+        "titleFormatted": {
+          "en": "Hot water hygiene !{{is|is not}} running",
+          "de": "Warmwasser-Hygiene !{{läuft|läuft nicht}}",
+          "nl": "Hygiëne warm water !{{loopt|loopt niet}}",
+          "fr": "L'hygiène de l'eau chaude !{{est|n'est pas}} en cours",
+          "sv": "Varmvattenhygienen !{{pågår|pågår inte}}",
+          "pl": "Higiena cwu !{{trwa|nie trwa}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_dhw_active.hygiene"
+          }
+        ],
+        "hint": {
+          "en": "Uses the last update from Viessmann, which can be a few minutes old. Not running while the hygiene function is switched off in the ViCare app.",
+          "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann. Läuft nicht, solange die Hygienefunktion in der ViCare-App ausgeschaltet ist.",
+          "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn. Loopt niet zolang de hygiënefunctie in de ViCare-app uit staat.",
+          "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes. N'est pas en cours tant que la fonction hygiène est désactivée dans l'application ViCare.",
+          "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal. Pågår inte så länge hygienfunktionen är avstängd i ViCare-appen.",
+          "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut. Nie trwa, dopóki funkcja higieny jest wyłączona w aplikacji ViCare."
+        }
       }
     ],
     "actions": [
@@ -2336,6 +2422,109 @@
           "fr": "Propose uniquement les programmes de ce circuit de chauffage. Confort et éco sont activés ; l'un arrête l'autre. Normal et réduit suivent le programme horaire du circuit : en choisir un arrête confort ou éco.",
           "sv": "Visar bara de program värmekretsen har. Komfortdrift och spardrift slås på; det ena avslutar det andra. Normal och sänkt följer kretsens tidsprogram, så att välja något av dem avslutar komfortdrift eller spardrift.",
           "pl": "Pokazuje tylko programy, które ma ten obieg grzewczy. Programy komfortowy i eko się włącza; włączenie jednego kończy drugi. Normalny i zredukowany działają według programu czasowego obiegu, więc wybranie jednego z nich kończy program komfortowy lub eko."
+        }
+      },
+      {
+        "id": "boost-circuit-operating-mode",
+        "title": {
+          "en": "Change operating mode for a while",
+          "de": "Betriebsart vorübergehend ändern",
+          "nl": "Bedrijfsmodus tijdelijk wijzigen",
+          "fr": "Changer temporairement le mode de fonctionnement",
+          "sv": "Byt driftläge tillfälligt",
+          "pl": "Tymczasowo zmień tryb pracy"
+        },
+        "titleFormatted": {
+          "en": "Change operating mode to [[mode]] for [[minutes]] minutes",
+          "de": "Betriebsart für [[minutes]] Minuten auf [[mode]] ändern",
+          "nl": "Bedrijfsmodus [[minutes]] minuten wijzigen naar [[mode]]",
+          "fr": "Changer le mode de fonctionnement en [[mode]] pendant [[minutes]] minutes",
+          "sv": "Byt driftläge till [[mode]] i [[minutes]] minuter",
+          "pl": "Zmień tryb pracy: [[mode]] na [[minutes]] min"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heating"
+          },
+          {
+            "name": "mode",
+            "type": "autocomplete",
+            "title": {
+              "en": "Mode",
+              "de": "Betriebsart",
+              "nl": "Modus",
+              "fr": "Mode",
+              "sv": "Läge",
+              "pl": "Tryb"
+            },
+            "placeholder": {
+              "en": "Choose a mode",
+              "de": "Betriebsart wählen",
+              "nl": "Kies een modus",
+              "fr": "Choisir un mode",
+              "sv": "Välj ett läge",
+              "pl": "Wybierz tryb"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "de": "Minuten",
+              "nl": "Minuten",
+              "fr": "Minutes",
+              "sv": "Minuter",
+              "pl": "Minuty"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Restores the previous mode afterwards, also after a restart of Homey. If the mode was changed in the meantime, it is left as it is. A new change extends the running one. Offers only the modes this heating circuit has, including forced normal and forced reduced where it has them. At most 12 per hour.",
+          "de": "Stellt danach die vorherige Betriebsart wieder her, auch nach einem Neustart von Homey. Wurde die Betriebsart inzwischen geändert, bleibt sie unverändert. Eine neue Änderung verlängert die laufende. Bietet nur die Betriebsarten dieses Heizkreises an, auch erzwungen normal und erzwungen reduziert, wenn er sie hat. Höchstens 12 pro Stunde.",
+          "nl": "Zet daarna de vorige modus terug, ook na een herstart van Homey. Is de modus intussen gewijzigd, dan blijft die staan. Een nieuwe wijziging verlengt de lopende. Biedt alleen de modi van dit verwarmingscircuit, ook geforceerd normaal en geforceerd verlaagd als het die heeft. Hoogstens 12 per uur.",
+          "fr": "Rétablit ensuite le mode précédent, même après un redémarrage de Homey. Si le mode a été modifié entre-temps, il est conservé. Une nouvelle modification prolonge celle en cours. Propose uniquement les modes de ce circuit de chauffage, y compris normal forcé et réduit forcé s'il les a. Au plus 12 par heure.",
+          "sv": "Återställer sedan det tidigare driftläget, även efter en omstart av Homey. Har driftläget ändrats under tiden lämnas det som det är. En ny ändring förlänger den pågående. Visar bara de lägen värmekretsen har, även tvingad normal och tvingad sänkt om den har dem. Högst 12 per timme.",
+          "pl": "Potem przywraca poprzedni tryb, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono tryb, pozostaje on bez zmian. Nowa zmiana wydłuża trwającą. Pokazuje tylko tryby, które ma ten obieg grzewczy, także wymuszony normalny i wymuszony zredukowany, jeśli je ma. Najwyżej 12 na godzinę."
+        }
+      },
+      {
+        "id": "end-circuit-boosts",
+        "title": {
+          "en": "End temporary changes",
+          "de": "Vorübergehende Änderungen beenden",
+          "nl": "Tijdelijke wijzigingen beëindigen",
+          "fr": "Terminer les modifications temporaires",
+          "sv": "Avsluta tillfälliga ändringar",
+          "pl": "Zakończ tymczasowe zmiany"
+        },
+        "titleFormatted": {
+          "en": "End temporary changes",
+          "de": "Vorübergehende Änderungen beenden",
+          "nl": "Tijdelijke wijzigingen beëindigen",
+          "fr": "Terminer les modifications temporaires",
+          "sv": "Avsluta tillfälliga ändringar",
+          "pl": "Zakończ tymczasowe zmiany"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heating"
+          }
+        ],
+        "hint": {
+          "en": "Restores right away what the temporary cards of this heating circuit changed. Settings that were changed in the meantime are left as they are.",
+          "de": "Stellt sofort wieder her, was die vorübergehenden Karten dieses Heizkreises geändert haben. Inzwischen geänderte Einstellungen bleiben unverändert.",
+          "nl": "Zet meteen terug wat de tijdelijke kaarten van dit verwarmingscircuit hebben gewijzigd. Instellingen die intussen zijn gewijzigd, blijven staan.",
+          "fr": "Rétablit immédiatement ce que les cartes temporaires de ce circuit de chauffage ont modifié. Les réglages modifiés entre-temps sont conservés.",
+          "sv": "Återställer direkt det som värmekretsens tillfälliga kort ändrade. Inställningar som ändrats under tiden lämnas som de är.",
+          "pl": "Od razu przywraca to, co zmieniły karty tymczasowe tego obiegu grzewczego. Ustawienia zmienione w międzyczasie pozostają bez zmian."
         }
       },
       {
@@ -3058,6 +3247,124 @@
         }
       },
       {
+        "id": "heat-hot-water-once",
+        "title": {
+          "en": "Heat hot water once",
+          "de": "Warmwasser einmalig aufheizen",
+          "nl": "Warm water eenmalig opwarmen",
+          "fr": "Chauffer l'eau chaude une fois",
+          "sv": "Värm varmvatten en gång",
+          "pl": "Podgrzej cwu jednorazowo"
+        },
+        "titleFormatted": {
+          "en": "Heat hot water once to [[temperature]] °C",
+          "de": "Warmwasser einmalig auf [[temperature]] °C aufheizen",
+          "nl": "Warm water eenmalig opwarmen tot [[temperature]] °C",
+          "fr": "Chauffer l'eau chaude une fois à [[temperature]] °C",
+          "sv": "Värm varmvatten en gång till [[temperature]] °C",
+          "pl": "Podgrzej cwu jednorazowo do [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=thermostat_mode.hotWaterOneTimeCharge"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 10,
+            "max": 70,
+            "step": 1,
+            "title": {
+              "en": "Temperature",
+              "de": "Temperatur",
+              "nl": "Temperatuur",
+              "fr": "Température",
+              "sv": "Temperatur",
+              "pl": "Temperatura"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Sets hot water temperature 2 (on devices without it, the hot water set point) and starts a one-time charge. Once the charge has ended, or after 4 hours at the latest, the previous temperature is put back, also after a restart of Homey; if it was changed in the meantime, it is left as it is. A charge that already runs heats to the new temperature. At most 12 per hour.",
+          "de": "Setzt Warmwasser 2 (bei Geräten ohne, den Warmwasser-Sollwert) und startet eine einmalige Warmwasserbereitung. Sobald sie beendet ist, spätestens nach 4 Stunden, wird die vorherige Temperatur wiederhergestellt, auch nach einem Neustart von Homey; wurde sie inzwischen geändert, bleibt sie unverändert. Eine Bereitung, die schon läuft, heizt auf die neue Temperatur. Höchstens 12 pro Stunde.",
+          "nl": "Stelt warm water 2 in (op apparaten zonder, de doelwaarde van warm water) en start eenmalig opwarmen. Zodra dat klaar is, uiterlijk na 4 uur, wordt de vorige temperatuur teruggezet, ook na een herstart van Homey; is die intussen gewijzigd, dan blijft die staan. Opwarmen dat al loopt, warmt op tot de nieuwe temperatuur. Hoogstens 12 per uur.",
+          "fr": "Règle l'eau chaude 2 (sur les appareils qui n'en ont pas, la consigne d'eau chaude) et lance une charge unique. Dès que la charge est terminée, au plus tard après 4 heures, la température précédente est rétablie, même après un redémarrage de Homey ; si elle a été modifiée entre-temps, elle est conservée. Une charge déjà en cours chauffe à la nouvelle température. Au plus 12 par heure.",
+          "sv": "Ställer in varmvatten 2 (på enheter utan det, varmvattnets börvärde) och startar en engångsladdning. När laddningen är klar, senast efter 4 timmar, återställs den tidigare temperaturen, även efter en omstart av Homey; har den ändrats under tiden lämnas den som den är. En laddning som redan pågår värmer till den nya temperaturen. Högst 12 per timme.",
+          "pl": "Ustawia cwu 2 (w urządzeniach bez niej wymaganą temperaturę cwu) i uruchamia jednorazowy podgrzew. Po zakończeniu podgrzewu, najpóźniej po 4 godzinach, przywraca poprzednią temperaturę, także po ponownym uruchomieniu Homey; jeśli w międzyczasie ją zmieniono, pozostaje bez zmian. Podgrzew, który już trwa, grzeje do nowej temperatury. Najwyżej 12 na godzinę."
+        }
+      },
+      {
+        "id": "boost-operating-mode",
+        "title": {
+          "en": "Change operating mode for a while",
+          "de": "Betriebsart vorübergehend ändern",
+          "nl": "Bedrijfsmodus tijdelijk wijzigen",
+          "fr": "Changer temporairement le mode de fonctionnement",
+          "sv": "Byt driftläge tillfälligt",
+          "pl": "Tymczasowo zmień tryb pracy"
+        },
+        "titleFormatted": {
+          "en": "Change operating mode to [[mode]] for [[minutes]] minutes",
+          "de": "Betriebsart für [[minutes]] Minuten auf [[mode]] ändern",
+          "nl": "Bedrijfsmodus [[minutes]] minuten wijzigen naar [[mode]]",
+          "fr": "Changer le mode de fonctionnement en [[mode]] pendant [[minutes]] minutes",
+          "sv": "Byt driftläge till [[mode]] i [[minutes]] minuter",
+          "pl": "Zmień tryb pracy: [[mode]] na [[minutes]] min"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=thermostat_mode.heating"
+          },
+          {
+            "name": "mode",
+            "type": "autocomplete",
+            "title": {
+              "en": "Mode",
+              "de": "Modus",
+              "nl": "Modus",
+              "fr": "Mode",
+              "sv": "Läge",
+              "pl": "Tryb"
+            },
+            "placeholder": {
+              "en": "Choose a mode",
+              "de": "Modus wählen",
+              "nl": "Kies een modus",
+              "fr": "Choisir un mode",
+              "sv": "Välj ett läge",
+              "pl": "Wybierz tryb"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "de": "Minuten",
+              "nl": "Minuten",
+              "fr": "Minutes",
+              "sv": "Minuter",
+              "pl": "Minuty"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Restores the previous mode afterwards, also after a restart of Homey. If the mode was changed in the meantime, it is left as it is. A new change extends the running one. Offers only the modes this device has, including cooling where it can cool. At most 12 per hour.",
+          "de": "Stellt danach die vorherige Betriebsart wieder her, auch nach einem Neustart von Homey. Wurde die Betriebsart inzwischen geändert, bleibt sie unverändert. Eine neue Änderung verlängert die laufende. Bietet nur die Betriebsarten dieses Geräts an, auch Kühlen, wenn es kühlen kann. Höchstens 12 pro Stunde.",
+          "nl": "Zet daarna de vorige modus terug, ook na een herstart van Homey. Is de modus intussen gewijzigd, dan blijft die staan. Een nieuwe wijziging verlengt de lopende. Biedt alleen de modi van dit apparaat, ook koelen als het kan koelen. Hoogstens 12 per uur.",
+          "fr": "Rétablit ensuite le mode précédent, même après un redémarrage de Homey. Si le mode a été modifié entre-temps, il est conservé. Une nouvelle modification prolonge celle en cours. Propose uniquement les modes de cet appareil, y compris le refroidissement s'il peut refroidir. Au plus 12 par heure.",
+          "sv": "Återställer sedan det tidigare driftläget, även efter en omstart av Homey. Har driftläget ändrats under tiden lämnas det som det är. En ny ändring förlänger den pågående. Visar bara de lägen enheten har, även kyla om den kan kyla. Högst 12 per timme.",
+          "pl": "Potem przywraca poprzedni tryb, także po ponownym uruchomieniu Homey. Jeśli w międzyczasie zmieniono tryb, pozostaje on bez zmian. Nowa zmiana wydłuża trwającą. Pokazuje tylko tryby, które ma to urządzenie, także chłodzenie, jeśli urządzenie potrafi chłodzić. Najwyżej 12 na godzinę."
+        }
+      },
+      {
         "id": "end-boosts",
         "title": {
           "en": "End temporary changes",
@@ -3079,7 +3386,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=vicare&capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge"
+            "filter": "driver_id=vicare&capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge|thermostat_mode.heating"
           }
         ],
         "hint": {
@@ -3685,6 +3992,40 @@
           "fr": "De combien l'eau chaude peut refroidir sous sa température cible avant d'être réchauffée.",
           "sv": "Hur mycket varmvattnet får svalna under måltemperaturen innan det värms igen.",
           "pl": "O ile ciepła woda użytkowa może ostygnąć poniżej temperatury wymaganej, zanim zostanie ponownie podgrzana."
+        }
+      },
+      {
+        "id": "run-hot-water-hygiene",
+        "title": {
+          "en": "Run hot water hygiene now",
+          "de": "Warmwasser-Hygiene jetzt starten",
+          "nl": "Hygiëne warm water nu starten",
+          "fr": "Lancer l'hygiène de l'eau chaude maintenant",
+          "sv": "Kör varmvattenhygien nu",
+          "pl": "Uruchom teraz higienę cwu"
+        },
+        "titleFormatted": {
+          "en": "Run hot water hygiene now",
+          "de": "Warmwasser-Hygiene jetzt starten",
+          "nl": "Hygiëne warm water nu starten",
+          "fr": "Lancer l'hygiène de l'eau chaude maintenant",
+          "sv": "Kör varmvattenhygien nu",
+          "pl": "Uruchom teraz higienę cwu"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vicare&capabilities=measure_dhw_active.hygiene"
+          }
+        ],
+        "hint": {
+          "en": "Heats the hot water once to the hygiene temperature set on the heating system; the run ends by itself. Works only while the hygiene function is switched on in the ViCare app. At most 12 per hour.",
+          "de": "Heizt das Warmwasser einmal auf die an der Heizung eingestellte Hygienetemperatur; der Durchlauf endet von selbst. Funktioniert nur, solange die Hygienefunktion in der ViCare-App eingeschaltet ist. Höchstens 12 pro Stunde.",
+          "nl": "Warmt het warme water één keer op tot de hygiënetemperatuur die op de verwarming is ingesteld; dit stopt vanzelf. Werkt alleen zolang de hygiënefunctie in de ViCare-app aan staat. Hoogstens 12 per uur.",
+          "fr": "Chauffe l'eau chaude une fois à la température d'hygiène réglée sur le chauffage ; le cycle s'arrête de lui-même. Fonctionne uniquement tant que la fonction hygiène est activée dans l'application ViCare. Au plus 12 par heure.",
+          "sv": "Värmer varmvattnet en gång till hygientemperaturen som är inställd på värmesystemet; körningen slutar av sig själv. Fungerar bara så länge hygienfunktionen är påslagen i ViCare-appen. Högst 12 per timme.",
+          "pl": "Jednorazowo podgrzewa cwu do temperatury higieny ustawionej w instalacji grzewczej; cykl kończy się sam. Działa tylko wtedy, gdy funkcja higieny jest włączona w aplikacji ViCare. Najwyżej 12 na godzinę."
         }
       }
     ]
@@ -4993,23 +5334,6 @@
       "uiQuickAction": false,
       "uiState": false,
       "icon": "/assets/pump.svg"
-    },
-    "measure_scop_number": {
-      "type": "number",
-      "title": {
-        "en": "Seasonal efficiency (SCOP)",
-        "de": "Saisonale Leistungszahl (SCOP)",
-        "nl": "Seizoensrendement (SCOP)",
-        "fr": "Rendement saisonnier (SCOP)",
-        "sv": "Säsongsverkningsgrad (SCOP)",
-        "pl": "SCOP"
-      },
-      "getable": true,
-      "setable": false,
-      "insights": true,
-      "uiComponent": "sensor",
-      "decimals": 1,
-      "icon": "/assets/cop.svg"
     },
     "measure_something_active": {
       "type": "boolean",

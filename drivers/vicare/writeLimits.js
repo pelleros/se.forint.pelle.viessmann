@@ -49,6 +49,9 @@ const WRITE_LIMITS = Object.freeze({
   heatingCurve: 12,
   hotWaterBoost: 12,
   hotWaterCharge: 12,
+  hotWaterHygiene: 12,
+  operatingModeBoost: 12,
+  hotWaterOnce: 12,
   command: 30,
 });
 

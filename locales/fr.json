@@ -194,6 +194,7 @@
     "no_program_to_choose": "Le programme de ce chauffage suit son programme horaire : un Flow ne peut pas le changer.",
     "mode_not_available": "Cet appareil n'a pas de mode de fonctionnement pour cela.",
     "holiday_invalid_date": "Saisissez les dates de vacances au format JJ-MM-AAAA.",
-    "holiday_end_before_start": "Le programme vacances doit se terminer après son début."
+    "holiday_end_before_start": "Le programme vacances doit se terminer après son début.",
+    "hygiene_switched_off": "La fonction hygiène de l'eau chaude est désactivée. Activez-la d'abord dans l'application ViCare."
   }
 }

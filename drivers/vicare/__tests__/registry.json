@@ -27,6 +27,7 @@
     "measure_curve_number.circuit0Shift",
     "measure_curve_number.circuit0Slope",
     "measure_dhw_active.charging",
+    "measure_dhw_active.hygiene",
     "measure_frost_active.circuit0",
     "measure_fuelcell_number.operationHours",
     "measure_fuelcell_number.productionHours",
@@ -228,6 +229,9 @@
       "holiday-is-active": {
         "args": {}
       },
+      "hot-water-hygiene-is-running": {
+        "args": {}
+      },
       "circuit-operating-mode-is": {
         "args": {
           "mode": {
@@ -337,6 +341,23 @@
           }
         }
       },
+      "heat-hot-water-once": {
+        "args": {
+          "temperature": {
+            "type": "number"
+          }
+        }
+      },
+      "boost-operating-mode": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        }
+      },
       "end-boosts": {
         "args": {}
       },
@@ -425,6 +446,9 @@
           }
         }
       },
+      "run-hot-water-hygiene": {
+        "args": {}
+      },
       "set-circuit-operating-mode": {
         "args": {
           "mode": {
@@ -438,6 +462,19 @@
             "type": "autocomplete"
           }
         }
+      },
+      "boost-circuit-operating-mode": {
+        "args": {
+          "mode": {
+            "type": "autocomplete"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        }
+      },
+      "end-circuit-boosts": {
+        "args": {}
       }
     },
     "triggers": {
@@ -541,6 +578,12 @@
           "programText": "string"
         }
       },
+      "hot-water-hygiene-started": {
+        "args": {}
+      },
+      "hot-water-hygiene-stopped": {
+        "args": {}
+      },
       "circuit-operating-mode-changed": {
         "args": {},
         "tokens": {
@@ -579,7 +622,7 @@
       "class": "thermostat",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-circuit-<part>",
       "capabilities": ["target_temperature", "measure_temperature", "thermostat_mode", "thermostat_mode.heating", "thermostat_mode.heatingProgram"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "heatingCircuitId", "features", "constraints", "commandMetadata", "operatingModes", "version", "ownHistory", "boostRestores"]
     },
     "hot-water": {
       "class": "thermostat",

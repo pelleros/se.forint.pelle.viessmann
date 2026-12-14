@@ -105,11 +105,12 @@ describe('Config funktioner', () => {
           },
           capabilityOptions: {
             title: {
-              en: 'Room',
-              de: 'Raum-Solltemperatur',
-              nl: 'Gewenste kamertemperatuur',
-              fr: 'Température ambiante souhaitée',
-              sv: 'Önskad rumstemperatur',
+              en: 'Room – Normal',
+              de: 'Raum – Normal',
+              nl: 'Kamer – Normaal',
+              fr: 'Ambiance – Normal',
+              sv: 'Rum – Normal',
+              pl: 'Pomieszczenie – Normalna',
             },
             units: '°C',
             min: 10,
@@ -740,7 +741,7 @@ describe('Config funktioner', () => {
           command: { name: 'setTemperature', parameterMapping: { value: 'targetTemperature' } },
           capabilityOptions: {
             title: {
-              en: 'Reduced', de: 'Reduzierte Temperatur', nl: 'Verlaagde temperatuur', fr: 'Température réduite', sv: 'Sänkt temperatur',
+              en: 'Room – Reduced', de: 'Raum – Reduziert', nl: 'Kamer – Verlaagd', fr: 'Ambiance – Réduit', sv: 'Rum – Sänkt', pl: 'Pomieszczenie – Zredukowana',
             },
             units: '°C',
             min: 10,
@@ -757,7 +758,7 @@ describe('Config funktioner', () => {
           command: { name: 'setTemperature', parameterMapping: { value: 'targetTemperature' } },
           capabilityOptions: {
             title: {
-              en: 'Comfort', de: 'Komforttemperatur', nl: 'Comforttemperatuur', fr: 'Température confort', sv: 'Komforttemperatur',
+              en: 'Room – Comfort', de: 'Raum – Komfort', nl: 'Kamer – Comfort', fr: 'Ambiance – Confort', sv: 'Rum – Komfort', pl: 'Pomieszczenie – Komfortowa',
             },
             units: '°C',
             min: 10,
@@ -1258,11 +1259,15 @@ describe('Running state texts', () => {
     expect(capability.insightsTitleFalse.en).toMatch(stopped);
   });
 
-  // The sub-capabilities of the new on/off states (pumps, frost protection, hot water charging)
-  // name themselves on the timeline, in every app language
-  const subStates = Object.values(config.FEATURES)
-    .flatMap((feature) => feature.capabilities)
+  // The sub-capabilities of the new on/off states (pumps, frost protection, hot water charging and
+  // hygiene) name themselves on the timeline, in every app language
+  const subStates = [...Object.values(config.FEATURES).flatMap((feature) => feature.capabilities), ...config.DERIVED]
     .filter((capability) => /^measure_(pump|frost|dhw)_active\./.test(capability.capabilityName));
+
+  test('the hot water states include the hygiene function', () => {
+    expect(subStates.map((capability) => capability.capabilityName))
+      .toEqual(expect.arrayContaining(['measure_dhw_active.charging', 'measure_dhw_active.hygiene']));
+  });
 
   test.each(subStates.map((capability) => [capability.capabilityName, capability.capabilityOptions]))(
     '%s has its title and timeline texts in every app language',

@@ -194,6 +194,7 @@
     "no_program_to_choose": "Det här värmesystemets program följer tidsprogrammet: ett flöde kan inte byta det.",
     "mode_not_available": "Enheten har inget driftläge för det.",
     "holiday_invalid_date": "Ange semesterdatumen som DD-MM-ÅÅÅÅ.",
-    "holiday_end_before_start": "Semesterprogrammet måste sluta efter att det har börjat."
+    "holiday_end_before_start": "Semesterprogrammet måste sluta efter att det har börjat.",
+    "hygiene_switched_off": "Varmvattnets hygienfunktion är avstängd. Slå på den i ViCare-appen först."
   }
 }

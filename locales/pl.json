@@ -194,6 +194,7 @@
     "no_program_to_choose": "Program tej instalacji grzewczej działa według programu czasowego: Flow nie może go zmienić.",
     "mode_not_available": "To urządzenie nie ma trybu pracy do tego.",
     "holiday_invalid_date": "Wpisz daty programu wakacyjnego w formacie DD-MM-RRRR.",
-    "holiday_end_before_start": "Program wakacyjny musi się kończyć po swoim rozpoczęciu."
+    "holiday_end_before_start": "Program wakacyjny musi się kończyć po swoim rozpoczęciu.",
+    "hygiene_switched_off": "Funkcja higieny cwu jest wyłączona. Najpierw włącz ją w aplikacji ViCare."
   }
 }

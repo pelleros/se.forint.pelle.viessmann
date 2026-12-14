@@ -1119,7 +1119,7 @@ test('the extra drivers\' pairing views are byte-identical copies of their canon
   if (stale.length > 0) throw new Error(`Pairing views out of date:\n  ${stale.join('\n  ')}`);
 });
 
-test('an extra device paired with the longer set point titles gets the short ones on its next start', async () => {
+test('an extra device paired with earlier set point titles gets the current ones on its next start', async () => {
   const setup = extraHomey();
   const client = fixtureClient(findFixtureDevice('pyvicare/Vitocal250A_TwoCircuits').features);
   const [entry] = entries('hotWater', 'pyvicare/Vitocal250A_TwoCircuits');
@@ -1127,8 +1127,17 @@ test('an extra device paired with the longer set point titles gets the short one
   paired.capabilitiesOptions.target_temperature.title = { en: 'Hot water set point', sv: 'Börvärde varmvatten' };
   const device = await addExtraDevice(setup, 'hotWater', paired, client);
   expect(device.getCapabilityOptions('target_temperature').title).toMatchObject({ en: 'Hot water', sv: 'Varmvatten' });
+  // A heating circuit paired before 2.1.0: the room set point was "Room"
   const [circuit] = entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits');
-  expect(circuit.capabilitiesOptions.target_temperature.title).toMatchObject({ en: 'Room', sv: 'Rum' });
+  expect(circuit.capabilitiesOptions.target_temperature.title).toMatchObject({ en: 'Room – Normal', sv: 'Rum – Normal' });
+  const pairedCircuit = JSON.parse(JSON.stringify(circuit));
+  pairedCircuit.capabilitiesOptions.target_temperature.title = {
+    en: 'Room', de: 'Raum', nl: 'Kamer', fr: 'Ambiance', sv: 'Rum', pl: 'Pomieszczenie',
+  };
+  const circuitDevice = await addExtraDevice(setup, 'circuit', pairedCircuit, client);
+  expect(circuitDevice.getCapabilityOptions('target_temperature').title).toEqual({
+    en: 'Room – Normal', de: 'Raum – Normal', nl: 'Kamer – Normaal', fr: 'Ambiance – Normal', sv: 'Rum – Normal', pl: 'Pomieszczenie – Normalna',
+  });
 });
 
 test('a hot water write that did not take is reported with its unit', async () => {

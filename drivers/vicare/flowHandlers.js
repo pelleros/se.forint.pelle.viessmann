@@ -52,6 +52,7 @@ const featureCards = require('./featureCards');
 const { userError } = require('./userErrors');
 const { featureMapper } = require('./featureMapper');
 const holiday = require('./holiday');
+const { runHygiene } = require('./hygiene');
 
 /** @typedef {import('./flowCards').FlowCardMapping} FlowCardMapping */
 /** @typedef {Record<string, any> & { device: any }} CardArgs */
@@ -256,6 +257,9 @@ const ACTIONS = {
   boostHotWater: (args) => boostsOf(args.device).boostHotWater(Number(args.temperature), Number(args.minutes)),
   boostCurveShift: (args) => boostsOf(args.device).boostCurveShift(Number(args.change), Number(args.minutes)),
   boostHotWaterCharge: (args) => boostsOf(args.device).boostHotWaterCharge(Number(args.minutes)),
+  heatHotWaterOnce: (args) => boostsOf(args.device).heatHotWaterOnce(Number(args.temperature)),
+  // The mode chosen in the card's `argument` (an autocomplete of the device's own modes)
+  boostOperatingMode: async (args, mapping) => boostsOf(args.device).boostOperatingMode(chosenId(args, mapping), Number(args.minutes)),
   endBoosts: (args) => boostsOf(args.device).endAll(),
   readNumber: (args) => featureCards.readNumber(args.device, args.feature),
   readText: (args) => featureCards.readText(args.device, args.feature),
@@ -268,6 +272,7 @@ const ACTIONS = {
   },
   startHoliday: (args) => holiday.startHoliday(args.device, args.start, args.end),
   endHoliday: (args) => holiday.endHoliday(args.device),
+  runHygiene: (args) => runHygiene(args.device),
 };
 
 /**
@@ -281,6 +286,9 @@ const AUTOCOMPLETE = {
   runCommand: { arg: 'command', choices: (device, query) => featureCards.commandChoices(device, query) },
   chooseValue: {
     choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query, { choosable: mapping.choosable }),
+  },
+  boostOperatingMode: {
+    choices: (device, query, mapping) => capabilityChoices(device, /** @type {string} */ (mapping.capability), query),
   },
 };
 

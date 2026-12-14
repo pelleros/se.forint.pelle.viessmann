@@ -269,6 +269,65 @@ test('the daily figures use the device\'s poll interval: polled hourly, the midn
   expect(device.getCapabilityValue('measure_compressor_number.compressorStartsToday')).toBe(2);
 });
 
+describe('state that Homey failed to save', () => {
+  // The next setStoreValue of `key` fails once, as Homey's store may
+  function failOnce(device, key) {
+    const save = device.setStoreValue.getMockImplementation();
+    let failed = false;
+    device.setStoreValue.mockImplementation(async (name, value) => {
+      if (name === key && !failed) {
+        failed = true;
+        throw new Error('store failed');
+      }
+      return save(name, value);
+    });
+  }
+
+  test('a new fault still fires, and the known faults are saved again with the next poll', async () => {
+    const { device, events } = await createDevice();
+    failOnce(device, 'knownMessages');
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toEqual([['fault-reported', { code: 'F.160', priority: 'error' }]]);
+    expect(device.getStoreValue('knownMessages')).toBeUndefined();
+    expect(device.error).toHaveBeenCalledWith('Could not save knownMessages, saving again with the next poll:', expect.any(Error));
+
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toHaveLength(1);
+    expect(device.getStoreValue('knownMessages')).toEqual({ faults: ['F.160'], logbook: null, events: null });
+  });
+
+  test('the day\'s counters are saved again with the next poll, not only on the first of the day', async () => {
+    const { device } = await createDevice([PATHS.COMPRESSOR_STATS]);
+    const stats = (starts) => ({
+      feature: PATHS.COMPRESSOR_STATS, isEnabled: true, properties: { starts: { value: starts }, hours: { value: 100, unit: 'hour' } },
+    });
+    failOnce(device, 'dailyCounters');
+    await device.onFeaturesUpdated({ data: [stats(10)] });
+    expect(device.getStoreValue('dailyCounters')).toBeUndefined();
+    jest.setSystemTime(NOW + 2 * MINUTE);
+    await device.onFeaturesUpdated({ data: [stats(11)] });
+    expect(device.getStoreValue('dailyCounters')).toEqual(device.getMonitor().computed.dailyCounters);
+    expect(device.getStoreValue('dailyCounters')).not.toEqual({});
+  });
+
+  test('a unit Homey refuses does not stop the other values or the counters', async () => {
+    const { device } = await createDevice([PATHS.GAS_TOTAL, PATHS.COMPRESSOR_STATS]);
+    const setOptions = device.setCapabilityOptions.getMockImplementation();
+    device.setCapabilityOptions.mockImplementation(async (name, options) => {
+      if (name === 'measure_gas_yesterday.total') throw new Error('refused');
+      return setOptions(name, options);
+    });
+    await device.onFeaturesUpdated({
+      data: [gas('kilowattHour'), {
+        feature: PATHS.COMPRESSOR_STATS, isEnabled: true, properties: { starts: { value: 10 }, hours: { value: 100, unit: 'hour' } },
+      }],
+    });
+    expect(device.error).toHaveBeenCalledWith('Could not update the unit of measure_gas_yesterday.total:', expect.any(Error));
+    expect(device.getCapabilityValue('measure_gas_yesterday.total')).toBe(31);
+    expect(device.getStoreValue('dailyCounters')).toEqual(device.getMonitor().computed.dailyCounters);
+  });
+});
+
 test('gas yesterday takes the unit the device reports', async () => {
   const { device } = await createDevice();
   await device.onFeaturesUpdated({ data: [temperature(45), gas('kilowattHour')] });

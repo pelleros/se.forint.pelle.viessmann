@@ -78,6 +78,9 @@ class DeviceMonitor {
     this.computed = new ComputedValues({ dailyCounters: this.storeValue('dailyCounters') });
     this.faultLog = new FaultLog(known);
     this.eventPosition = eventPositionFrom(known?.events);
+    // What is known in memory but not stored yet, because a save failed: saved again with the
+    // next poll (or event log read), so that a restart does not lose it
+    this.unsaved = { knownMessages: false, dailyCounters: false };
     this.frozen = new FrozenValues();
     this.writes = new WriteChecks();
     /** @type {Map<string, { wanted: unknown, actual: unknown, at: number, restore?: boolean }>} */
@@ -118,7 +121,23 @@ class DeviceMonitor {
   }
 
   async saveKnownMessages() {
-    await this.device.setStoreValue('knownMessages', this.knownMessages());
+    await this.save('knownMessages', () => this.knownMessages());
+  }
+
+  /**
+   * Stores a value the monitor keeps in memory; a failure is logged and the value saved again
+   * the next time (`unsaved`), so that it does not stop the poll's triggers.
+   * @param {'knownMessages' | 'dailyCounters'} key
+   * @param {() => unknown} value
+   */
+  async save(key, value) {
+    try {
+      await this.device.setStoreValue(key, value());
+      this.unsaved[key] = false;
+    } catch (error) {
+      this.unsaved[key] = true;
+      this.device.error(`Could not save ${key}, saving again with the next poll:`, error);
+    }
   }
 
   /**
@@ -210,10 +229,10 @@ class DeviceMonitor {
     const { values, countersChanged } = this.computed.read(response, this.device.getRoles(), { now, timeZone: timeZoneOf(this.homey), pollInterval });
     for (const [name, { value, units }] of values) {
       if (!this.device.hasCapability(name)) continue;
-      if (units) await this.setUnits(name, units);
+      if (units) await this.safely(`unit of ${name}`, () => this.setUnits(name, units));
       await this.device.setCapabilityValueIfPossible(name, frozen && POWER_CAPABILITIES.includes(name) ? null : value, { trigger: triggers });
     }
-    if (countersChanged) await this.device.setStoreValue('dailyCounters', this.computed.dailyCounters);
+    if (countersChanged || this.unsaved.dailyCounters) await this.save('dailyCounters', () => this.computed.dailyCounters);
   }
 
   /**
@@ -250,7 +269,7 @@ class DeviceMonitor {
    */
   async applyStatus(response, now, triggers, frozenSince = this.frozen.update(response, now)) {
     const log = this.faultLog.read(response);
-    if (log.changed) await this.saveKnownMessages();
+    if (log.changed || this.unsaved.knownMessages) await this.saveKnownMessages();
     this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince };
     if (triggers) {
       for (const fault of log.newFaults) {
@@ -387,7 +406,7 @@ class DeviceMonitor {
       });
       const read = newEvents(response, this.device._deviceId, position, now - EVENT_TRIGGER_WINDOW * minutes * MINUTE);
       this.eventPosition = read.position;
-      if (read.changed) await this.saveKnownMessages();
+      if (read.changed || this.unsaved.knownMessages) await this.saveKnownMessages();
       for (const { code, ...event } of read.events.slice(-MAX_EVENT_TRIGGERS)) {
         const tokens = {
           description: event.description, type: event.type, active: event.active,

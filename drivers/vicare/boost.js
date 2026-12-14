@@ -60,6 +60,12 @@
 // charge is seen ended (valueChanged; also the first time after a restart) or after
 // HEAT_ONCE_MAX_MINUTES. When the set point was raised but the charge was refused, the set point
 // is restored right away.
+//
+// On a device without temperature 2, heating hot water once and the hot water boost change the
+// same set point. The one that starts while the other's restore is in effect (the set point shows
+// that restore's boosted value) takes the other's previous value and drops the other's restore,
+// so that one restore owns the set point and puts back the value from before either started
+// (handOver). When the new change is not made, the other's restore is put back as it was.
 
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
@@ -317,6 +323,20 @@ class BoostController {
   }
 
   /**
+   * The restore of another kind that changed the same set point, while it is in effect: the set
+   * point shows the value that kind set (see handOver at the top).
+   * @param {string} kind
+   * @param {string} capabilityName
+   * @param {any} current the set point's value now
+   * @returns {Restore | undefined}
+   */
+  setPointInEffect(kind, capabilityName, current) {
+    const restore = this.restores()[kind];
+    return restore && (restore.capability || HOT_WATER_TARGET) === capabilityName && current === restore.boosted
+      ? restore : undefined;
+  }
+
+  /**
    * Sets the hot water target to `temperature` for `minutes`, then restores the previous one.
    * @param {number} temperature
    * @param {number} minutes
@@ -327,7 +347,9 @@ class BoostController {
       // A boost still in effect is extended; after a change in the meantime this one starts anew
       const stored = this.restores().hotWater;
       const running = stored && current === stored.boosted ? stored : undefined;
-      const previous = running ? running.previous : current;
+      // Heating hot water once that raised the same target: this boost takes over its restore
+      const handOver = this.setPointInEffect('hotWaterOnce', HOT_WATER_TARGET, current);
+      const { previous } = running ?? handOver ?? { previous: current };
       if (typeof previous !== 'number' || typeof current !== 'number') throw userError(this.device, 'value_unknown');
       const write = capabilityWrite(HOT_WATER_TARGET, temperature);
       // The target shown may be behind the heating system: then it is sent (and restores nothing)
@@ -338,7 +360,7 @@ class BoostController {
       }
       await this.start('hotWater', { previous, boosted: temperature, until: this.endTime(running, minutes) }, async () => {
         if (changes) await writeCapability(this.device, HOT_WATER_TARGET, temperature);
-      });
+      }, { replaces: handOver && 'hotWaterOnce' });
     });
   }
 
@@ -456,7 +478,9 @@ class BoostController {
       // this one starts anew
       const stored = this.restores().hotWaterOnce;
       const running = stored && stored.capability === capabilityName && current === stored.boosted ? stored : undefined;
-      const previous = running ? running.previous : current;
+      // A hot water boost that raised the same target (no temperature 2): this takes over its restore
+      const handOver = this.setPointInEffect('hotWater', capabilityName, current);
+      const { previous } = running ?? handOver ?? { previous: current };
       if (typeof previous !== 'number' || typeof current !== 'number') throw userError(this.device, 'value_unknown');
       const write = capabilityWrite(capabilityName, temperature);
       const charge = capabilityWrite(HOT_WATER_CHARGE, 'activate');
@@ -486,7 +510,7 @@ class BoostController {
           throw error;
         }
         this.onceChargeStartedAt = this.now();
-      });
+      }, { replaces: handOver && 'hotWater' });
     });
   }
 
@@ -578,14 +602,24 @@ class BoostController {
    * the store goes back to what it was; except when the change may still have taken effect
    * (mayHaveTakenEffect): then the restore stays scheduled (it writes nothing when the boost
    * never took effect). A change of several writes calls `partlyMade` once a write went through:
-   * when a later one fails, the restore runs right away.
+   * when a later one fails, the restore runs right away. `replaces`: the kind whose restore this
+   * one takes over (handOver at the top), dropped with this one stored; when the change is not
+   * made, or only partly, it is put back, and a partly made change is restored to its value.
    * @param {string} kind
    * @param {Restore} restore
    * @param {(partlyMade: () => void) => Promise<void>} apply
+   * @param {{ replaces?: string | false }} [options]
    */
-  async start(kind, restore, apply) {
+  async start(kind, restore, apply, { replaces } = {}) {
     const before = this.restores()[kind];
-    await this.save({ ...this.restores(), [kind]: restore });
+    const replaced = replaces ? this.restores()[replaces] : undefined;
+    const stored = { ...this.restores(), [kind]: restore };
+    if (replaces && replaced) {
+      this.device.log(`The temporary change (${kind}) takes over the restore of ${replaces}`);
+      this.clearTimer(replaces);
+      delete stored[replaces];
+    }
+    await this.save(stored);
     let partly = false;
     try {
       await apply(() => {
@@ -597,15 +631,20 @@ class BoostController {
         this.schedule(kind, restore.until);
         throw error;
       }
+      const restores = this.restores();
+      if (replaces && replaced) restores[replaces] = replaced;
       if (partly) {
         this.device.log(`The temporary change (${kind}) was only partly made; restoring it`);
-        this.schedule(kind, this.now());
-        throw error;
+        // Back to the value the replaced change set, which then restores at its own time
+        if (replaces && replaced) restores[kind] = { ...restore, previous: replaced.boosted };
+      } else if (before) {
+        restores[kind] = before;
+      } else {
+        delete restores[kind];
       }
-      const restores = this.restores();
-      if (before) restores[kind] = before;
-      else delete restores[kind];
       await this.save(restores);
+      if (replaces && replaced) this.schedule(replaces, replaced.until);
+      if (partly) this.schedule(kind, this.now());
       throw error;
     }
     this.schedule(kind, restore.until);

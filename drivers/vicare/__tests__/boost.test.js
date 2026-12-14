@@ -929,6 +929,132 @@ describe('heating hot water once', () => {
   });
 });
 
+describe('heating hot water once and the hot water boost on the same target (no temperature 2)', () => {
+  const temperature = (value) => ['setTargetTemperature', { temperature: value }];
+  // A boiler poll with the charge running or not and the hot water target as given
+  const poll = (device, dump, { active, target }) => {
+    const response = JSON.parse(JSON.stringify(dump));
+    const feature = (path) => response.data.find((item) => item.feature === path);
+    feature('heating.dhw.oneTimeCharge').properties.active.value = active;
+    feature('heating.dhw.temperature.main').properties.value.value = target;
+    return device.onFeaturesUpdated(response, false);
+  };
+  // Homey restarts: a new device object with the same store, showing `values`
+  const restart = async (device, values) => {
+    const store = device.getStore();
+    boostsOf(device).stop();
+    const restarted = await boiler();
+    restarted.device.__store = { ...restarted.device.__store, ...store };
+    for (const [name, value] of Object.entries(values)) restarted.device.__values.set(name, value);
+    boostsOf(restarted.device).resume();
+    return restarted;
+  };
+
+  test('heating once after a boost takes over its restore and puts back the target from before both', async () => {
+    const { device } = await boiler();
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+    await boostsOf(device).boostHotWater(55, 180);
+    clock.now += 10 * MINUTE;
+    const { device: restarted, dump, timers } = await restart(device, { [TARGET]: 55 });
+
+    await boostsOf(restarted).heatHotWaterOnce(60);
+    expect(sent(restarted)).toEqual([temperature(60), ['activate', {}]]);
+    expect(restarted.getStoreValue(STORE_KEY)).toEqual({
+      hotWaterOnce: {
+        previous: 50, boosted: 60, until: clock.now + HEAT_ONCE_MAX_MINUTES * MINUTE, capability: TARGET,
+      },
+    });
+    expect(restarted.log).toHaveBeenCalledWith('The temporary change (hotWaterOnce) takes over the restore of hotWater');
+    expect(timers.timers.size).toBe(1);
+
+    clock.now += 20 * MINUTE;
+    await poll(restarted, dump, { active: true, target: 60 });
+    clock.now += 40 * MINUTE;
+    await poll(restarted, dump, { active: false, target: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(restarted).at(-1)).toEqual(temperature(50));
+    expect(restarted.getCapabilityValue(TARGET)).toBe(50);
+    expect(restarted.getStoreValue(STORE_KEY)).toEqual({});
+    expect(timers.timers.size).toBe(0);
+    // The boost's own end comes and goes without a write
+    await later(timers, 3 * 60 * MINUTE);
+    expect(sent(restarted)).toHaveLength(3);
+  });
+
+  test('a boost after heating once takes over its restore and puts back the target from before both', async () => {
+    const { device } = await boiler();
+    await boostsOf(device).heatHotWaterOnce(60);
+    clock.now += 10 * MINUTE;
+    const { device: restarted, dump, timers } = await restart(device, { [TARGET]: 60, [CHARGE]: 'activate' });
+
+    await boostsOf(restarted).boostHotWater(55, 30);
+    expect(sent(restarted)).toEqual([temperature(55)]);
+    expect(restarted.getStoreValue(STORE_KEY)).toEqual({ hotWater: { previous: 50, boosted: 55, until: clock.now + 30 * MINUTE } });
+    expect(timers.timers.size).toBe(1);
+
+    // The charge ends: nothing left that heating once would restore
+    clock.now += 10 * MINUTE;
+    await poll(restarted, dump, { active: false, target: 55 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(restarted)).toHaveLength(1);
+    await later(timers, 20 * MINUTE);
+    expect(sent(restarted)).toEqual([temperature(55), temperature(50)]);
+    expect(restarted.getCapabilityValue(TARGET)).toBe(50);
+    expect(restarted.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a target changed in the meantime is not taken over and is left as it is', async () => {
+    const { device } = await boiler();
+    await boostsOf(device).boostHotWater(55, 60);
+    device.__values.set(TARGET, 52);
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(Object.keys(device.getStoreValue(STORE_KEY)).sort()).toEqual(['hotWater', 'hotWaterOnce']);
+    expect(device.getStoreValue(STORE_KEY).hotWaterOnce.previous).toBe(52);
+    await boostsOf(device).endAll();
+    expect(device.getCapabilityValue(TARGET)).toBe(52);
+    expect(device.log).toHaveBeenCalledWith('Hot water target was changed in the meantime, leaving it as it is');
+  });
+
+  test('a take-over that is refused puts the other restore back as it was', async () => {
+    const { device, timers } = await boiler();
+    const start = clock.now;
+    await boostsOf(device).boostHotWater(55, 60);
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('HTTP 400');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({ hotWater: { previous: 50, boosted: 55, until: start + 60 * MINUTE } });
+    expect([...timers.timers.values()].map((timer) => timer.at)).toEqual([start + 60 * MINUTE]);
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+  });
+
+  test('a take-over only partly made goes back to the boosted target, which the boost restores at its time', async () => {
+    const { device, timers } = await boiler();
+    await boostsOf(device).boostHotWater(55, 60);
+    device.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(refused());
+    await expect(boostsOf(device).heatHotWaterOnce(60)).rejects.toThrow('HTTP 400');
+    await later(timers, 0);
+    expect(sent(device)).toEqual([temperature(55), temperature(60), ['activate', {}], temperature(55)]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({ hotWater: expect.objectContaining({ previous: 50, boosted: 55 }) });
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).at(-1)).toEqual(temperature(50));
+    expect(device.getCapabilityValue(TARGET)).toBe(50);
+  });
+
+  test('with temperature 2 the two never take over from each other', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).boostHotWater(50, 60);
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(device.getStoreValue(STORE_KEY)).toMatchObject({
+      hotWater: { previous: 45, boosted: 50 },
+      hotWaterOnce: { previous: 55, boosted: 60, capability: TARGET_2 },
+    });
+    await boostsOf(device).endAll();
+    expect([device.getCapabilityValue(TARGET), device.getCapabilityValue(TARGET_2)]).toEqual([45, 55]);
+  });
+});
+
 describe('ending boosts', () => {
   test('restores everything right away', async () => {
     const { device, timers } = await heatPump();

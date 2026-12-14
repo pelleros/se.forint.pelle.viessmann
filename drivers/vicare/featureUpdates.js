@@ -55,7 +55,7 @@ async function markSeen(device) {
  * meanwhile; that is logged instead of left unhandled.
  * @param {any} device the ViessmannDevice, or an extra device
  * @param {boolean} available
- * @param {unknown} [message]
+ * @param {string} [message] the text the device shows while unavailable
  */
 async function setAvailabilitySafely(device, available, message) {
   try {
@@ -114,7 +114,7 @@ async function applyResponse(device, rawResponse, extendedResponse, { triggers }
     await markSeen(device);
   } catch (error) {
     device.error('Error processing features update:', error);
-    await setAvailabilitySafely(device, false, error);
+    await setAvailabilitySafely(device, false, error instanceof Error ? error.message : String(error));
   }
 }
 

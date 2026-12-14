@@ -88,7 +88,7 @@ describe('a features response', () => {
   test('a response that is no feature list makes the device unavailable', async () => {
     const device = fakeDevice();
     await applyFeaturesResponse(device, { data: null }, false);
-    expect(device.setUnavailable).toHaveBeenCalledWith(expect.objectContaining({ message: 'Invalid features response: no feature list' }));
+    expect(device.setUnavailable).toHaveBeenCalledWith('Invalid features response: no feature list');
     expect(device.setAvailable).not.toHaveBeenCalled();
     expect(device.monitor.onResponse).not.toHaveBeenCalled();
   });

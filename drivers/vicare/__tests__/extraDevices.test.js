@@ -762,7 +762,8 @@ describe('writes', () => {
     // Heat while it heats: nothing to send
     await device.writeCapability('thermostat_mode', 'heat');
     expect(client.executeCommand).toHaveBeenCalledTimes(2);
-    await expect(device.writeCapability('thermostat_mode', 'auto')).rejects.toThrow();
+    // A mode the hot water does not have: in the user's language
+    await expect(device.writeCapability('thermostat_mode', 'auto')).rejects.toThrow(translate(undefined, 'flow.mode_not_available'));
 
     await device.__listeners.get('target_temperature')(50);
     expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({

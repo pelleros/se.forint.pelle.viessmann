@@ -43,7 +43,7 @@ test('the warning lists faults, frozen values and writes, or is empty', () => {
     }],
   });
   expect(text).toContain('F.160, F.454');
-  expect(text).toContain('26 Nov, 11:59');
+  expect(text).toContain('26 nov. 11:59');
   expect(text).toContain('48 °C instead of 50 °C');
   expect(warningText(homey, { faults: [], frozenSince: null, writes: [] })).toBe('');
 });

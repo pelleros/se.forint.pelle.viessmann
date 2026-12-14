@@ -128,7 +128,7 @@ describe('standard thermostat mode', () => {
   test('a mode the device does not have is refused in the user\'s language, and nothing is sent', async () => {
     const { device } = await pairedDevice('vitocal_222');
     await expect(device.writeCapability('thermostat_mode', 'cool')).rejects.toThrow(en.flow.mode_not_available);
-    await expect(device.writeCapability('thermostat_mode', 'party')).rejects.toThrow('Unknown thermostat mode: party');
+    await expect(device.writeCapability('thermostat_mode', 'party')).rejects.toThrow(en.flow.mode_not_available);
     expect(commandsSent(device)).toEqual([]);
   });
 

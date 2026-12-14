@@ -133,7 +133,8 @@ const standardModesFor = (operatingModes) => {
  * The command that sets the standard mode `value` on a device: the first Viessmann mode of
  * `write` the device has. A mode that already stands for the value stays (no command; sent again
  * when the mode shown may be behind the heating system, `context.shownMayBeBehind`). Throws an
- * error with code `mode_not_available` when the device has no such mode.
+ * error with code `mode_not_available` when the device has no such mode, or for a value that is no
+ * standard mode.
  * @param {string} value
  * @param {import('./types').DeviceContext} context
  * @param {string} modePath the feature path of the circuit's operating mode
@@ -141,7 +142,7 @@ const standardModesFor = (operatingModes) => {
  */
 function standardModeWrite(value, context, modePath) {
   const standard = STANDARD_MODES.find((mode) => mode.id === value);
-  if (!standard) throw new Error(`Unknown thermostat mode: ${value}`);
+  if (!standard) throw Object.assign(new Error(`Unknown thermostat mode: ${value}`), { code: 'mode_not_available' });
   const current = context.currentValue?.('thermostat_mode.heating');
   if (typeof current === 'string' && standard.read.includes(current)) {
     if (!context.shownMayBeBehind) return { commands: [], values: { thermostat_mode: value } };

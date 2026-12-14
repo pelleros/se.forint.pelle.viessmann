@@ -68,7 +68,7 @@ test('a value the curve already has is not sent and not counted while the curve 
   await expect(heatingCurve.writeCurve(device, { shift: -8, slope: 0.9 })).resolves.toBe(false);
   await expect(heatingCurve.adjustShift(device, 0)).resolves.toBe(false);
   expect(sent(device)).toEqual([]);
-  expect(device._writeLimiters).toBeUndefined();
+  expect(device._writeLimiters?.heatingCurve?.times ?? []).toEqual([]);
 });
 
 test('the same values are sent when the curve shown may be behind the heating system', async () => {
@@ -87,7 +87,7 @@ test('a value outside the device\'s limits is refused before anything is sent or
   await expect(heatingCurve.writeCurve(device, { shift: 41 })).rejects.toThrow('The value of shift is outside the range the heating system accepts.');
   await expect(heatingCurve.adjustShift(device, -8)).rejects.toThrow('The value of shift is outside the range the heating system accepts.');
   expect(sent(device)).toEqual([]);
-  expect(device._writeLimiters).toBeUndefined();
+  expect(device._writeLimiters?.heatingCurve?.times ?? []).toEqual([]);
 });
 
 test('at most 12 changes per hour; the next one says when it is possible again', async () => {

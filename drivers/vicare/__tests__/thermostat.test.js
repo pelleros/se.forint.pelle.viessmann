@@ -128,7 +128,7 @@ describe('standard thermostat mode', () => {
   test('a mode the device does not have is refused in the user\'s language, and nothing is sent', async () => {
     const { device } = await pairedDevice('vitocal_222');
     await expect(device.writeCapability('thermostat_mode', 'cool')).rejects.toThrow(en.flow.mode_not_available);
-    await expect(device.writeCapability('thermostat_mode', 'party')).rejects.toThrow('Unknown thermostat mode: party');
+    await expect(device.writeCapability('thermostat_mode', 'party')).rejects.toThrow(en.flow.mode_not_available);
     expect(commandsSent(device)).toEqual([]);
   });
 
@@ -600,8 +600,10 @@ describe('writes and the account\'s allowance', () => {
       ['heating.circuits.0.operating.programs.comfort', 'deactivate', {}],
       [ECO_PROGRAM, 'activate', {}],
     ]);
-    // Nothing is shown as written: the next poll shows the program in effect
-    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    // The program shows as unknown until a poll shows the one in effect; the device then finishes
+    // the switch (boost.js)
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(device.getStoreValue('boostRestores')).toEqual({ programSwitch: expect.objectContaining({ previous: 'comfort', boosted: 'eco', finish: true }) });
   });
 });
 

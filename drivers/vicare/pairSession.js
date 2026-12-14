@@ -30,7 +30,7 @@
 // specific messages and what the pairing log says about the account.
 
 const { translate, apiStateMessage } = require('../../lib/errorMessages');
-const { apiErrorState } = require('../../lib/apiError');
+const { apiErrorState, isAuthenticationFailure } = require('../../lib/apiError');
 const { collectReport, summarizeReport } = require('../../lib/report');
 const { isVerifiedClientId } = require('../../lib/verifiedClientId');
 
@@ -186,7 +186,9 @@ function pairedDevice(gateway, device, metadata, { name, version }) {
 }
 
 /**
- * The error to show while adding a device: a translated message for a known API state.
+ * The error to show while adding a device: a translated message for a known API state, or for a
+ * login Viessmann did not accept (the saved login of devices added before, or a new one), instead
+ * of the API's English text.
  * @param {any} homey
  * @param {any} error
  * @param {number} [now]
@@ -195,7 +197,13 @@ function pairedDevice(gateway, device, metadata, { name, version }) {
 function pairingError(homey, error, now = Date.now()) {
   const retryAt = Number.isFinite(error?.retryAfterMs) ? now + error.retryAfterMs : undefined;
   const message = apiStateMessage(homey, error, { retryAt, pairing: true });
-  return message ? new Error(message, { cause: error }) : error;
+  if (message) return new Error(message, { cause: error });
+  if (isAuthenticationFailure(error)) {
+    return Object.assign(new Error(translate(homey, 'pair.login_failed'), { cause: error }), {
+      status: error?.status, authenticationFailed: true,
+    });
+  }
+  return error;
 }
 
 /**

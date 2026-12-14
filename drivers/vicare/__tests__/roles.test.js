@@ -270,7 +270,7 @@ describe('inferred roles never remove capabilities', () => {
     expect(device.getCapabilityValue(COMPRESSOR_STARTS)).toBe(1200);
   });
 
-  test('a device with a role tag still loses a capability its role does not allow (as before)', async () => {
+  test('a device with a role tag keeps a capability its role does not allow, and logs it', async () => {
     const device = new ViessmannDevice();
     device._roles = ['type:boiler'];
     device._features = [PATHS.COMPRESSOR_STATS];
@@ -278,7 +278,9 @@ describe('inferred roles never remove capabilities', () => {
 
     await device.initializeCapabilities();
 
-    expect(device.hasCapability(COMPRESSOR_STARTS)).toBe(false);
+    expect(device.removeCapability).not.toHaveBeenCalled();
+    expect(device.getCapabilityValue(COMPRESSOR_STARTS)).toBe(1200);
+    expect(device.log).toHaveBeenCalledWith(`Kept capability: ${COMPRESSOR_STARTS} (no stored feature produces it)`);
   });
 
   test('a compressor list in a response adds the heat pump capabilities, and they survive a restart', async () => {

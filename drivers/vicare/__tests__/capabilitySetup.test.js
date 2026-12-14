@@ -58,13 +58,14 @@ function fakeDevice({
 }
 
 describe('capabilities', () => {
-  test('a stored feature adds its capability with its options first; a capability nothing produces is removed', async () => {
+  test('a stored feature adds its capability with its options first; a capability nothing produces stays and is logged', async () => {
     const device = fakeDevice({ features: [PATHS.HOT_WATER_TEMP], capabilities: [OUTSIDE] });
     await initializeCapabilities(device);
 
     expect(device.getCapabilities()).toContain(HOT_WATER);
-    expect(device.getCapabilities()).not.toContain(OUTSIDE);
-    expect(device.removeCapability).toHaveBeenCalledWith(OUTSIDE);
+    expect(device.getCapabilities()).toContain(OUTSIDE);
+    expect(device.removeCapability).not.toHaveBeenCalled();
+    expect(device.log).toHaveBeenCalledWith(`Kept capability: ${OUTSIDE} (no stored feature produces it)`);
     const optionsSet = device.setCapabilityOptions.mock.calls.findIndex(([name]) => name === HOT_WATER);
     const added = device.addCapability.mock.calls.findIndex(([name]) => name === HOT_WATER);
     expect(device.setCapabilityOptions.mock.invocationCallOrder[optionsSet]).toBeLessThan(device.addCapability.mock.invocationCallOrder[added]);
@@ -78,15 +79,56 @@ describe('capabilities', () => {
     expect(device.error).toHaveBeenCalledWith('No stored feature list, capabilities are left unchanged');
   });
 
-  test('roles that say what the device is remove what they do not allow; inferred roles only ever add', async () => {
-    const boiler = fakeDevice({ features: [PATHS.COMPRESSOR], roles: ['type:boiler'], capabilities: [COMPRESSOR] });
+  test('roles that say what the device is add only what they allow and remove nothing; inferred roles only ever add', async () => {
+    const boiler = fakeDevice({ features: [PATHS.COMPRESSOR], roles: ['type:boiler'] });
     await initializeCapabilities(boiler);
     expect(boiler.getCapabilities()).not.toContain(COMPRESSOR);
+    const keeps = fakeDevice({ features: [PATHS.COMPRESSOR], roles: ['type:boiler'], capabilities: [COMPRESSOR] });
+    await initializeCapabilities(keeps);
+    expect(keeps.getCapabilities()).toContain(COMPRESSOR);
+    expect(keeps.removeCapability).not.toHaveBeenCalled();
 
     // No role tag of its own: the stored feature keeps the capability, whatever roles are inferred
     const unknown = fakeDevice({ features: [PATHS.COMPRESSOR], roles: [], capabilities: [COMPRESSOR] });
     await initializeCapabilities(unknown);
     expect(unknown.getCapabilities()).toContain(COMPRESSOR);
+  });
+
+  test('removed: what an optional group turned off, and a standard thermostat whose set point is no room temperature', async () => {
+    const diagnostic = featureMapper.capabilitiesFor(Object.values(PATHS), ['type:heatpump'], ['diagnostic'])
+      .find(({ path }) => !featureMapper.isInEnabledGroup(path, []));
+    const off = fakeDevice({ features: [diagnostic.path], capabilities: [diagnostic.capability.capabilityName] });
+    await initializeCapabilities(off);
+    expect(off.removeCapability).toHaveBeenCalledWith(diagnostic.capability.capabilityName);
+    expect(off.log).toHaveBeenCalledWith(`Removed capability: ${diagnostic.capability.capabilityName} (its group is off)`);
+
+    // The normal program up to 80 °C without a heating curve or room sensor: boiler water
+    const boilerWater = fakeDevice({ features: [PATHS.HEATING_CIRCUIT_0_TARGET], capabilities: ['target_temperature'] });
+    boilerWater._constraints = { [PATHS.HEATING_CIRCUIT_0_TARGET]: { targetTemperature: { min: 20, max: 80 } } };
+    boilerWater._listeners = ['target_temperature', 'target_temperature.heating'];
+    await initializeCapabilities(boilerWater);
+    expect(boilerWater.getCapabilities()).not.toContain('target_temperature');
+    expect(boilerWater.getCapabilities()).toContain('target_temperature.heating');
+    expect(boilerWater.log).toHaveBeenCalledWith('Removed capability: target_temperature (not for this device)');
+    // Added again later, it gets its listener again
+    expect(boilerWater._listeners).toEqual(['target_temperature.heating']);
+  });
+
+  test('a retired capability is removed', async () => {
+    const device = fakeDevice({ features: [PATHS.COMPRESSOR], capabilities: ['measure_something_active.compressor'] });
+    await initializeCapabilities(device);
+    expect(device.getCapabilities()).not.toContain('measure_something_active.compressor');
+    expect(device.log).toHaveBeenCalledWith('Removed capability: measure_something_active.compressor (retired)');
+  });
+
+  test('a capability Homey refuses to remove is logged; the start goes on', async () => {
+    const diagnostic = featureMapper.capabilitiesFor(Object.values(PATHS), ['type:heatpump'], ['diagnostic'])
+      .find(({ path }) => !featureMapper.isInEnabledGroup(path, []));
+    const device = fakeDevice({ features: [diagnostic.path, PATHS.HOT_WATER_TEMP], capabilities: [diagnostic.capability.capabilityName] });
+    device.removeCapability.mockRejectedValueOnce(new Error('refused'));
+    await expect(initializeCapabilities(device)).resolves.toBeUndefined();
+    expect(device.error).toHaveBeenCalledWith(`Could not remove capability ${diagnostic.capability.capabilityName}:`, expect.any(Error));
+    expect(device.getCapabilities()).toContain(HOT_WATER);
   });
 
   test('a capability that cannot be added is logged and the others are still added', async () => {

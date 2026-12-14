@@ -27,14 +27,16 @@
 // 5 minutes, stays well below them. One sliding window per device and kind of write, per hour
 // (lib/rateLimiter.js), kept in memory.
 //
-// The caller runs takeWrite after its own checks pass and before it sends, so a refused value
-// never uses up a write. Restoring a temporary change does not call it: it must always happen.
-// A new kind of write is one entry in WRITE_LIMITS. A further reason to refuse a Flow card's
-// write is one more function in WRITE_CHECKS: it runs after the hourly limit and before the
-// write is counted, and refuses by throwing a userError. The Viessmann account's daily quota and
-// burst limit apply to every write, also from the device view, so they are in commands.js
+// A card runs its write in limitedWrite: refused at once when the hourly limit is reached, and
+// counted only when its first command is sent (commands.js → claimLimitedWrite, after the
+// command's own checks and the account's allowance), so a write refused before sending never
+// uses up one. A write that was sent counts, also when Viessmann refuses it: it used an API
+// call. One card write of several commands counts once. Restoring a temporary change is never
+// limited. A new kind of write is one entry in WRITE_LIMITS. The Viessmann account's daily quota
+// and burst limit apply to every write, also from the device view, so they are in commands.js
 // (writeQuota.js).
 
+const { AsyncLocalStorage } = require('async_hooks');
 const RateLimiter = require('../../lib/rateLimiter');
 const { tryAgainIn } = require('../../lib/errorMessages');
 const { userError } = require('./userErrors');
@@ -57,8 +59,11 @@ const WRITE_LIMITS = Object.freeze({
 
 /**
  * @typedef {import('./userErrors').MessageDevice & { _writeLimiters?: Record<string, RateLimiter> }} WriteDevice
- * @typedef {(device: WriteDevice, kind: string) => void} WriteCheck throws to refuse the write
+ * @typedef {{ device: WriteDevice, kind: string, now: () => number, counted: boolean }} LimitedWrite
  */
+
+/** @type {AsyncLocalStorage<LimitedWrite>} the card write a command is sent for */
+const limitedWrites = new AsyncLocalStorage();
 
 /**
  * The device's hourly window for `kind`.
@@ -76,24 +81,50 @@ function limiterFor(device, kind, now) {
 }
 
 /**
- * The checks every write must pass, in order, after the hourly limit.
- * @type {WriteCheck[]}
- */
-const WRITE_CHECKS = [];
-
-/**
- * Counts one write of `kind` for the device, or throws (counting nothing) when the device has
- * reached its hourly limit for that kind or one of WRITE_CHECKS refuses it.
+ * Throws the user's text, counting nothing, when the device has reached its hourly limit for
+ * `kind`.
  * @param {WriteDevice} device
  * @param {string} kind a key of WRITE_LIMITS
  * @param {() => number} [now]
  */
-function takeWrite(device, kind, now = Date.now) {
-  const limiter = limiterFor(device, kind, now);
-  const wait = limiter.waitTime();
+function checkWrite(device, kind, now = Date.now) {
+  const wait = limiterFor(device, kind, now).waitTime();
   if (wait > 0) throw userError(device, 'rate_limited', { limit: WRITE_LIMITS[kind], retry: tryAgainIn(device.homey, wait) });
-  for (const check of WRITE_CHECKS) check(device, kind);
-  limiter.take();
 }
 
-module.exports = { WRITE_LIMITS, WRITE_CHECKS, takeWrite };
+/**
+ * Runs a Flow card's write of `kind`: refused at once when the device has reached its hourly
+ * limit, and counted when `run` sends its first command (claimLimitedWrite).
+ * @template T
+ * @param {WriteDevice} device
+ * @param {string} kind a key of WRITE_LIMITS
+ * @param {() => Promise<T>} run
+ * @param {() => number} [now]
+ * @returns {Promise<T>}
+ */
+async function limitedWrite(device, kind, run, now = Date.now) {
+  checkWrite(device, kind, now);
+  return limitedWrites.run({
+    device, kind, now, counted: false,
+  }, run);
+}
+
+/**
+ * For commands.js, right before a command is sent: throws the user's text when the card write it
+ * belongs to has reached its hourly limit meanwhile; otherwise returns the function that counts
+ * that write (once per limitedWrite). Undefined outside a card write, or once it is counted.
+ * @returns {(() => void) | undefined}
+ */
+function claimLimitedWrite() {
+  const write = limitedWrites.getStore();
+  if (!write || write.counted) return undefined;
+  checkWrite(write.device, write.kind, write.now);
+  return () => {
+    limiterFor(write.device, write.kind, write.now).take();
+    write.counted = true;
+  };
+}
+
+module.exports = {
+  WRITE_LIMITS, checkWrite, limitedWrite, claimLimitedWrite,
+};

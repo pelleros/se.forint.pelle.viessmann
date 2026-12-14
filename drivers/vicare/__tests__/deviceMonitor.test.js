@@ -13,6 +13,7 @@ const ViessmannDevice = require('../device');
 const { PATHS } = require('../config');
 const { FROZEN_AFTER } = require('../frozenValues');
 const { REFRESH_INTERVAL } = require('../deviceMonitor');
+const pl = require('../../../locales/pl.json');
 
 const MINUTE = 60 * 1000;
 const NOW = Date.parse('2026-11-26T11:00:00Z');
@@ -114,11 +115,41 @@ describe('faults', () => {
     expect(events).toEqual([]);
   });
 
-  test('without triggers (switching circuits) nothing is fired, but the alarm still shows', async () => {
+  test('a logbook that was empty when first seen fires the trigger for its first entry, once', async () => {
+    const { device, events } = await createDevice([PATHS.HOT_WATER_TEMP, PATHS.LOGBOOK]);
+    const logbook = (...entries) => ({
+      feature: PATHS.LOGBOOK,
+      isEnabled: true,
+      properties: {
+        entries: {
+          type: 'array',
+          value: entries.map(([timestamp, event]) => ({
+            timestamp, event, actor: 'SEK_PUMPE1', status: 1, circuit: 'Heizkreis',
+          })),
+        },
+      },
+    });
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook()] });
+    expect(events).toEqual([]);
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook(['2026-11-26T10:58:00.000Z', 'Start'])] });
+    await device.onFeaturesUpdated({ data: [temperature(45), logbook(['2026-11-26T10:58:00.000Z', 'Start'])] });
+    expect(events).toEqual([['logbook-entry-added', {
+      event: 'Start', actor: 'SEK_PUMPE1', status: 1, circuit: 'Heizkreis',
+    }]]);
+  });
+
+  test('without triggers (switching circuits) nothing is fired, but the alarm still shows; the next poll reports the fault', async () => {
     const { device, events } = await createDevice();
     await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] }, false, { triggers: false });
     expect(events).toEqual([]);
     expect(device.getCapabilityValue('alarm_problem')).toBe(true);
+    expect(device.getStoreValue('knownMessages')).toBeUndefined();
+
+    // Faults are not per circuit: a new one is reported once, with the next poll
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toEqual([['fault-reported', { code: 'F.160', priority: 'error' }]]);
+    expect(device.homey.notifications.createNotification).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -268,6 +299,65 @@ test('the daily figures use the device\'s poll interval: polled hourly, the midn
   expect(device.getCapabilityValue('measure_compressor_number.compressorStartsToday')).toBe(2);
 });
 
+describe('state that Homey failed to save', () => {
+  // The next setStoreValue of `key` fails once, as Homey's store may
+  function failOnce(device, key) {
+    const save = device.setStoreValue.getMockImplementation();
+    let failed = false;
+    device.setStoreValue.mockImplementation(async (name, value) => {
+      if (name === key && !failed) {
+        failed = true;
+        throw new Error('store failed');
+      }
+      return save(name, value);
+    });
+  }
+
+  test('a new fault still fires, and the known faults are saved again with the next poll', async () => {
+    const { device, events } = await createDevice();
+    failOnce(device, 'knownMessages');
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toEqual([['fault-reported', { code: 'F.160', priority: 'error' }]]);
+    expect(device.getStoreValue('knownMessages')).toBeUndefined();
+    expect(device.error).toHaveBeenCalledWith('Could not save knownMessages, saving again with the next poll:', expect.any(Error));
+
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toHaveLength(1);
+    expect(device.getStoreValue('knownMessages')).toEqual({ faults: ['F.160'], logbook: null, events: null });
+  });
+
+  test('the day\'s counters are saved again with the next poll, not only on the first of the day', async () => {
+    const { device } = await createDevice([PATHS.COMPRESSOR_STATS]);
+    const stats = (starts) => ({
+      feature: PATHS.COMPRESSOR_STATS, isEnabled: true, properties: { starts: { value: starts }, hours: { value: 100, unit: 'hour' } },
+    });
+    failOnce(device, 'dailyCounters');
+    await device.onFeaturesUpdated({ data: [stats(10)] });
+    expect(device.getStoreValue('dailyCounters')).toBeUndefined();
+    jest.setSystemTime(NOW + 2 * MINUTE);
+    await device.onFeaturesUpdated({ data: [stats(11)] });
+    expect(device.getStoreValue('dailyCounters')).toEqual(device.getMonitor().computed.dailyCounters);
+    expect(device.getStoreValue('dailyCounters')).not.toEqual({});
+  });
+
+  test('a unit Homey refuses does not stop the other values or the counters', async () => {
+    const { device } = await createDevice([PATHS.GAS_TOTAL, PATHS.COMPRESSOR_STATS]);
+    const setOptions = device.setCapabilityOptions.getMockImplementation();
+    device.setCapabilityOptions.mockImplementation(async (name, options) => {
+      if (name === 'measure_gas_yesterday.total') throw new Error('refused');
+      return setOptions(name, options);
+    });
+    await device.onFeaturesUpdated({
+      data: [gas('kilowattHour'), {
+        feature: PATHS.COMPRESSOR_STATS, isEnabled: true, properties: { starts: { value: 10 }, hours: { value: 100, unit: 'hour' } },
+      }],
+    });
+    expect(device.error).toHaveBeenCalledWith('Could not update the unit of measure_gas_yesterday.total:', expect.any(Error));
+    expect(device.getCapabilityValue('measure_gas_yesterday.total')).toBe(31);
+    expect(device.getStoreValue('dailyCounters')).toEqual(device.getMonitor().computed.dailyCounters);
+  });
+});
+
 test('gas yesterday takes the unit the device reports', async () => {
   const { device } = await createDevice();
   await device.onFeaturesUpdated({ data: [temperature(45), gas('kilowattHour')] });
@@ -280,6 +370,13 @@ test('the health shows the last update and the last error', async () => {
   device.recordPollError(new Error('Viessmann HTTP 502: Bad gateway'));
   await device.onFeaturesUpdated({ data: [temperature(45)] });
   expect(device.getMonitor().health).toEqual({ lastUpdateAt: NOW, lastError: { message: 'Viessmann HTTP 502: Bad gateway', at: NOW } });
+});
+
+test('the health says Repair in Homey\'s language when only a new login helps', async () => {
+  const { device } = await createDevice();
+  device.homey.__ = (key) => key.split('.').reduce((node, part) => node?.[part], pl);
+  device.recordPollError(Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 }));
+  expect(device.getMonitor().health.lastError.message).toBe(pl.errors.repair);
 });
 
 describe('the maintenance action', () => {

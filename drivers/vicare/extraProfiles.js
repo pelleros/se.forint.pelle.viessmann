@@ -538,7 +538,7 @@ function shownFrom(kind, context, source, value) {
 function hotWaterModeFor(value, {
   current, lastOnMode, context, shownMayBeBehind = false,
 }) {
-  if (value !== 'heat' && value !== 'off') throw new Error(`Unknown thermostat mode: ${value}`);
+  if (value !== 'heat' && value !== 'off') throw Object.assign(new Error(`Unknown thermostat mode: ${value}`), { code: 'mode_not_available' });
   const modes = hotWaterModes(context);
   if (value === 'off') return current === HOT_WATER_OFF && !shownMayBeBehind ? null : HOT_WATER_OFF;
   if (typeof current === 'string' && current !== HOT_WATER_OFF) return shownMayBeBehind ? current : null;

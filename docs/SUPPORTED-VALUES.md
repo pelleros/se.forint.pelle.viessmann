@@ -166,6 +166,8 @@ Optional extra devices: 1 heating circuit, hot water.
 - Electricity yesterday, hot water (Viessmann)
 - Sort values
 
+With the device setting *Diagnostic values*: Volumetric flow.
+
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200
@@ -358,6 +360,8 @@ Optional extra devices: 2 heating circuits.
 - Electricity yesterday, hot water (Viessmann)
 - Sort values
 
+With the device setting *Diagnostic values*: Volumetric flow.
+
 Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S with Vitovent 300-W
@@ -546,7 +550,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -647,7 +651,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -703,7 +707,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
 Optional extra devices: 2 heating circuits, hot water.
 
@@ -760,7 +764,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
 Optional extra devices: 2 heating circuits, hot water.
 
@@ -805,6 +809,8 @@ Optional extra devices: 2 heating circuits, hot water.
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
 - Sort values
+
+With the device setting *Diagnostic values*: Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -858,7 +864,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF hot water
 - Sort values
 
-With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
+With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1806,7 +1812,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday, hot water (Viessmann)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water loading pump.
+With the device setting *Diagnostic values*: Hot water loading pump, Volumetric flow.
 
 Optional extra devices: 2 heating circuits, hot water.
 
@@ -1894,6 +1900,8 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
 - Sort values
+
+With the device setting *Diagnostic values*: Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -2029,7 +2037,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday, hot water (Viessmann)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature.
+With the device setting *Diagnostic values*: Hot water top temperature, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -2086,7 +2094,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday, hot water (Viessmann)
 - Sort values
 
-With the device setting *Diagnostic values*: Hot water top temperature, Secondary heating pump.
+With the device setting *Diagnostic values*: Hot water top temperature, Secondary heating pump, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 

@@ -15,6 +15,7 @@ const {
   AFTER_POLL_MS, HEAT_ONCE_MAX_MINUTES, POLL_WAIT_MS,
 } = require('../boost');
 const { userError } = require('../userErrors');
+const { featureMapper } = require('../featureMapper');
 const { SHIFT } = require('../heatingCurve');
 const { WRITE_LIMITS } = require('../writeLimits');
 const { ACTIONS, AUTOCOMPLETE } = require('../flowHandlers');
@@ -204,8 +205,18 @@ describe('hot water', () => {
     for (let i = 0; i < DAILY_LIMIT; i++) ApiQuota.for(device.homey).count(undefined, clock.now);
 
     await expect(boostsOf(device).boostHotWater(56, 30)).rejects.toThrow('API calls left today');
+    // The refused boost used none of the card's writes of the hour, the undo none either
+    expect(device._writeLimiters.hotWaterBoost.times).toHaveLength(1);
     await later(timers, 30 * MINUTE);
     expect(sent(device)).toEqual([['setTargetTemperature', { temperature: 55 }], ['setTargetTemperature', { temperature: 45 }]]);
+    expect(device._writeLimiters.hotWaterBoost.times).toHaveLength(1);
+  });
+
+  test('heating hot water once counts one write for its two commands', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(sent(device)).toHaveLength(2);
+    expect(device._writeLimiters.hotWaterOnce.times).toHaveLength(1);
   });
 });
 
@@ -1304,6 +1315,114 @@ describe('a restore after a change that may have taken effect (no clear answer)'
     expect(sent(device)).toHaveLength(1);
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
     expect(timers.timers.size).toBe(0);
+  });
+});
+
+describe('a program switch that stopped halfway', () => {
+  const PROGRAM = 'thermostat_mode.heatingProgram';
+  const COMFORT = 'heating.circuits.0.operating.programs.comfort';
+  const ECO = 'heating.circuits.0.operating.programs.eco';
+  const paths = (device) => device.oAuth2Client.executeCommand.mock.calls.map(([request]) => [request.feature, request.command]);
+  // Comfort → eco: comfort is ended, then eco fails to start
+  async function stoppedHalfway(error) {
+    const { device, timers, dump } = await heatPump();
+    // The command metadata of every feature, as read when the device was added
+    device._commands = featureMapper.updatedCommands(dump, device._commands);
+    watched(device);
+    device.__values.set(PROGRAM, 'comfort');
+    device.oAuth2Client.executeCommand.mockResolvedValueOnce({ data: { success: true } }).mockRejectedValueOnce(error);
+    await expect(device.writeCapability(PROGRAM, 'eco')).rejects.toMatchObject({ code: 'command_partly_done' });
+    return { device, timers };
+  }
+  // A poll shows the program a minute later
+  async function pollShows(device, timers, program) {
+    device.__values.set(PROGRAM, program);
+    clock.now += MINUTE;
+    polled(device);
+    await later(timers, POLL_WAIT_MS);
+  }
+
+  test('shows the program as unknown and finishes the switch once a poll shows the device between programs', async () => {
+    const { device, timers } = await stoppedHalfway(failedOnItsSide());
+    expect(device.getCapabilityValue(PROGRAM)).toBeNull();
+    expect(device.getStoreValue(STORE_KEY)).toEqual({
+      programSwitch: {
+        previous: 'comfort', boosted: 'eco', until: clock.now, uncertainAt: clock.now, circuit: '0', finish: true,
+      },
+    });
+    // Nothing is sent before a poll shows where the device is
+    await later(timers, 0);
+    expect(paths(device)).toHaveLength(2);
+
+    await pollShows(device, timers, 'normal');
+    expect(paths(device)).toEqual([[COMFORT, 'deactivate'], [ECO, 'activate'], [ECO, 'activate']]);
+    expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.log).toHaveBeenCalledWith('Finishing the program switch to eco');
+  });
+
+  test('brings the previous program back when Viessmann refused the second step', async () => {
+    const { device, timers } = await stoppedHalfway(refused());
+    expect(device.getStoreValue(STORE_KEY).programSwitch.finish).toBe(false);
+    await pollShows(device, timers, 'reduced');
+    expect(paths(device)).toEqual([[COMFORT, 'deactivate'], [ECO, 'activate'], [COMFORT, 'activate']]);
+    expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('a program shown by then is left as it is: the switch took effect, or someone chose one', async () => {
+    const { device, timers } = await stoppedHalfway(failedOnItsSide());
+    await pollShows(device, timers, 'eco');
+    expect(paths(device)).toHaveLength(2);
+    expect(device.log).toHaveBeenCalledWith('The program switch took effect after all');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+
+    const other = await stoppedHalfway(failedOnItsSide());
+    await pollShows(other.device, other.timers, 'comfort');
+    expect(paths(other.device)).toHaveLength(2);
+    expect(other.device.log).toHaveBeenCalledWith('The program was changed in the meantime, leaving it as it is');
+  });
+
+  test('a retry before the next poll sends only the step that is missing', async () => {
+    const { device } = await stoppedHalfway(failedOnItsSide());
+    await device.writeCapability(PROGRAM, 'eco');
+    expect(paths(device)).toEqual([[COMFORT, 'deactivate'], [ECO, 'activate'], [ECO, 'activate']]);
+  });
+
+  test('the follow-up is not refused by the account\'s allowance for writes', async () => {
+    const { device, timers } = await stoppedHalfway(failedOnItsSide());
+    const window = ApiQuota.for(device.homey).writeWindow(device.getStoreValue('OAuth2SessionId'), () => clock.now);
+    for (let i = 0; i < 40; i++) window.take();
+    expect(window.waitTime()).toBeGreaterThan(0);
+    await pollShows(device, timers, 'normal');
+    expect(paths(device)).toEqual([[COMFORT, 'deactivate'], [ECO, 'activate'], [ECO, 'activate']]);
+  });
+
+  test('a follow-up that is refused is given up and told as a change the heating system did not take', async () => {
+    const { device, timers } = await stoppedHalfway(failedOnItsSide());
+    device.oAuth2Client.executeCommand.mockRejectedValueOnce(refused());
+    await pollShows(device, timers, 'normal');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(notified(device)).toEqual([expect.stringContaining('did not take the change')]);
+  });
+
+  test('survives a restart, and is left alone on another heating circuit', async () => {
+    const { device, timers } = await stoppedHalfway(failedOnItsSide());
+    boostsOf(device).stop();
+    device._heatingCircuitId = 1;
+    boostsOf(device).resume();
+    await pollShows(device, timers, 'normal');
+    await later(timers, STARTUP_DELAY_MS);
+    expect(paths(device)).toHaveLength(2);
+    expect(device.log).toHaveBeenCalledWith('The program switch was made on another heating circuit, leaving it as it is');
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
+  test('only a program switch is followed up', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).partlyWritten('target_temperature.hotWater', 45, 50, new Error('x'));
+    await boostsOf(device).partlyWritten(PROGRAM, null, 'eco', new Error('x'));
+    expect(device.getStoreValue(STORE_KEY) ?? {}).toEqual({});
   });
 });
 

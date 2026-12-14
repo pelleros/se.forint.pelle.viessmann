@@ -28,8 +28,9 @@
 // values at once) or the generic command card. A command is checked against the device's
 // command metadata before it is sent, goes to the device's heating circuit, and a response with
 // `success: false` is an error. Errors keep the API's reason, status and Retry-After; a failure
-// on Viessmann's side (5xx) shows the user a text to try again later, the details stay in the
-// log, and the write is not sent again by itself. Anything
+// on Viessmann's side (5xx) shows the user a text to try again later, and an expired login the
+// Repair message in their language; the details stay in the log, and the write is not sent again
+// by itself. Anything
 // that must happen around every write belongs in sendFeatureCommand, so that capability
 // listeners and Flow cards get it alike: the account's allowance (writeQuota.js) and confirming
 // the written values on a later poll (deviceMonitor.js). A command the metadata says cannot run
@@ -40,8 +41,9 @@
 
 const validateCommand = require('../../lib/commandValidation');
 const { resolveCircuitPath } = require('./heatingCircuit');
-const { translate } = require('../../lib/errorMessages');
+const { translate, repairError } = require('../../lib/errorMessages');
 const { checkAccountWrites, takeAccountWrite } = require('./writeQuota');
+const { claimLimitedWrite } = require('./writeLimits');
 const { userError, userErrorFrom, isUserError } = require('./userErrors');
 const { noteCommand } = require('./writeLog');
 
@@ -152,7 +154,8 @@ const isServerError = (status) => typeof status === 'number' && status >= 500 &&
  * Viessmann error type/message), status and Retry-After. A refused write (403) can be a temporary
  * fault at Viessmann: nothing is removed for it. A failure on Viessmann's side (5xx) gets the
  * user's text that asks to try again later, and is not sent again by itself (a change that took
- * effect later would surprise); the log keeps the status and Viessmann's error.
+ * effect later would surprise); the log keeps the status and Viessmann's error. When only a new
+ * login helps, the user reads the Repair message in their language.
  * @param {CommandDevice} device
  * @param {unknown} error
  * @returns {Error & { status?: number, retryAfterMs?: number }}
@@ -160,6 +163,8 @@ const isServerError = (status) => typeof status === 'number' && status >= 500 &&
 function commandError(device, error) {
   device.error('Error executing command:', /** @type {any} */ (error)?.cause instanceof Error ? /** @type {any} */ (error).cause : error);
   if (isUserError(error)) return /** @type {Error} */ (error);
+  const repair = repairError(device.homey, error);
+  if (repair !== error) return Object.assign(repair, { retryAfterMs: /** @type {any} */ (error)?.retryAfterMs });
   const reason = error instanceof Error ? error.message : String(error);
   const status = /** @type {any} */ (error)?.status;
   if (isServerError(status)) {
@@ -196,13 +201,17 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
   } catch (error) {
     throw commandError(device, error);
   }
-  // After the checks, so that a refused value takes nothing from the account
+  // After the checks, so that a refused value takes nothing from the account or the Flow card's
+  // hourly limit (writeLimits.js); both count the write only when it is sent
+  let countLimitedWrite;
   try {
+    countLimitedWrite = restoring ? undefined : claimLimitedWrite();
     takeAccountWrite(device, { restoring });
   } catch (error) {
     device.error('Write refused:', error instanceof Error ? error.message : error);
     throw error;
   }
+  countLimitedWrite?.();
   // Sent although the metadata says it cannot run now, because the metadata may be out of date
   const doubted = device._commands?.[path]?.[command]?.isExecutable === false;
   // For the log line of a write from Homey (writeLog.js)
@@ -272,15 +281,16 @@ function partlyDoneError(device, error) {
  * so that it does not stop the write halfway (writeQuota.js); each still takes its own when it is
  * sent. `check` can refuse each command before it is sent. A command that fails after an earlier
  * one went through gets partlyDoneError. Once the last one succeeded, a later poll checks the
- * values in `confirm` (capability name → value).
+ * values in `confirm` (capability name → value). `restoring`: finishing or undoing a change
+ * (boost.js), which the account's allowance never refuses.
  * @param {CommandDevice} device
  * @param {{ path: string, command: string, parameters: Record<string, any> }[]} commands
  * @param {{ check?: (command: { path: string, command: string, parameters: Record<string, any> }) => void,
- *   confirm?: Record<string, any> }} [options]
+ *   confirm?: Record<string, any>, restoring?: boolean }} [options]
  * @returns {Promise<void>}
  */
-async function sendCommands(device, commands, { check, confirm = {} } = {}) {
-  if (commands.length > 1) {
+async function sendCommands(device, commands, { check, confirm = {}, restoring = false } = {}) {
+  if (commands.length > 1 && !restoring) {
     try {
       checkAccountWrites(device, commands.length);
     } catch (error) {
@@ -293,6 +303,7 @@ async function sendCommands(device, commands, { check, confirm = {} } = {}) {
       await sendFeatureCommand(device, entry.path, entry.command, entry.parameters, {
         check: check && (() => check(entry)),
         confirm: index === commands.length - 1 ? confirm : {},
+        restoring,
       });
     } catch (error) {
       if (index === 0) throw error;

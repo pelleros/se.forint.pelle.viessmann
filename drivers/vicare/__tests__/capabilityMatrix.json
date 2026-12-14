@@ -41,6 +41,7 @@
     "measure_electricity_yesterday.heating": {"title":{"en":"Electricity yesterday, heating (Viessmann)","de":"Strom gestern, Heizen (Viessmann)","nl":"Stroom gisteren, verwarming (Viessmann)","fr":"Électricité hier, chauffage (Viessmann)","sv":"El i går, värme (Viessmann)","pl":"Prąd wczoraj, ogrzewanie (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_electricity_yesterday.hotWater": {"title":{"en":"Electricity yesterday, hot water (Viessmann)","de":"Strom gestern, Warmwasser (Viessmann)","nl":"Stroom gisteren, warm water (Viessmann)","fr":"Électricité hier, eau chaude (Viessmann)","sv":"El i går, varmvatten (Viessmann)","pl":"Prąd wczoraj, cwu (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_electricity_yesterday.total": {"title":{"en":"Electricity yesterday (Viessmann)","de":"Strom gestern (Viessmann)","nl":"Stroom gisteren (Viessmann)","fr":"Électricité hier (Viessmann)","sv":"El i går (Viessmann)","pl":"Prąd wczoraj (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
+    "measure_flow_number.volumetricFlow": {"title":{"en":"Volumetric flow","de":"Volumenstrom","nl":"Volumestroom","fr":"Débit volumique","sv":"Volymflöde","pl":"Przepływ objętościowy"},"units":"l/h","decimals":0,"preventInsights":false,"preventTag":true},
     "measure_frost_active.circuit0": {"title":{"en":"Frost protection","de":"Frostschutz","nl":"Vorstbeveiliging","fr":"Protection antigel","sv":"Frostskydd","pl":"Zabezpieczenie przed zamrożeniem"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"On","de":"An","nl":"Aan","fr":"Activée","sv":"På","pl":"Wł"},"titleFalse":{"en":"Off","de":"Aus","nl":"Uit","fr":"Désactivée","sv":"Av","pl":"Wył"},"insightsTitleTrue":{"en":"Frost protection on","de":"Frostschutz an","nl":"Vorstbeveiliging aan","fr":"Protection antigel activée","sv":"Frostskydd på","pl":"Zabezpieczenie przed zamrożeniem włączone"},"insightsTitleFalse":{"en":"Frost protection off","de":"Frostschutz aus","nl":"Vorstbeveiliging uit","fr":"Protection antigel désactivée","sv":"Frostskydd av","pl":"Zabezpieczenie przed zamrożeniem wyłączone"}},
     "measure_fuelcell_number.operationHours": {"title":{"en":"Fuel cell operation hours","de":"Brennstoffzelle Betriebsstunden","nl":"Bedrijfsuren brandstofcel","fr":"Heures de fonctionnement pile à combustible","sv":"Bränslecell drifttimmar","pl":"Godziny pracy ogniwa paliwowego"},"units":"h","preventInsights":false,"preventTag":true},
     "measure_fuelcell_number.productionHours": {"title":{"en":"Fuel cell production hours","de":"Brennstoffzelle Erzeugungsstunden","nl":"Productie-uren brandstofcel","fr":"Heures de production pile à combustible","sv":"Bränslecell produktionstimmar","pl":"Godziny produkcji ogniwa paliwowego"},"units":"h","preventInsights":false,"preventTag":true},
@@ -773,7 +774,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop","measure_pump_active.circuit0Secondary"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_pump_active.circuit0Secondary","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Ecotronic": {
@@ -1253,7 +1254,10 @@
         "trigger/heating-program-changed",
         "trigger/hot-water-hygiene-started",
         "trigger/hot-water-hygiene-stopped"
-      ]
+      ],
+      "groups": {
+        "diagnostic": ["measure_flow_number.volumetricFlow"]
+      }
     },
     "pyvicare/Vitocal200": {
       "circuit": "0",
@@ -1906,7 +1910,10 @@
         "trigger/heating-program-changed",
         "trigger/hot-water-hygiene-started",
         "trigger/hot-water-hygiene-stopped"
-      ]
+      ],
+      "groups": {
+        "diagnostic": ["measure_flow_number.volumetricFlow"]
+      }
     },
     "pyvicare/Vitocal222S-with-Vitovent": {
       "circuit": "0",
@@ -2131,7 +2138,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitocal250A": {
@@ -2259,7 +2266,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitocal250A_NoiseReduction": {
@@ -2383,7 +2390,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitocal250A_TwoCircuits": {
@@ -2511,7 +2518,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitocal252": {
@@ -2620,7 +2627,10 @@
         "trigger/heating-program-changed",
         "trigger/hot-water-hygiene-started",
         "trigger/hot-water-hygiene-stopped"
-      ]
+      ],
+      "groups": {
+        "diagnostic": ["measure_flow_number.volumetricFlow"]
+      }
     },
     "pyvicare/Vitocal252A": {
       "circuit": "0",
@@ -2742,7 +2752,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
+        "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitocal262A_T2H-R290": {
@@ -4443,7 +4453,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_pump_active.dhwPrimary"]
+        "diagnostic": ["measure_pump_active.dhwPrimary","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/Vitodens333F": {
@@ -4650,7 +4660,10 @@
         "trigger/heating-program-changed",
         "trigger/hot-water-hygiene-started",
         "trigger/hot-water-hygiene-stopped"
-      ]
+      ],
+      "groups": {
+        "diagnostic": ["measure_flow_number.volumetricFlow"]
+      }
     },
     "pyvicare/Vitodens_100_BHC_0421": {
       "circuit": "0",
@@ -5077,7 +5090,7 @@
         "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
-        "diagnostic": ["measure_temperature.hotWaterTop"]
+        "diagnostic": ["measure_temperature.hotWaterTop","measure_flow_number.volumetricFlow"]
       }
     },
     "pyvicare/zigbee_zk03838_fht_channel": {

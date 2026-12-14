@@ -1,0 +1,1222 @@
+{
+ "_comment": "The IDs of the 2.0.2 manifest (commit 46fe47c app.json) that users depend on, as test/helpers/manifestIds.js reads them. Frozen: never edit; releasedIds.test.js checks that the current manifest keeps every one.",
+ "release": "2.0.2",
+ "commit": "46fe47c",
+ "capabilities": {
+  "dhw_one_time_charge": "boolean",
+  "measure_burner_active": "boolean",
+  "measure_burner_number": "number",
+  "measure_compressor_active": "boolean",
+  "measure_compressor_number": "number",
+  "measure_cop_number": "number",
+  "measure_curve_number": "number",
+  "measure_dhw_active": "boolean",
+  "measure_electricity_yesterday": "number",
+  "measure_frost_active": "boolean",
+  "measure_fuelcell_active": "boolean",
+  "measure_fuelcell_number": "number",
+  "measure_fuelcell_phase": "string",
+  "measure_gas_yesterday": "number",
+  "measure_heat_output": "number",
+  "measure_heating_active": "boolean",
+  "measure_heatingrod_active": "boolean",
+  "measure_heatingrod_number": "number",
+  "measure_holiday_active": "boolean",
+  "measure_operating_state": "enum",
+  "measure_pump_active": "boolean",
+  "measure_scop_number": "number",
+  "measure_something_active": "boolean",
+  "measure_something_number": "number",
+  "measure_speed_number": "number",
+  "measure_spf_number": "number",
+  "measure_status_text": "string",
+  "target_hysteresis": "number"
+ },
+ "drivers": {
+  "heating-circuit": {
+   "class": "thermostat",
+   "capabilities": [],
+   "settings": {}
+  },
+  "hot-water": {
+   "class": "thermostat",
+   "capabilities": [],
+   "settings": {}
+  },
+  "room": {
+   "class": "sensor",
+   "capabilities": [],
+   "settings": {}
+  },
+  "vicare": {
+   "class": "heater",
+   "capabilities": [],
+   "settings": {
+    "heatingCircuit": {
+     "type": "dropdown",
+     "values": [
+      "auto",
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "pollInterval": {
+     "type": "dropdown",
+     "values": [
+      "auto",
+      "2",
+      "3",
+      "5",
+      "10",
+      "15",
+      "30",
+      "60"
+     ]
+    },
+    "eventLog": {
+     "type": "dropdown",
+     "values": [
+      "off",
+      "15",
+      "30",
+      "60"
+     ]
+    },
+    "diagnosticValues": {
+     "type": "checkbox",
+     "values": []
+    }
+   }
+  }
+ },
+ "flow": {
+  "triggers": {
+   "circuit-operating-mode-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heating",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "mode",
+      "type": "string"
+     },
+     {
+      "name": "modeText",
+      "type": "string"
+     }
+    ]
+   },
+   "circuit-program-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "program",
+      "type": "string"
+     },
+     {
+      "name": "programText",
+      "type": "string"
+     }
+    ]
+   },
+   "heating-mode-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heating",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "mode",
+      "type": "string"
+     },
+     {
+      "name": "modeText",
+      "type": "string"
+     }
+    ]
+   },
+   "circulation-pump-started": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.circuit0",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "circulation-pump-stopped": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.circuit0",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "hot-water-circulation-pump-started": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.dhwCirculation",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "hot-water-circulation-pump-stopped": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.dhwCirculation",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "outside-temperature-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.outside",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "temperature",
+      "type": "number"
+     }
+    ]
+   },
+   "supply-temperature-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.circuit0_supply",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "temperature",
+      "type": "number"
+     }
+    ]
+   },
+   "hot-water-temperature-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.hotWater",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "temperature",
+      "type": "number"
+     }
+    ]
+   },
+   "system-pressure-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pressure.system",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "pressure",
+      "type": "number"
+     }
+    ]
+   },
+   "fault-reported": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=alarm_problem",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "code",
+      "type": "string"
+     },
+     {
+      "name": "priority",
+      "type": "string"
+     }
+    ]
+   },
+   "logbook-entry-added": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=alarm_problem",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "event",
+      "type": "string"
+     },
+     {
+      "name": "actor",
+      "type": "string"
+     },
+     {
+      "name": "status",
+      "type": "number"
+     },
+     {
+      "name": "circuit",
+      "type": "string"
+     }
+    ]
+   },
+   "event-logged": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=alarm_problem",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "code",
+      "type": "string"
+     },
+     {
+      "name": "description",
+      "type": "string"
+     },
+     {
+      "name": "type",
+      "type": "string"
+     },
+     {
+      "name": "active",
+      "type": "boolean"
+     }
+    ]
+   },
+   "event-code-logged": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=alarm_problem",
+      "values": []
+     },
+     {
+      "name": "code",
+      "type": "text",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "description",
+      "type": "string"
+     },
+     {
+      "name": "type",
+      "type": "string"
+     },
+     {
+      "name": "active",
+      "type": "boolean"
+     }
+    ]
+   },
+   "heating-started": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_heating_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "heating-stopped": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_heating_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "operating-state-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_operating_state",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "state",
+      "type": "string"
+     },
+     {
+      "name": "stateText",
+      "type": "string"
+     }
+    ]
+   },
+   "heating-program-changed": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "program",
+      "type": "string"
+     },
+     {
+      "name": "programText",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "conditions": {
+   "circuit-operating-mode-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heating",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "circuit-program-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     },
+     {
+      "name": "program",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "compressor-is-running": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_compressor_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "burner-is-running": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_burner_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "heating-rod-is-running": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_heatingrod_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "circulation-pump-is-running": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.circuit0",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "hot-water-circulation-pump-is-running": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pump_active.dhwCirculation",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "outside-temperature-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.outside",
+      "values": []
+     },
+     {
+      "name": "comparison",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "above",
+       "below"
+      ]
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "supply-temperature-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.circuit0_supply",
+      "values": []
+     },
+     {
+      "name": "comparison",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "above",
+       "below"
+      ]
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "hot-water-temperature-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_temperature.hotWater",
+      "values": []
+     },
+     {
+      "name": "comparison",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "above",
+       "below"
+      ]
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "system-pressure-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_pressure.system",
+      "values": []
+     },
+     {
+      "name": "comparison",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "above",
+       "below"
+      ]
+     },
+     {
+      "name": "pressure",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "feature-value-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare",
+      "values": []
+     },
+     {
+      "name": "feature",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     },
+     {
+      "name": "comparison",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "above",
+       "below"
+      ]
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "heating-is-active": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_heating_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "operating-state-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_operating_state",
+      "values": []
+     },
+     {
+      "name": "state",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "heating",
+       "hotWater",
+       "defrost",
+       "cooling",
+       "standby"
+      ]
+     }
+    ],
+    "tokens": []
+   },
+   "device-operating-mode-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heating",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "device-program-is": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     },
+     {
+      "name": "program",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "holiday-is-active": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_holiday_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   }
+  },
+  "actions": {
+   "set-circuit-operating-mode": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heating",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-circuit-program": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=heating-circuit&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     },
+     {
+      "name": "program",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-operating-mode": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heating",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "dhw",
+       "heating",
+       "dhwAndHeating",
+       "forcedNormal",
+       "forcedReduced",
+       "standby"
+      ]
+     }
+    ],
+    "tokens": []
+   },
+   "set-heating-thermostat": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.heating",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-hot-water-thermostat": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.hotWater",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "do-one-time-hot-water-charge": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.hotWaterOneTimeCharge",
+      "values": []
+     },
+     {
+      "name": "active",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "activate",
+       "deactivate"
+      ]
+     }
+    ],
+    "tokens": []
+   },
+   "set-hot-water-thermostat2": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.hotWater2",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-fuelcell-mode": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.fuelCell",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "dropdown",
+      "filter": null,
+      "values": [
+       "standby",
+       "maintenance",
+       "heatControlled",
+       "economical",
+       "ecological"
+      ]
+     }
+    ],
+    "tokens": []
+   },
+   "set-heating-curve-shift": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_curve_number.circuit0Shift",
+      "values": []
+     },
+     {
+      "name": "shift",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "adjust-heating-curve-shift": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_curve_number.circuit0Shift",
+      "values": []
+     },
+     {
+      "name": "change",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-heating-curve-slope": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_curve_number.circuit0Slope",
+      "values": []
+     },
+     {
+      "name": "slope",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "boost-hot-water": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.hotWater",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     },
+     {
+      "name": "minutes",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "boost-heating-curve-shift": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_curve_number.circuit0Shift",
+      "values": []
+     },
+     {
+      "name": "change",
+      "type": "number",
+      "filter": null,
+      "values": []
+     },
+     {
+      "name": "minutes",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "boost-hot-water-charge": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.hotWaterOneTimeCharge",
+      "values": []
+     },
+     {
+      "name": "minutes",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "end-boosts": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.hotWater|measure_curve_number.circuit0Shift|thermostat_mode.hotWaterOneTimeCharge",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "read-feature-number": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare",
+      "values": []
+     },
+     {
+      "name": "feature",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "number",
+      "type": "number"
+     }
+    ]
+   },
+   "read-feature-text": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare",
+      "values": []
+     },
+     {
+      "name": "feature",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": [
+     {
+      "name": "text",
+      "type": "string"
+     }
+    ]
+   },
+   "run-feature-command": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare",
+      "values": []
+     },
+     {
+      "name": "command",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     },
+     {
+      "name": "parameters",
+      "type": "text",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-device-operating-mode": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heating",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-device-program": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.heatingProgram",
+      "values": []
+     },
+     {
+      "name": "program",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-heating-reduced-thermostat": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.heatingReduced",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-heating-comfort-thermostat": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_temperature.heatingComfort",
+      "values": []
+     },
+     {
+      "name": "temperature",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "start-holiday": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_holiday_active",
+      "values": []
+     },
+     {
+      "name": "start",
+      "type": "date",
+      "filter": null,
+      "values": []
+     },
+     {
+      "name": "end",
+      "type": "date",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "end-holiday": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=measure_holiday_active",
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-device-hot-water-mode": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=thermostat_mode.hotWater",
+      "values": []
+     },
+     {
+      "name": "mode",
+      "type": "autocomplete",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   },
+   "set-hot-water-hysteresis": {
+    "args": [
+     {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=vicare&capabilities=target_hysteresis.hotWater",
+      "values": []
+     },
+     {
+      "name": "hysteresis",
+      "type": "number",
+      "filter": null,
+      "values": []
+     }
+    ],
+    "tokens": []
+   }
+  }
+ }
+}

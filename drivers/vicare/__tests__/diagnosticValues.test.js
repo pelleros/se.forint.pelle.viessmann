@@ -4,11 +4,13 @@
 
 // Diagnostic values of a heat pump (the optional group "diagnostic"): the compressor's hours per
 // load class as reported, the refrigerant pressures in bar (older datapoint names as a second
-// source), the heating rod's runtime per stage in hours and the primary circuit speed in %.
+// source), the heating rod's runtime per stage in hours and the primary circuit speed in %. And
+// the volumetric flow of the heating water in l/h, of any device with a flow sensor.
 
 const fs = require('fs');
 const path = require('path');
 const { featureMapper } = require('../featureMapper');
+const { FEATURES } = require('../config');
 const { ComputedValues } = require('../computedValues');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
@@ -27,6 +29,17 @@ const SPEED = 'measure_speed_number.primaryCircuit';
 const vitocal = () => clone(findFixtureDevice('vitocal_222').features);
 const feature = (dump, name) => dump.data.find((entry) => entry.feature === name);
 const values = (dump) => featureMapper.readValues(dump, HEAT_PUMP_ROLES);
+
+test('the volumetric flow in l/h, also where the unit is given as liter, only with diagnostic values', () => {
+  const FLOW = 'measure_flow_number.volumetricFlow';
+  const PATH = 'heating.sensors.volumetricFlow.allengra';
+  expect(values(clone(findFixtureDevice('pyvicare/Vitocal222S').features)).get(FLOW).value).toBe(1820);
+  expect(values(clone(findFixtureDevice('pyvicare/Vitocal200S_E8NEV').features)).get(FLOW).value).toBe(1215);
+  expect(FEATURES[PATH].group).toBe('diagnostic');
+  expect(featureMapper.optionsFor(FLOW, PATH, undefined)).toMatchObject({
+    units: 'l/h', decimals: 0, preventInsights: false, preventTag: true, title: expect.objectContaining({ en: 'Volumetric flow', sv: 'Volymflöde' }),
+  });
+});
 
 test('the hours per load class are shown as reported, one capability each', () => {
   const dump = vitocal();

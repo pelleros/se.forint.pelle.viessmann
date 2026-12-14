@@ -22,11 +22,16 @@
 
 'use strict';
 
-// Pressure: the water pressure of the heating system (gas boilers and fuel cells report it) and,
-// in the diagnostic group, a heat pump's refrigerant pressure on the high and the low side.
-// Viessmann reports them in bar; they are shown in bar, as in the ViCare app, on Homey's
+// Pressure and flow: the water pressure of the heating system (gas boilers and fuel cells report
+// it) and, in the diagnostic group, a heat pump's refrigerant pressure on the high and the low
+// side. Viessmann reports them in bar; they are shown in bar, as in the ViCare app, on Homey's
 // measure_pressure (normally in mbar) with its unit set to bar. The app sets no limit of its
 // own: users choose theirs in the Flow condition.
+//
+// In the diagnostic group, the volumetric flow of the heating water, in l/h, where the
+// installation has a flow sensor (heat pumps, some gas boilers and fuel cells). On its own base, not Homey's water flow, so that
+// Homey Energy does not count it as water used. Some devices give the unit as "liter"; the value
+// is the same flow per hour.
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
@@ -36,6 +41,7 @@ const PATHS = {
   // Older names of the two, read only where the others give no value
   REFRIGERANT_HIGH_PRESSURE_OLD: 'heating.sensors.pressure.hotGas',
   REFRIGERANT_LOW_PRESSURE_OLD: 'heating.sensors.pressure.suctionGas',
+  VOLUMETRIC_FLOW: 'heating.sensors.volumetricFlow.allengra',
 };
 
 /**
@@ -97,6 +103,27 @@ const FEATURES = {
   [PATHS.REFRIGERANT_LOW_PRESSURE]: { requireRole: 'type:heatpump', group: 'diagnostic', capabilities: [LOW_PRESSURE] },
   [PATHS.REFRIGERANT_LOW_PRESSURE_OLD]: {
     requireRole: 'type:heatpump', group: 'diagnostic', fallbackFor: PATHS.REFRIGERANT_LOW_PRESSURE, capabilities: [LOW_PRESSURE],
+  },
+  [PATHS.VOLUMETRIC_FLOW]: {
+    group: 'diagnostic',
+    capabilities: [{
+      capabilityName: 'measure_flow_number.volumetricFlow',
+      propertyPath: 'value.value',
+      capabilityOptions: {
+        title: {
+          en: 'Volumetric flow',
+          de: 'Volumenstrom',
+          nl: 'Volumestroom',
+          fr: 'Débit volumique',
+          sv: 'Volymflöde',
+          pl: 'Przepływ objętościowy',
+        },
+        units: 'l/h',
+        decimals: 0,
+        preventInsights: false,
+        preventTag: true,
+      },
+    }],
   },
 };
 

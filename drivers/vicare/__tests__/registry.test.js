@@ -21,6 +21,7 @@ const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
 const { profileOf } = require('../extraProfiles');
+const { RETIRED_CAPABILITIES } = require('../capabilitySetup');
 const { extraDataId, extraEntries, EXTRA_DRIVERS } = require('../extraPairing');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 
@@ -177,6 +178,10 @@ describe('capability registry', () => {
     );
   });
 
+  test('the retired capabilities are the ones a device removes at start (capabilitySetup.js)', () => {
+    expect([...RETIRED_CAPABILITIES].sort()).toEqual(Object.keys(registry.retiredCapabilities).sort());
+  });
+
   test('every capability is based on a Homey system capability or a custom capability', () => {
     const allCapabilities = new Set([...producedCapabilities, ...registry.capabilities]);
     expectNone(
@@ -274,7 +279,8 @@ describe('extra device drivers registry', () => {
   // Store keys the device writes itself, after pairing
   // Written after pairing: the hot water mode before off, whether the device keeps its own history,
   // the temporary changes to restore (boost.js)
-  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory', 'boostRestores'] };
+  // The 2.0.2 simulation (upgrade202.simulation.test.js) also checks the keys of every device it starts
+  const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory', 'boostRestores'], room: ['ownHistory'] };
   // A fixture with each kind: two heating circuits and hot water, rooms
   const FIXTURES = { circuit: 'pyvicare/Vitocal250A_TwoCircuits', hotWater: 'pyvicare/Vitocal250A_TwoCircuits', room: 'pyvicare/RoomControl' };
   const pairedStore = (kind) => {

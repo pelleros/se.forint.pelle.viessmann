@@ -1,0 +1,75 @@
+/* eslint-env jest */
+
+'use strict';
+
+// Generates test/release-2.0.2/devices.json from the 2.0.2 code: copy this file into the test/
+// folder of a 2.0.2 checkout (commit 46fe47c, e.g. `git archive 46fe47c | tar -x -C <dir>` with
+// node_modules linked) as gen202.test.js and run
+//   OUT=<path>/devices.json npx jest test/gen202.test.js
+// For every fixture device it pairs and starts the ViCare device and each extra device the 2.0.2
+// way, and records their capabilities, a hash of what pairing stored and the store keys.
+
+jest.mock('homey-oauth2app', () => require('./helpers/fakeHomeyOAuth2App'));
+const crypto = require('crypto');
+const fs = require('fs');
+const ViessmannDevice = require('../drivers/vicare/device');
+const { extraEntries } = require('../drivers/vicare/extraPairing');
+const { translate } = require('../lib/errorMessages');
+const { loadFixtureDevices } = require('./helpers/fixtureDevices');
+const {
+  APP_VERSION, clone, extraHomey, addExtraDevice, fixtureClient,
+} = require('./helpers/extraDevices');
+
+// A JSON text with the keys sorted, so that the hash does not depend on their order
+const canonical = (value) => (Array.isArray(value) ? `[${value.map(canonical).join(',')}]`
+  : value && typeof value === 'object' ? `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`
+    : JSON.stringify(value));
+const hash = (value) => crypto.createHash('sha256').update(canonical(value)).digest('hex').slice(0, 16);
+const t = (key, tags) => translate(undefined, key, tags);
+const out = { storeKeys: {}, devices: {} };
+const keys = (driverId, store) => {
+  out.storeKeys[driverId] = [...new Set([...(out.storeKeys[driverId] || []), ...Object.keys(store)])].sort();
+};
+
+beforeEach(() => jest.spyOn(Math, 'random').mockReturnValue(0.5));
+afterEach(() => jest.restoreAllMocks());
+
+test('generate', async () => {
+  for (const { name, features, identity } of loadFixtureDevices()) {
+    const setup = extraHomey();
+    const client = fixtureClient(features);
+    const paired = setup.vicare._readDeviceMetadata(clone(features));
+    const device = new ViessmannDevice();
+    device.driver = setup.vicare;
+    device.homey = setup.homey;
+    device.__store = clone({
+      ...identity, ...paired, version: APP_VERSION, OAuth2SessionId: 'session-1',
+    });
+    device.__data = { id: `${identity.installationId}-${identity.gatewaySerial}-${identity.deviceId}` };
+    device.__settings = { heatingCircuit: 'auto' };
+    device.setWarning = jest.fn(async () => {});
+    device.unsetWarning = jest.fn(async () => {});
+    device.getName = () => name;
+    setup.vicare.getDevices = () => [device];
+    device.oAuth2Client = client;
+    await device.onOAuth2Init();
+    await device._firstPoll;
+    expect(device.error).not.toHaveBeenCalled();
+    const entry = { vicare: { paired: hash(paired), capabilities: device.getCapabilities().sort().join(' ') } };
+    keys('vicare', device.getStore());
+    const source = {
+      gateway: { installationId: identity.installationId, serial: identity.gatewaySerial },
+      device: { id: identity.deviceId, modelId: 'model', roles: identity.roles },
+    };
+    for (const [kind, driverId] of [['circuit', 'heating-circuit'], ['hotWater', 'hot-water'], ['room', 'room']]) {
+      for (const item of extraEntries(kind, source, clone(features), { t, version: APP_VERSION })) {
+        const extra = await addExtraDevice(setup, kind, item, client);
+        expect(extra.error).not.toHaveBeenCalled();
+        keys(driverId, extra.getStore());
+        (entry[driverId] = entry[driverId] || []).push({ paired: hash(item.store), capabilities: extra.getCapabilities().join(' ') });
+      }
+    }
+    out.devices[name] = entry;
+  }
+  fs.writeFileSync(process.env.OUT, `${JSON.stringify(out, null, 1)}\n`);
+});

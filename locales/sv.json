@@ -76,6 +76,7 @@
   },
   "pair": {
     "api_limit": "Viessmanns API-gräns är nådd. Försök igen efter kl. __time__.",
+    "login_failed": "Viessmann godtog inte inloggningen. Har du redan lagt till en Viessmann-enhet, öppna den, välj Reparera och försök sedan igen. Annars stänger du det här fönstret och lägger till enheten igen för att logga in på nytt.",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; försök igen senare. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "no_installations": "Inget värmesystem hittades för det här Viessmann-kontot. Kontrollera i ViCare-appen att ditt värmesystem är inställt för kontot du loggade in med.",
     "no_heating_device": "Det här Viessmann-kontot har ingen värmeenhet som appen kan lägga till (hittade: __types__). En rapport till utvecklaren hjälper till att lägga till stöd för den.",

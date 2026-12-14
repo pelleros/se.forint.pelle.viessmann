@@ -39,9 +39,10 @@
 // the autocomplete shows them with the device's real circuit.
 
 const { resolveCircuitPath, normalizeCircuitFeatures } = require('./heatingCircuit');
-const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
+const { sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
-const { takeWrite } = require('./writeLimits');
+const { repairError } = require('../../lib/errorMessages');
+const { limitedWrite } = require('./writeLimits');
 const { withWrittenValues } = require('./derivedCapabilities');
 
 const COMPLETE_READ_MAX_AGE_MS = 60 * 60 * 1000;
@@ -135,6 +136,9 @@ function fetchFeatures(device, paths) {
         filter,
       });
       recordFeatures(device, normalizeCircuitFeatures(response, device._heatingCircuitId), { complete: !paths });
+    } catch (error) {
+      // A Flow card shows it: an expired login says Repair in the user's language
+      throw repairError(device.homey, error);
     } finally {
       reading.delete(key);
     }
@@ -329,9 +333,8 @@ async function runCommand(device, choice, parametersText) {
   const known = device._commands[choice.path]?.[choice.command]?.params || {};
   const unknown = Object.keys(parameters).find((name) => !(name in known));
   if (unknown !== undefined) throw userError(device, 'unknown_parameter', { parameter: unknown });
-  checkFeatureCommand(device, choice.path, choice.command, parameters);
-  takeWrite(device, 'command');
-  await sendFeatureCommand(device, choice.path, choice.command, parameters);
+  const { path, command } = choice;
+  await limitedWrite(device, 'command', () => sendFeatureCommand(device, path, command, parameters));
 }
 
 module.exports = {

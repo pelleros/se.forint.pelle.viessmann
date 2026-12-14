@@ -298,6 +298,12 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return capabilityWrites.writeCapability(this, capabilityName, value, options);
   }
 
+  // A program switch that stopped after its first step: finished or undone once a poll shows
+  // where the device is (boost.js)
+  afterPartialWrite(capabilityName, previous, wanted, error) {
+    return boostsOf(this).partlyWritten(capabilityName, previous, wanted, error);
+  }
+
   // Writes a configured capability on `path` and shows the value. `restoring`: undoing a
   // temporary change (boost.js), which the account's write allowance never refuses
   executeCommand(path, capability, value, options = {}) {

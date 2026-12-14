@@ -55,7 +55,7 @@ async function markSeen(device) {
  * meanwhile; that is logged instead of left unhandled.
  * @param {any} device the ViessmannDevice, or an extra device
  * @param {boolean} available
- * @param {unknown} [message]
+ * @param {string} [message] the text the device shows while unavailable
  */
 async function setAvailabilitySafely(device, available, message) {
   try {
@@ -114,7 +114,7 @@ async function applyResponse(device, rawResponse, extendedResponse, { triggers }
     await markSeen(device);
   } catch (error) {
     device.error('Error processing features update:', error);
-    await setAvailabilitySafely(device, false, error);
+    await setAvailabilitySafely(device, false, error instanceof Error ? error.message : String(error));
   }
 }
 
@@ -163,14 +163,13 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
       // Like the value triggers: not for a first value (after adding the device), a value that
       // comes back after a gap, or a value that is gone
       if (currentValue === null || currentValue === undefined || displayed === null || displayed === undefined) return;
+      const triggerCard = device.driver?.getTriggerCard?.(capabilityName);
+      if (!triggerCard) return;
       try {
-        const triggerCard = device.driver.getTriggerCard(capabilityName);
-        if (triggerCard) {
-          // The mode's id, and its title in Homey's language
-          await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
-        }
+        // The mode's id, and its title in Homey's language
+        await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
       } catch (error) {
-        // Ignore if no trigger card exists
+        device.error(`Could not run the trigger of ${capabilityName}:`, error);
       }
     });
   } catch (error) {

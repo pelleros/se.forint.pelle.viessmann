@@ -110,6 +110,8 @@ describe('registration', () => {
       .toEqual(['circulation-pump-started', 'circulation-pump-stopped']);
     // The trigger of 1.0.16 keeps its own path
     expect(driver.getTriggerCard('thermostat_mode.heating')).toBe(cards['trigger/heating-mode-changed']);
+    // A capability without a card of its own has none, and asking costs no error
+    expect(driver.getTriggerCard('measure_temperature.outside')).toBeNull();
     expect(driver.getValueTriggers('thermostat_mode.heating')).toEqual([]);
   });
 

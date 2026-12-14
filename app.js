@@ -22,6 +22,7 @@
 
 const { OAuth2App } = require('homey-oauth2app');
 const ViessmannOAuth2Client = require('./lib/ViessmannOAuth2Client');
+const { ApiQuota } = require('./lib/apiQuota');
 
 class ViessmannApp extends OAuth2App {
 
@@ -45,6 +46,11 @@ class ViessmannApp extends OAuth2App {
       this.error('Error in onOAuth2Init:', error);
       throw error;
     }
+  }
+
+  // The API calls counted since the last save are kept (lib/apiQuota.js)
+  async onOAuth2Uninit() {
+    ApiQuota.for(this.homey).flush();
   }
 
 }

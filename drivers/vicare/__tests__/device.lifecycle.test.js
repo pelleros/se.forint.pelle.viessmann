@@ -118,9 +118,7 @@ function createDevice(store = {}) {
     _stopPolling: jest.fn(async () => {}),
     // The upgrade refresh in checkUpgradeSpecifics is covered elsewhere; here it finds nothing
     _getEnabledFeaturesAndOpModes: jest.fn(async () => ({})),
-    getTriggerCard: jest.fn(() => {
-      throw new Error('No trigger card');
-    }),
+    getTriggerCard: jest.fn(() => null),
   };
   device.oAuth2Client = {
     executeCommand: jest.fn(async () => undefined),

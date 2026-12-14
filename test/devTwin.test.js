@@ -436,7 +436,8 @@ describe('isInside', () => {
 });
 
 const hasV1014 = spawnSync('git', ['cat-file', '-e', `${V1_0_14_REF}^{commit}`], { cwd: REPO_ROOT }).status === 0;
-(hasV1014 ? it : it.skip)('the v1.0.14 driver fixture is a verbatim copy of the v1.0.14 commit', () => {
+// CI fetches the whole history (ci.yml): there a missing commit fails instead of skipping
+(hasV1014 || process.env.CI ? it : it.skip)('the v1.0.14 driver fixture is a verbatim copy of the v1.0.14 commit', () => {
   const original = spawnSync('git', ['show', `${V1_0_14_REF}:drivers/vicare/driver.js`], { cwd: REPO_ROOT, encoding: 'utf8' });
   expect(original.status).toBe(0);
   expect(V1_0_14_DRIVER).toBe(original.stdout);

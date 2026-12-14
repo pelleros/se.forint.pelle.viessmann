@@ -17,6 +17,7 @@ const { extraEntries } = require('../extraPairing');
 const { translate } = require('../../../lib/errorMessages');
 const { apiError } = require('../../../lib/apiError');
 const { pollingKey, ROOM_POLL_INTERVAL } = require('../pollPlan');
+const { PLANNED_LIMIT } = require('../../../lib/apiQuota');
 const { POLL_TIMEOUT } = require('../../../lib/DevicePoller');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const {
@@ -482,15 +483,35 @@ describe('the shared poll', () => {
     });
     const circuit = await addExtraDevice(setup, 'circuit', entries('circuit', 'pyvicare/Vitocal250A_TwoCircuits')[0], client);
     expect(client.getFeatures).not.toHaveBeenCalled();
-    const [retry, delay] = setup.homey.setTimeout.mock.calls[setup.homey.setTimeout.mock.calls.length - 1];
-    expect(delay).toBe(30 * 1000);
-    setup.homey.drivers.getDriver = getDriver;
-    retry();
-    await new Promise((resolve) => {
+    const lastTimer = () => setup.homey.setTimeout.mock.calls[setup.homey.setTimeout.mock.calls.length - 1];
+    const settle = () => new Promise((resolve) => {
       setImmediate(resolve);
     });
+    // Soon at first, then less often, at most every 30 s
+    const delays = [];
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const [retry, delay] = lastTimer();
+      delays.push(delay);
+      retry();
+      await settle();
+    }
+    expect(delays).toEqual([2, 4, 8, 16, 30, 30].map((seconds) => seconds * 1000));
+    expect(client.getFeatures).not.toHaveBeenCalled();
+    setup.homey.drivers.getDriver = getDriver;
+    lastTimer()[0]();
+    await settle();
     expect(client.getFeatures).toHaveBeenCalledTimes(1);
     expect(circuit.getCapabilityValue('thermostat_mode')).toBe('heat');
+  });
+
+  test('a write while the ViCare driver is not ready reserves the largest plan instead of failing', async () => {
+    const setup = extraHomey();
+    const driver = setup.extra.circuit;
+    expect(driver.plannedCallsPerDay('session-1')).toBe(setup.vicare.plannedCallsPerDay('session-1'));
+    setup.homey.drivers.getDriver = jest.fn(() => {
+      throw new Error('Driver Not Initialized');
+    });
+    expect(driver.plannedCallsPerDay('session-1')).toBe(PLANNED_LIMIT);
   });
 });
 
@@ -762,7 +783,8 @@ describe('writes', () => {
     // Heat while it heats: nothing to send
     await device.writeCapability('thermostat_mode', 'heat');
     expect(client.executeCommand).toHaveBeenCalledTimes(2);
-    await expect(device.writeCapability('thermostat_mode', 'auto')).rejects.toThrow();
+    // A mode the hot water does not have: in the user's language
+    await expect(device.writeCapability('thermostat_mode', 'auto')).rejects.toThrow(translate(undefined, 'flow.mode_not_available'));
 
     await device.__listeners.get('target_temperature')(50);
     expect(client.executeCommand).toHaveBeenLastCalledWith(expect.objectContaining({
@@ -886,6 +908,23 @@ describe('a write shows at once on every device of the same Viessmann device', (
 
     await hotWater.__listeners.get('dhw_one_time_charge')(true);
     expect(main.getCapabilityValue('thermostat_mode.hotWaterOneTimeCharge')).toBe('activate');
+  });
+
+  test('a program switch that stops halfway shows as unknown on the circuit\'s devices, and the device that made it follows it up', async () => {
+    const { client, main, circuitOne } = await family('vitocal_222');
+    await main.writeCapability('thermostat_mode.heatingProgram', 'comfort');
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error' }));
+
+    await expect(circuitOne.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toMatchObject({ code: 'command_partly_done' });
+    expect(main.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(circuitOne.getStoreValue('boostRestores')).toEqual({
+      programSwitch: expect.objectContaining({ previous: 'comfort', boosted: 'eco', finish: true }),
+    });
+    expect(main.getStoreValue('boostRestores') ?? {}).toEqual({});
   });
 
   test('hot water 2 shows on the hot water device', async () => {
@@ -1185,23 +1224,87 @@ describe('history (Insights) kept once', () => {
     expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
   });
 
-  test('hot water with a ViCare device logs there only; nothing is decided while the ViCare driver is not ready', async () => {
+  test('hot water with a ViCare device logs there only', async () => {
     const setup = extraHomey();
     const client = fixtureClient(findFixtureDevice('vitocal_222').features);
     await addMainDevice(setup, 'vitocal_222', client);
     const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
     expect(insights(device)).toEqual({ target_temperature: false, measure_temperature: false, 'target_temperature.hotWater2': false });
+    expect(device.getStoreValue('ownHistory')).toBeUndefined();
+    expect(device.log).toHaveBeenCalledWith(expect.stringMatching(/the ViCare device keeps the history .*ViCare devices: 1 of this Viessmann device, 1 in all/));
+  });
 
-    const early = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client, {
-      prepare: (created) => {
-        // eslint-disable-next-line no-param-reassign
-        created.pollHost = () => {
-          throw new Error('Driver not initialized');
-        };
-      },
+  // Homey may start the extra devices before the ViCare driver, or the driver before its devices
+  function lateDriver(setup) {
+    const { getDriver } = setup.homey.drivers;
+    let ready = false;
+    let resolveReady;
+    const readyOnce = new Promise((resolve) => {
+      resolveReady = resolve;
     });
-    expect(early.getStoreValue('ownHistory')).toBeUndefined();
-    expect(early.getCapabilityOptions('target_temperature').preventInsights).toBe(true);
+    setup.vicare.ready = jest.fn(() => readyOnce);
+    setup.homey.drivers.getDriver = jest.fn((id) => {
+      if (id === 'vicare' && !ready) throw new Error('Driver Not Initialized');
+      return getDriver(id);
+    });
+    const settle = () => new Promise((resolve) => {
+      setImmediate(resolve);
+    });
+    return {
+      // The driver is there, its devices not yet
+      async available() {
+        ready = true;
+        const [retry] = setup.homey.setTimeout.mock.calls[setup.homey.setTimeout.mock.calls.length - 1];
+        retry();
+        await settle();
+      },
+      // Its devices are known
+      async initialized() {
+        resolveReady();
+        await settle();
+      },
+    };
+  }
+
+  test('decided once the device has joined the poll and the ViCare driver is ready, not before', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const driver = lateDriver(setup);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(device.getStoreValue('ownHistory')).toBeUndefined();
+    expect(insights(device)).toEqual({ target_temperature: false, measure_temperature: false, 'target_temperature.hotWater2': false });
+
+    await driver.available();
+    expect(client.getFeatures).toHaveBeenCalled();
+    expect(device.getStoreValue('ownHistory')).toBeUndefined();
+    // No ViCare device of it: the history is kept here from now on, its options set again
+    await driver.initialized();
+    expect(device.getStoreValue('ownHistory')).toBe(true);
+    expect(insights(device)).toEqual({ target_temperature: true, measure_temperature: true, 'target_temperature.hotWater2': true });
+  });
+
+  test('a ViCare device that starts after the driver but before it is ready still counts', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    const driver = lateDriver(setup);
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    await driver.available();
+    await addMainDevice(setup, 'vitocal_222', client);
+    await driver.initialized();
+    expect(device.getStoreValue('ownHistory')).toBeUndefined();
+    expect(insights(device)).toEqual({ target_temperature: false, measure_temperature: false, 'target_temperature.hotWater2': false });
+  });
+
+  test('a decision that fails is logged and left to the next start', async () => {
+    const setup = extraHomey();
+    const client = fixtureClient(findFixtureDevice('vitocal_222').features);
+    setup.vicare.ready = jest.fn(async () => {
+      throw new Error('driver failed');
+    });
+    const device = await addExtraDevice(setup, 'hotWater', entries('hotWater', 'vitocal_222')[0], client);
+    expect(device.error).toHaveBeenCalledWith('Insights: could not decide where the history is kept:', expect.any(Error));
+    expect(device.getStoreValue('ownHistory')).toBeUndefined();
+    expect(device.getCapabilityValue('measure_temperature')).not.toBeNull();
   });
 });
 

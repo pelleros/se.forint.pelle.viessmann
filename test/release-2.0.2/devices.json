@@ -1,0 +1,1026 @@
+{
+ "_comment": "What 2.0.2 (commit 46fe47c) gave each fixture device: the capabilities of the ViCare device and of each extra device after pairing and start, a hash of what pairing stored, and the store keys. Generated from the 2.0.2 code by generate.test.js.txt in this folder; never edit by hand. Used by drivers/vicare/__tests__/upgrade202.simulation.test.js.",
+ "release": "2.0.2",
+ "commit": "46fe47c",
+ "storeKeys": {
+  "vicare": [
+   "OAuth2SessionId",
+   "commandMetadata",
+   "constraints",
+   "dailyCounters",
+   "deviceId",
+   "features",
+   "gatewaySerial",
+   "heatingCircuitId",
+   "installationId",
+   "knownMessages",
+   "operatingModes",
+   "roles",
+   "version"
+  ],
+  "heating-circuit": [
+   "OAuth2SessionId",
+   "commandMetadata",
+   "constraints",
+   "deviceId",
+   "features",
+   "gatewaySerial",
+   "heatingCircuitId",
+   "installationId",
+   "operatingModes",
+   "ownHistory",
+   "roles",
+   "version"
+  ],
+  "hot-water": [
+   "OAuth2SessionId",
+   "commandMetadata",
+   "constraints",
+   "deviceId",
+   "features",
+   "gatewaySerial",
+   "heatingCircuitId",
+   "installationId",
+   "lastHotWaterMode",
+   "roles",
+   "version"
+  ],
+  "room": [
+   "OAuth2SessionId",
+   "commandMetadata",
+   "constraints",
+   "deviceId",
+   "features",
+   "gatewaySerial",
+   "installationId",
+   "ownHistory",
+   "roles",
+   "roomId",
+   "version"
+  ]
+ },
+ "devices": {
+  "vitocal_222_2024": {
+   "vicare": {
+    "paired": "c981171db458537f",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "4dcd9bc11e8b3206",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "9cadaf15efb810ca",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "vitocal_222": {
+   "vicare": {
+    "paired": "74439d568fd06352",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorModulation measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_cop_number.dhw measure_cop_number.heating measure_cop_number.total measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "4dcd9bc11e8b3206",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "0a94f4ef09ccb692",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "vitodens_200_2016": {
+   "vicare": {
+    "paired": "322188e5716267e2",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.boiler_main measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "b588834a88dedd5e",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "bd99f2d346fdc0fc",
+     "capabilities": "target_temperature measure_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "vitodens_200_dh": {
+   "vicare": {
+    "paired": "b0f6716d0b7c10e5",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "08bb057648500b6d",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "be0cdd8e910b2cb9",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "vitodens_200_e3": {
+   "vicare": {
+    "paired": "160c5d7af0c3c31e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature measure_temperature.boilerCommonSupply measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "bdd2e8e68f283fb8",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "43d97ae7ed7282bd",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "vitovalor_pt2": {
+   "vicare": {
+    "paired": "a6bc178bda2e5e2e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_fuelcell_number.operationHours measure_fuelcell_number.productionHours measure_fuelcell_number.productionStarts measure_fuelcell_phase measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0_supply measure_temperature.fuelCellReturn measure_temperature.fuelCellSupply measure_temperature.hotWater measure_temperature.hotWaterBottom measure_temperature.outside measure_temperature.return target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.fuelCell thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "8232428dde725e38",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "e4e02f18b1a81cb6",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Ecotronic": {
+   "vicare": {
+    "paired": "02756ede9ed32744",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature.boiler_main measure_temperature.buffer measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "c8b98b26b0fb091a",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ]
+  },
+  "pyvicare/RoomControl": {
+   "vicare": {
+    "paired": "6bc59cbbe6e85f18",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   },
+   "room": [
+    {
+     "paired": "0ef111906a807ea8",
+     "capabilities": "measure_temperature measure_humidity"
+    },
+    {
+     "paired": "0e455dfc25a6ba22",
+     "capabilities": "measure_temperature measure_humidity"
+    }
+   ]
+  },
+  "pyvicare/RoomControlOne": {
+   "vicare": {
+    "paired": "2f6423d5f68e5df2",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   },
+   "room": [
+    {
+     "paired": "ef462fab09345d28",
+     "capabilities": "measure_temperature measure_humidity measure_temperature.setPoint"
+    },
+    {
+     "paired": "416d6c75fd233a40",
+     "capabilities": "measure_temperature measure_humidity measure_temperature.setPoint"
+    },
+    {
+     "paired": "a7890f73dad297b4",
+     "capabilities": "measure_temperature measure_temperature.setPoint"
+    }
+   ]
+  },
+  "pyvicare/Solar": {
+   "vicare": {
+    "paired": "7351655c018bb3b0",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_pump_active.solarCircuit measure_status_text measure_temperature.boilerCommonSupply measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.solarCollector measure_temperature.solarHotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e977860ef8aa3121",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/TCU300_ethernet": {
+   "vicare": {
+    "paired": "9833961618179d7a",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitoairFs300E": {
+   "vicare": {
+    "paired": "20af66b4ced240eb",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/Vitocal111S": {
+   "vicare": {
+    "paired": "078c22d3569a710b",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.circuit0 measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "edde8bd4cfd4b82a",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "5118d5144ff25782",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal151A": {
+   "vicare": {
+    "paired": "072d40d7ba9d14a9",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "473f74b20fb9aa3c",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "8b2c1699c015e960",
+     "capabilities": "target_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200": {
+   "vicare": {
+    "paired": "205ddb89387ea13a",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.circuit0 measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "fcb7a0e0795e2f31",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "020d00c2563ddc4e",
+     "capabilities": "target_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200A_OutdoorUnit": {
+   "vicare": {
+    "paired": "f2eee3b9118c13cb",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_heating_active measure_operating_state measure_power measure_pressure.system measure_status_text measure_temperature.secondarySupply measure_temperature.supply"
+   }
+  },
+  "pyvicare/Vitocal200A_SystemController": {
+   "vicare": {
+    "paired": "14a4fc7ac422e379",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heat_output measure_heating_active measure_heatingrod_active measure_holiday_active measure_operating_state measure_power measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "1bd1ee15c8f5cdd5",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "e705e13819df271f",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200S-with-Vitovent300W": {
+   "vicare": {
+    "paired": "02b40a426bf97055",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "acb909719b195d2b",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "f46a181d89e6548a",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200S": {
+   "vicare": {
+    "paired": "b57d4be55188888a",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "017effe5cf025708",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "020d00c2563ddc4e",
+     "capabilities": "target_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200S_AWB-M-E-AC-201.D10": {
+   "vicare": {
+    "paired": "79f05b3e6854f9ff",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorModulation measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_cop_number.dhw measure_cop_number.heating measure_cop_number.total measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "2d5ecfffe29d26f0",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "e5fa21df4bbb2619",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ]
+  },
+  "pyvicare/Vitocal200S_E8NEV": {
+   "vicare": {
+    "paired": "95af308984297695",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "a87b88f982c6947f",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "6945836c55ce0efa",
+     "capabilities": "target_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal222S-with-Vitovent": {
+   "vicare": {
+    "paired": "19ab5f58bcedbb48",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.circuit0 measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "98bf7b54210d6a93",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "020d00c2563ddc4e",
+     "capabilities": "target_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal222S": {
+   "vicare": {
+    "paired": "997fe1ebc895779a",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_heatingrod_active measure_heatingrod_number.heatingRodHours measure_heatingrod_number.heatingRodStarts measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "3e1792ffb78c3f05",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "d734819195a60784",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal250A": {
+   "vicare": {
+    "paired": "ba38a141cfc987c3",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_heatingrod_active measure_heatingrod_number.heatingRodHours measure_heatingrod_number.heatingRodStarts measure_holiday_active measure_operating_state measure_power measure_pressure.system measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "3e1792ffb78c3f05",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "23a46a362b15a2a6",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal250A_NoiseReduction": {
+   "vicare": {
+    "paired": "78a0d6b5f32246f2",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heat_output measure_heating_active measure_heatingrod_active measure_heatingrod_number.heatingRodHours measure_heatingrod_number.heatingRodStarts measure_holiday_active measure_operating_state measure_power measure_pressure.system measure_pump_active.circuit0 measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "c6d2c0326e50d014",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "c2a4fd6ed26b3c88",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "baf080d090d31dc2",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal250A_TwoCircuits": {
+   "vicare": {
+    "paired": "a9cecc72d7cdaa3a",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heat_output measure_heating_active measure_heatingrod_active measure_heatingrod_number.heatingRodHours measure_heatingrod_number.heatingRodStarts measure_holiday_active measure_operating_state measure_power measure_pressure.system measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "dd8a55387cdec977",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "341a2a145e0c6204",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "07cc97cf9791f89e",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal252": {
+   "vicare": {
+    "paired": "ac51422dfeefeadb",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_status_text measure_temperature.buffer measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "361e46e0b157fdb8",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "e59e5fe7ad5f6d42",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal252A": {
+   "vicare": {
+    "paired": "87dc85afdbe3bed8",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_heating_active measure_heatingrod_active measure_heatingrod_number.heatingRodHours measure_heatingrod_number.heatingRodStarts measure_holiday_active measure_operating_state measure_power measure_pressure.system measure_pump_active.circuit0 measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "3e1792ffb78c3f05",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "23a46a362b15a2a6",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal262A_T2H-R290": {
+   "vicare": {
+    "paired": "1fc79b189b6079ef",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_heat_output measure_heating_active measure_heatingrod_active measure_holiday_active measure_operating_state measure_power measure_spf_number.dhw measure_spf_number.heating measure_spf_number.total measure_status_text measure_temperature.hotWater measure_temperature.hotWaterBottom measure_temperature.hotWaterMiddle measure_temperature.supply target_hysteresis.hotWater target_temperature.hotWater thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "hot-water": [
+    {
+     "paired": "06040f8fabdf9242",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal300G_CU401B": {
+   "vicare": {
+    "paired": "28e27a74049c1dd4",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorModulation measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_cop_number.dhw measure_cop_number.heating measure_cop_number.total measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.primaryReturn measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "0491d411acf50010",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "a17537a45a80d6b0",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal333G-with-Vitovent300F": {
+   "vicare": {
+    "paired": "7034f0de8003a92f",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_cop_number.dhw measure_cop_number.heating measure_cop_number.total measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.buffer measure_temperature.circuit0 measure_temperature.circuit0_room measure_temperature.hotWater measure_temperature.outside measure_temperature.primaryReturn measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "a6a38beb38b06f17",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "0ce1295379209074",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "d0dbb67adced5850",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocal333G": {
+   "vicare": {
+    "paired": "518e46a2d0483110",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside measure_temperature.primaryReturn measure_temperature.return measure_temperature.secondarySupply measure_temperature.supply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e62778c514afa10c",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "5118d5144ff25782",
+     "capabilities": "target_temperature measure_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocaldens222F": {
+   "vicare": {
+    "paired": "1e50bc252aee9094",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_compressor_active measure_compressor_number.compressorHours measure_compressor_number.compressorRuntimePerStartYesterday measure_compressor_number.compressorStarts measure_compressor_number.compressorStartsLastHour measure_compressor_number.compressorStartsToday measure_compressor_number.compressorStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.return measure_temperature.secondarySupply target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater target_temperature.hotWater2 thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "cd3c8ae833dae69b",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "b31d21129f485282",
+     "capabilities": "target_temperature target_temperature.hotWater2 dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitocharge03": {
+   "vicare": {
+    "paired": "8e3a0cd770d7794e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/Vitocharge05": {
+   "vicare": {
+    "paired": "61da313a45f612a9",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitochargeEvolution08": {
+   "vicare": {
+    "paired": "1745e64972b3ec86",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitoconnectOpto1": {
+   "vicare": {
+    "paired": "a50395db66a178ab",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitoconnectOpto2": {
+   "vicare": {
+    "paired": "a50395db66a178ab",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/Vitodens050W": {
+   "vicare": {
+    "paired": "1d87d0374a85efe1",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_frost_active.circuit0 measure_heating_active measure_operating_state measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater target_temperature.heating target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater"
+   },
+   "heating-circuit": [
+    {
+     "paired": "c578c523fc315c4b",
+     "capabilities": "thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "3b1cc71cf3ecef23",
+     "capabilities": "target_temperature measure_temperature thermostat_mode"
+    }
+   ]
+  },
+  "pyvicare/Vitodens100NA": {
+   "vicare": {
+    "paired": "86a6bd1508d7fd58",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_operating_state measure_status_text measure_temperature.boilerCommonSupply measure_temperature.hotWater measure_temperature.outside target_temperature.hotWater thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "hot-water": [
+    {
+     "paired": "0078406441ef2357",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens100W": {
+   "vicare": {
+    "paired": "66bcb70adef24cc6",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_frost_active.circuit0 measure_heating_active measure_operating_state measure_pressure.system measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater target_temperature.heating target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater"
+   },
+   "heating-circuit": [
+    {
+     "paired": "8b946c9948289852",
+     "capabilities": "thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "85fbf34a7997a4cb",
+     "capabilities": "target_temperature measure_temperature thermostat_mode"
+    }
+   ]
+  },
+  "pyvicare/Vitodens100W_B1HC-26": {
+   "vicare": {
+    "paired": "15b8e257fc0c653e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_heating_active measure_operating_state measure_status_text measure_temperature measure_temperature.boilerCommonSupply measure_temperature.circuit0_room measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "680dbe719c902930",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "9bcb937a30f987aa",
+     "capabilities": "target_temperature"
+    }
+   ]
+  },
+  "pyvicare/Vitodens111W": {
+   "vicare": {
+    "paired": "270cb873c2b75230",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_heating_active measure_operating_state measure_status_text measure_temperature measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_room target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "680dbe719c902930",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "8fe81ee270f2a4b0",
+     "capabilities": "target_temperature"
+    }
+   ]
+  },
+  "pyvicare/Vitodens200W": {
+   "vicare": {
+    "paired": "b104879297825768",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "5c253252f4a05bc6",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens200W_2": {
+   "vicare": {
+    "paired": "1fb496c14579a040",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e977860ef8aa3121",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "a3b676978d12730c",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens200W_B2HA": {
+   "vicare": {
+    "paired": "b9c85613409e0c77",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e977860ef8aa3121",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "519521649de35814",
+     "capabilities": "target_temperature"
+    }
+   ]
+  },
+  "pyvicare/Vitodens200W_B2HF": {
+   "vicare": {
+    "paired": "7bd54707cedd95c9",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_hysteresis.hotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "55ad72a47038dda4",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "335c0c3765a853a2",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens222W": {
+   "vicare": {
+    "paired": "30646422d1b89f9b",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "5c253252f4a05bc6",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens300W": {
+   "vicare": {
+    "paired": "37334057185e5f49",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e977860ef8aa3121",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "a3b676978d12730c",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens300W_B3HF-19": {
+   "vicare": {
+    "paired": "7aeffe6783a79934",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "fe10d9220daa0a77",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "31170c825fd5f82d",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "9b75a89f1d5888c4",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens333F": {
+   "vicare": {
+    "paired": "480e6a8c0f6d79b7",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "e977860ef8aa3121",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    },
+    {
+     "paired": "a3b676978d12730c",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "b7a8fdce6fddc7fc",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens343F_B3UF": {
+   "vicare": {
+    "paired": "e85d71975f243143",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.solarCircuit measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0_supply measure_temperature.outside measure_temperature.solarCollector measure_temperature.solarHotWater target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "1d483930e4a322f8",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "ec00ceb2930eb2c5",
+     "capabilities": "target_temperature dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/Vitodens_100_BHC_0421": {
+   "vicare": {
+    "paired": "d90490bcbc53933d",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_frost_active.circuit0 measure_heating_active measure_operating_state measure_pump_active.dhwCirculation measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.hotWater target_temperature.heating target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater"
+   },
+   "heating-circuit": [
+    {
+     "paired": "7844f93b32830a05",
+     "capabilities": "thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "f4d90b887ede8fd9",
+     "capabilities": "target_temperature measure_temperature thermostat_mode"
+    }
+   ]
+  },
+  "pyvicare/VitolaUniferral": {
+   "vicare": {
+    "paired": "2ff0f907218a530f",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature measure_temperature.boiler_main measure_temperature.circuit0_room measure_temperature.circuit0_supply measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "634b846d7a3c0fc7",
+     "capabilities": "target_temperature measure_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "519521649de35814",
+     "capabilities": "target_temperature"
+    }
+   ]
+  },
+  "pyvicare/Vitoladens300-C_J3RA": {
+   "vicare": {
+    "paired": "89b1f145cc468138",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_dhw_active.charging measure_frost_active.circuit0 measure_heating_active measure_holiday_active measure_operating_state measure_pump_active.circuit0 measure_pump_active.dhwCirculation measure_status_text measure_temperature.boiler_main measure_temperature.circuit0_supply measure_temperature.hotWater measure_temperature.outside target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+   },
+   "heating-circuit": [
+    {
+     "paired": "cbe508f1843b561b",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "824ee35af9413b5f",
+     "capabilities": "target_temperature measure_temperature"
+    }
+   ]
+  },
+  "pyvicare/Vitopure350": {
+   "vicare": {
+    "paired": "9ae20abf1b90a71b",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitosetAqua": {
+   "vicare": {
+    "paired": "4f0c1fea42460eb5",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/VitovalorPT2": {
+   "vicare": {
+    "paired": "1ebfd2e53bb2d34c",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities measure_burner_active measure_burner_number.burnerHours measure_burner_number.burnerModulation measure_burner_number.burnerRuntimePerStartYesterday measure_burner_number.burnerStarts measure_burner_number.burnerStartsLastHour measure_burner_number.burnerStartsToday measure_burner_number.burnerStartsYesterday measure_curve_number.circuit0Shift measure_curve_number.circuit0Slope measure_electricity_yesterday.heating measure_electricity_yesterday.hotWater measure_electricity_yesterday.total measure_frost_active.circuit0 measure_fuelcell_number.operationHours measure_fuelcell_number.productionHours measure_fuelcell_number.productionStarts measure_fuelcell_phase measure_gas_yesterday.heating measure_gas_yesterday.hotWater measure_gas_yesterday.total measure_heating_active measure_holiday_active measure_operating_state measure_pressure.system measure_pump_active.circuit0 measure_status_text measure_temperature.boilerCommonSupply measure_temperature.circuit0 measure_temperature.circuit0_supply measure_temperature.fuelCellReturn measure_temperature.fuelCellSupply measure_temperature.hotWater measure_temperature.hotWaterBottom measure_temperature.outside measure_temperature.return target_temperature target_temperature.heating target_temperature.heatingComfort target_temperature.heatingReduced target_temperature.hotWater thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram thermostat_mode.hotWater thermostat_mode.hotWaterOneTimeCharge"
+   },
+   "heating-circuit": [
+    {
+     "paired": "83deed252e910077",
+     "capabilities": "target_temperature thermostat_mode thermostat_mode.heating thermostat_mode.heatingProgram"
+    }
+   ],
+   "hot-water": [
+    {
+     "paired": "32ff7b0427eb6e7e",
+     "capabilities": "target_temperature measure_temperature thermostat_mode dhw_one_time_charge"
+    }
+   ]
+  },
+  "pyvicare/zigbee_zk03838_fht_channel": {
+   "vicare": {
+    "paired": "0290d2d9cd427921",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/zigbee_zk03838_fht_main": {
+   "vicare": {
+    "paired": "33335b92113d165d",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/zigbee_zk03839_cs": {
+   "vicare": {
+    "paired": "706a0081b1436b8e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/zigbee_zk03840_trv": {
+   "vicare": {
+    "paired": "ea835a189a1c476e",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  },
+  "pyvicare/zigbee_zk05390_repeater": {
+   "vicare": {
+    "paired": "61fcce0dd9a57bb8",
+    "capabilities": "alarm_problem button.refreshFeatures button.sortCapabilities"
+   }
+  }
+ }
+}

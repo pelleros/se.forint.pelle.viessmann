@@ -237,15 +237,17 @@ class FeatureMapper {
    * @param {string[]} storedFeatures
    * @param {(path: string) => boolean} allowPath
    * @param {Record<string, Record<string, any>>} [constraints] the stored constraints
+   * @param {{ availability?: boolean }} [options] `availability: false` leaves out the conditions
+   *   of a feature's capabilities (`available`, such as a room set point's)
    * @returns {boolean}
    */
-  isProduced(capabilityName, storedFeatures, allowPath, constraints = undefined) {
+  isProduced(capabilityName, storedFeatures, allowPath, constraints = undefined, { availability = true } = {}) {
     const derived = this.derivedByName(capabilityName);
     if (derived) return Boolean(derivedSource(derived, storedFeatures, allowPath));
     const metadata = { features: storedFeatures, constraints };
     return Object.values(this.PATHS).some((path) => this.isAvailable(path, storedFeatures)
       && (this.FEATURES[path]?.capabilities || []).some((capability) => capability.capabilityName === capabilityName
-        && (!capability.available || capability.available(metadata) !== false))
+        && (!availability || !capability.available || capability.available(metadata) !== false))
       && allowPath(path));
   }
 

@@ -6,9 +6,12 @@
 // eslint-disable-next-line global-require
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
-const { WRITE_LIMITS, WRITE_CHECKS, takeWrite } = require('../writeLimits');
+const {
+  WRITE_LIMITS, checkWrite, limitedWrite, claimLimitedWrite,
+} = require('../writeLimits');
 
-afterEach(() => WRITE_CHECKS.splice(0));
+// A card write that sends one command (as commands.js does right before sending)
+const send = () => claimLimitedWrite()?.();
 
 test('the limits per hour stop runaway Flows, not a Flow every 5 minutes', () => {
   expect(WRITE_LIMITS).toEqual({
@@ -16,41 +19,58 @@ test('the limits per hour stop runaway Flows, not a Flow every 5 minutes', () =>
   });
 });
 
-test('counts per device and kind, and says when the next write is possible', () => {
+test('counts per device and kind, and says when the next write is possible', async () => {
   let now = 0;
   const clock = () => now;
   const first = {};
   const second = {};
   // A runaway Flow: a write every 4 minutes
   for (let i = 0; i < WRITE_LIMITS.hotWaterBoost; i++) {
-    takeWrite(first, 'hotWaterBoost', clock);
+    await limitedWrite(first, 'hotWaterBoost', async () => send(), clock);
     now += 4 * 60 * 1000;
   }
   // At 48 minutes; the first write leaves the window at 60
-  expect(() => takeWrite(first, 'hotWaterBoost', clock)).toThrow('(at most 12 per hour). Try again in 12 minutes.');
+  await expect(limitedWrite(first, 'hotWaterBoost', async () => send(), clock)).rejects.toThrow('(at most 12 per hour). Try again in 12 minutes.');
   // Under a minute to wait: one minute, in the singular
   now = 59 * 60 * 1000 + 30 * 1000;
-  expect(() => takeWrite(first, 'hotWaterBoost', clock)).toThrow('(at most 12 per hour). Try again in 1 minute.');
+  expect(() => checkWrite(first, 'hotWaterBoost', clock)).toThrow('(at most 12 per hour). Try again in 1 minute.');
   now = 60 * 60 * 1000;
-  expect(() => takeWrite(first, 'hotWaterBoost', clock)).not.toThrow();
-  expect(() => takeWrite(first, 'hotWaterCharge', clock)).not.toThrow();
-  expect(() => takeWrite(second, 'hotWaterBoost', clock)).not.toThrow();
+  expect(() => checkWrite(first, 'hotWaterBoost', clock)).not.toThrow();
+  expect(() => checkWrite(first, 'hotWaterCharge', clock)).not.toThrow();
+  expect(() => checkWrite(second, 'hotWaterBoost', clock)).not.toThrow();
 });
 
-test('a further check runs after the hourly limit and before the write is counted', () => {
+test('a write counts only when a command is sent, and once for several commands', async () => {
   const device = {};
-  const check = jest.fn(() => {
-    throw new Error('daily quota used up');
-  });
-  WRITE_CHECKS.push(check);
-  expect(() => takeWrite(device, 'command')).toThrow('daily quota used up');
-  expect(check).toHaveBeenCalledWith(device, 'command');
+  // Refused before sending (a value outside the limits, the account's allowance)
+  await expect(limitedWrite(device, 'command', async () => {
+    throw new Error('refused');
+  })).rejects.toThrow('refused');
   expect(device._writeLimiters.command.times).toEqual([]);
-  WRITE_CHECKS.splice(0);
-  expect(() => takeWrite(device, 'command')).not.toThrow();
+  // Nothing to send
+  await limitedWrite(device, 'command', async () => {});
+  expect(device._writeLimiters.command.times).toEqual([]);
+  // Two commands of one card write
+  await limitedWrite(device, 'command', async () => {
+    send();
+    send();
+  });
+  expect(device._writeLimiters.command.times).toHaveLength(1);
+  // Outside a card write nothing is counted
+  expect(claimLimitedWrite()).toBeUndefined();
   expect(device._writeLimiters.command.times).toHaveLength(1);
 });
 
+test('a limit reached while the write waited refuses it at the send', async () => {
+  const device = {};
+  let claim;
+  await limitedWrite(device, 'hotWaterHygiene', async () => {
+    for (let i = 0; i < WRITE_LIMITS.hotWaterHygiene; i++) await limitedWrite(device, 'hotWaterHygiene', async () => send());
+    claim = () => claimLimitedWrite();
+    expect(claim).toThrow('at most 12 per hour');
+  });
+});
+
 test('a kind without a limit is a programming error', () => {
-  expect(() => takeWrite({}, 'nothing')).toThrow('No write limit for "nothing"');
+  expect(() => checkWrite({}, 'nothing')).toThrow('No write limit for "nothing"');
 });

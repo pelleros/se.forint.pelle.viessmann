@@ -197,7 +197,7 @@ describe('hot water', () => {
     expect(hotWaterModeFor('heat', { current: 'off', lastOnMode: 'efficient', context })).toBe('efficient');
     expect(hotWaterModeFor('heat', { current: 'off', lastOnMode: 'comfort', context })).toBe('efficientWithMinComfort');
     expect(hotWaterModeFor('heat', { current: undefined, context })).toBe('efficientWithMinComfort');
-    expect(() => hotWaterModeFor('cool', { current: 'off', context })).toThrow('Unknown thermostat mode');
+    expect(() => hotWaterModeFor('cool', { current: 'off', context })).toThrow(expect.objectContaining({ code: 'mode_not_available' }));
     // The mode shown may be behind the heating system: the fitting mode is sent again
     expect(hotWaterModeFor('off', { current: 'off', context, shownMayBeBehind: true })).toBe('off');
     expect(hotWaterModeFor('heat', { current: 'efficient', context, shownMayBeBehind: true })).toBe('efficient');

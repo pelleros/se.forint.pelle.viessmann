@@ -30,9 +30,9 @@
 // while the curve shown is current (a poll or a write in the last minute, echoGuard.js).
 
 const { PATHS } = require('./config');
-const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
+const { sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
-const { takeWrite } = require('./writeLimits');
+const { limitedWrite } = require('./writeLimits');
 const { shownIsCurrent, noteWritten } = require('./echoGuard');
 
 const CURVE_PATH = PATHS.HEATING_CIRCUIT_0_CURVE;
@@ -100,11 +100,10 @@ async function writeCurve(device, { shift, slope }, { limited = true } = {}) {
     shift: roundToStep(shift ?? current.shift, curveConstraints(device, 'shift')),
   };
   if (next.shift === current.shift && next.slope === current.slope && shownIsCurrent(device, [SHIFT, SLOPE])) return false;
-  // Refused values do not use up a write
-  checkFeatureCommand(device, CURVE_PATH, 'setCurve', next);
-  if (limited) takeWrite(device, 'heatingCurve');
-  // Restoring a temporary change is never refused for the account's allowance (writeQuota.js)
-  await sendFeatureCommand(device, CURVE_PATH, 'setCurve', next, { restoring: !limited, confirm: { [SHIFT]: next.shift, [SLOPE]: next.slope } });
+  // Restoring a temporary change is never refused for the account's allowance (writeQuota.js) or
+  // the hourly limit; a refused value uses up neither (writeLimits.js)
+  const send = () => sendFeatureCommand(device, CURVE_PATH, 'setCurve', next, { restoring: !limited, confirm: { [SHIFT]: next.shift, [SLOPE]: next.slope } });
+  await (limited ? limitedWrite(device, 'heatingCurve', send) : send());
   // Shown right away; the next poll shows what the controller really has
   await device.setCapabilityValueIfPossible(SHIFT, next.shift);
   await device.setCapabilityValueIfPossible(SLOPE, next.slope);

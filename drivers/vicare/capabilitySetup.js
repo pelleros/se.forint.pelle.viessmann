@@ -23,8 +23,8 @@
 'use strict';
 
 // Which capabilities a device has, and how they are set up: the capabilities of its stored
-// features that its roles and optional groups allow (and the removal of capabilities nothing
-// produces any more), their options from the config and the API's limits, the operating modes
+// features that its roles and optional groups allow (and the removal of those an optional group
+// turned off), their options from the config and the API's limits, the operating modes
 // of its heating circuit, and one listener per writable capability. Runs on every start, after
 // an extended poll found new features or a response showed a new role, when an optional group is
 // turned on or off, when the heating circuit changes and after the maintenance action. The
@@ -40,12 +40,28 @@ const { isEcho } = require('./echoGuard');
 
 /** @typedef {import('./featureMapper').ModeValue} ModeValue */
 
+// Capabilities that were replaced or renamed: removed where a device still has one, as every
+// release since did. Retiring a capability means adding it here and to registry.json →
+// retiredCapabilities with a note (the registry test keeps both in step)
+const RETIRED_CAPABILITIES = Object.freeze([
+  'measure_something_active.compressor',
+  'measure_something_number.compressorHours',
+  'measure_something_number.compressorStarts',
+  'measure_scop_number.total',
+  'measure_scop_number.heating',
+  'measure_scop_number.dhw',
+]);
+
 /**
  * Adds the capabilities of every stored feature that the device's roles and optional groups
- * allow, with the API's temperature limits as min/max/step, and removes the capabilities that no
- * stored feature produces any more (or whose group is off). Inferred roles (roles.js) only ever
- * add capabilities: without role tags of its own, a device keeps every capability whose feature
- * is stored.
+ * allow, with the API's temperature limits as min/max/step. Removes only a capability that an
+ * optional group turned off, whose own condition says it is not for this device (a set point
+ * that is not a room set point is no standard thermostat, config/thermostat.js), or that is
+ * retired (RETIRED_CAPABILITIES): capabilities are never removed because the configuration
+ * changed underneath. Any other capability that no
+ * stored feature produces stays, and the log says so. Inferred roles (roles.js) only ever add
+ * capabilities: without role tags of its own, a device keeps every capability whose feature is
+ * stored.
  * @param {any} device the ViessmannDevice
  */
 async function initializeCapabilities(device) {
@@ -58,13 +74,26 @@ async function initializeCapabilities(device) {
 
   const roles = device.getRoles();
   const groups = device.getEnabledGroups();
-  const keepAllowed = (/** @type {string} */ path) => featureMapper.isInEnabledGroup(path, groups)
-    && (!hasRoleTags(device._roles) || featureMapper.hasRequiredRole(path, roles));
+  const roleAllows = (/** @type {string} */ path) => !hasRoleTags(device._roles) || featureMapper.hasRequiredRole(path, roles);
+  const keepAllowed = (/** @type {string} */ path) => featureMapper.isInEnabledGroup(path, groups) && roleAllows(path);
 
   for (const existingCap of device.getCapabilities()) {
-    if (!featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints)) {
+    if (featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints)) continue;
+    let reason;
+    if (RETIRED_CAPABILITIES.includes(existingCap)) reason = 'retired';
+    else if (featureMapper.isProduced(existingCap, device._features, roleAllows, device._constraints)) reason = 'its group is off';
+    else if (featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints, { availability: false })) reason = 'not for this device';
+    if (!reason) {
+      device.log(`Kept capability: ${existingCap} (no stored feature produces it)`);
+      continue;
+    }
+    try {
       await device.removeCapability(existingCap);
-      device.log(`Removed capability: ${existingCap}`);
+      device.log(`Removed capability: ${existingCap} (${reason})`);
+      // A capability added again later gets its listener again (registerCapabilityListeners)
+      if (Array.isArray(device._listeners)) device._listeners = device._listeners.filter((/** @type {string} */ name) => name !== existingCap);
+    } catch (error) {
+      device.error(`Could not remove capability ${existingCap}:`, error);
     }
   }
 
@@ -358,4 +387,5 @@ module.exports = {
   registerCapabilityListeners,
   optionsPath,
   withModeTitles,
+  RETIRED_CAPABILITIES,
 };

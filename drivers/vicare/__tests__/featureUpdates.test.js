@@ -88,7 +88,7 @@ describe('a features response', () => {
   test('a response that is no feature list makes the device unavailable', async () => {
     const device = fakeDevice();
     await applyFeaturesResponse(device, { data: null }, false);
-    expect(device.setUnavailable).toHaveBeenCalledWith(expect.objectContaining({ message: 'Invalid features response: no feature list' }));
+    expect(device.setUnavailable).toHaveBeenCalledWith('Invalid features response: no feature list');
     expect(device.setAvailable).not.toHaveBeenCalled();
     expect(device.monitor.onResponse).not.toHaveBeenCalled();
   });
@@ -132,6 +132,15 @@ describe('showing a value', () => {
     expect(unset.driver.getValueTriggers).not.toHaveBeenCalled();
   });
 
+  test('a trigger card that fails is logged, with the capability; the value stays shown', async () => {
+    const device = fakeDevice({ capabilities: { [PUMP]: false } });
+    const failure = new TypeError('Invalid token');
+    device.triggerCard.trigger.mockRejectedValueOnce(failure);
+    await showValue(device, PUMP, 'on');
+    expect(device.shown.get(PUMP)).toBe(true);
+    expect(device.error).toHaveBeenCalledWith(`Could not run the trigger of ${PUMP}:`, failure);
+  });
+
   test('the same value sets nothing; `trigger: false` sets the value without firing anything', async () => {
     const device = fakeDevice({ capabilities: { [PUMP]: true, [OUTSIDE]: 1 } });
     await showValue(device, PUMP, 'on');
@@ -151,9 +160,7 @@ describe('showing a value', () => {
 
   test('a capability without a trigger card is fine; a value Homey refuses is logged', async () => {
     const device = fakeDevice({ capabilities: { [OUTSIDE]: 1 } });
-    device.driver.getTriggerCard.mockImplementation(() => {
-      throw new Error('No trigger card');
-    });
+    device.driver.getTriggerCard.mockReturnValue(null);
     await showValue(device, OUTSIDE, 2);
     expect(device.shown.get(OUTSIDE)).toBe(2);
     expect(device.error).not.toHaveBeenCalled();

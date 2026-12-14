@@ -9,7 +9,8 @@
     "The extra devices' drivers (drivers) are guarded too: their id, class, data.id, capabilities and",
     "store keys are frozen once released.",
     "New identifiers: add them here in the same change. Deliberately retiring a capability: move it",
-    "from 'capabilities' to 'retiredCapabilities' with a note on why and what replaced it.",
+    "from 'capabilities' to 'retiredCapabilities' with a note on why and what replaced it, and add it",
+    "to RETIRED_CAPABILITIES in capabilitySetup.js (devices that still have it remove it at start).",
     "'unusableFlowCardIds' lists card ids no card may ever have, with a note on why."
   ],
   "capabilities": [
@@ -113,7 +114,8 @@
     "measure_heatingrod_number.heatingRodHoursStage2",
     "measure_pressure.refrigerantHigh",
     "measure_pressure.refrigerantLow",
-    "measure_speed_number.primaryCircuit"
+    "measure_speed_number.primaryCircuit",
+    "measure_flow_number.volumetricFlow"
   ],
   "retiredCapabilities": {
     "measure_something_active.compressor": "Renamed to measure_compressor_active in commit d9a0906 (v1.0.11). Users lost their compressor Insights history at the time.",
@@ -634,7 +636,7 @@
       "class": "sensor",
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-room-<part>",
       "capabilities": ["measure_temperature", "measure_humidity", "measure_temperature.setPoint"],
-      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "roomId", "features", "constraints", "commandMetadata", "version"]
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "roomId", "features", "constraints", "commandMetadata", "version", "ownHistory"]
     }
   }
 }

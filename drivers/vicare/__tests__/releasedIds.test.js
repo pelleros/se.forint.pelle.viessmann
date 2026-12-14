@@ -93,7 +93,8 @@ function lost(before, now) {
 }
 
 const hasRelease = spawnSync('git', ['cat-file', '-e', `${frozen.commit}^{commit}`], { cwd: REPO_ROOT }).status === 0;
-(hasRelease ? test : test.skip)('the frozen IDs are those of the released manifest', () => {
+// CI fetches the whole history (ci.yml): there a missing commit fails instead of skipping
+(hasRelease || process.env.CI ? test : test.skip)('the frozen IDs are those of the released manifest', () => {
   const released = spawnSync('git', ['show', `${frozen.commit}:app.json`], { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   expect(released.status).toBe(0);
   const { capabilities, drivers, flow } = frozen;

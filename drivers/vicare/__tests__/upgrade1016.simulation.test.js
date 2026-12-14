@@ -33,7 +33,8 @@ afterEach(() => {
 });
 
 const hasRelease = spawnSync('git', ['cat-file', '-e', `${RELEASE_1016}^{commit}`], { cwd: REPO_ROOT }).status === 0;
-(hasRelease ? test : test.skip)('the frozen 1.0.16 modules are verbatim copies of the 1.0.16 commit', () => {
+// CI fetches the whole history (ci.yml): there a missing commit fails instead of skipping
+(hasRelease || process.env.CI ? test : test.skip)('the frozen 1.0.16 modules are verbatim copies of the 1.0.16 commit', () => {
   for (const file of fs.readdirSync(FROZEN_DIR)) {
     const original = spawnSync('git', ['show', `${RELEASE_1016}:drivers/vicare/${file}`], { cwd: REPO_ROOT, encoding: 'utf8' });
     expect(original.status).toBe(0);

@@ -29,9 +29,9 @@
 // is off the card says so instead of sending. A run shown as running is left alone.
 
 const { PATHS } = require('./config');
-const { checkFeatureCommand, sendFeatureCommand } = require('./commands');
+const { sendFeatureCommand } = require('./commands');
 const { userError } = require('./userErrors');
-const { takeWrite } = require('./writeLimits');
+const { limitedWrite } = require('./writeLimits');
 const { knownFeatures } = require('./featureCards');
 const { shownIsCurrent } = require('./echoGuard');
 
@@ -68,9 +68,7 @@ async function runHygiene(device, { now = Date.now } = {}) {
     device.log('Hot water hygiene is already running; nothing sent');
     return;
   }
-  checkFeatureCommand(device, HYGIENE, COMMAND, {});
-  takeWrite(device, 'hotWaterHygiene', now);
-  await sendFeatureCommand(device, HYGIENE, COMMAND, {});
+  await limitedWrite(device, 'hotWaterHygiene', () => sendFeatureCommand(device, HYGIENE, COMMAND, {}), now);
 }
 
 module.exports = { runHygiene, isSwitchedOff, RUNNING };

@@ -43,6 +43,7 @@ const validateCommand = require('../../lib/commandValidation');
 const { resolveCircuitPath } = require('./heatingCircuit');
 const { translate, repairError } = require('../../lib/errorMessages');
 const { checkAccountWrites, takeAccountWrite } = require('./writeQuota');
+const { claimLimitedWrite } = require('./writeLimits');
 const { userError, userErrorFrom, isUserError } = require('./userErrors');
 const { noteCommand } = require('./writeLog');
 
@@ -200,13 +201,17 @@ async function sendFeatureCommand(device, path, command, parameters, { check, re
   } catch (error) {
     throw commandError(device, error);
   }
-  // After the checks, so that a refused value takes nothing from the account
+  // After the checks, so that a refused value takes nothing from the account or the Flow card's
+  // hourly limit (writeLimits.js); both count the write only when it is sent
+  let countLimitedWrite;
   try {
+    countLimitedWrite = restoring ? undefined : claimLimitedWrite();
     takeAccountWrite(device, { restoring });
   } catch (error) {
     device.error('Write refused:', error instanceof Error ? error.message : error);
     throw error;
   }
+  countLimitedWrite?.();
   // Sent although the metadata says it cannot run now, because the metadata may be out of date
   const doubted = device._commands?.[path]?.[command]?.isExecutable === false;
   // For the log line of a write from Homey (writeLog.js)

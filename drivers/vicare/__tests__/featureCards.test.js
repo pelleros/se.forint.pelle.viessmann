@@ -10,6 +10,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 
 const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
 const featureCards = require('../featureCards');
+const { ApiQuota, WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 const nl = require('../../../locales/nl.json');
 
 const MINUTE = 60 * 1000;
@@ -220,7 +221,7 @@ describe('commands', () => {
     device._commands = undefined;
     await expect(featureCards.runCommand(device, curve, '{"slope": 1, "shift": 2}')).rejects.toThrow('The commands of the device are not known yet');
     expect(device.oAuth2Client.executeCommand).not.toHaveBeenCalled();
-    expect(device._writeLimiters).toBeUndefined();
+    expect(device._writeLimiters?.command?.times ?? []).toEqual([]);
   });
 
   test('at most 30 commands per hour', async () => {
@@ -232,5 +233,21 @@ describe('commands', () => {
       clock.now += MINUTE;
     }
     await expect(featureCards.runCommand(device, activate, '{}')).rejects.toThrow('at most 30 per hour');
+  });
+
+  test('a write the account cannot spare uses no write of the hour; one Viessmann refuses does', async () => {
+    const { device } = await heatPump();
+    const [activate] = featureCards.commandChoices(device, 'oneTimeCharge activate');
+    const window = ApiQuota.for(device.homey).writeWindow(device.getStoreValue('OAuth2SessionId'));
+    for (let i = 0; i < WRITE_BURST_LIMIT; i++) window.take();
+    await expect(featureCards.runCommand(device, activate, '{}')).rejects.toMatchObject({ code: 'write_burst' });
+    expect(device.oAuth2Client.executeCommand).not.toHaveBeenCalled();
+    expect(device._writeLimiters.command.times).toEqual([]);
+
+    // Sent and refused by Viessmann: it used an API call, so it counts
+    clock.now += 11 * MINUTE;
+    device.oAuth2Client.executeCommand.mockResolvedValueOnce({ data: { success: false, reason: 'DEVICE_BUSY' } });
+    await expect(featureCards.runCommand(device, activate, '{}')).rejects.toThrow('DEVICE_BUSY');
+    expect(device._writeLimiters.command.times).toHaveLength(1);
   });
 });

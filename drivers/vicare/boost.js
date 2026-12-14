@@ -72,7 +72,7 @@
 const { featureMapper } = require('./featureMapper');
 const { capabilityCommand, checkFeatureCommand } = require('./commands');
 const { userError, isUserError } = require('./userErrors');
-const { takeWrite } = require('./writeLimits');
+const { checkWrite, limitedWrite } = require('./writeLimits');
 const { WRITE_CHECK_AFTER } = require('./writeChecks');
 const { shownIsCurrent } = require('./echoGuard');
 const heatingCurve = require('./heatingCurve');
@@ -374,10 +374,10 @@ class BoostController {
       const changes = current !== temperature || !shownIsCurrent(this.device, [HOT_WATER_TARGET]);
       if (changes) {
         checkFeatureCommand(this.device, write.path, write.command, write.parameters);
-        takeWrite(this.device, 'hotWaterBoost', this.now);
+        checkWrite(this.device, 'hotWaterBoost', this.now);
       }
       await this.start('hotWater', { previous, boosted: temperature, until: this.endTime(running, minutes) }, async () => {
-        if (changes) await writeCapability(this.device, HOT_WATER_TARGET, temperature);
+        if (changes) await limitedWrite(this.device, 'hotWaterBoost', () => writeCapability(this.device, HOT_WATER_TARGET, temperature), this.now);
       }, { replaces: handOver && 'hotWaterOnce' });
     });
   }
@@ -424,7 +424,7 @@ class BoostController {
       const write = capabilityWrite(HOT_WATER_CHARGE, 'activate');
       if (!active) {
         checkFeatureCommand(this.device, write.path, write.command, write.parameters);
-        takeWrite(this.device, 'hotWaterCharge', this.now);
+        checkWrite(this.device, 'hotWaterCharge', this.now);
       }
       await this.start('hotWaterCharge', { until: this.endTime(running, minutes) }, async () => {
         if (active) return; // This boost's own charge (see above): only the end time moves
@@ -436,7 +436,7 @@ class BoostController {
         this.owned.add('hotWaterCharge');
         this.chargeStartedAt = this.now();
         try {
-          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+          await limitedWrite(this.device, 'hotWaterCharge', () => writeCapability(this.device, HOT_WATER_CHARGE, 'activate'), this.now);
         } catch (error) {
           if (!mayHaveTakenEffect(error)) {
             if (!ownedBefore) this.owned.delete('hotWaterCharge');
@@ -472,12 +472,12 @@ class BoostController {
       if (changes) {
         this.device.checkOperatingMode?.(write.path, mode);
         checkFeatureCommand(this.device, write.path, write.command, write.parameters);
-        takeWrite(this.device, 'operatingModeBoost', this.now);
+        checkWrite(this.device, 'operatingModeBoost', this.now);
       }
       await this.start('operatingMode', {
         previous, boosted: mode, until: this.endTime(running, minutes), circuit,
       }, async () => {
-        if (changes) await writeCapability(this.device, OPERATING_MODE, mode);
+        if (changes) await limitedWrite(this.device, 'operatingModeBoost', () => writeCapability(this.device, OPERATING_MODE, mode), this.now);
       });
     });
   }
@@ -507,27 +507,31 @@ class BoostController {
       const charging = this.device.getCapabilityValue(HOT_WATER_CHARGE) === 'activate';
       if (raises) checkFeatureCommand(this.device, write.path, write.command, write.parameters);
       if (!charging) checkFeatureCommand(this.device, charge.path, charge.command, charge.parameters);
-      if (raises || !charging) takeWrite(this.device, 'hotWaterOnce', this.now);
+      if (raises || !charging) checkWrite(this.device, 'hotWaterOnce', this.now);
       await this.start('hotWaterOnce', {
         previous, boosted: temperature, until: this.endTime(running, HEAT_ONCE_MAX_MINUTES), capability: capabilityName,
       }, async (partlyMade) => {
-        if (raises) {
-          await writeCapability(this.device, capabilityName, temperature);
-          partlyMade();
-        }
-        if (charging) {
-          this.device.log('A one-time charge already runs; it heats to the raised set point');
-          return;
-        }
-        const startedBefore = this.onceChargeStartedAt;
-        this.onceChargeStartedAt = this.now();
-        try {
-          await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
-        } catch (error) {
-          if (!mayHaveTakenEffect(error)) this.onceChargeStartedAt = startedBefore;
-          throw error;
-        }
-        this.onceChargeStartedAt = this.now();
+        // One write of the card, of one or two commands
+        const heatOnce = async () => {
+          if (raises) {
+            await writeCapability(this.device, capabilityName, temperature);
+            partlyMade();
+          }
+          if (charging) {
+            this.device.log('A one-time charge already runs; it heats to the raised set point');
+            return;
+          }
+          const startedBefore = this.onceChargeStartedAt;
+          this.onceChargeStartedAt = this.now();
+          try {
+            await writeCapability(this.device, HOT_WATER_CHARGE, 'activate');
+          } catch (error) {
+            if (!mayHaveTakenEffect(error)) this.onceChargeStartedAt = startedBefore;
+            throw error;
+          }
+          this.onceChargeStartedAt = this.now();
+        };
+        await (raises || !charging ? limitedWrite(this.device, 'hotWaterOnce', heatOnce, this.now) : heatOnce());
       }, { replaces: handOver && 'hotWater' });
     });
   }

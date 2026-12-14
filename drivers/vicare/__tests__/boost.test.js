@@ -204,8 +204,18 @@ describe('hot water', () => {
     for (let i = 0; i < DAILY_LIMIT; i++) ApiQuota.for(device.homey).count(undefined, clock.now);
 
     await expect(boostsOf(device).boostHotWater(56, 30)).rejects.toThrow('API calls left today');
+    // The refused boost used none of the card's writes of the hour, the undo none either
+    expect(device._writeLimiters.hotWaterBoost.times).toHaveLength(1);
     await later(timers, 30 * MINUTE);
     expect(sent(device)).toEqual([['setTargetTemperature', { temperature: 55 }], ['setTargetTemperature', { temperature: 45 }]]);
+    expect(device._writeLimiters.hotWaterBoost.times).toHaveLength(1);
+  });
+
+  test('heating hot water once counts one write for its two commands', async () => {
+    const { device } = await heatPump();
+    await boostsOf(device).heatHotWaterOnce(60);
+    expect(sent(device)).toHaveLength(2);
+    expect(device._writeLimiters.hotWaterOnce.times).toHaveLength(1);
   });
 });
 

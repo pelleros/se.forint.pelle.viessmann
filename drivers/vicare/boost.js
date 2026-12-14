@@ -519,12 +519,13 @@ class BoostController {
    * Called by the device for every change of a capability value. A charge seen ended after
    * this boost started it ends the charge boost: there is nothing left to stop. It also restores
    * the set point of heating hot water once. A poll within WRITE_CHECK_AFTER of starting the
-   * charge may not show it yet, and counts for nothing.
+   * charge may not show it yet, and counts for nothing. Only 'deactivate' is a charge seen
+   * ended: a charge a poll did not report (null) may still run.
    * @param {string} capabilityName
    * @param {any} value as the capability shows it
    */
   async valueChanged(capabilityName, value) {
-    if (capabilityName !== HOT_WATER_CHARGE || value === 'activate') return;
+    if (capabilityName !== HOT_WATER_CHARGE || value !== 'deactivate') return;
     if (this.restores().hotWaterOnce && this.now() - this.onceChargeStartedAt >= WRITE_CHECK_AFTER) {
       this.schedule('hotWaterOnce', this.now() + AFTER_POLL_MS);
     }

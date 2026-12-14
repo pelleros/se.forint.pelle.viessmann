@@ -514,6 +514,21 @@ describe('one-time hot water charge', () => {
     expect(device.getCapabilityValue(CHARGE)).toBe('activate');
   });
 
+  test('a poll that does not report the charge keeps the boost: the charge it started is still stopped', async () => {
+    const { device, dump, timers } = await heatPump();
+    await boostsOf(device).boostHotWaterCharge(45);
+    await later(timers, 20 * MINUTE);
+    const missing = JSON.parse(JSON.stringify(dump));
+    missing.data = missing.data.filter((item) => item.feature !== 'heating.dhw.oneTimeCharge');
+    await device.onFeaturesUpdated(missing, false);
+    expect(device.getCapabilityValue(CHARGE)).toBeNull();
+    expect(device.getStoreValue(STORE_KEY)).toEqual({ hotWaterCharge: expect.any(Object) });
+    await pollCharge(device, dump, true);
+    await later(timers, 25 * MINUTE);
+    expect(sent(device)).toEqual([['activate', {}], ['deactivate', {}]]);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+  });
+
   test('after a restart a stored charge restore lets the charge end by itself', async () => {
     const { device } = await heatPump();
     await boostsOf(device).boostHotWaterCharge(45);
@@ -813,6 +828,31 @@ describe('heating hot water once', () => {
     expect(device.getCapabilityValue(TARGET_2)).toBe(55);
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
     expect(timers.timers.size).toBe(0);
+  });
+
+  test('a poll that does not report the charge restores nothing; the charge seen ended does', async () => {
+    const { device, dump, timers } = await heatPump();
+    const start = clock.now;
+    await boostsOf(device).heatHotWaterOnce(60);
+    clock.now += 20 * MINUTE;
+    await poll(device, dump, { active: true, temp2: 60 });
+    clock.now += 20 * MINUTE;
+    const missing = JSON.parse(JSON.stringify(dump));
+    missing.data = missing.data.filter((item) => item.feature !== 'heating.dhw.oneTimeCharge');
+    missing.data.find((item) => item.feature === 'heating.dhw.temperature.temp2').properties.value.value = 60;
+    await device.onFeaturesUpdated(missing, false);
+    expect(device.getCapabilityValue(CHARGE)).toBeNull();
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE]);
+    expect(device.getCapabilityValue(TARGET_2)).toBe(60);
+    expect(device.getStoreValue(STORE_KEY).hotWaterOnce.until).toBe(start + HEAT_ONCE_MAX_MINUTES * MINUTE);
+    expect([...timers.timers.values()].map((timer) => timer.at)).toEqual([start + HEAT_ONCE_MAX_MINUTES * MINUTE]);
+
+    clock.now += 20 * MINUTE;
+    await poll(device, dump, { active: false, temp2: 60 });
+    await later(timers, AFTER_POLL_MS);
+    expect(sent(device)).toEqual([temperature(60), ACTIVATE, temperature(55)]);
+    expect(device.getCapabilityValue(TARGET_2)).toBe(55);
   });
 
   test('a poll right after the start that does not show the charge yet restores nothing', async () => {

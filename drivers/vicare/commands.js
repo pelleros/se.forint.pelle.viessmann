@@ -281,15 +281,16 @@ function partlyDoneError(device, error) {
  * so that it does not stop the write halfway (writeQuota.js); each still takes its own when it is
  * sent. `check` can refuse each command before it is sent. A command that fails after an earlier
  * one went through gets partlyDoneError. Once the last one succeeded, a later poll checks the
- * values in `confirm` (capability name → value).
+ * values in `confirm` (capability name → value). `restoring`: finishing or undoing a change
+ * (boost.js), which the account's allowance never refuses.
  * @param {CommandDevice} device
  * @param {{ path: string, command: string, parameters: Record<string, any> }[]} commands
  * @param {{ check?: (command: { path: string, command: string, parameters: Record<string, any> }) => void,
- *   confirm?: Record<string, any> }} [options]
+ *   confirm?: Record<string, any>, restoring?: boolean }} [options]
  * @returns {Promise<void>}
  */
-async function sendCommands(device, commands, { check, confirm = {} } = {}) {
-  if (commands.length > 1) {
+async function sendCommands(device, commands, { check, confirm = {}, restoring = false } = {}) {
+  if (commands.length > 1 && !restoring) {
     try {
       checkAccountWrites(device, commands.length);
     } catch (error) {
@@ -302,6 +303,7 @@ async function sendCommands(device, commands, { check, confirm = {} } = {}) {
       await sendFeatureCommand(device, entry.path, entry.command, entry.parameters, {
         check: check && (() => check(entry)),
         confirm: index === commands.length - 1 ? confirm : {},
+        restoring,
       });
     } catch (error) {
       if (index === 0) throw error;

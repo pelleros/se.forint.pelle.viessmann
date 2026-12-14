@@ -57,8 +57,10 @@ const { noteWritten, shownIsCurrent } = require('./echoGuard');
  *   executeCommand: (path: string, capability: CapabilityConfig, value: any) => Promise<any>,
  *   checkOperatingMode: (path: string, mode: any) => void,
  *   showWrittenValues: (values: Record<string, any>) => Promise<void>,
- *   setCapabilityValueIfPossible: (capabilityName: string, value: any) => Promise<void>,
+ *   setCapabilityValueIfPossible: (capabilityName: string, value: any, options?: { trigger?: boolean }) => Promise<void>,
  *   readCapabilityValues: (response: { data: any[] }) => Map<string, { value: any, gone: boolean }>,
+ *   afterPartialWrite?: (capabilityName: string, previous: any, wanted: any, error: unknown) => Promise<void>,
+ *   _heatingCircuitId?: unknown,
  *   _featureCache?: any,
  *   _writtenAt?: Map<string, number>,
  *   _uninitialized?: boolean,
@@ -207,18 +209,43 @@ async function executeCommand(device, path, capability, value, { restoring = fal
 }
 
 /**
+ * After a write of several commands that stopped after its first step (a program switch that
+ * ended one program but did not start the other): the value shown is no longer the device's, so
+ * it shows as unknown until the next poll, here and on the devices sharing the poll (a retry
+ * then sends only what is missing), and the device finishes or undoes the change once a poll
+ * shows where it is (`afterPartialWrite`, boost.js → partlyWritten). Never throws.
+ * @param {WriteDevice} device
+ * @param {string} capabilityName
+ * @param {any} previous the value shown before the write
+ * @param {any} wanted
+ * @param {unknown} error the partlyDoneError (commands.js)
+ */
+async function partlyWritten(device, capabilityName, previous, wanted, error) {
+  try {
+    const circuit = device._heatingCircuitId;
+    const others = (device.sharingDevices?.() || []).filter((other) => other !== device && !other._uninitialized
+      && (!onHeatingCircuit(capabilityName) || (circuit != null && String(other._heatingCircuitId) === String(circuit))));
+    for (const shown of [device, ...others]) await shown.setCapabilityValueIfPossible(capabilityName, null, { trigger: false });
+    await device.afterPartialWrite?.(capabilityName, previous, wanted, error);
+  } catch (followUpError) {
+    device.error('Could not follow up a change that was only partly made:', followUpError);
+  }
+}
+
+/**
  * Writes `value` to a capability of the device, from a capability listener or a Flow action.
  * Throws for a capability that cannot be changed, and the user's text for a value the device
  * cannot take. `shownMayBeBehind` (by default: no poll or write showed the capability's value
  * in the last minute, echoGuard.js): a derived write that would find the value in effect sends
- * it again.
+ * it again. `restoring`: finishing or undoing a change (boost.js), which the account's
+ * allowance never refuses.
  * @param {WriteDevice} device
  * @param {string} capabilityName
  * @param {any} value
- * @param {{ shownMayBeBehind?: boolean }} [options]
+ * @param {{ shownMayBeBehind?: boolean, restoring?: boolean }} [options]
  * @returns {Promise<boolean>}
  */
-async function writeCapability(device, capabilityName, value, { shownMayBeBehind = !shownIsCurrent(device, [capabilityName]) } = {}) {
+async function writeCapability(device, capabilityName, value, { shownMayBeBehind = !shownIsCurrent(device, [capabilityName]), restoring = false } = {}) {
   const derived = featureMapper.derivedByName(capabilityName);
   if (!derived?.write) {
     const target = featureMapper.commandTarget(capabilityName, device._features);
@@ -226,15 +253,24 @@ async function writeCapability(device, capabilityName, value, { shownMayBeBehind
     return device.executeCommand(target.path, target.capability, value);
   }
   let plan;
+  const context = device.deviceContext();
   try {
-    plan = derived.write(value, { ...device.deviceContext(), shownMayBeBehind });
+    plan = derived.write(value, { ...context, shownMayBeBehind });
   } catch (error) {
     throw userErrorFrom(device, error);
   }
-  await sendCommands(device, plan.commands, {
-    check: (command) => device.checkOperatingMode(command.path, command.parameters.mode),
-    confirm: plan.values,
-  });
+  const previous = context.currentValue?.(capabilityName);
+  try {
+    await sendCommands(device, plan.commands, {
+      check: (command) => device.checkOperatingMode(command.path, command.parameters.mode),
+      confirm: plan.values,
+      restoring,
+    });
+  } catch (error) {
+    const wanted = plan.values[capabilityName];
+    if (/** @type {any} */ (error)?.code === 'command_partly_done' && wanted !== undefined) await partlyWritten(device, capabilityName, previous, wanted, error);
+    throw error;
+  }
   await showWrittenValues(device, plan.values);
   await showOnSharingDevices(device, plan.values);
   return true;

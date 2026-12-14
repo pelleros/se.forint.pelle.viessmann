@@ -260,11 +260,11 @@ class DeviceMonitor {
    * @param {unknown} wanted
    * @param {unknown} actual
    */
-  async restoreFailed(capabilityName, wanted, actual) {
+  async restoreFailed(capabilityName, wanted, actual, restore = true) {
     this.writeProblems.set(capabilityName, {
-      wanted, actual, at: Date.now(), restore: true,
+      wanted, actual, at: Date.now(), restore,
     });
-    await this.notify(writeMessage(this.homey, this.writeProblem(capabilityName, wanted, actual, true)));
+    await this.notify(writeMessage(this.homey, this.writeProblem(capabilityName, wanted, actual, restore)));
     await this.safely('warning', () => this.applyProblem());
   }
 

@@ -573,7 +573,13 @@ class ExtraDevice extends OAuth2Device {
       // last poll (written values show in the readings)
       if (sourceValue === profiles.HOT_WATER_OFF) await this.rememberHotWaterMode();
     }
-    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue, { shownMayBeBehind });
+    return capabilityWrites.writeCapability(this, /** @type {string} */ (capability.source), sourceValue, { shownMayBeBehind, restoring: options.restoring });
+  }
+
+  // A program switch that stopped after its first step: finished or undone once a poll shows
+  // where the device is (boost.js), as on the ViCare device
+  afterPartialWrite(capabilityName, previous, wanted, error) {
+    return boostsOf(/** @type {any} */ (this)).partlyWritten(capabilityName, previous, wanted, error);
   }
 
   /*

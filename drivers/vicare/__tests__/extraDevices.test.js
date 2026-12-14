@@ -910,6 +910,23 @@ describe('a write shows at once on every device of the same Viessmann device', (
     expect(main.getCapabilityValue('thermostat_mode.hotWaterOneTimeCharge')).toBe('activate');
   });
 
+  test('a program switch that stops halfway shows as unknown on the circuit\'s devices, and the device that made it follows it up', async () => {
+    const { client, main, circuitOne } = await family('vitocal_222');
+    await main.writeCapability('thermostat_mode.heatingProgram', 'comfort');
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error' }));
+
+    await expect(circuitOne.writeCapability('thermostat_mode.heatingProgram', 'eco')).rejects.toMatchObject({ code: 'command_partly_done' });
+    expect(main.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(circuitOne.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(circuitOne.getStoreValue('boostRestores')).toEqual({
+      programSwitch: expect.objectContaining({ previous: 'comfort', boosted: 'eco', finish: true }),
+    });
+    expect(main.getStoreValue('boostRestores') ?? {}).toEqual({});
+  });
+
   test('hot water 2 shows on the hot water device', async () => {
     const { main, hotWater } = await family('vitocal_222');
     await main.__listeners.get('target_temperature.hotWater2')(52);

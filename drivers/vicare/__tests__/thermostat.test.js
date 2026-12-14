@@ -600,8 +600,10 @@ describe('writes and the account\'s allowance', () => {
       ['heating.circuits.0.operating.programs.comfort', 'deactivate', {}],
       [ECO_PROGRAM, 'activate', {}],
     ]);
-    // Nothing is shown as written: the next poll shows the program in effect
-    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    // The program shows as unknown until a poll shows the one in effect; the device then finishes
+    // the switch (boost.js)
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(device.getStoreValue('boostRestores')).toEqual({ programSwitch: expect.objectContaining({ previous: 'comfort', boosted: 'eco', finish: true }) });
   });
 });
 

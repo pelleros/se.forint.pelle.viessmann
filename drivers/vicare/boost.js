@@ -33,6 +33,11 @@
 //   hotWaterOnce    a one-time charge to a raised set point (hot water temperature 2 where the
 //                   device has it, else the hot water target): the set point is restored once the
 //                   charge is seen ended, or after HEAT_ONCE_MAX_MINUTES
+//   programSwitch   not a Flow card's boost: a program switch (comfort ↔ eco) that ended one program
+//                   but did not start the other (capabilityWrites.js → partlyWritten). Once a poll
+//                   shows the device between programs, the switch is finished when the step that
+//                   failed is worth trying again (worthRetrying), else the previous program comes
+//                   back; a program shown by then is left as it is
 //
 // What has to be restored is kept in the store (key `boostRestores`) before the change is
 // sent, so a restart of Homey or the app does not lose it: on start, every pending restore is
@@ -95,17 +100,19 @@ const HOT_WATER_TARGET = 'target_temperature.hotWater';
 const HOT_WATER_CHARGE = 'thermostat_mode.hotWaterOneTimeCharge';
 const OPERATING_MODE = 'thermostat_mode.heating';
 const HOT_WATER_TARGET_2 = 'target_temperature.hotWater2';
+const PROGRAM = 'thermostat_mode.heatingProgram';
 // The longest a raised set point of heating hot water once stays, when no charge is seen ending
 const HEAT_ONCE_MAX_MINUTES = 4 * 60;
 // The boosts that belong to the heating circuit they were made on
-const CIRCUIT_KINDS = ['curveShift', 'operatingMode'];
+const CIRCUIT_KINDS = ['curveShift', 'operatingMode', 'programSwitch'];
 
 /**
  * A pending restore: the value before the boost and the boosted value (a number, or an operating
  * mode), when the boost ends, the heating circuit of a curve shift or an operating mode, the set
- * point of heating hot water once, and since when (and how often) restoring has failed.
+ * point of heating hot water once, and since when (and how often) restoring has failed. `finish`:
+ * a program switch that stopped halfway is finished (else undone).
  * @typedef {{ previous?: number | string, boosted?: number | string, until: number, circuit?: string,
- *   capability?: string, failedSince?: number, attempts?: number, uncertainAt?: number }} Restore
+ *   capability?: string, failedSince?: number, attempts?: number, uncertainAt?: number, finish?: boolean }} Restore
  * @typedef {Record<string, Restore>} Restores
  */
 
@@ -159,6 +166,7 @@ function retryDelay(attempts, error) {
  *   getStoreValue: (key: string) => any,
  *   setStoreValue: (key: string, value: any) => Promise<any>,
  *   executeCommand: (path: string, capability: any, value: any, options?: { restoring?: boolean }) => Promise<any>,
+ *   writeCapability?: (capabilityName: string, value: any, options?: { restoring?: boolean, shownMayBeBehind?: boolean }) => Promise<any>,
  *   checkOperatingMode?: (path: string, mode: any) => void,
  *   hasCapability?: (capabilityName: string) => boolean,
  *   log: (...args: any[]) => void,
@@ -277,17 +285,36 @@ const UNDO = {
     const capabilityName = restore.capability || HOT_WATER_TARGET;
     await undoSetPoint(device, capabilityName, restore, `${capabilityName} was changed in the meantime, leaving it as it is`);
   },
+  // Only one command is ever sent here: the device shows no comfort or eco program
+  async programSwitch(device, restore) {
+    if (restore.circuit !== undefined && String(restore.circuit) !== circuitOf(device)) {
+      device.log('The program switch was made on another heating circuit, leaving it as it is');
+      return;
+    }
+    const current = device.getCapabilityValue(PROGRAM);
+    if (current == null) throw userError(device, 'value_unknown');
+    if (current === 'comfort' || current === 'eco') {
+      device.log(current === restore.boosted ? 'The program switch took effect after all'
+        : 'The program was changed in the meantime, leaving it as it is');
+      return;
+    }
+    const target = restore.finish ? restore.boosted : restore.previous;
+    device.log(restore.finish ? `Finishing the program switch to ${target}` : `Switching back to the program ${target}`);
+    await device.writeCapability?.(PROGRAM, target, { restoring: true, shownMayBeBehind: false });
+  },
 };
 
 // The capability, the value a restore wanted and the value it has, for the user's message when
 // a restore is given up
-/** @type {Record<string, (device: BoostDevice, restore: Restore) => { capabilityName: string, wanted: any }>} */
+/** @type {Record<string, (device: BoostDevice, restore: Restore) => { capabilityName: string, wanted: any, restore?: boolean }>} */
 const RESTORED = {
   hotWater: (device, restore) => ({ capabilityName: HOT_WATER_TARGET, wanted: restore.previous }),
   curveShift: (device, restore) => ({ capabilityName: heatingCurve.SHIFT, wanted: restore.previous }),
   hotWaterCharge: () => ({ capabilityName: HOT_WATER_CHARGE, wanted: 'deactivate' }),
   operatingMode: (device, restore) => ({ capabilityName: OPERATING_MODE, wanted: restore.previous }),
   hotWaterOnce: (device, restore) => ({ capabilityName: restore.capability || HOT_WATER_TARGET, wanted: restore.previous }),
+  // Told as a change the heating system did not take
+  programSwitch: (device, restore) => ({ capabilityName: PROGRAM, wanted: restore.finish ? restore.boosted : restore.previous, restore: false }),
 };
 
 class BoostController {
@@ -595,6 +622,32 @@ class BoostController {
     });
   }
 
+  /**
+   * A program switch that stopped after its first step (capabilityWrites.js): kept in the store
+   * like a restore, which waits for a poll that shows where the device is and then finishes the
+   * switch or brings the previous program back (UNDO.programSwitch). Not for any other write.
+   * @param {string} capabilityName
+   * @param {unknown} previous the program shown before the switch
+   * @param {unknown} wanted
+   * @param {any} error the partlyDoneError, with the failed step's error as its cause
+   */
+  async partlyWritten(capabilityName, previous, wanted, error) {
+    if (capabilityName !== PROGRAM || typeof previous !== 'string' || typeof wanted !== 'string') return;
+    await this.exclusive(async () => {
+      const now = this.now();
+      const finish = worthRetrying(error?.cause ?? error);
+      this.waiting.delete('programSwitch');
+      await this.save({
+        ...this.restores(),
+        programSwitch: {
+          previous, boosted: wanted, until: now, uncertainAt: now, circuit: circuitOf(this.device), finish,
+        },
+      });
+      this.device.log(`The program switch to ${wanted} stopped halfway; it is ${finish ? 'finished' : 'undone'} once a poll shows the program`);
+      this.schedule('programSwitch', now);
+    });
+  }
+
   /** Schedules the restores kept in the store (on start). */
   resume() {
     this.stopped = false;
@@ -750,7 +803,7 @@ class BoostController {
       const actual = this.device.getCapabilityValue(shown.capabilityName);
       // The ViCare device's monitor (deviceMonitor.js)
       const monitor = /** @type {any} */ (this.device).getMonitor?.();
-      await monitor?.restoreFailed?.(shown.capabilityName, shown.wanted, actual);
+      await monitor?.restoreFailed?.(shown.capabilityName, shown.wanted, actual, shown.restore !== false);
     } catch (error) {
       this.device.error('Could not tell about the restore given up:', error);
     }

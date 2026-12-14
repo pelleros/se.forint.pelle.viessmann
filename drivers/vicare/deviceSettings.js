@@ -152,11 +152,35 @@ async function clearValuesNotReportedBy(device, reportedFeatures = []) {
 }
 
 /**
+ * Shows the circuit of `metadata` from an unfiltered response: its metadata, its values (a mode
+ * that differs from the other circuit's is not a mode change, so no trigger fires), and no value
+ * the circuit does not report. Writes remembered for the other circuit are forgotten: they say
+ * nothing about this one.
+ * @param {any} device the ViessmannDevice
+ * @param {any} response the unfiltered features response
+ * @param {Record<string, any>} metadata
+ * @param {string[] | undefined} reported the circuit's features (circuit-normalized); undefined:
+ *   not known, nothing is cleared
+ * @param {boolean} circuitChanged
+ */
+async function showCircuit(device, response, metadata, reported, circuitChanged) {
+  await device.applyCircuitMetadata(metadata);
+  if (circuitChanged) {
+    device.getMonitor().forgetWrites();
+    if (reported) await clearValuesNotReportedBy(device, reported);
+  }
+  // Show the circuit's values now, without waiting for (or adding) a poll
+  await device.onFeaturesUpdated(response, false, { triggers: !circuitChanged });
+}
+
+/**
  * Switches the device to the heating circuit of the setting. One unfiltered read gives both the
  * new circuit's metadata and its current values. A different mode on the new circuit is not a
- * mode change, so heating-mode-changed does not fire for the switch itself.
+ * mode change, so heating-mode-changed does not fire for the switch itself. Returns how to switch
+ * back (when a later setting fails, Homey keeps the previous ones).
  * @param {any} device the ViessmannDevice
  * @param {Record<string, any>} newSettings
+ * @returns {Promise<() => Promise<void>>}
  */
 async function changeHeatingCircuit(device, newSettings) {
   const selectedCircuit = circuitSetting(newSettings.heatingCircuit);
@@ -192,21 +216,39 @@ async function changeHeatingCircuit(device, newSettings) {
     commandMetadata: device._commands,
   };
   const circuitChanged = metadata.heatingCircuitId !== previous.heatingCircuitId;
+  // Back to the previous circuit, with its values from the same read
+  const switchBack = async () => {
+    let reported;
+    try {
+      reported = device.driver._readDeviceMetadata(response, String(previous.heatingCircuitId)).features;
+    } catch (error) {
+      reported = undefined;
+    }
+    await showCircuit(device, response, previous, reported, circuitChanged);
+  };
   try {
-    await device.applyCircuitMetadata(metadata);
-    if (circuitChanged) await clearValuesNotReportedBy(device, fresh.features);
-    // Show the new circuit's values now, without waiting for (or adding) a poll
-    await device.onFeaturesUpdated(response, false, { triggers: !circuitChanged });
+    await showCircuit(device, response, metadata, fresh.features, circuitChanged);
   } catch (error) {
-    await device.applyCircuitMetadata(previous);
+    await switchBack().catch((undoError) => device.error('Could not switch back to the previous heating circuit:', undoError));
     throw error;
   } finally {
     device.resumePolling();
   }
+  return async () => {
+    if (!circuitChanged) return;
+    await device.driver._pausePolling(device.getPollingKey(), device);
+    try {
+      await switchBack();
+    } finally {
+      device.resumePolling();
+    }
+  };
 }
 
 /**
  * Applies changed device settings, in Homey's onSettings order: poll settings are checked first.
+ * When a step fails, Homey keeps the previous settings, so the steps already applied are undone
+ * too: the device does not work with settings Homey does not show.
  * @param {any} device the ViessmannDevice
  * @param {{ newSettings: Record<string, any>, changedKeys: string[] }} event
  */
@@ -214,9 +256,33 @@ async function applySettings(device, { newSettings, changedKeys }) {
   const pollSettingsChanged = changedKeys.includes('pollInterval') || changedKeys.includes('eventLog');
   // Refused before anything changes
   if (pollSettingsChanged) checkPollSettings(device, newSettings);
-  if (changedKeys.includes('heatingCircuit')) await changeHeatingCircuit(device, newSettings);
-  if (changedKeys.some(isGroupSetting)) await device.applyEnabledGroups(enabledGroups(newSettings));
-  if (pollSettingsChanged) await applyPollSettings(device, newSettings);
+  /** @type {(() => Promise<void>)[]} */
+  const undo = [];
+  try {
+    if (changedKeys.includes('heatingCircuit')) undo.push(await changeHeatingCircuit(device, newSettings));
+    if (changedKeys.some(isGroupSetting)) {
+      const groups = device.getEnabledGroups();
+      undo.push(() => device.applyEnabledGroups(groups));
+      await device.applyEnabledGroups(enabledGroups(newSettings));
+    }
+    if (pollSettingsChanged) {
+      const pollSettings = device._pollSettings;
+      undo.push(async () => {
+        // eslint-disable-next-line no-param-reassign
+        device._pollSettings = pollSettings;
+      });
+      await applyPollSettings(device, newSettings);
+    }
+  } catch (error) {
+    for (const step of undo.reverse()) {
+      try {
+        await step();
+      } catch (undoError) {
+        device.error('Could not undo a setting:', undoError);
+      }
+    }
+    throw error;
+  }
 }
 
 module.exports = {

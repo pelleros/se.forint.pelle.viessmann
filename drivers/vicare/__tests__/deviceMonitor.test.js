@@ -115,11 +115,18 @@ describe('faults', () => {
     expect(events).toEqual([]);
   });
 
-  test('without triggers (switching circuits) nothing is fired, but the alarm still shows', async () => {
+  test('without triggers (switching circuits) nothing is fired, but the alarm still shows; the next poll reports the fault', async () => {
     const { device, events } = await createDevice();
     await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] }, false, { triggers: false });
     expect(events).toEqual([]);
     expect(device.getCapabilityValue('alarm_problem')).toBe(true);
+    expect(device.getStoreValue('knownMessages')).toBeUndefined();
+
+    // Faults are not per circuit: a new one is reported once, with the next poll
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    await device.onFeaturesUpdated({ data: [temperature(45), errors('F.160')] });
+    expect(events).toEqual([['fault-reported', { code: 'F.160', priority: 'error' }]]);
+    expect(device.homey.notifications.createNotification).toHaveBeenCalledTimes(1);
   });
 });
 

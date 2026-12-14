@@ -217,6 +217,13 @@ class DeviceMonitor {
     this.writeProblems.delete(capabilityName);
   }
 
+  // Writes remembered for another heating circuit say nothing about the one the device shows now
+  // (deviceSettings.js): no longer checked, and their warnings go with the next poll
+  forgetWrites() {
+    this.writes = new WriteChecks();
+    this.writeProblems.clear();
+  }
+
   /**
    * @param {FeaturesResponse} response
    * @param {number} now
@@ -268,8 +275,12 @@ class DeviceMonitor {
    * @param {number | null} [frozenSince] since when the values are frozen (frozenValues.js)
    */
   async applyStatus(response, now, triggers, frozenSince = this.frozen.update(response, now)) {
+    // Without triggers (a switch of heating circuits) the faults and logbook entries stay new:
+    // they are device-wide, and the next poll reports them
+    const known = triggers ? undefined : JSON.parse(JSON.stringify(this.faultLog.state));
     const log = this.faultLog.read(response);
-    if (log.changed || this.unsaved.knownMessages) await this.saveKnownMessages();
+    if (known) this.faultLog.state = known;
+    else if (log.changed || this.unsaved.knownMessages) await this.saveKnownMessages();
     this.problem = { faults: log.faults.map((fault) => fault.code), frozenSince };
     if (triggers) {
       for (const fault of log.newFaults) {

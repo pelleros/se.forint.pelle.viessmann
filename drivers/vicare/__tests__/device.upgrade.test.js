@@ -460,6 +460,40 @@ describe('switching the heating circuit while the device polls', () => {
     expect(device.getCapabilityValue('measure_temperature.circuit0_room')).toBeNull();
   });
 
+  test('a setting that fails after the switch takes the device back to the previous circuit', async () => {
+    const { device } = await pollingDevice(async () => twoCircuits());
+    const groups = jest.spyOn(device, 'applyEnabledGroups').mockRejectedValueOnce(new Error('removeCapability failed'));
+
+    await expect(device.onSettings({ changedKeys: ['heatingCircuit', 'diagnosticValues'], newSettings: { heatingCircuit: '1', diagnosticValues: true } }))
+      .rejects.toThrow('removeCapability failed');
+
+    // Homey keeps the previous settings, and so does the device: circuit 0, its values and groups
+    expect(device._heatingCircuitId).toBe('0');
+    expect(device.getStoreValue('heatingCircuitId')).toBe('0');
+    expect(device.getCapabilityValue('target_temperature.heating')).toBe(21);
+    expect(device.getCapabilityValue('thermostat_mode.heating')).toBe('dhwAndHeating');
+    expect(device.getCapabilityValue('measure_temperature.circuit0_room')).toBe(20.5);
+    expect(groups).toHaveBeenCalledTimes(2);
+    expect(groups.mock.calls[1][0]).not.toContain('diagnostic');
+    await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+    expect(pollCalls(device)[pollCalls(device).length - 1][0].filter).toContain('heating.circuits.0.operating.modes.active');
+  });
+
+  test('a write made on the previous circuit is not checked against the new one', async () => {
+    const { device } = await pollingDevice(async () => twoCircuits());
+    device.setWarning = jest.fn(async () => {});
+    device.unsetWarning = jest.fn(async () => {});
+    // A set point of circuit 0 written just before the switch
+    device.getMonitor().rememberWrite('target_temperature.heating', 23);
+
+    await switchToCircuitOne(device);
+    for (let poll = 0; poll < 3; poll++) await jest.advanceTimersByTimeAsync(2 * 60 * 1000);
+
+    expect(device.getCapabilityValue('target_temperature.heating')).toBe(18);
+    expect(device.getMonitor().writeProblems.size).toBe(0);
+    expect(device.setWarning).not.toHaveBeenCalled();
+  });
+
   test('choosing the circuit it already uses clears nothing', async () => {
     const { device } = await pollingDevice(async () => twoCircuits());
 

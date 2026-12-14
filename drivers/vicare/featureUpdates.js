@@ -163,14 +163,13 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
       // Like the value triggers: not for a first value (after adding the device), a value that
       // comes back after a gap, or a value that is gone
       if (currentValue === null || currentValue === undefined || displayed === null || displayed === undefined) return;
+      const triggerCard = device.driver?.getTriggerCard?.(capabilityName);
+      if (!triggerCard) return;
       try {
-        const triggerCard = device.driver.getTriggerCard(capabilityName);
-        if (triggerCard) {
-          // The mode's id, and its title in Homey's language
-          await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
-        }
+        // The mode's id, and its title in Homey's language
+        await triggerCard.trigger(device, { mode: value, modeText: valueTitle(device, capabilityName, displayed) }, {});
       } catch (error) {
-        // Ignore if no trigger card exists
+        device.error(`Could not run the trigger of ${capabilityName}:`, error);
       }
     });
   } catch (error) {

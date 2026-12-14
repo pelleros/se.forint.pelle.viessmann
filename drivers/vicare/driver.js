@@ -119,13 +119,9 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return this._valueTriggers.get(capabilityName) || [];
   }
 
-  // Helper to get the trigger card for a capability
+  // The trigger card a capability fires itself (heating-mode-changed), or null when it has none
   getTriggerCard(capabilityName) {
-    const triggerCard = this._triggerCards.get(capabilityName);
-    if (!triggerCard) {
-      throw new Error(`No trigger card found for capability: ${capabilityName}`);
-    }
-    return triggerCard;
+    return this._triggerCards.get(capabilityName) || null;
   }
 
   // The run listeners of the condition and action cards (flowHandlers.js)

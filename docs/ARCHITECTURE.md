@@ -364,7 +364,7 @@ Users share the report, so it is anonymized with `lib/anonymize.js` (`TROUBLESHO
 **Add a datapoint**
 
 1. The theme module in `config/` that fits (or a new one, added to `MODULES` in `config/index.js`): add a `PATHS` constant and a `FEATURES` entry, reusing the factories in `templates.js`. Use a non-deprecated feature path. A new capability lands in the group of its prefix in `order.js` → `CAPABILITIES` (or at the end); add an entry there only to place it on purpose. A value combined from several features is a `DERIVED` capability instead.
-2. A new base capability (not a Homey system capability) needs `.homeycompose/capabilities/<base>.json`. Sub-capabilities (`measure_temperature.<x>`) don't.
+2. A new base capability (not a Homey system capability) needs `.homeycompose/capabilities/<base>.json`. Sub-capabilities (`measure_temperature.<x>`) don't. A base that only retired capabilities used (`registry.json` → `retiredCapabilities`) loses its definition once nothing produces or reads it, as `measure_scop_number` did in 2.1.0.
 3. Add the new capability ID to `drivers/vicare/__tests__/registry.json` and update `config.test.js`.
 4. If a fixture contains the feature, `device.test.js` covers it automatically; otherwise add an anonymized fixture.
 5. `npm run matrix` and check the diff of the capability matrix: the new capability shows up on exactly the fixture devices that report the feature.

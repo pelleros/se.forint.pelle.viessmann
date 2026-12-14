@@ -5335,23 +5335,6 @@
       "uiState": false,
       "icon": "/assets/pump.svg"
     },
-    "measure_scop_number": {
-      "type": "number",
-      "title": {
-        "en": "Seasonal efficiency (SCOP)",
-        "de": "Saisonale Leistungszahl (SCOP)",
-        "nl": "Seizoensrendement (SCOP)",
-        "fr": "Rendement saisonnier (SCOP)",
-        "sv": "Säsongsverkningsgrad (SCOP)",
-        "pl": "SCOP"
-      },
-      "getable": true,
-      "setable": false,
-      "insights": true,
-      "uiComponent": "sensor",
-      "decimals": 1,
-      "icon": "/assets/cop.svg"
-    },
     "measure_something_active": {
       "type": "boolean",
       "title": {

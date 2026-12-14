@@ -52,6 +52,7 @@ const featureCards = require('./featureCards');
 const { userError } = require('./userErrors');
 const { featureMapper } = require('./featureMapper');
 const holiday = require('./holiday');
+const { runHygiene } = require('./hygiene');
 
 /** @typedef {import('./flowCards').FlowCardMapping} FlowCardMapping */
 /** @typedef {Record<string, any> & { device: any }} CardArgs */
@@ -268,6 +269,7 @@ const ACTIONS = {
   },
   startHoliday: (args) => holiday.startHoliday(args.device, args.start, args.end),
   endHoliday: (args) => holiday.endHoliday(args.device),
+  runHygiene: (args) => runHygiene(args.device),
 };
 
 /**

@@ -37,6 +37,7 @@
     "measure_curve_number.circuit0Shift": {"title":{"en":"Heating curve shift","de":"Heizkennlinie Niveau","nl":"Stooklijn verschuiving","fr":"Courbe de chauffe décalage","sv":"Värmekurva förskjutning","pl":"Poziom krzywej grzewczej"},"decimals":0,"preventInsights":false,"preventTag":false},
     "measure_curve_number.circuit0Slope": {"title":{"en":"Heating curve slope","de":"Heizkennlinie Neigung","nl":"Stooklijn helling","fr":"Courbe de chauffe pente","sv":"Värmekurva lutning","pl":"Nachylenie krzywej grzewczej"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_dhw_active.charging": {"title":{"en":"Hot water charging","de":"Warmwasser-Ladung","nl":"Boiler laden","fr":"Charge eau chaude","sv":"Varmvattenladdning","pl":"Podgrzew cwu"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Hot water charging started","de":"Warmwasser-Ladung gestartet","nl":"Boiler laden gestart","fr":"Charge eau chaude démarrée","sv":"Varmvattenladdning startade","pl":"Podgrzew cwu rozpoczęty"},"insightsTitleFalse":{"en":"Hot water charging stopped","de":"Warmwasser-Ladung gestoppt","nl":"Boiler laden gestopt","fr":"Charge eau chaude arrêtée","sv":"Varmvattenladdning stannade","pl":"Podgrzew cwu zakończony"}},
+    "measure_dhw_active.hygiene": {"title":{"en":"Hot water hygiene","de":"Warmwasser-Hygiene","nl":"Hygiëne warm water","fr":"Hygiène eau chaude","sv":"Varmvattenhygien","pl":"Higiena cwu"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Hot water hygiene started","de":"Warmwasser-Hygiene gestartet","nl":"Hygiëne warm water gestart","fr":"Hygiène eau chaude démarrée","sv":"Varmvattenhygien startade","pl":"Higiena cwu rozpoczęta"},"insightsTitleFalse":{"en":"Hot water hygiene stopped","de":"Warmwasser-Hygiene gestoppt","nl":"Hygiëne warm water gestopt","fr":"Hygiène eau chaude arrêtée","sv":"Varmvattenhygien stannade","pl":"Higiena cwu zakończona"}},
     "measure_electricity_yesterday.heating": {"title":{"en":"Electricity yesterday, heating (Viessmann)","de":"Strom gestern, Heizen (Viessmann)","nl":"Stroom gisteren, verwarming (Viessmann)","fr":"Électricité hier, chauffage (Viessmann)","sv":"El i går, värme (Viessmann)","pl":"Prąd wczoraj, ogrzewanie (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_electricity_yesterday.hotWater": {"title":{"en":"Electricity yesterday, hot water (Viessmann)","de":"Strom gestern, Warmwasser (Viessmann)","nl":"Stroom gisteren, warm water (Viessmann)","fr":"Électricité hier, eau chaude (Viessmann)","sv":"El i går, varmvatten (Viessmann)","pl":"Prąd wczoraj, cwu (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_electricity_yesterday.total": {"title":{"en":"Electricity yesterday (Viessmann)","de":"Strom gestern (Viessmann)","nl":"Stroom gisteren (Viessmann)","fr":"Électricité hier (Viessmann)","sv":"El i går (Viessmann)","pl":"Prąd wczoraj (Viessmann)"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
@@ -442,6 +443,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -488,6 +490,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -508,6 +511,7 @@
         "action/start-holiday",
         "action/end-holiday",
         "action/set-device-hot-water-mode",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -522,7 +526,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "vitodens_200_e3": {
@@ -547,6 +553,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -592,6 +599,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -612,6 +620,7 @@
         "action/start-holiday",
         "action/end-holiday",
         "action/set-device-hot-water-mode",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -625,7 +634,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "vitovalor_pt2": {
@@ -653,6 +664,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -705,6 +717,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -726,6 +739,7 @@
         "action/start-holiday",
         "action/end-holiday",
         "action/set-device-hot-water-mode",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -742,7 +756,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.hotWaterTop","measure_pump_active.circuit0Secondary"]
@@ -1138,6 +1154,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -1179,6 +1196,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -1200,6 +1218,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -1212,7 +1231,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitocal200": {
@@ -1383,6 +1404,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -1424,6 +1446,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -1445,6 +1468,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -1459,7 +1483,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitocal200S-with-Vitovent300W": {
@@ -1771,6 +1797,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -1811,6 +1838,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -1832,6 +1860,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -1844,7 +1873,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitocal222S-with-Vitovent": {
@@ -1973,6 +2004,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2023,6 +2055,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2044,6 +2077,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2058,7 +2092,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet"]
@@ -2088,6 +2124,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2142,6 +2179,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2163,6 +2201,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2179,7 +2218,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
@@ -2209,6 +2250,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2261,6 +2303,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2282,6 +2325,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2296,7 +2340,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
@@ -2326,6 +2372,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2380,6 +2427,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2401,6 +2449,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2417,7 +2466,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
@@ -2446,6 +2497,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2487,6 +2539,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2508,6 +2561,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2521,7 +2575,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitocal252A": {
@@ -2547,6 +2603,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2599,6 +2656,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -2620,6 +2678,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -2634,7 +2693,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.compressorInlet","measure_temperature.compressorOutlet","measure_pressure.refrigerantLow"]
@@ -2651,6 +2712,7 @@
         "measure_temperature.hotWaterBottom",
         "measure_temperature.supply",
         "measure_holiday_active",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -2685,6 +2747,7 @@
         "condition/heating-is-active",
         "condition/operating-state-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
         "action/boost-hot-water",
@@ -2697,6 +2760,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/hot-water-temperature-changed",
         "trigger/fault-reported",
         "trigger/logbook-entry-added",
@@ -2704,7 +2768,9 @@
         "trigger/event-code-logged",
         "trigger/heating-started",
         "trigger/heating-stopped",
-        "trigger/operating-state-changed"
+        "trigger/operating-state-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.hotWaterTop"]
@@ -3598,6 +3664,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -3641,6 +3708,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -3660,6 +3728,7 @@
         "action/set-heating-comfort-thermostat",
         "action/start-holiday",
         "action/end-holiday",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -3674,7 +3743,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_pump_active.dhwPrimary"]
@@ -3897,6 +3968,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "target_hysteresis.hotWater",
         "measure_heating_active",
         "measure_operating_state",
@@ -3944,6 +4016,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -3965,6 +4038,7 @@
         "action/end-holiday",
         "action/set-device-hot-water-mode",
         "action/set-hot-water-hysteresis",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -3979,7 +4053,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitodens222W": {
@@ -4000,6 +4076,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -4043,6 +4120,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -4062,6 +4140,7 @@
         "action/set-heating-comfort-thermostat",
         "action/start-holiday",
         "action/end-holiday",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -4076,7 +4155,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_pump_active.dhwPrimary"]
@@ -4199,6 +4280,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -4247,6 +4329,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -4267,6 +4350,7 @@
         "action/start-holiday",
         "action/end-holiday",
         "action/set-device-hot-water-mode",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -4283,7 +4367,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_pump_active.dhwPrimary"]
@@ -4409,6 +4495,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -4452,6 +4539,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -4471,6 +4559,7 @@
         "action/set-heating-comfort-thermostat",
         "action/start-holiday",
         "action/end-holiday",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -4483,7 +4572,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ]
     },
     "pyvicare/Vitodens_100_BHC_0421": {
@@ -4814,6 +4905,7 @@
         "measure_holiday_active",
         "measure_curve_number.circuit0Shift",
         "measure_curve_number.circuit0Slope",
+        "measure_dhw_active.hygiene",
         "measure_heating_active",
         "measure_operating_state",
         "measure_status_text",
@@ -4864,6 +4956,7 @@
         "condition/device-operating-mode-is",
         "condition/device-program-is",
         "condition/holiday-is-active",
+        "condition/hot-water-hygiene-is-running",
         "action/set-heating-thermostat",
         "action/set-hot-water-thermostat",
         "action/do-one-time-hot-water-charge",
@@ -4884,6 +4977,7 @@
         "action/start-holiday",
         "action/end-holiday",
         "action/set-device-hot-water-mode",
+        "action/run-hot-water-hygiene",
         "trigger/heating-mode-changed",
         "trigger/circulation-pump-started",
         "trigger/circulation-pump-stopped",
@@ -4898,7 +4992,9 @@
         "trigger/heating-started",
         "trigger/heating-stopped",
         "trigger/operating-state-changed",
-        "trigger/heating-program-changed"
+        "trigger/heating-program-changed",
+        "trigger/hot-water-hygiene-started",
+        "trigger/hot-water-hygiene-stopped"
       ],
       "groups": {
         "diagnostic": ["measure_temperature.hotWaterTop"]

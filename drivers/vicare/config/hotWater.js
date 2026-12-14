@@ -22,15 +22,17 @@
 
 'use strict';
 
-// What the hot water side is doing right now: whether the cylinder is being heated. The hot
-// water temperatures are in temperatures.js, its set points and the one-time charge in
-// thermostat.js.
+// What the hot water side is doing right now: whether the cylinder is being heated, and whether
+// the hygiene function (heating the hot water to its hygiene temperature) runs. The hot water
+// temperatures are in temperatures.js, its set points and the one-time charge in thermostat.js;
+// running the hygiene function from a Flow in hygiene.js.
 
 const { YES_NO } = require('./pumps');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
   HOT_WATER_CHARGING: 'heating.dhw.charging',
+  HOT_WATER_HYGIENE: 'heating.dhw.hygiene',
 };
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
@@ -70,6 +72,54 @@ const FEATURES = {
       },
     }],
   },
+  // Read by the hygiene function's running state below (and by hygiene.js)
+  [PATHS.HOT_WATER_HYGIENE]: {
+    capabilities: [],
+  },
 };
 
-module.exports = { PATHS, FEATURES };
+/** @type {import('./types').DerivedCapabilityConfig[]} */
+const DERIVED = [
+  {
+    // Whether the hygiene function runs now. The device reports `active` only while the function
+    // is switched on; while it is off (`enabled` false) it cannot run, so it is not running
+    capabilityName: 'measure_dhw_active.hygiene',
+    sources: [PATHS.HOT_WATER_HYGIENE],
+    derive: (read) => {
+      const active = read(PATHS.HOT_WATER_HYGIENE, 'active.value');
+      if (typeof active === 'boolean') return active;
+      return read(PATHS.HOT_WATER_HYGIENE, 'enabled.value') === false ? false : undefined;
+    },
+    capabilityOptions: {
+      title: {
+        en: 'Hot water hygiene',
+        de: 'Warmwasser-Hygiene',
+        nl: 'Hygiëne warm water',
+        fr: 'Hygiène eau chaude',
+        sv: 'Varmvattenhygien',
+        pl: 'Higiena cwu',
+      },
+      preventInsights: false,
+      preventTag: false,
+      ...YES_NO,
+      insightsTitleTrue: {
+        en: 'Hot water hygiene started',
+        de: 'Warmwasser-Hygiene gestartet',
+        nl: 'Hygiëne warm water gestart',
+        fr: 'Hygiène eau chaude démarrée',
+        sv: 'Varmvattenhygien startade',
+        pl: 'Higiena cwu rozpoczęta',
+      },
+      insightsTitleFalse: {
+        en: 'Hot water hygiene stopped',
+        de: 'Warmwasser-Hygiene gestoppt',
+        nl: 'Hygiëne warm water gestopt',
+        fr: 'Hygiène eau chaude arrêtée',
+        sv: 'Varmvattenhygien stannade',
+        pl: 'Higiena cwu zakończona',
+      },
+    },
+  },
+];
+
+module.exports = { PATHS, FEATURES, DERIVED };

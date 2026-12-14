@@ -34,6 +34,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | supply / return temperature | tile, Flow | Vorlauf- / Rücklauftemperatur | aanvoer- / retourtemperatuur | température de départ / de retour | framlednings- / returtemperatur | temperatura zasilania / powrotu |
 | heating curve: slope, shift | tile, Flow | Heizkennlinie: Neigung, Niveau | stooklijn: helling, verschuiving | courbe de chauffe : pente, décalage ¹ | värmekurva: lutning, förskjutning | krzywa grzewcza: nachylenie, poziom |
 | one-time hot water charge | tile, Flow | Einmalige Warmwasserbereitung | eenmalig warm water opwarmen | charge unique d'eau chaude ¹ | engångsladdning varmvatten | jednorazowy podgrzew cwu |
+| hot water hygiene (function): heats the hot water to its hygiene temperature against legionella | tile, Flow / prose | Warmwasser-Hygiene / Hygienefunktion ¹ | hygiëne warm water / hygiënefunctie ¹ | hygiène eau chaude / fonction hygiène ¹ | varmvattenhygien / hygienfunktion ¹ | higiena cwu / funkcja higieny ¹ |
 | hot water circulation pump | tile, Flow | Zirkulationspumpe Warmwasser | circulatiepomp warm water | pompe de bouclage eau chaude | cirkulationspump varmvatten | pompa cyrkulacyjna cwu |
 | heating circulation pump | tile, Flow | Heizkreispumpe | circulatiepomp verwarming | circulateur chauffage | cirkulationspump värme | pompa obiegu grzewczego |
 | hot water loading pump | tile | Speicherladepumpe | boilerlaadpomp | pompe de charge eau chaude | laddpump varmvatten | pompa ładująca podgrzewacz cwu |

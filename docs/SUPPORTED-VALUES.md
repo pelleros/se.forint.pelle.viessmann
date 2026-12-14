@@ -15,23 +15,23 @@ The COP values are long-term averages the heat pump works out itself and change 
 | Model | Values | Flow cards | Optional extra devices |
 | --- | ---: | ---: | --- |
 | [Vitocal 111-S](#vitocal-111-s) | 39 | 49 | 1 heating circuit, hot water |
-| [Vitocal 151-A](#vitocal-151-a) | 36 | 44 | 1 heating circuit, hot water |
+| [Vitocal 151-A](#vitocal-151-a) | 37 | 48 | 1 heating circuit, hot water |
 | [Vitocal 200](#vitocal-200) | 38 | 47 | 1 heating circuit, hot water |
 | [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 16 | 16 | – |
 | [Vitocal 200-S](#vitocal-200-s) | 36 | 47 | 1 heating circuit, hot water |
 | [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 36 | 2 heating circuits |
-| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 36 | 44 | 1 heating circuit, hot water |
+| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 37 | 48 | 1 heating circuit, hot water |
 | [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitocal 222](#vitocal-222) | 41 | 47 | 1 heating circuit, hot water |
 | [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 47 | 1 heating circuit, hot water |
-| [Vitocal 222-S](#vitocal-222-s) | 45 | 49 | 1 heating circuit, hot water |
+| [Vitocal 222-S](#vitocal-222-s) | 46 | 53 | 1 heating circuit, hot water |
 | [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 47 | 1 heating circuit, hot water |
-| [Vitocal 250-A](#vitocal-250-a) | 48 | 52 | 1 heating circuit, hot water |
-| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 48 | 49 | 2 heating circuits, hot water |
-| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 49 | 52 | 2 heating circuits, hot water |
-| [Vitocal 252](#vitocal-252) | 38 | 46 | 1 heating circuit, hot water |
-| [Vitocal 252-A](#vitocal-252-a) | 46 | 49 | 1 heating circuit, hot water |
-| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 29 | 27 | hot water |
+| [Vitocal 250-A](#vitocal-250-a) | 49 | 56 | 1 heating circuit, hot water |
+| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 49 | 53 | 2 heating circuits, hot water |
+| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 50 | 56 | 2 heating circuits, hot water |
+| [Vitocal 252](#vitocal-252) | 39 | 50 | 1 heating circuit, hot water |
+| [Vitocal 252-A](#vitocal-252-a) | 47 | 53 | 1 heating circuit, hot water |
+| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 30 | 31 | hot water |
 | [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 49 | 1 heating circuit, hot water |
 | [Vitocal 333-G](#vitocal-333-g) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 47 | 2 heating circuits, hot water |
@@ -45,26 +45,26 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 28 | 1 heating circuit, hot water |
 | [Vitodens 111-W](#vitodens-111-w) | 24 | 26 | 1 heating circuit, hot water |
 | [Vitodens 200 (2016)](#vitodens-200-2016) | 39 | 47 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3)](#vitodens-200-e3) | 39 | 47 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 40 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W](#vitodens-200-w) | 37 | 45 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3)](#vitodens-200-e3) | 40 | 51 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 41 | 49 | 1 heating circuit, hot water |
+| [Vitodens 200-W](#vitodens-200-w) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 36 | 45 | 2 heating circuits, hot water |
 | [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 31 | 43 | 1 heating circuit, hot water |
-| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 41 | 48 | 1 heating circuit, hot water |
-| [Vitodens 222-W](#vitodens-222-w) | 37 | 45 | 1 heating circuit, hot water |
+| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 42 | 52 | 1 heating circuit, hot water |
+| [Vitodens 222-W](#vitodens-222-w) | 38 | 49 | 1 heating circuit, hot water |
 | [Vitodens 300-W](#vitodens-300-w) | 35 | 42 | 2 heating circuits, hot water |
-| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 41 | 50 | 2 heating circuits, hot water |
+| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 42 | 54 | 2 heating circuits, hot water |
 | [Vitodens 333-F](#vitodens-333-f) | 35 | 45 | 2 heating circuits, hot water |
-| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 39 | 42 | 1 heating circuit, hot water |
+| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 40 | 46 | 1 heating circuit, hot water |
 | [Vitola Uniferral](#vitola-uniferral) | 32 | 43 | 1 heating circuit, hot water |
 | [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 45 | 1 heating circuit, hot water |
-| [Vitovalor PT2](#vitovalor-pt2) | 48 | 47 | 1 heating circuit, hot water |
-| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 49 | 51 | 1 heating circuit, hot water |
+| [Vitovalor PT2](#vitovalor-pt2) | 49 | 51 | 1 heating circuit, hot water |
+| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 50 | 55 | 1 heating circuit, hot water |
 | [Room Control](#room-control) | 2 | 8 | – |
 | [Room Control One](#room-control-one) | 2 | 8 | – |
 | [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
 | [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 34 | 47 | 1 heating circuit, hot water |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 35 | 51 | 1 heating circuit, hot water |
 | [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
 | [Vitocharge03](#vitocharge03) | 2 | 8 | – |
 | [Vitocharge05](#vitocharge05) | 2 | 8 | – |
@@ -146,6 +146,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -337,6 +338,7 @@ Optional extra devices: 2 heating circuits.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -517,6 +519,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -615,6 +618,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -670,6 +674,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -725,6 +730,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -780,6 +786,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -823,6 +830,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -864,6 +872,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Hot water bottom temperature
 - Primary supply temperature
 - Holiday program
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -1420,6 +1429,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1466,6 +1476,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1507,6 +1518,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1635,6 +1647,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state
@@ -1678,6 +1691,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1767,6 +1781,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1856,6 +1871,7 @@ Optional extra devices: 2 heating circuits, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -1985,6 +2001,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -2040,6 +2057,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Heating now
 - Operating state
 - Status
@@ -2112,6 +2130,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Holiday program
 - Heating curve shift
 - Heating curve slope
+- Hot water hygiene
 - Hot water hysteresis
 - Heating now
 - Operating state

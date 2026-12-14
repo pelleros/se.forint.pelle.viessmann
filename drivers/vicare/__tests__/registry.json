@@ -27,6 +27,7 @@
     "measure_curve_number.circuit0Shift",
     "measure_curve_number.circuit0Slope",
     "measure_dhw_active.charging",
+    "measure_dhw_active.hygiene",
     "measure_frost_active.circuit0",
     "measure_fuelcell_number.operationHours",
     "measure_fuelcell_number.productionHours",
@@ -228,6 +229,9 @@
       "holiday-is-active": {
         "args": {}
       },
+      "hot-water-hygiene-is-running": {
+        "args": {}
+      },
       "circuit-operating-mode-is": {
         "args": {
           "mode": {
@@ -425,6 +429,9 @@
           }
         }
       },
+      "run-hot-water-hygiene": {
+        "args": {}
+      },
       "set-circuit-operating-mode": {
         "args": {
           "mode": {
@@ -540,6 +547,12 @@
           "program": "string",
           "programText": "string"
         }
+      },
+      "hot-water-hygiene-started": {
+        "args": {}
+      },
+      "hot-water-hygiene-stopped": {
+        "args": {}
       },
       "circuit-operating-mode-changed": {
         "args": {},

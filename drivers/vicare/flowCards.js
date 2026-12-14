@@ -134,6 +134,11 @@ const FLOW_CONDITIONS = {
     capability: capabilityOf(PATHS.HOLIDAY),
     kind: 'isOn',
   },
+  HOT_WATER_HYGIENE_RUNNING: {
+    id: 'hot-water-hygiene-is-running',
+    capability: 'measure_dhw_active.hygiene',
+    kind: 'isOn',
+  },
 };
 
 // Actions without a kind write their capability (device.writeCapability: the feature path the
@@ -259,6 +264,12 @@ const FLOW_ACTIONS = {
     id: 'set-hot-water-hysteresis',
     capability: capabilityOf(PATHS.HOT_WATER_HYSTERESIS),
   },
+  // Runs the hot water hygiene function now (hygiene.js); offered where the device reports it
+  RUN_HOT_WATER_HYGIENE: {
+    id: 'run-hot-water-hygiene',
+    capability: 'measure_dhw_active.hygiene',
+    kind: 'runHygiene',
+  },
 };
 
 // Triggers fire when their capability changes (device.setCapabilityValueIfPossible). Cards
@@ -331,6 +342,16 @@ const FLOW_TRIGGERS = {
     id: 'hot-water-temperature-changed',
     capability: capabilityOf(PATHS.HOT_WATER_TEMP),
     kind: 'changed',
+  },
+  HOT_WATER_HYGIENE_STARTED: {
+    id: 'hot-water-hygiene-started',
+    capability: 'measure_dhw_active.hygiene',
+    kind: 'turnedOn',
+  },
+  HOT_WATER_HYGIENE_STOPPED: {
+    id: 'hot-water-hygiene-stopped',
+    capability: 'measure_dhw_active.hygiene',
+    kind: 'turnedOff',
   },
   SYSTEM_PRESSURE_CHANGED: {
     id: 'system-pressure-changed',

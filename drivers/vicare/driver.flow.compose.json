@@ -822,6 +822,35 @@
         "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal.",
         "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut."
       }
+    },
+    {
+      "id": "hot-water-hygiene-is-running",
+      "title": {
+        "en": "Hot water hygiene !{{is|is not}} running",
+        "de": "Warmwasser-Hygiene !{{läuft|läuft nicht}}",
+        "nl": "Hygiëne warm water !{{loopt|loopt niet}}",
+        "fr": "L'hygiène de l'eau chaude !{{est|n'est pas}} en cours",
+        "sv": "Varmvattenhygienen !{{pågår|pågår inte}}",
+        "pl": "Higiena cwu !{{trwa|nie trwa}}"
+      },
+      "titleFormatted": {
+        "en": "Hot water hygiene !{{is|is not}} running",
+        "de": "Warmwasser-Hygiene !{{läuft|läuft nicht}}",
+        "nl": "Hygiëne warm water !{{loopt|loopt niet}}",
+        "fr": "L'hygiène de l'eau chaude !{{est|n'est pas}} en cours",
+        "sv": "Varmvattenhygienen !{{pågår|pågår inte}}",
+        "pl": "Higiena cwu !{{trwa|nie trwa}}"
+      },
+      "$filter": "capabilities=measure_dhw_active.hygiene",
+      "args": [],
+      "hint": {
+        "en": "Uses the last update from Viessmann, which can be a few minutes old. Not running while the hygiene function is switched off in the ViCare app.",
+        "de": "Verwendet die letzte Aktualisierung von Viessmann, die einige Minuten alt sein kann. Läuft nicht, solange die Hygienefunktion in der ViCare-App ausgeschaltet ist.",
+        "nl": "Gebruikt de laatste update van Viessmann, die enkele minuten oud kan zijn. Loopt niet zolang de hygiënefunctie in de ViCare-app uit staat.",
+        "fr": "Utilise la dernière mise à jour de Viessmann, qui peut dater de quelques minutes. N'est pas en cours tant que la fonction hygiène est désactivée dans l'application ViCare.",
+        "sv": "Använder den senaste uppdateringen från Viessmann, som kan vara några minuter gammal. Pågår inte så länge hygienfunktionen är avstängd i ViCare-appen.",
+        "pl": "Używa ostatniej aktualizacji z Viessmann, która może mieć kilka minut. Nie trwa, dopóki funkcja higieny jest wyłączona w aplikacji ViCare."
+      }
     }
   ],
   "actions": [
@@ -2072,6 +2101,35 @@
         "sv": "Hur mycket varmvattnet får svalna under måltemperaturen innan det värms igen.",
         "pl": "O ile ciepła woda użytkowa może ostygnąć poniżej temperatury wymaganej, zanim zostanie ponownie podgrzana."
       }
+    },
+    {
+      "id": "run-hot-water-hygiene",
+      "title": {
+        "en": "Run hot water hygiene now",
+        "de": "Warmwasser-Hygiene jetzt starten",
+        "nl": "Hygiëne warm water nu starten",
+        "fr": "Lancer l'hygiène de l'eau chaude maintenant",
+        "sv": "Kör varmvattenhygien nu",
+        "pl": "Uruchom teraz higienę cwu"
+      },
+      "titleFormatted": {
+        "en": "Run hot water hygiene now",
+        "de": "Warmwasser-Hygiene jetzt starten",
+        "nl": "Hygiëne warm water nu starten",
+        "fr": "Lancer l'hygiène de l'eau chaude maintenant",
+        "sv": "Kör varmvattenhygien nu",
+        "pl": "Uruchom teraz higienę cwu"
+      },
+      "$filter": "capabilities=measure_dhw_active.hygiene",
+      "args": [],
+      "hint": {
+        "en": "Heats the hot water once to the hygiene temperature set on the heating system; the run ends by itself. Works only while the hygiene function is switched on in the ViCare app. At most 12 per hour.",
+        "de": "Heizt das Warmwasser einmal auf die an der Heizung eingestellte Hygienetemperatur; der Durchlauf endet von selbst. Funktioniert nur, solange die Hygienefunktion in der ViCare-App eingeschaltet ist. Höchstens 12 pro Stunde.",
+        "nl": "Warmt het warme water één keer op tot de hygiënetemperatuur die op de verwarming is ingesteld; dit stopt vanzelf. Werkt alleen zolang de hygiënefunctie in de ViCare-app aan staat. Hoogstens 12 per uur.",
+        "fr": "Chauffe l'eau chaude une fois à la température d'hygiène réglée sur le chauffage ; le cycle s'arrête de lui-même. Fonctionne uniquement tant que la fonction hygiène est activée dans l'application ViCare. Au plus 12 par heure.",
+        "sv": "Värmer varmvattnet en gång till hygientemperaturen som är inställd på värmesystemet; körningen slutar av sig själv. Fungerar bara så länge hygienfunktionen är påslagen i ViCare-appen. Högst 12 per timme.",
+        "pl": "Jednorazowo podgrzewa cwu do temperatury higieny ustawionej w instalacji grzewczej; cykl kończy się sam. Działa tylko wtedy, gdy funkcja higieny jest włączona w aplikacji ViCare. Najwyżej 12 na godzinę."
+      }
     }
   ],
   "triggers": [
@@ -2910,6 +2968,48 @@
         "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
         "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
         "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
+      }
+    },
+    {
+      "id": "hot-water-hygiene-started",
+      "title": {
+        "en": "Hot water hygiene started",
+        "de": "Warmwasser-Hygiene gestartet",
+        "nl": "Hygiëne warm water gestart",
+        "fr": "Hygiène de l'eau chaude démarrée",
+        "sv": "Varmvattenhygienen startade",
+        "pl": "Higiena cwu rozpoczęła się"
+      },
+      "$filter": "capabilities=measure_dhw_active.hygiene",
+      "args": [],
+      "hint": {
+        "en": "The heating system started heating the hot water to its hygiene temperature.",
+        "de": "Die Heizung hat begonnen, das Warmwasser auf die Hygienetemperatur zu heizen.",
+        "nl": "De verwarming is begonnen het warme water op te warmen tot de hygiënetemperatuur.",
+        "fr": "Le chauffage a commencé à chauffer l'eau chaude à la température d'hygiène.",
+        "sv": "Värmesystemet började värma varmvattnet till hygientemperaturen.",
+        "pl": "Instalacja grzewcza zaczęła podgrzewać cwu do temperatury higieny."
+      }
+    },
+    {
+      "id": "hot-water-hygiene-stopped",
+      "title": {
+        "en": "Hot water hygiene stopped",
+        "de": "Warmwasser-Hygiene beendet",
+        "nl": "Hygiëne warm water gestopt",
+        "fr": "Hygiène de l'eau chaude terminée",
+        "sv": "Varmvattenhygienen slutade",
+        "pl": "Higiena cwu zakończyła się"
+      },
+      "$filter": "capabilities=measure_dhw_active.hygiene",
+      "args": [],
+      "hint": {
+        "en": "The hygiene run of the hot water ended.",
+        "de": "Der Hygienedurchlauf des Warmwassers ist zu Ende.",
+        "nl": "De hygiëneronde van het warme water is afgelopen.",
+        "fr": "Le cycle d'hygiène de l'eau chaude est terminé.",
+        "sv": "Varmvattnets hygienkörning är klar.",
+        "pl": "Cykl higieny cwu zakończył się."
       }
     }
   ]

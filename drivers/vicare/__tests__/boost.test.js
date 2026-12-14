@@ -463,6 +463,19 @@ describe('heating curve shift', () => {
     expect(device.getStoreValue(STORE_KEY)).toEqual({});
     expect(device.log).toHaveBeenCalledWith('The heating curve shift was changed on another heating circuit, leaving it as it is');
   });
+
+  test('is restored on a device whose store has no heating circuit yet (circuit 0)', async () => {
+    const { device, timers } = await heatPump();
+    device._heatingCircuitId = undefined;
+    await boostsOf(device).boostCurveShift(3, 60);
+    expect(device.getStoreValue(STORE_KEY).curveShift).toMatchObject({ previous: -8, boosted: -5, circuit: '0' });
+    await later(timers, 60 * MINUTE);
+    expect(sent(device).map(([, body]) => body.shift)).toEqual([-5, -8]);
+    expect(device.oAuth2Client.executeCommand.mock.calls.at(-1)[0].feature).toBe('heating.circuits.0.heating.curve');
+    expect(device.getCapabilityValue(SHIFT)).toBe(-8);
+    expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    expect(device.log).not.toHaveBeenCalledWith('The heating curve shift was changed on another heating circuit, leaving it as it is');
+  });
 });
 
 describe('one-time hot water charge', () => {

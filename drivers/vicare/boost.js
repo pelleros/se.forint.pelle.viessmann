@@ -226,7 +226,7 @@ const UNDO = {
     await undoSetPoint(device, HOT_WATER_TARGET, restore, 'Hot water target was changed in the meantime, leaving it as it is');
   },
   async curveShift(device, restore) {
-    if (restore.circuit !== undefined && String(restore.circuit) !== String(device._heatingCircuitId)) {
+    if (restore.circuit !== undefined && String(restore.circuit) !== circuitOf(device)) {
       device.log('The heating curve shift was changed on another heating circuit, leaving it as it is');
       return;
     }
@@ -372,7 +372,7 @@ class BoostController {
   async boostCurveShift(change, minutes) {
     return this.exclusive(async () => {
       const { shift: current } = heatingCurve.currentCurve(this.device);
-      const circuit = String(this.device._heatingCircuitId ?? '0');
+      const circuit = circuitOf(this.device);
       // A boost still in effect (on this circuit) is extended; otherwise this one starts anew
       const stored = this.restores().curveShift;
       const running = stored && current === stored.boosted && (stored.circuit === undefined || stored.circuit === circuit)

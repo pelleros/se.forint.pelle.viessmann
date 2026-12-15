@@ -365,6 +365,27 @@ test('gas yesterday takes the unit the device reports', async () => {
   expect(device.getCapabilityOptions('measure_gas_yesterday.total').units).toBe('kWh');
 });
 
+test('gas today takes the unit the device reports, and keeps it on the next start', async () => {
+  const { device } = await createDevice();
+  await device.onFeaturesUpdated({ data: [temperature(45), gas('kilowattHour')] });
+  expect(device.getCapabilityValue('measure_gas_today.total')).toBe(1);
+  expect(device.getCapabilityOptions('measure_gas_today.total').units).toBe('kWh');
+  await device.updateCapabilityOptions();
+  expect(device.getCapabilityOptions('measure_gas_today.total').units).toBe('kWh');
+  expect(device.getCapabilityOptions('measure_gas_yesterday.total').units).toBe('kWh');
+});
+
+test('gas today is emptied, not 0, once the day values are from yesterday', async () => {
+  const { device } = await createDevice();
+  await device.onFeaturesUpdated({ data: [temperature(45), gas('cubicMeter')] });
+  expect(device.getCapabilityValue('measure_gas_today.total')).toBe(1);
+  // 00:30 the next day in Stockholm, the day values still read the day before
+  jest.setSystemTime(Date.parse('2026-11-26T23:30:00Z'));
+  await device.onFeaturesUpdated({ data: [temperature(45), gas('cubicMeter')] });
+  expect(device.getCapabilityValue('measure_gas_today.total')).toBeNull();
+  expect(device.getCapabilityValue('measure_gas_yesterday.total')).toBeNull();
+});
+
 test('the health shows the last update and the last error', async () => {
   const { device } = await createDevice();
   device.recordPollError(new Error('Viessmann HTTP 502: Bad gateway'));

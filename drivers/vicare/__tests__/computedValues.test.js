@@ -3,11 +3,13 @@
 'use strict';
 
 // The values a device computes itself (computedValues.js): power in W from the device's own
-// reading, Viessmann's consumption figure for yesterday, and which daily figures of the starts
-// counters a device gets (the counting itself: dailyCounters.test.js). Each is empty (null)
-// without a sound basis.
+// reading, Viessmann's consumption figures for today so far and for yesterday, and which daily
+// figures of the starts counters a device gets (the counting itself: dailyCounters.test.js). Each
+// is empty (null) without a sound basis.
 
-const { ComputedValues, powerInWatts, yesterdayConsumption } = require('../computedValues');
+const {
+  ComputedValues, powerInWatts, todayConsumption, yesterdayConsumption,
+} = require('../computedValues');
 const { localDate } = require('../dailyCounters');
 const { PATHS } = require('../config');
 
@@ -100,6 +102,88 @@ describe('yesterday\'s consumption', () => {
   test('without a known time zone there is no figure', () => {
     const { values } = new ComputedValues().read({ data: [feature(PATHS.ELECTRICITY_TOTAL, days([0, 5.5], '2026-11-26T06:00:00Z'))] }, [], { now: NOON });
     expect(values.get('measure_electricity_yesterday.total')).toEqual({ value: null, units: 'kWh' });
+  });
+});
+
+describe('today\'s consumption so far', () => {
+  test('day[0] is today when the values were read today (Homey\'s time zone)', () => {
+    expect(todayConsumption(days([1.2, 5.5, 4.2], '2026-11-26T10:40:00Z'), NOON, TZ)).toEqual({ value: 1.2, units: 'kWh' });
+    // Nothing used yet today is a figure too
+    expect(todayConsumption(days([0, 5.5], '2026-11-26T06:00:00Z'), NOON, TZ)).toEqual({ value: 0, units: 'kWh' });
+  });
+
+  test('values read before today are stale: no figure, not 0', () => {
+    // Read yesterday evening: day[0] is yesterday's
+    expect(todayConsumption(days([3, 5.5], '2026-11-25T20:00:00Z'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([0, 5.5], '2026-11-25T20:00:00Z'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([3, 5.5], '2026-11-22T20:00:00Z'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([3, 5.5], 'not a date'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption({ day: { unit: 'kilowattHour', value: [3] } }, NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+  });
+
+  test('values read more than a few minutes ahead of the clock give no figure', () => {
+    expect(todayConsumption(days([1.2], '2026-11-26T11:04:00Z'), NOON, TZ)).toEqual({ value: 1.2, units: 'kWh' });
+    expect(todayConsumption(days([1.2], '2026-11-26T11:06:00Z'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([1.2], '2026-11-26T20:00:00Z'), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+  });
+
+  test('a missing or negative figure for today gives nothing', () => {
+    const readAt = '2026-11-26T10:00:00Z';
+    expect(todayConsumption(days([], readAt), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([null, 5.5], readAt), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days(['1.2', 5.5], readAt), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([-0.1, 5.5], readAt), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days('1.2', readAt), NOON, TZ)).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption({ dayValueReadAt: { value: readAt } }, NOON, TZ)).toEqual({ value: null, units: undefined });
+    expect(todayConsumption(undefined, NOON, TZ)).toEqual({ value: null, units: undefined });
+  });
+
+  test('the unit comes from the response: kWh or m³; an unknown unit gives nothing', () => {
+    const readAt = '2026-11-26T10:00:00Z';
+    expect(todayConsumption(days([4.9, 6.2], readAt, 'cubicMeter'), NOON, TZ)).toEqual({ value: 4.9, units: 'm³' });
+    expect(todayConsumption(days([12.4, 31], readAt, 'kilowattHour'), NOON, TZ)).toEqual({ value: 12.4, units: 'kWh' });
+    expect(todayConsumption(days([1250, 2500], readAt, 'wattHour'), NOON, TZ)).toEqual({ value: 1.25, units: 'kWh' });
+    expect(todayConsumption(days([2, 2], readAt, 'liter'), NOON, TZ)).toEqual({ value: null, units: undefined });
+  });
+
+  test('around midnight the day is Homey\'s, not UTC\'s', () => {
+    // 00:05 on the 26th in Stockholm is 23:05 UTC on the 25th
+    const afterMidnight = Date.parse('2026-11-25T23:05:00Z');
+    // Read at 23:55 on the 25th in Stockholm: yesterday's figure
+    expect(todayConsumption(days([7.5, 5.5], '2026-11-25T22:55:00Z'), afterMidnight, TZ)).toEqual({ value: null, units: 'kWh' });
+    // Read at 00:02 on the 26th in Stockholm: today's
+    expect(todayConsumption(days([0.1, 7.5], '2026-11-25T23:02:00Z'), afterMidnight, TZ)).toEqual({ value: 0.1, units: 'kWh' });
+    // The same reading in UTC is from the 25th, a day before noon on the 26th
+    expect(todayConsumption(days([0.1, 7.5], '2026-11-25T23:02:00Z'), NOON, 'UTC')).toEqual({ value: null, units: 'kWh' });
+    expect(todayConsumption(days([0.1, 7.5], '2026-11-25T23:02:00Z'), NOON, TZ)).toEqual({ value: 0.1, units: 'kWh' });
+  });
+
+  test('today and yesterday come from the same feature; electricity only in kWh, gas in the unit the device reports', () => {
+    const { values } = new ComputedValues().read({
+      data: [
+        feature(PATHS.ELECTRICITY_TOTAL, days([1.2, 5.5], '2026-11-26T10:00:00Z')),
+        feature(PATHS.ELECTRICITY_HEATING, days([1, 2], '2026-11-26T10:00:00Z', 'cubicMeter')),
+        feature(PATHS.GAS_TOTAL, days([4.9, 6.2], '2026-11-26T10:00:00Z', 'cubicMeter')),
+        feature(PATHS.GAS_HEATING, days([12.4, 31], '2026-11-26T10:00:00Z', 'kilowattHour')),
+        feature(PATHS.GAS_DHW, days([0.7, 0.7], '2026-11-25T18:00:00Z', 'cubicMeter')),
+      ],
+    }, [], { now: NOON, timeZone: TZ });
+    expect(values.get('measure_electricity_today.total')).toEqual({ value: 1.2, units: 'kWh' });
+    expect(values.get('measure_electricity_yesterday.total')).toEqual({ value: 5.5, units: 'kWh' });
+    expect(values.get('measure_electricity_today.heating')).toEqual({ value: null });
+    expect(values.get('measure_gas_today.total')).toEqual({ value: 4.9, units: 'm³' });
+    expect(values.get('measure_gas_yesterday.total')).toEqual({ value: 6.2, units: 'm³' });
+    expect(values.get('measure_gas_today.heating')).toEqual({ value: 12.4, units: 'kWh' });
+    // Read yesterday: neither figure, the unit stays known
+    expect(values.get('measure_gas_today.hotWater')).toEqual({ value: null, units: 'm³' });
+    expect(values.get('measure_gas_yesterday.hotWater')).toEqual({ value: null, units: 'm³' });
+    // Not reported at all: empty
+    expect(values.get('measure_electricity_today.hotWater')).toEqual({ value: null });
+  });
+
+  test('without a known time zone there is no figure', () => {
+    const { values } = new ComputedValues().read({ data: [feature(PATHS.GAS_TOTAL, days([4.9, 6.2], '2026-11-26T10:00:00Z', 'cubicMeter'))] }, [], { now: NOON });
+    expect(values.get('measure_gas_today.total')).toEqual({ value: null, units: 'm³' });
   });
 });
 

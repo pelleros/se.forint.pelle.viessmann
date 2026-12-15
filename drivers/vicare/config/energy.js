@@ -23,9 +23,10 @@
 'use strict';
 
 // Energy, efficiency and statistics: the device's own power reading, the heat it produces now,
-// Viessmann's consumption figures for yesterday, coefficients of performance and the seasonal
-// efficiency figures, and the starts and hours counters of the compressor, the burner, the
-// heating rod and the fuel cell, with the daily figures derived from the first two.
+// Viessmann's consumption figures for today so far and for yesterday, coefficients of
+// performance and the seasonal efficiency figures, and the starts and hours counters of the
+// compressor, the burner, the heating rod and the fuel cell, with the daily figures derived from
+// the first two.
 //
 // Capabilities marked `computed` get their value from computedValues.js instead of straight from
 // `propertyPath` (the property they are computed from): a unit conversion, a day the figure
@@ -235,17 +236,17 @@ const HEATING_ROD_STAGES = ['One', 'Two'].map((word, index) => ({
 }));
 
 /**
- * Viessmann's figure for yesterday's consumption, from the day values of a consumption feature.
- * The unit is the one the response gives (electricity in kWh; gas in m³ or kWh).
- * @param {string} capabilityName
- * @param {Translated} title
- * @param {string} units the usual unit; the response's unit replaces it on the device
- * @returns {CapabilityConfig}
+ * Viessmann's figure for today's consumption so far or for yesterday's, from the day values of a
+ * consumption feature. The unit is the one the response gives (electricity in kWh; gas in m³ or
+ * kWh).
+ * @param {'consumptionToday' | 'consumptionYesterday'} computed
+ * @returns {(capabilityName: string, title: Translated, units: string) => CapabilityConfig} with
+ *   `units` the usual unit, which the response's unit replaces on the device
  */
-const yesterdayCapability = (capabilityName, title, units) => ({
+const consumptionCapability = (computed) => (capabilityName, title, units) => ({
   capabilityName,
   propertyPath: 'day.value',
-  computed: 'consumptionYesterday',
+  computed,
   capabilityOptions: {
     title,
     units,
@@ -253,6 +254,8 @@ const yesterdayCapability = (capabilityName, title, units) => ({
     ...LOGGED,
   },
 });
+const todayCapability = consumptionCapability('consumptionToday');
+const yesterdayCapability = consumptionCapability('consumptionYesterday');
 
 // Titles of the daily figures of a compressor or burner, per language
 const DAILY_TITLES = {
@@ -451,64 +454,124 @@ const FEATURES = {
     })],
   },
   [PATHS.ELECTRICITY_TOTAL]: {
-    capabilities: [yesterdayCapability('measure_electricity_yesterday.total', {
-      en: 'Electricity yesterday (Viessmann)',
-      de: 'Strom gestern (Viessmann)',
-      nl: 'Stroom gisteren (Viessmann)',
-      fr: 'Électricité hier (Viessmann)',
-      sv: 'El i går (Viessmann)',
-      pl: 'Prąd wczoraj (Viessmann)',
-    }, 'kWh')],
+    capabilities: [
+      yesterdayCapability('measure_electricity_yesterday.total', {
+        en: 'Electricity yesterday (Viessmann)',
+        de: 'Strom gestern (Viessmann)',
+        nl: 'Stroom gisteren (Viessmann)',
+        fr: 'Électricité hier (Viessmann)',
+        sv: 'El i går (Viessmann)',
+        pl: 'Prąd wczoraj (Viessmann)',
+      }, 'kWh'),
+      todayCapability('measure_electricity_today.total', {
+        en: 'Electricity today (Viessmann)',
+        de: 'Strom heute (Viessmann)',
+        nl: 'Stroom vandaag (Viessmann)',
+        fr: 'Électricité aujourd\'hui (Viessmann)',
+        sv: 'El i dag (Viessmann)',
+        pl: 'Prąd dziś (Viessmann)',
+      }, 'kWh'),
+    ],
   },
   [PATHS.ELECTRICITY_HEATING]: {
-    capabilities: [yesterdayCapability('measure_electricity_yesterday.heating', {
-      en: 'Electricity yesterday, heating (Viessmann)',
-      de: 'Strom gestern, Heizen (Viessmann)',
-      nl: 'Stroom gisteren, verwarming (Viessmann)',
-      fr: 'Électricité hier, chauffage (Viessmann)',
-      sv: 'El i går, värme (Viessmann)',
-      pl: 'Prąd wczoraj, ogrzewanie (Viessmann)',
-    }, 'kWh')],
+    capabilities: [
+      yesterdayCapability('measure_electricity_yesterday.heating', {
+        en: 'Electricity yesterday, heating (Viessmann)',
+        de: 'Strom gestern, Heizen (Viessmann)',
+        nl: 'Stroom gisteren, verwarming (Viessmann)',
+        fr: 'Électricité hier, chauffage (Viessmann)',
+        sv: 'El i går, värme (Viessmann)',
+        pl: 'Prąd wczoraj, ogrzewanie (Viessmann)',
+      }, 'kWh'),
+      todayCapability('measure_electricity_today.heating', {
+        en: 'Electricity today, heating (Viessmann)',
+        de: 'Strom heute, Heizen (Viessmann)',
+        nl: 'Stroom vandaag, verwarming (Viessmann)',
+        fr: 'Électricité aujourd\'hui, chauffage (Viessmann)',
+        sv: 'El i dag, värme (Viessmann)',
+        pl: 'Prąd dziś, ogrzewanie (Viessmann)',
+      }, 'kWh'),
+    ],
   },
   [PATHS.ELECTRICITY_DHW]: {
-    capabilities: [yesterdayCapability('measure_electricity_yesterday.hotWater', {
-      en: 'Electricity yesterday, hot water (Viessmann)',
-      de: 'Strom gestern, Warmwasser (Viessmann)',
-      nl: 'Stroom gisteren, warm water (Viessmann)',
-      fr: 'Électricité hier, eau chaude (Viessmann)',
-      sv: 'El i går, varmvatten (Viessmann)',
-      pl: 'Prąd wczoraj, cwu (Viessmann)',
-    }, 'kWh')],
+    capabilities: [
+      yesterdayCapability('measure_electricity_yesterday.hotWater', {
+        en: 'Electricity yesterday, hot water (Viessmann)',
+        de: 'Strom gestern, Warmwasser (Viessmann)',
+        nl: 'Stroom gisteren, warm water (Viessmann)',
+        fr: 'Électricité hier, eau chaude (Viessmann)',
+        sv: 'El i går, varmvatten (Viessmann)',
+        pl: 'Prąd wczoraj, cwu (Viessmann)',
+      }, 'kWh'),
+      todayCapability('measure_electricity_today.hotWater', {
+        en: 'Electricity today, hot water (Viessmann)',
+        de: 'Strom heute, Warmwasser (Viessmann)',
+        nl: 'Stroom vandaag, warm water (Viessmann)',
+        fr: 'Électricité aujourd\'hui, eau chaude (Viessmann)',
+        sv: 'El i dag, varmvatten (Viessmann)',
+        pl: 'Prąd dziś, cwu (Viessmann)',
+      }, 'kWh'),
+    ],
   },
   [PATHS.GAS_TOTAL]: {
-    capabilities: [yesterdayCapability('measure_gas_yesterday.total', {
-      en: 'Gas yesterday (Viessmann)',
-      de: 'Gas gestern (Viessmann)',
-      nl: 'Gas gisteren (Viessmann)',
-      fr: 'Gaz hier (Viessmann)',
-      sv: 'Gas i går (Viessmann)',
-      pl: 'Gaz wczoraj (Viessmann)',
-    }, 'm³')],
+    capabilities: [
+      yesterdayCapability('measure_gas_yesterday.total', {
+        en: 'Gas yesterday (Viessmann)',
+        de: 'Gas gestern (Viessmann)',
+        nl: 'Gas gisteren (Viessmann)',
+        fr: 'Gaz hier (Viessmann)',
+        sv: 'Gas i går (Viessmann)',
+        pl: 'Gaz wczoraj (Viessmann)',
+      }, 'm³'),
+      todayCapability('measure_gas_today.total', {
+        en: 'Gas today (Viessmann)',
+        de: 'Gas heute (Viessmann)',
+        nl: 'Gas vandaag (Viessmann)',
+        fr: 'Gaz aujourd\'hui (Viessmann)',
+        sv: 'Gas i dag (Viessmann)',
+        pl: 'Gaz dziś (Viessmann)',
+      }, 'm³'),
+    ],
   },
   [PATHS.GAS_HEATING]: {
-    capabilities: [yesterdayCapability('measure_gas_yesterday.heating', {
-      en: 'Gas yesterday, heating (Viessmann)',
-      de: 'Gas gestern, Heizen (Viessmann)',
-      nl: 'Gas gisteren, verwarming (Viessmann)',
-      fr: 'Gaz hier, chauffage (Viessmann)',
-      sv: 'Gas i går, värme (Viessmann)',
-      pl: 'Gaz wczoraj, ogrzewanie (Viessmann)',
-    }, 'm³')],
+    capabilities: [
+      yesterdayCapability('measure_gas_yesterday.heating', {
+        en: 'Gas yesterday, heating (Viessmann)',
+        de: 'Gas gestern, Heizen (Viessmann)',
+        nl: 'Gas gisteren, verwarming (Viessmann)',
+        fr: 'Gaz hier, chauffage (Viessmann)',
+        sv: 'Gas i går, värme (Viessmann)',
+        pl: 'Gaz wczoraj, ogrzewanie (Viessmann)',
+      }, 'm³'),
+      todayCapability('measure_gas_today.heating', {
+        en: 'Gas today, heating (Viessmann)',
+        de: 'Gas heute, Heizen (Viessmann)',
+        nl: 'Gas vandaag, verwarming (Viessmann)',
+        fr: 'Gaz aujourd\'hui, chauffage (Viessmann)',
+        sv: 'Gas i dag, värme (Viessmann)',
+        pl: 'Gaz dziś, ogrzewanie (Viessmann)',
+      }, 'm³'),
+    ],
   },
   [PATHS.GAS_DHW]: {
-    capabilities: [yesterdayCapability('measure_gas_yesterday.hotWater', {
-      en: 'Gas yesterday, hot water (Viessmann)',
-      de: 'Gas gestern, Warmwasser (Viessmann)',
-      nl: 'Gas gisteren, warm water (Viessmann)',
-      fr: 'Gaz hier, eau chaude (Viessmann)',
-      sv: 'Gas i går, varmvatten (Viessmann)',
-      pl: 'Gaz wczoraj, cwu (Viessmann)',
-    }, 'm³')],
+    capabilities: [
+      yesterdayCapability('measure_gas_yesterday.hotWater', {
+        en: 'Gas yesterday, hot water (Viessmann)',
+        de: 'Gas gestern, Warmwasser (Viessmann)',
+        nl: 'Gas gisteren, warm water (Viessmann)',
+        fr: 'Gaz hier, eau chaude (Viessmann)',
+        sv: 'Gas i går, varmvatten (Viessmann)',
+        pl: 'Gaz wczoraj, cwu (Viessmann)',
+      }, 'm³'),
+      todayCapability('measure_gas_today.hotWater', {
+        en: 'Gas today, hot water (Viessmann)',
+        de: 'Gas heute, Warmwasser (Viessmann)',
+        nl: 'Gas vandaag, warm water (Viessmann)',
+        fr: 'Gaz aujourd\'hui, eau chaude (Viessmann)',
+        sv: 'Gas i dag, varmvatten (Viessmann)',
+        pl: 'Gaz dziś, cwu (Viessmann)',
+      }, 'm³'),
+    ],
   },
 };
 

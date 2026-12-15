@@ -4909,6 +4909,31 @@
       "uiState": false,
       "icon": "/assets/hotwater.svg"
     },
+    "measure_electricity_today": {
+      "type": "number",
+      "title": {
+        "en": "Electricity today",
+        "de": "Strom heute",
+        "nl": "Stroom vandaag",
+        "fr": "Électricité aujourd'hui",
+        "sv": "El i dag",
+        "pl": "Prąd dziś"
+      },
+      "units": {
+        "en": "kWh",
+        "de": "kWh",
+        "nl": "kWh",
+        "fr": "kWh",
+        "sv": "kWh",
+        "pl": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/electricity.svg"
+    },
     "measure_electricity_yesterday": {
       "type": "number",
       "title": {
@@ -5096,6 +5121,31 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "/assets/fuelcell.svg"
+    },
+    "measure_gas_today": {
+      "type": "number",
+      "title": {
+        "en": "Gas today",
+        "de": "Gas heute",
+        "nl": "Gas vandaag",
+        "fr": "Gaz aujourd'hui",
+        "sv": "Gas i dag",
+        "pl": "Gaz dziś"
+      },
+      "units": {
+        "en": "m³",
+        "de": "m³",
+        "nl": "m³",
+        "fr": "m³",
+        "sv": "m³",
+        "pl": "m³"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/gas.svg"
     },
     "measure_gas_yesterday": {
       "type": "number",

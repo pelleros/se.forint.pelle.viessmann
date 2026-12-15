@@ -23,12 +23,14 @@
 'use strict';
 
 // Values the device computes from a features response instead of copying a property: the
-// capabilities marked `computed` in the config (power in W, Viessmann's consumption for
-// yesterday, and the daily figures of the starts counters, see dailyCounters.js). No Homey
-// dependency; the device stores the state of the daily counters (store key `dailyCounters`).
+// capabilities marked `computed` in the config (power in W, Viessmann's consumption for today so
+// far and for yesterday, and the daily figures of the starts counters, see dailyCounters.js). No
+// Homey dependency; the device stores the state of the daily counters (store key
+// `dailyCounters`).
 //
 // Every value has a sound basis or is empty (null): a unit the app does not know, a day figure
-// that is not from yesterday, a counter without a midnight baseline or one that went backwards.
+// that is not from the day it is shown for, a counter without a midnight baseline or one that
+// went backwards.
 
 const config = require('./config');
 const { featureMapper: defaultMapper, isConnected } = require('./featureMapper');
@@ -47,8 +49,12 @@ const { updateDailyCounter, startsInLastHour, localDate } = require('./dailyCoun
 
 const MINUTE = 60 * 1000;
 const DAILY_KINDS = Object.freeze(['startsToday', 'startsYesterday', 'runtimePerStartYesterday']);
+// Viessmann's consumption figures: the index in the feature's day values (0 today so far, 1 yesterday)
+/** @type {Readonly<Record<string, number>>} */
+const CONSUMPTION_DAYS = Object.freeze({ consumptionToday: 0, consumptionYesterday: 1 });
+const CONSUMPTION_KINDS = Object.freeze(Object.keys(CONSUMPTION_DAYS));
 // The `computed` kinds this module computes (others, such as alarm_problem, are deviceMonitor.js's)
-const VALUE_KINDS = Object.freeze(['power', 'consumptionYesterday', ...DAILY_KINDS, 'startsLastHour', 'hoursFromSeconds']);
+const VALUE_KINDS = Object.freeze(['power', ...CONSUMPTION_KINDS, ...DAILY_KINDS, 'startsLastHour', 'hoursFromSeconds']);
 // Units of a counter of time, as reported, in hours
 const HOURS_PER_UNIT = Object.freeze({ seconds: 1 / 3600, hour: 1, hours: 1 });
 
@@ -59,7 +65,7 @@ const ENERGY_UNITS = Object.freeze({
   cubicMeter: { units: 'm³', factor: 1 },
 });
 // Capabilities whose figure is only shown in this unit (electricity); others take the response's unit
-const FIXED_UNITS = Object.freeze({ measure_electricity_yesterday: 'kWh' });
+const FIXED_UNITS = Object.freeze({ measure_electricity_today: 'kWh', measure_electricity_yesterday: 'kWh' });
 
 const round = (value, decimals) => Math.round(value * (10 ** decimals)) / (10 ** decimals);
 /**
@@ -82,25 +88,44 @@ function powerInWatts(properties) {
 }
 
 /**
- * Yesterday's consumption from a feature's day values: `day[0]` is the day the values were read
- * (`dayValueReadAt`), `day[1]` the complete day before it. So `day[1]` is yesterday only when the
- * values were read today (in Homey's time zone); values read before today are stale and give no
- * figure. The unit is the response's.
+ * A consumption figure from a feature's day values: `day[0]` is the day the values were read
+ * (`dayValueReadAt`), up to that reading, and `day[1]` the complete day before it. So they are
+ * today's and yesterday's only when the values were read today (in Homey's time zone, and not
+ * more than a few minutes ahead of the clock); values read before today are stale and give no
+ * figure, not 0. The unit is the response's.
  * @param {Record<string, any> | undefined} properties
+ * @param {number} index 0 for today so far, 1 for yesterday
  * @param {number} now epoch milliseconds
  * @param {string} timeZone
  * @returns {{ value: number | null, units: string | undefined }}
  */
-function yesterdayConsumption(properties, now, timeZone) {
+function dayConsumption(properties, index, now, timeZone) {
   const unit = ENERGY_UNITS[properties?.day?.unit];
   const days = properties?.day?.value;
   const readAt = Date.parse(properties?.dayValueReadAt?.value);
   if (!unit) return { value: null, units: undefined };
   const fresh = Number.isFinite(readAt) && readAt <= now + 5 * MINUTE
     && localDate(readAt, timeZone) === localDate(now, timeZone);
-  if (!fresh || !Array.isArray(days) || !isNumber(days[1]) || days[1] < 0) return { value: null, units: unit.units };
-  return { value: round(days[1] * unit.factor, 3), units: unit.units };
+  const day = Array.isArray(days) ? days[index] : undefined;
+  if (!fresh || !isNumber(day) || day < 0) return { value: null, units: unit.units };
+  return { value: round(day * unit.factor, 3), units: unit.units };
 }
+
+/**
+ * Today's consumption so far (`day[0]`, see dayConsumption).
+ * @param {Record<string, any> | undefined} properties
+ * @param {number} now epoch milliseconds
+ * @param {string} timeZone
+ */
+const todayConsumption = (properties, now, timeZone) => dayConsumption(properties, 0, now, timeZone);
+
+/**
+ * Yesterday's consumption (`day[1]`, see dayConsumption).
+ * @param {Record<string, any> | undefined} properties
+ * @param {number} now epoch milliseconds
+ * @param {string} timeZone
+ */
+const yesterdayConsumption = (properties, now, timeZone) => dayConsumption(properties, 1, now, timeZone);
 
 /**
  * The computed capabilities of a configuration by name, each with its config and its paths
@@ -207,9 +232,9 @@ class ComputedValues {
       const factor = HOURS_PER_UNIT[property?.unit];
       return { value: isNumber(property?.value) && factor !== undefined ? round(property.value * factor, 1) : null };
     }
-    if (kind === 'consumptionYesterday') {
+    if (CONSUMPTION_KINDS.includes(kind)) {
       // Without a time zone the day is unknown, but the unit is not
-      const consumption = yesterdayConsumption(properties, now, timeZone || 'UTC');
+      const consumption = dayConsumption(properties, CONSUMPTION_DAYS[kind], now, timeZone || 'UTC');
       const fixed = FIXED_UNITS[name.split('.')[0]];
       if (!consumption.units || (fixed && consumption.units !== fixed)) return { value: null };
       return { value: timeZone ? consumption.value : null, units: consumption.units };
@@ -246,5 +271,5 @@ class ComputedValues {
 }
 
 module.exports = {
-  ComputedValues, powerInWatts, yesterdayConsumption, VALUE_KINDS,
+  ComputedValues, powerInWatts, todayConsumption, yesterdayConsumption, VALUE_KINDS, CONSUMPTION_KINDS,
 };

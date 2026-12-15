@@ -18,10 +18,11 @@ What's planned for the Viessmann ViCare app for Homey. This is a hobby project m
 
 From 2.0 the app requires Homey 13.5 or later. Homeys on older versions keep the app version they already have.
 
-## Then: 2.1 (in the test channel)
+## Then: 2.1 (coming to the test channel)
 
 - Run hot water hygiene from a Flow, where your system has the function.
 - Change the operating mode for a while, or heat hot water once, from a Flow; both switch back by themselves.
+- See today's gas and electricity use so far, next to yesterday's figures.
 - A condition for the heating curve shift, clearer names for the room set points, and the volumetric flow among the diagnostic values.
 
 ## Under consideration

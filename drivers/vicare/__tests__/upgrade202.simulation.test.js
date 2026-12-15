@@ -50,6 +50,9 @@ describe.each(Object.entries(baseline.devices))('upgrade from 2.0.2: %s', (name,
     const after = device.getCapabilities();
     expect(after).toEqual(expect.arrayContaining(before));
     after.forEach((id) => expect(registered('vicare')).toContain(id));
+    // Viessmann's consumption figures for today so far come next to yesterday's
+    const today = before.filter((id) => /^measure_(electricity|gas)_yesterday\./.test(id)).map((id) => id.replace('_yesterday.', '_today.'));
+    expect(after).toEqual(expect.arrayContaining(today));
     // The store keeps the keys 2.0.2 used
     expect(Object.keys(device.getStore())).toEqual(expect.arrayContaining(baseline.storeKeys.vicare
       .filter((key) => key in paired || ['installationId', 'gatewaySerial', 'deviceId', 'roles', 'version', 'OAuth2SessionId'].includes(key))));

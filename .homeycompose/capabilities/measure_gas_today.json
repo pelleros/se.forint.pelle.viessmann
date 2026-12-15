@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Gas today",
+    "de": "Gas heute",
+    "nl": "Gas vandaag",
+    "fr": "Gaz aujourd'hui",
+    "sv": "Gas i dag",
+    "pl": "Gaz dziś"
+  },
+  "units": {
+    "en": "m³",
+    "de": "m³",
+    "nl": "m³",
+    "fr": "m³",
+    "sv": "m³",
+    "pl": "m³"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "decimals": 1,
+  "icon": "/assets/gas.svg"
+}

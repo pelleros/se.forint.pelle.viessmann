@@ -35,6 +35,7 @@ const { enabledGroups } = require('./optionalGroups');
 const { PATHS, getCapability } = require('./config');
 const { MODE_TITLES } = require('./config/modes');
 const { featureMapper, mergeOperatingModes } = require('./featureMapper');
+const { CONSUMPTION_KINDS } = require('./computedValues');
 const { loggedWrite, logUnchanged } = require('./writeLog');
 const { isEcho } = require('./echoGuard');
 
@@ -137,13 +138,13 @@ function capabilityOptionsOf(device, capabilityName) {
 }
 
 /**
- * Whether a capability shows the unit a response gives (Viessmann's consumption of yesterday:
- * gas in m³ or kWh, set by each poll, deviceMonitor.js) rather than its configured one.
+ * Whether a capability shows the unit a response gives (Viessmann's consumption of today and of
+ * yesterday: gas in m³ or kWh, set by each poll, deviceMonitor.js) rather than its configured one.
  * @param {string} capabilityName
  * @returns {boolean}
  */
 function takesResponseUnits(capabilityName) {
-  return featureMapper.capabilityByName(capabilityName)?.computed === 'consumptionYesterday';
+  return CONSUMPTION_KINDS.includes(featureMapper.capabilityByName(capabilityName)?.computed || '');
 }
 
 /**

@@ -305,8 +305,10 @@ fan and the electronics are not in it, so Homey Energy shows less than the heat 
 of all while the heating rod runs. The values "Electricity
 yesterday" and "Gas yesterday" are Viessmann's own figures for the previous day, in the unit your
 heating system reports, and they are the ones to compare with the ViCare app. They stay empty when
-Viessmann has no complete figure for yesterday. For your own sums per hour, day or month, use an
-app such as Power by the Hour on these values.
+Viessmann has no complete figure for yesterday. "Electricity today" and "Gas today" are
+Viessmann's figures for the day so far; they change when Viessmann updates its figure, and stay
+empty after midnight until Viessmann has one for the new day. For your own sums per hour, day or
+month, use an app such as Power by the Hour on these values.
 
 ## Sending a useful report
 

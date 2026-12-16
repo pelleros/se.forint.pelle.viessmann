@@ -190,11 +190,16 @@ describe('FeatureMapper', () => {
     expect([...readings.values()].every((reading) => !reading.gone)).toBe(true);
   });
 
-  test('displayValue maps API values for the one-time charge only', () => {
+  test('displayValue maps API values only for capabilities with a valueMapping', () => {
     expect(featureMapper.displayValue('thermostat_mode.hotWaterOneTimeCharge', true)).toBe('activate');
     expect(featureMapper.displayValue('thermostat_mode.hotWaterOneTimeCharge', false)).toBe('deactivate');
     expect(featureMapper.displayValue('measure_temperature.outside', 3)).toBe(3);
     expect(featureMapper.displayValue('unknown', 3)).toBe(3);
+  });
+
+  test('displayValue shows a value that a partial valueMapping does not list as it is', () => {
+    expect(featureMapper.displayValue('measure_spf_number.total', 0)).toBeNull();
+    expect(featureMapper.displayValue('measure_spf_number.total', 3)).toBe(3);
   });
 
   test('commandTarget is the first path that produces the capability', () => {

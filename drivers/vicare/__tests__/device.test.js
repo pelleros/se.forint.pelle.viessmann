@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const ViessmannDevice = require('../device');
 const { PATHS, FEATURES } = require('../config');
+const { featureMapper } = require('../featureMapper');
 
 jest.mock('homey-oauth2app', () => ({
   OAuth2Device: class {
@@ -224,13 +225,10 @@ describe.each(exampleDumps)('ViessmannDevice capability handling with %s', (name
         const expectedValue = getValueFromPath(exampleFeature.properties, capability.propertyPath);
 
         if (expectedValue !== undefined) {
-          const mappedValue = capability.valueMapping
-            ? capability.valueMapping[expectedValue]
-            : expectedValue;
-
+          // A valueMapping can be partial: a value it does not list is shown as it is
           expect(device.setCapabilityValue).toHaveBeenCalledWith(
             capability.capabilityName,
-            mappedValue,
+            featureMapper.displayValue(capability.capabilityName, expectedValue),
           );
         }
       }

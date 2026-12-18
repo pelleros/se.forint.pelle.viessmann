@@ -37,13 +37,14 @@ const PATHS = {
   // Newer (E3) devices name the reduced and comfort programs this way
   HEATING_CIRCUIT_0_REDUCED_E3: 'heating.circuits.0.operating.programs.reducedHeating',
   HEATING_CIRCUIT_0_COMFORT_E3: 'heating.circuits.0.operating.programs.comfortHeating',
+  // Only switched on and off (activate/deactivate); polled for whether it is on
+  HEATING_CIRCUIT_0_ECO: 'heating.circuits.0.operating.programs.eco',
   HOLIDAY: 'heating.operating.programs.holiday',
   HOT_WATER_MODE: 'heating.dhw.operating.modes.active',
   HOT_WATER_HYSTERESIS: 'heating.dhw.temperature.hysteresis',
 };
 
-// Only switched on and off (activate/deactivate), so not polled: the active program shows it
-const ECO_PROGRAM = 'heating.circuits.0.operating.programs.eco';
+const ECO_PROGRAM = PATHS.HEATING_CIRCUIT_0_ECO;
 
 /**
  * A program's set point: `target_temperature.<name>` from the program's temperature.
@@ -194,6 +195,28 @@ function choosablePrograms(context) {
 }
 
 /**
+ * The program the picker shows: eco or comfort while its own feature reports it on (and the app
+ * can switch it on), since the active program can name another one meanwhile (reduced while eco
+ * is on), and choosing normal or reduced must then still end it; otherwise the active program.
+ * Another active program (standby, holiday, fixed, ...), or one the picker does not have
+ * (programOptions), shows as no program; undefined (the last value stays) while neither can be
+ * read.
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} context
+ * @returns {string | null | undefined}
+ */
+function shownProgram(read, context) {
+  for (const id of ['eco', 'comfort']) {
+    const on = PROGRAMS.find((program) => program.id === id)?.paths.some((path) => read(path, 'active.value') === true);
+    if (on && !lacksSwitchOn(id, context)) return id;
+  }
+  const active = read(PATHS.HEATING_CIRCUIT_0_PROGRAM, 'value.value');
+  if (typeof active !== 'string') return undefined;
+  const id = PROGRAMS.find((program) => program.active.includes(active))?.id ?? null;
+  return id !== null && lacksSwitchOn(id, context) ? null : id;
+}
+
+/**
  * The commands that switch the picker to a program. Comfort and eco are switched on and off;
  * switching one on first switches the other off. Normal and reduced follow the device's time
  * program: choosing one ends comfort or eco, which hands control back to the time program; the
@@ -258,6 +281,10 @@ const FEATURES = {
   [PATHS.HEATING_CIRCUIT_0_COMFORT_E3]: {
     fallbackFor: PATHS.HEATING_CIRCUIT_0_COMFORT,
     capabilities: [COMFORT_TARGET],
+  },
+  // Read by the program picker below
+  [PATHS.HEATING_CIRCUIT_0_ECO]: {
+    capabilities: [],
   },
   [PATHS.HOLIDAY]: {
     capabilities: [{
@@ -384,16 +411,10 @@ const FEATURES = {
 const DERIVED = [
   {
     capabilityName: 'thermostat_mode.heatingProgram',
+    // Added with the active program; the comfort and eco programs' own features are read too
     sources: [PATHS.HEATING_CIRCUIT_0_PROGRAM],
     available: (features) => programsFor(features).length > 0,
-    // Another active program (standby, holiday, fixed, ...), or one the picker does not have
-    // (programOptions), shows as no program
-    derive: (read, context) => {
-      const active = read(PATHS.HEATING_CIRCUIT_0_PROGRAM, 'value.value');
-      if (typeof active !== 'string') return undefined;
-      const id = PROGRAMS.find((program) => program.active.includes(active))?.id ?? null;
-      return id !== null && lacksSwitchOn(id, context) ? null : id;
-    },
+    derive: shownProgram,
     capabilityOptions: {
       title: {
         en: 'Program', de: 'Programm', nl: 'Programma', fr: 'Programme', sv: 'Program', pl: 'Program',

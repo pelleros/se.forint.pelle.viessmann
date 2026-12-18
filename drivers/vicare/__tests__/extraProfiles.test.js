@@ -85,7 +85,8 @@ describe('heating circuit', () => {
       'heating.circuits.1.sensors.temperature.room',
       'heating.circuits.1.operating.modes.active',
       // The active program and each program the picker can switch to: which of a program's
-      // commands can run depends on the program running, so every poll brings them
+      // commands can run depends on the program running, and comfort and eco show whether they
+      // are on, so every poll brings them
       'heating.circuits.1.operating.programs.active',
       'heating.circuits.1.operating.programs.reduced',
       'heating.circuits.1.operating.programs.reducedHeating',
@@ -113,6 +114,21 @@ describe('heating circuit', () => {
     expect(values.get('thermostat_mode')).toEqual({ value: 'heat', gone: false });
     expect(values.get('thermostat_mode.heating')).toEqual({ value: 'heating', gone: false });
     expect(values.get('thermostat_mode.heatingProgram')).toEqual({ value: 'normal', gone: false });
+  });
+
+  test('values: eco on the circuit is its program, also while the active program names reduced', () => {
+    const raw = JSON.parse(JSON.stringify(features('pyvicare/Vitodens300W')));
+    const onCircuitOne = (path) => raw.data.find((item) => item.feature === path.replace('circuits.0.', 'circuits.1.'));
+    onCircuitOne(PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = 'reduced';
+    onCircuitOne(PATHS.HEATING_CIRCUIT_0_ECO).properties.active.value = true;
+    const program = (circuit) => {
+      const context = metadata('pyvicare/Vitodens300W', circuit);
+      const response = responseFor('circuit', context, raw);
+      return valuesFor('circuit', context, response, readings(response)).get('thermostat_mode.heatingProgram');
+    };
+    expect(program('1')).toEqual({ value: 'eco', gone: false });
+    // Circuit 0's eco is off: another program (standby) runs there
+    expect(program('0')).toEqual({ value: null, gone: false });
   });
 
   test('writes go through the configured thermostat; the room temperature cannot be written', () => {

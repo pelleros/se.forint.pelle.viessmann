@@ -18,9 +18,9 @@ function englishOnly(value) {
   return value;
 }
 
-describe('Config funktioner', () => {
-  // Testa varje feature och dess capabilities
-  describe('Features och Capabilities', () => {
+describe('Config functions', () => {
+  // Every feature and its capabilities
+  describe('Features and capabilities', () => {
     const expectedFeatures = {
       'heating.dhw.sensors.temperature.dhwCylinder': {
         capabilities: [{
@@ -776,6 +776,9 @@ describe('Config funktioner', () => {
         fallbackFor: 'heating.circuits.0.operating.programs.comfort',
         capabilities: 'same as heating.circuits.0.operating.programs.comfort',
       },
+      'heating.circuits.0.operating.programs.eco': {
+        capabilities: [],
+      },
       'heating.operating.programs.holiday': {
         capabilities: [{
           capabilityName: 'measure_holiday_active',
@@ -1255,42 +1258,42 @@ describe('Config funktioner', () => {
 
     Object.entries(expectedFeatures).forEach(([featurePath, expectedFeature]) => {
       describe(`Feature: ${featurePath}`, () => {
-        test('har korrekt struktur och värden', () => {
+        test('has the expected structure and values', () => {
           const actualFeature = config.FEATURES[featurePath];
           expect(actualFeature).toBeDefined();
 
-          // Testa requireRole om det finns
+          // requireRole, if any
           if (expectedFeature.requireRole) {
             expect(actualFeature.requireRole).toBe(expectedFeature.requireRole);
           }
           expect(actualFeature.fallbackFor).toBe(expectedFeature.fallbackFor);
           expect(actualFeature.alwaysAdd).toBe(expectedFeature.alwaysAdd);
 
-          // Testa capabilities
+          // The capabilities
           expect(actualFeature.capabilities).toHaveLength(expectedFeature.capabilities.length);
 
           expectedFeature.capabilities.forEach((expectedCapability, index) => {
             const actualCapability = actualFeature.capabilities[index];
 
-            // Testa capabilityName
+            // capabilityName
             expect(actualCapability.capabilityName).toBe(expectedCapability.capabilityName);
 
-            // Testa propertyPath
+            // propertyPath
             expect(actualCapability.propertyPath).toBe(expectedCapability.propertyPath);
             expect(actualCapability.mirroredBy).toBe(expectedCapability.mirroredBy);
             expect(actualCapability.computed).toBe(expectedCapability.computed);
 
-            // Testa command om det finns
+            // command, if any
             if (expectedCapability.command) {
               expect(actualCapability.command).toEqual(expectedCapability.command);
             }
 
-            // Testa valueMapping om det finns
+            // valueMapping, if any
             if (expectedCapability.valueMapping) {
               expect(actualCapability.valueMapping).toEqual(expectedCapability.valueMapping);
             }
 
-            // Testa capabilityOptions. Texts are compared in English; every language is checked by
+            // capabilityOptions. Texts are compared in English; every language is checked by
             // the translation tests (test/translations.test.js) and the capability matrix
             expect(englishOnly(actualCapability.capabilityOptions)).toEqual(englishOnly(expectedCapability.capabilityOptions));
           });
@@ -1299,9 +1302,9 @@ describe('Config funktioner', () => {
     });
   });
 
-  // Behåll de ursprungliga hjälpfunktionstesterna
+  // The lookup helpers
   describe('getCapability', () => {
-    test('kastar ett fel för en ogiltig feature path', () => {
+    test('throws for an unknown feature path', () => {
       expect(() => {
         config.getCapability('invalid.path');
       }).toThrow('No capability found for feature: invalid.path');
@@ -1309,7 +1312,7 @@ describe('Config funktioner', () => {
   });
 
   describe('getAllCapabilities', () => {
-    test('kastar ett fel för en ogiltig feature path', () => {
+    test('throws for an unknown feature path', () => {
       expect(() => {
         config.getAllCapabilities('invalid.path');
       }).toThrow('No capabilities found for feature: invalid.path');
@@ -1317,7 +1320,7 @@ describe('Config funktioner', () => {
   });
 
   describe('getCapabilityOptions', () => {
-    test('kastar ett fel för en ogiltig capability', () => {
+    test('throws for an unknown capability', () => {
       expect(() => {
         config.getCapabilityOptions('invalid.capability');
       }).toThrow('No capability options found for: invalid.capability');

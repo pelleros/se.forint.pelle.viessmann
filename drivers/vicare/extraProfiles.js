@@ -274,8 +274,9 @@ const CONFIGURED = {
     },
     {
       // The ViCare device's program picker, with the circuit's own programs: the active program,
-      // and each program's own feature, which a switch writes to. They are polled with the rest
-      // (no extra call): which of a program's commands can run depends on the program running
+      // and each program's own feature, which a switch writes to and which shows whether comfort
+      // or eco is on. They are polled with the rest (no extra call): which of a program's
+      // commands can run depends on the program running
       name: 'thermostat_mode.heatingProgram',
       source: 'thermostat_mode.heatingProgram',
       paths: [PATHS.HEATING_CIRCUIT_0_PROGRAM, ...PROGRAMS.flatMap((program) => program.paths)],

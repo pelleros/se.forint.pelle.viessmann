@@ -17,6 +17,7 @@ const ViessmannDevice = require('../device');
 const config = require('../config');
 const { programsFor, PROGRAMS, ECO_PROGRAM } = require('../config/program');
 const { featureMapper } = require('../featureMapper');
+const { resolveCircuitPath } = require('../heatingCircuit');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 const en = require('../../../locales/en.json');
@@ -341,6 +342,47 @@ describe('program picker', () => {
       ['heating.circuits.0.operating.programs.reduced', 'setTemperature', { targetTemperature: 17 }],
       ['heating.circuits.0.operating.programs.comfort', 'setTemperature', { targetTemperature: 22 }],
     ]);
+  });
+
+  describe('eco switched on, and the active program later naming the reduced level (#51)', () => {
+    // The device's features on heating circuit `circuit`, with eco on (the commands as the API
+    // lists them then) while the active program says reduced
+    const ecoOnWhileReduced = (circuit) => (dump) => {
+      for (const entry of dump.data) entry.feature = entry.feature.replace(/^heating\.circuits\.0\./, `heating.circuits.${circuit}.`);
+      dump.data.find((entry) => entry.feature === 'heating.circuits').properties.enabled.value = [circuit];
+      const own = (path) => dump.data.find((entry) => entry.feature === resolveCircuitPath(path, circuit));
+      own(PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = 'reduced';
+      const eco = own(ECO_PROGRAM);
+      eco.properties.active.value = true;
+      eco.commands.activate.isExecutable = false;
+      eco.commands.deactivate.isExecutable = true;
+    };
+
+    test.each(['0', '1'])('eco shows, its condition holds and normal ends it, on heating circuit %s', async (circuit) => {
+      const { device, listeners } = await pairedDevice('vitocal_222', { change: ecoOnWhileReduced(circuit) });
+      const [{ filter }] = device.oAuth2Client.getFeatures.mock.calls.map(([request]) => request).filter((request) => request.filter);
+      expect(filter.split(',')).toContain(`heating.circuits.${circuit}.operating.programs.eco`);
+      expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
+      expect(await listeners['device-program-is']({ device, program: { id: 'eco', name: 'Eco' } })).toBe(true);
+      expect(await listeners['device-program-is']({ device, program: { id: 'reduced', name: 'Reduced' } })).toBe(false);
+
+      await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
+      expect(commandsSent(device)).toEqual([[`heating.circuits.${circuit}.operating.programs.eco`, 'deactivate', {}]]);
+    });
+
+    test('reduced from the device view ends eco too; once eco is off, the active program shows and its trigger fires', async () => {
+      const { device, cards, dump } = await pairedDevice('vitocal_222', { change: ecoOnWhileReduced('0') });
+      await device.__listeners.get('thermostat_mode.heatingProgram')('reduced');
+      expect(commandsSent(device)).toEqual([[ECO_PROGRAM, 'deactivate', {}]]);
+
+      await device.onFeaturesUpdated(clone(dump), false);
+      expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
+      cards['heating-program-changed'].trigger.mockClear();
+      dump.data.find((entry) => entry.feature === ECO_PROGRAM).properties.active.value = false;
+      await device.onFeaturesUpdated(clone(dump), false);
+      expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('reduced');
+      expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'reduced', programText: 'Reduced' }, {}]]);
+    });
   });
 
   test('a program change fires its trigger with the program, but no trigger for an unknown program', async () => {

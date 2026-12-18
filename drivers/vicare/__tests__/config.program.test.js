@@ -28,6 +28,54 @@ test('the picker shows the active program, newer program names as the same progr
   expect(active(undefined)).toBeUndefined();
 });
 
+describe('comfort and eco show while their own feature says they are on', () => {
+  const ACTIVE = PATHS.HEATING_CIRCUIT_0_PROGRAM;
+  const shown = (features, context = { features: ALL }) => picker.derive(featureReader(features), context);
+  const on = (value) => ({ active: { value } });
+  const reduced = { value: { value: 'reduced' } };
+
+  test('eco while it is on, also when the active program names the reduced level', () => {
+    expect(shown({ [ACTIVE]: reduced, [ECO_PROGRAM]: on(true), [PATHS.HEATING_CIRCUIT_0_COMFORT]: on(false) })).toBe('eco');
+    expect(shown({ [ACTIVE]: { value: { value: 'normal' } }, [ECO_PROGRAM]: on(true) })).toBe('eco');
+    // Known from eco alone while the active program cannot be read
+    expect(shown({ [ECO_PROGRAM]: on(true) })).toBe('eco');
+  });
+
+  test('comfort while it is on, under either name', () => {
+    expect(shown({ [ACTIVE]: { value: { value: 'normal' } }, [PATHS.HEATING_CIRCUIT_0_COMFORT]: on(true), [ECO_PROGRAM]: on(false) })).toBe('comfort');
+    const e3 = [PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_COMFORT_E3];
+    expect(shown({ [ACTIVE]: { value: { value: 'normalHeating' } }, [PATHS.HEATING_CIRCUIT_0_COMFORT_E3]: on(true) }, { features: e3 })).toBe('comfort');
+  });
+
+  test('neither on: the active program, as before', () => {
+    const off = { [PATHS.HEATING_CIRCUIT_0_COMFORT]: on(false), [ECO_PROGRAM]: on(false) };
+    expect(shown({ [ACTIVE]: reduced, ...off })).toBe('reduced');
+    expect(shown({ [ACTIVE]: { value: { value: 'standby' } }, ...off })).toBeNull();
+    expect(shown({ ...off })).toBeUndefined();
+  });
+
+  test('a device without an eco feature shows the active program, as before', () => {
+    const noEco = [PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_REDUCED, PATHS.HEATING_CIRCUIT_0_COMFORT];
+    expect(shown({ [ACTIVE]: reduced, [PATHS.HEATING_CIRCUIT_0_COMFORT]: on(false) }, { features: noEco })).toBe('reduced');
+    expect(shown({ [ACTIVE]: { value: { value: 'eco' } } }, { features: noEco })).toBe('eco');
+  });
+
+  test('one the app cannot switch on is not a program the picker has: the active program shows', () => {
+    const commandMetadata = { [ECO_PROGRAM]: {}, [PATHS.HEATING_CIRCUIT_0_COMFORT]: { setTemperature: { isExecutable: true } } };
+    const context = { features: ALL, commandMetadata };
+    expect(shown({ [ACTIVE]: reduced, [ECO_PROGRAM]: on(true) }, context)).toBe('reduced');
+    expect(shown({ [ACTIVE]: { value: { value: 'comfort' } }, [PATHS.HEATING_CIRCUIT_0_COMFORT]: on(true) }, context)).toBeNull();
+  });
+
+  test('normal or reduced chosen while eco shows ends eco (#51)', () => {
+    const current = shown({ [ACTIVE]: reduced, [ECO_PROGRAM]: on(true) });
+    const eco = { path: ECO_PROGRAM, command: 'deactivate', parameters: {} };
+    expect(switchTo('normal', current)).toEqual({ commands: [eco], values: {} });
+    expect(switchTo('reduced', current)).toEqual({ commands: [eco], values: {} });
+    expect(switchTo('comfort', current).commands).toEqual([eco, { path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {} }]);
+  });
+});
+
 test('the picker offers the programs the device has, and only to devices with one', () => {
   expect(programsFor([PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_COMFORT_E3]).map((program) => program.id))
     .toEqual(['normal', 'comfort']);

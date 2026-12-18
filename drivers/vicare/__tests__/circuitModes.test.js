@@ -305,6 +305,25 @@ describe('writes per circuit', () => {
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
   });
 
+  test('programs: eco on while the active program names reduced shows as eco, and normal ends it on that circuit', async () => {
+    const ecoOnWhileReduced = (dump) => {
+      programsExecutable(dump);
+      setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'reduced');
+      setValue(dump, 'heating.circuits.1.operating.programs.eco', 'active', true);
+    };
+    const {
+      client, cards, devices: [first, second],
+    } = await twoCircuits(FORCED_MODES, { change: ecoOnWhileReduced });
+    expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
+    // Circuit 0 runs another program (standby)
+    expect(first.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'eco', name: 'Eco' } })).toBe(true);
+    expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'reduced', name: 'Reduced' } })).toBe(false);
+
+    await cards['action/set-circuit-program'].run({ device: second, program: { id: 'normal', name: 'Normal' } });
+    expect(sent(client)).toEqual([['heating.circuits.1.operating.programs.eco', 'deactivate', {}]]);
+  });
+
   test('a program command the circuit cannot run now is refused before anything is sent, with the user\'s text', async () => {
     const { client, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
     expect(second.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(false);

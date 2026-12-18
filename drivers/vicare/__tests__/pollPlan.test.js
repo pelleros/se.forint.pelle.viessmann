@@ -50,6 +50,13 @@ test('a regular poll asks for every configured path, on the device\'s heating ci
   expect(circuitOne.some((path) => path.startsWith('heating.circuits.0.'))).toBe(false);
 });
 
+test('a regular poll reads whether comfort and eco are on, for the program picker', () => {
+  const programs = ['active', 'comfort', 'comfortHeating', 'eco'];
+  for (const circuit of ['0', '1']) {
+    expect(pollFilter(circuit).split(',')).toEqual(expect.arrayContaining(programs.map((program) => `heating.circuits.${circuit}.operating.programs.${program}`)));
+  }
+});
+
 test('a device\'s poller is known by its installation, gateway and device id', () => {
   expect(pollingKey({ installationId: 1234567, gatewaySerial: '7637415022052208', deviceId: '0' })).toBe('1234567-7637415022052208-0');
 });

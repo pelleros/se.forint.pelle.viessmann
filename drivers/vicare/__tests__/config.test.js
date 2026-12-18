@@ -776,6 +776,9 @@ describe('Config funktioner', () => {
         fallbackFor: 'heating.circuits.0.operating.programs.comfort',
         capabilities: 'same as heating.circuits.0.operating.programs.comfort',
       },
+      'heating.circuits.0.operating.programs.eco': {
+        capabilities: [],
+      },
       'heating.operating.programs.holiday': {
         capabilities: [{
           capabilityName: 'measure_holiday_active',

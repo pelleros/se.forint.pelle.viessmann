@@ -233,6 +233,73 @@ describe('a program switch stays in the features the device last heard of, until
     expect(await programAfterSetPoint(target)).toEqual(['reduced']);
   });
 
+  test('a write that finishes while an earlier one still shows its values wins: the earlier one shows the program from it', async () => {
+    const target = polled({ active: 'reduced', eco: true });
+    recordFeatures(target, { data: [reported(PATHS.HEATING_CIRCUIT_0_MODE, { value: { type: 'string', value: 'dhwAndHeating' } })] });
+    // Homey is slow to take the standard mode the first write derives, before its program
+    let release;
+    let paused;
+    const reached = new Promise((resolve) => {
+      paused = resolve;
+    });
+    const showing = target.setCapabilityValueIfPossible.getMockImplementation();
+    target.setCapabilityValueIfPossible.mockImplementationOnce(async (name, value) => {
+      expect(name).toBe('thermostat_mode');
+      paused();
+      await new Promise((resolve) => {
+        release = resolve;
+      });
+      return showing(name, value);
+    });
+
+    // Normal ends eco; meanwhile a Flow chooses comfort, which finishes first
+    const endingEco = writeCapability(target, PROGRAM, 'normal');
+    await reached;
+    await writeCapability(target, PROGRAM, 'comfort');
+    expect(target.shown[PROGRAM]).toBe('comfort');
+    release();
+    await endingEco;
+
+    expect(sent(target)).toEqual([
+      [ECO_PROGRAM, 'deactivate', {}],
+      [ECO_PROGRAM, 'deactivate', {}],
+      [PATHS.HEATING_CIRCUIT_0_COMFORT, 'activate', {}],
+    ]);
+    expect(target.shown[PROGRAM]).toBe('comfort');
+    expect(programsShown(target).at(-1)).toBe('comfort');
+  });
+
+  test('a write that finishes while an earlier one still shows its own value keeps what it changed', async () => {
+    const target = polled({ active: 'reduced' });
+    // Homey takes the program at once but is slow to answer
+    let release;
+    let paused;
+    const reached = new Promise((resolve) => {
+      paused = resolve;
+    });
+    const showing = target.setCapabilityValueIfPossible.getMockImplementation();
+    target.setCapabilityValueIfPossible.mockImplementationOnce(async (name, value) => {
+      await showing(name, value);
+      paused();
+      await new Promise((resolve) => {
+        release = resolve;
+      });
+    });
+
+    // Eco is switched on; meanwhile a Flow chooses normal, which ends it and finishes first
+    const switchingOn = writeCapability(target, PROGRAM, 'eco');
+    await reached;
+    await writeCapability(target, PROGRAM, 'normal');
+    release();
+    await switchingOn;
+
+    expect(sent(target)).toEqual([[ECO_PROGRAM, 'activate', {}], [ECO_PROGRAM, 'deactivate', {}]]);
+    expect(isOn(target, ECO_PROGRAM)).toBe(false);
+    expect(target.shown[PROGRAM]).toBe('reduced');
+    // A set point before the next poll does not bring eco back
+    expect(await programAfterSetPoint(target)).toEqual(['reduced']);
+  });
+
   test('the devices sharing the poll keep it too, on the same heating circuit only', async () => {
     const target = polled({ active: 'reduced' });
     const other = (circuit) => ({ _heatingCircuitId: circuit, showWrittenValues: jest.fn(async () => {}), error: jest.fn() });

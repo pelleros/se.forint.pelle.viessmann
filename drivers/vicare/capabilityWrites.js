@@ -192,26 +192,28 @@ function writtenProperty(capabilityName, value, storedFeatures) {
  * `properties`, what the commands of a derived write changed (a program switched on or off). They
  * stay in those features (recordWrittenValues), so that a later write of another value derives
  * from them too, until the next poll. Derived capabilities that were written themselves keep their
- * written value.
+ * written value. The written values are kept before anything is shown, and each derived value is
+ * derived right before it is shown, so that a write that finishes meanwhile (another Flow) is not
+ * overwritten with what was derived before it.
  * @param {WriteDevice} device
  * @param {Record<string, any>} values capability name → value written
  * @param {WrittenProperty[]} [properties]
  */
 async function showWrittenValues(device, values, properties = []) {
-  for (const [name, value] of Object.entries(values)) await device.setCapabilityValueIfPossible(name, value);
   /** @type {WrittenProperty[]} */
   const writes = [...properties];
   for (const [name, value] of Object.entries(values)) {
     const write = writtenProperty(name, value, device._features);
     if (write) writes.push(write);
   }
+  recordWrittenValues(device, writes);
+  for (const [name, value] of Object.entries(values)) await device.setCapabilityValueIfPossible(name, value);
   noteWritten(device, Object.keys(values));
   if (writes.length === 0) return;
-  recordWrittenValues(device, writes);
-  const readings = device.readCapabilityValues({ data: knownFeatures(device) });
   for (const { capabilityName } of featureMapper.DERIVED) {
-    const value = readings.get(capabilityName)?.value;
-    if (value !== undefined && !(capabilityName in values)) {
+    if (capabilityName in values) continue;
+    const value = device.readCapabilityValues({ data: knownFeatures(device) }).get(capabilityName)?.value;
+    if (value !== undefined) {
       await device.setCapabilityValueIfPossible(capabilityName, value);
       noteWritten(device, [capabilityName]);
     }

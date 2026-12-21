@@ -69,10 +69,14 @@ describe('comfort and eco show while their own feature says they are on', () => 
 
   test('normal or reduced chosen while eco shows ends eco (#51)', () => {
     const current = shown({ [ACTIVE]: reduced, [ECO_PROGRAM]: on(true) });
-    const eco = { path: ECO_PROGRAM, command: 'deactivate', parameters: {} };
+    const eco = {
+      path: ECO_PROGRAM, command: 'deactivate', parameters: {}, properties: { 'active.value': false },
+    };
     expect(switchTo('normal', current)).toEqual({ commands: [eco], values: {} });
     expect(switchTo('reduced', current)).toEqual({ commands: [eco], values: {} });
-    expect(switchTo('comfort', current).commands).toEqual([eco, { path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {} }]);
+    expect(switchTo('comfort', current).commands).toEqual([eco, {
+      path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {}, properties: { 'active.value': true },
+    }]);
   });
 });
 
@@ -86,7 +90,10 @@ test('the picker offers the programs the device has, and only to devices with on
 });
 
 describe('switching programs', () => {
-  const command = (path, name) => ({ path, command: name, parameters: {} });
+  // A program's command, with what it changes in the program's feature
+  const command = (path, name) => ({
+    path, command: name, parameters: {}, properties: { 'active.value': name === 'activate' },
+  });
 
   test('comfort and eco are switched on; switching one on first switches the other off', () => {
     expect(switchTo('comfort', 'normal')).toEqual({
@@ -101,6 +108,21 @@ describe('switching programs', () => {
     expect(switchTo('normal', 'eco')).toEqual({ commands: [command(ECO_PROGRAM, 'deactivate')], values: {} });
     expect(switchTo('reduced', 'comfort').commands).toEqual([command(PATHS.HEATING_CIRCUIT_0_COMFORT, 'deactivate')]);
     expect(() => switchTo('reduced', 'normal')).toThrow(expect.objectContaining({ code: 'program_follows_schedule' }));
+  });
+
+  test('each command says what it changes in its program\'s feature, for the device to show until the next poll', () => {
+    const changes = (value, current, features) => switchTo(value, current, features).commands
+      .map(({ path, command: name, properties }) => [path, name, properties]);
+    // Switching on, after switching the other one off
+    expect(changes('eco', 'comfort')).toEqual([
+      [PATHS.HEATING_CIRCUIT_0_COMFORT, 'deactivate', { 'active.value': false }],
+      [ECO_PROGRAM, 'activate', { 'active.value': true }],
+    ]);
+    // Ending one: the active program that follows is the time program's, which only a poll tells
+    expect(changes('reduced', 'eco')).toEqual([[ECO_PROGRAM, 'deactivate', { 'active.value': false }]]);
+    // Newer program names
+    expect(changes('comfort', 'normal', [PATHS.HEATING_CIRCUIT_0_TARGET_E3, PATHS.HEATING_CIRCUIT_0_COMFORT_E3]))
+      .toEqual([[PATHS.HEATING_CIRCUIT_0_COMFORT_E3, 'activate', { 'active.value': true }]]);
   });
 
   test('the program shown needs nothing while it is current; otherwise which one to end cannot be told', () => {
@@ -163,6 +185,8 @@ describe('what the picker offers', () => {
     expect(write('eco', commands({ activate: on(true) }, {}))).toThrow(expect.objectContaining({ code: 'program_not_switchable' }));
     // One that cannot run now is planned; the command check refuses it when it is sent (commands.js)
     expect(write('comfort', commands({ activate: on(false), deactivate: on(false) }, {}))().commands)
-      .toEqual([{ path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {} }]);
+      .toEqual([{
+        path: PATHS.HEATING_CIRCUIT_0_COMFORT, command: 'activate', parameters: {}, properties: { 'active.value': true },
+      }]);
   });
 });

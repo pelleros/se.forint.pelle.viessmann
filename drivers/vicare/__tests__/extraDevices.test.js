@@ -811,10 +811,12 @@ describe('a write shows at once on every device of the same Viessmann device', (
   const TWO_CIRCUITS = 'pyvicare/Vitocal250A_TwoCircuits';
 
   // The ViCare device (circuit 1), both heating circuits and hot water, after a poll; the
-  // listeners record their calls
-  async function family(fixture = TWO_CIRCUITS) {
+  // listeners record their calls. `change` edits the features the poll answers with
+  async function family(fixture = TWO_CIRCUITS, { change } = {}) {
     const setup = extraHomey();
-    const client = fixtureClient(findFixtureDevice(fixture).features);
+    const dump = clone(findFixtureDevice(fixture).features);
+    if (change) change(dump);
+    const client = fixtureClient(dump);
     const main = await addMainDevice(setup, fixture, client);
     const circuits = [];
     for (const entry of entries('circuit', fixture)) circuits.push(await addExtraDevice(setup, 'circuit', entry, client));
@@ -925,6 +927,46 @@ describe('a write shows at once on every device of the same Viessmann device', (
       programSwitch: expect.objectContaining({ previous: 'comfort', boosted: 'eco', finish: true }),
     });
     expect(main.getStoreValue('boostRestores') ?? {}).toEqual({});
+  });
+
+  test('a program switched through one device stays shown on the other when a set point follows before the next poll', async () => {
+    const { main, circuitOne } = await family('vitocal_222');
+    const program = 'thermostat_mode.heatingProgram';
+    await circuitOne.writeCapability(program, 'eco');
+    expect(main.getCapabilityValue(program)).toBe('eco');
+    main.setCapabilityValue.mockClear();
+    circuitOne.setCapabilityValue.mockClear();
+
+    // Written through the ViCare device, which shows it on the circuit device too
+    await main.__listeners.get('target_temperature')(22);
+    expect(circuitOne.getCapabilityValue('target_temperature')).toBe(22);
+    expect(main.getCapabilityValue(program)).toBe('eco');
+    expect(circuitOne.getCapabilityValue(program)).toBe('eco');
+    // No program changed back and forth (each change fires the program trigger)
+    const programs = (device) => device.setCapabilityValue.mock.calls.filter(([name]) => name === program);
+    expect(programs(main)).toEqual([]);
+    expect(programs(circuitOne)).toEqual([]);
+  });
+
+  test('a program switch that stops halfway keeps the step that went through on the circuit\'s devices', async () => {
+    // Comfort on while the active program names the time program's level
+    const comfortOn = (dump) => {
+      const comfort = dump.data.find((feature) => feature.feature === 'heating.circuits.0.operating.programs.comfort');
+      comfort.properties.active.value = true;
+      comfort.commands.deactivate.isExecutable = true;
+    };
+    const { client, main, circuitOne } = await family('vitocal_222', { change: comfortOn });
+    const program = 'thermostat_mode.heatingProgram';
+    expect(main.getCapabilityValue(program)).toBe('comfort');
+    client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(apiError({ status: 500, statusText: 'Internal Server Error' }));
+    await expect(circuitOne.writeCapability(program, 'eco')).rejects.toMatchObject({ code: 'command_partly_done' });
+
+    // A set point through the ViCare device before the next poll: comfort was ended on both
+    await main.__listeners.get('target_temperature')(22);
+    expect(main.getCapabilityValue(program)).toBe('normal');
+    expect(circuitOne.getCapabilityValue(program)).toBe('normal');
   });
 
   test('hot water 2 shows on the hot water device', async () => {

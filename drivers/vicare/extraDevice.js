@@ -613,8 +613,8 @@ class ExtraDevice extends OAuth2Device {
     return capabilityWrites.executeCommand(this, path, capability, value, options);
   }
 
-  showWrittenValues(values) {
-    return capabilityWrites.showWrittenValues(this, values);
+  showWrittenValues(values, properties) {
+    return capabilityWrites.showWrittenValues(this, values, properties);
   }
 
   checkOperatingMode(path, value) {

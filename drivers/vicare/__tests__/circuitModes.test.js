@@ -324,6 +324,38 @@ describe('writes per circuit', () => {
     expect(sent(client)).toEqual([['heating.circuits.1.operating.programs.eco', 'deactivate', {}]]);
   });
 
+  test('programs: eco switched on still shows when a set point follows before the next poll, and normal then ends it', async () => {
+    const normalOnCircuitOne = (dump) => {
+      programsExecutable(dump);
+      setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', 'normal');
+    };
+    const {
+      client, cards, devices: [first, second],
+    } = await twoCircuits(FORCED_MODES, { change: normalOnCircuitOne });
+    const program = 'thermostat_mode.heatingProgram';
+    const programChanged = cards['trigger/circuit-program-changed'].trigger;
+    expect(second.getCapabilityValue(program)).toBe('normal');
+    await cards['action/set-circuit-program'].run({ device: second, program: { id: 'eco', name: 'Eco' } });
+    expect(second.getCapabilityValue(program)).toBe('eco');
+    programChanged.mockClear();
+
+    await second.__listeners.get('target_temperature')(22);
+    expect(second.getCapabilityValue(program)).toBe('eco');
+    expect(programChanged).not.toHaveBeenCalled();
+    expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'eco', name: 'Eco' } })).toBe(true);
+
+    await cards['action/set-circuit-program'].run({ device: second, program: { id: 'normal', name: 'Normal' } });
+    expect(sent(client)).toEqual([
+      ['heating.circuits.1.operating.programs.eco', 'activate', {}],
+      ['heating.circuits.1.operating.programs.normal', 'setTemperature', { targetTemperature: 22 }],
+      ['heating.circuits.1.operating.programs.eco', 'deactivate', {}],
+    ]);
+    // Eco is off; the active program as last polled shows until the next poll
+    expect(second.getCapabilityValue(program)).toBe('normal');
+    // Circuit 0 runs another program (standby) throughout
+    expect(first.getCapabilityValue(program)).toBeNull();
+  });
+
   test('a program command the circuit cannot run now is refused before anything is sent, with the user\'s text', async () => {
     const { client, devices: [, second] } = await twoCircuits(TWO_CIRCUITS);
     expect(second.getCapabilityOptions('thermostat_mode.heatingProgram').setable).toBe(false);

@@ -10,10 +10,10 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 
 const { PATHS, getCapability, getAllCapabilities } = require('../config');
 const {
-  capabilitiesShowing, writtenProperty, showWrittenValues, writeCapability, executeCommand, checkOperatingMode,
+  capabilitiesShowing, writtenProperty, showWrittenValues, showOnSharingDevices, writeCapability, executeCommand, checkOperatingMode,
 } = require('../capabilityWrites');
 const { featureMapper } = require('../featureMapper');
-const { recordFeatures } = require('../featureCards');
+const { recordFeatures, knownFeatures } = require('../featureCards');
 const en = require('../../../locales/en.json');
 
 const HEATING_TARGET = getCapability(PATHS.HEATING_CIRCUIT_0_TARGET);
@@ -139,6 +139,124 @@ describe('showing written values at once', () => {
     charge.readCapabilityValues = jest.fn();
     await showWrittenValues(charge, { 'thermostat_mode.hotWaterOneTimeCharge': 'activate' });
     expect(charge.readCapabilityValues).not.toHaveBeenCalled();
+  });
+});
+
+describe('a program switch stays in the features the device last heard of, until the next poll', () => {
+  const PROGRAM = 'thermostat_mode.heatingProgram';
+  const FEATURES = [PATHS.HEATING_CIRCUIT_0_PROGRAM, PATHS.HEATING_CIRCUIT_0_TARGET, PATHS.HEATING_CIRCUIT_0_REDUCED, PATHS.HEATING_CIRCUIT_0_COMFORT, ECO_PROGRAM];
+
+  // A device after a poll that reported `active` as the active program, comfort and eco on or
+  // off, and the program the picker showed for it
+  function polled({ active = 'normal', comfort = false, eco = false } = {}) {
+    const current = {};
+    const target = device({ features: FEATURES, current });
+    recordFeatures(target, {
+      data: [
+        reported(PATHS.HEATING_CIRCUIT_0_PROGRAM, { value: { type: 'string', value: active } }),
+        reported(PATHS.HEATING_CIRCUIT_0_TARGET, { temperature: { type: 'number', value: 20 } }),
+        reported(PATHS.HEATING_CIRCUIT_0_COMFORT, { active: { type: 'boolean', value: comfort } }),
+        reported(ECO_PROGRAM, { active: { type: 'boolean', value: eco } }),
+      ],
+    });
+    current[PROGRAM] = target.readCapabilityValues({ data: knownFeatures(target) }).get(PROGRAM).value;
+    // The picker's value follows what the device shows
+    target.setCapabilityValueIfPossible.mockImplementation(async (name, value) => {
+      target.shown[name] = value;
+      current[name] = value;
+    });
+    return target;
+  }
+  const isOn = (target, path) => knownFeatures(target).find((feature) => feature.feature === path).properties.active.value;
+  const programsShown = (target) => target.setCapabilityValueIfPossible.mock.calls.filter(([name]) => name === PROGRAM).map(([, value]) => value);
+  // The program a later write of the set point shows, before the next poll
+  async function programAfterSetPoint(target) {
+    target.setCapabilityValueIfPossible.mockClear();
+    await showWrittenValues(target, { target_temperature: 22 });
+    return programsShown(target);
+  }
+
+  test('eco switched on still shows when a set point is written after it, not the program before', async () => {
+    const target = polled({ active: 'reduced' });
+    expect(target.deviceContext().currentValue(PROGRAM)).toBe('reduced');
+    await writeCapability(target, PROGRAM, 'eco');
+    expect(sent(target)).toEqual([[ECO_PROGRAM, 'activate', {}]]);
+    expect(isOn(target, ECO_PROGRAM)).toBe(true);
+    // Unchanged, so set again without a change (and without a trigger)
+    expect(await programAfterSetPoint(target)).toEqual(['eco']);
+  });
+
+  test('switching from comfort to eco keeps both: comfort off, eco on', async () => {
+    const target = polled({ comfort: true });
+    await writeCapability(target, PROGRAM, 'eco');
+    expect(sent(target)).toEqual([[PATHS.HEATING_CIRCUIT_0_COMFORT, 'deactivate', {}], [ECO_PROGRAM, 'activate', {}]]);
+    expect([isOn(target, PATHS.HEATING_CIRCUIT_0_COMFORT), isOn(target, ECO_PROGRAM)]).toEqual([false, true]);
+    expect(await programAfterSetPoint(target)).toEqual(['eco']);
+  });
+
+  test('normal or reduced ends eco: eco is kept off, and the active program as last polled shows at once', async () => {
+    // As a Vitocal 222-S, whose active program names the time program's level while eco is on
+    const timeProgram = polled({ active: 'reduced', eco: true });
+    expect(timeProgram.deviceContext().currentValue(PROGRAM)).toBe('eco');
+    await writeCapability(timeProgram, PROGRAM, 'normal');
+    expect(sent(timeProgram)).toEqual([[ECO_PROGRAM, 'deactivate', {}]]);
+    expect(isOn(timeProgram, ECO_PROGRAM)).toBe(false);
+    expect(programsShown(timeProgram)).toEqual(['reduced']);
+    expect(await programAfterSetPoint(timeProgram)).toEqual(['reduced']);
+
+    // A device whose active program names eco while it is on: eco shows until the next poll
+    const namesEco = polled({ active: 'eco', eco: true });
+    await writeCapability(namesEco, PROGRAM, 'reduced');
+    expect(sent(namesEco)).toEqual([[ECO_PROGRAM, 'deactivate', {}]]);
+    expect(isOn(namesEco, ECO_PROGRAM)).toBe(false);
+    expect(programsShown(namesEco)).toEqual(['eco']);
+  });
+
+  test('a switch that stops halfway keeps only what went through, and shows the program as unknown', async () => {
+    const target = polled({ comfort: true });
+    target.oAuth2Client.executeCommand
+      .mockResolvedValueOnce({ data: { success: true } })
+      .mockRejectedValueOnce(Object.assign(new Error('Internal Server Error'), { status: 500 }));
+    await expect(writeCapability(target, PROGRAM, 'eco')).rejects.toMatchObject({ code: 'command_partly_done' });
+    expect(target.shown[PROGRAM]).toBeNull();
+    // Comfort was ended; whether eco started only a poll tells
+    expect([isOn(target, PATHS.HEATING_CIRCUIT_0_COMFORT), isOn(target, ECO_PROGRAM)]).toEqual([false, false]);
+    // A later write no longer shows the program that was ended
+    expect(await programAfterSetPoint(target)).toEqual(['normal']);
+  });
+
+  test('a program that fails at its only command keeps nothing', async () => {
+    const target = polled({ active: 'reduced' });
+    target.oAuth2Client.executeCommand.mockRejectedValueOnce(Object.assign(new Error('Internal Server Error'), { status: 500 }));
+    await expect(writeCapability(target, PROGRAM, 'eco')).rejects.toThrow();
+    expect(isOn(target, ECO_PROGRAM)).toBe(false);
+    expect(await programAfterSetPoint(target)).toEqual(['reduced']);
+  });
+
+  test('the devices sharing the poll keep it too, on the same heating circuit only', async () => {
+    const target = polled({ active: 'reduced' });
+    const other = (circuit) => ({ _heatingCircuitId: circuit, showWrittenValues: jest.fn(async () => {}), error: jest.fn() });
+    const sameCircuit = other('0');
+    const otherCircuit = other('1');
+    const hotWater = other(undefined);
+    target.sharingDevices = () => [target, sameCircuit, otherCircuit, hotWater];
+    await writeCapability(target, PROGRAM, 'eco');
+    const eco = [{ path: ECO_PROGRAM, propertyPath: 'active.value', value: true }];
+    expect(sameCircuit.showWrittenValues.mock.calls).toEqual([[{ [PROGRAM]: 'eco' }, eco]]);
+    expect(otherCircuit.showWrittenValues).not.toHaveBeenCalled();
+    expect(hotWater.showWrittenValues).not.toHaveBeenCalled();
+
+    // Ending it shows no value, and keeps eco off there as well
+    sameCircuit.showWrittenValues.mockClear();
+    await writeCapability(target, PROGRAM, 'normal');
+    expect(sameCircuit.showWrittenValues.mock.calls).toEqual([[{}, [{ path: ECO_PROGRAM, propertyPath: 'active.value', value: false }]]]);
+
+    // A value written elsewhere than on the heating circuit still shows on every device
+    sameCircuit.showWrittenValues.mockClear();
+    await showOnSharingDevices(target, { 'target_temperature.hotWater': 50 });
+    for (const shown of [sameCircuit, otherCircuit, hotWater]) {
+      expect(shown.showWrittenValues.mock.calls).toEqual([[{ 'target_temperature.hotWater': 50 }, []]]);
+    }
   });
 });
 

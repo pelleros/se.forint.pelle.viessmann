@@ -310,9 +310,10 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return capabilityWrites.executeCommand(this, path, capability, value, options);
   }
 
-  // Shows written values at once, with the derived capabilities that follow from them
-  showWrittenValues(values) {
-    return capabilityWrites.showWrittenValues(this, values);
+  // Shows written values at once, with the derived capabilities that follow from them and from
+  // the feature properties the write changed (a program switched on or off)
+  showWrittenValues(values, properties) {
+    return capabilityWrites.showWrittenValues(this, values, properties);
   }
 
   // set-operating-mode offers modes a circuit may not have: refuse those before sending

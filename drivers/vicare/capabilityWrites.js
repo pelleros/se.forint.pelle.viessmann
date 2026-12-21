@@ -31,13 +31,16 @@
 //
 // After a write the device shows the new values at once (showWrittenValues): the capabilities
 // written, and the derived capabilities computed the way the next poll will compute them, from
-// the features the device last heard of with the written values in place. So the standard
-// thermostat mode follows a new operating mode right away, without an API call. The other Homey
-// devices that show the same Viessmann device (they share its poll: the ViCare device and the
-// extra devices) show the written values the same way at once (showOnSharingDevices), values of a
-// heating circuit only on the devices of that circuit; without this they would show the old value
-// until the next poll. Only a successful write is shown, and showing it sends nothing.
-// A write shown is noted for the listeners' echo check (echoGuard.js).
+// the features the device last heard of with the written values in place: the property values of
+// the configured capabilities written, and what the commands of a derived write change in their
+// features (a program switched on or off). So the standard thermostat mode follows a new
+// operating mode right away, without an API call, and a later write before the next poll derives
+// the program from the switch, not from the poll before it. The other Homey devices that show the
+// same Viessmann device (they share its poll: the ViCare device and the extra devices) show the
+// written values the same way at once (showOnSharingDevices), values and properties of a heating
+// circuit only on the devices of that circuit; without this they would show the old value until
+// the next poll. Only a successful write is shown, and showing it sends nothing. A write shown is
+// noted for the listeners' echo check (echoGuard.js).
 
 const { FEATURES, PATHS } = require('./config');
 const { featureMapper } = require('./featureMapper');
@@ -47,6 +50,11 @@ const { knownFeatures, recordWrittenValues } = require('./featureCards');
 const { noteWritten, shownIsCurrent } = require('./echoGuard');
 
 /** @typedef {import('./config/types').CapabilityConfig} CapabilityConfig */
+/** @typedef {import('./config/types').DerivedCommand} DerivedCommand */
+/**
+ * A feature property value a successful write gave the device.
+ * @typedef {{ path: string, propertyPath: string, value: any }} WrittenProperty
+ */
 
 /**
  * The parts of a device a write needs.
@@ -56,7 +64,7 @@ const { noteWritten, shownIsCurrent } = require('./echoGuard');
  *   deviceContext: () => import('./config/types').DeviceContext,
  *   executeCommand: (path: string, capability: CapabilityConfig, value: any) => Promise<any>,
  *   checkOperatingMode: (path: string, mode: any) => void,
- *   showWrittenValues: (values: Record<string, any>) => Promise<void>,
+ *   showWrittenValues: (values: Record<string, any>, properties?: WrittenProperty[]) => Promise<void>,
  *   setCapabilityValueIfPossible: (capabilityName: string, value: any, options?: { trigger?: boolean }) => Promise<void>,
  *   readCapabilityValues: (response: { data: any[] }) => Map<string, { value: any, gone: boolean }>,
  *   afterPartialWrite?: (capabilityName: string, previous: any, wanted: any, error: unknown) => Promise<void>,
@@ -86,24 +94,58 @@ function onHeatingCircuit(capabilityName) {
 }
 
 /**
+ * Whether `other` shows the same heating circuit as `device` (the devices sharing a poll can show
+ * different circuits of the Viessmann device).
+ * @param {WriteDevice} device
+ * @param {WriteDevice} other
+ * @returns {boolean}
+ */
+function sameCircuit(device, other) {
+  const circuit = device._heatingCircuitId;
+  return circuit !== undefined && circuit !== null && String(other._heatingCircuitId) === String(circuit);
+}
+
+/**
+ * The written properties that `other` shares with the device written through: all of them on its
+ * own heating circuit, otherwise those outside the heating circuit.
+ * @param {WriteDevice} device
+ * @param {WriteDevice} other
+ * @param {WrittenProperty[]} properties
+ * @returns {WrittenProperty[]}
+ */
+function sharedProperties(device, other, properties) {
+  return other === device || sameCircuit(device, other) ? properties : properties.filter(({ path }) => !path.startsWith(CIRCUIT_PREFIX));
+}
+
+/**
+ * The feature properties that commands of a derived write changed (DerivedCommand.properties).
+ * @param {DerivedCommand[]} commands the commands that succeeded
+ * @returns {WrittenProperty[]}
+ */
+function changedProperties(commands) {
+  return commands.flatMap(({ path, properties = {} }) => Object.entries(properties)
+    .map(([propertyPath, value]) => ({ path, propertyPath, value })));
+}
+
+/**
  * Shows a successful write on the other Homey devices that share the device's poll, as each shows
- * its own writes (showWrittenValues: the values, and the derived capabilities that follow from
- * them): the ViCare device and the extra devices of the same Viessmann device. Values of a heating
- * circuit show only on the devices of the same circuit. Nothing is sent, and setting a value from
- * the app calls no capability listener; a device that cannot show them logs it, and the next poll
- * shows them.
+ * its own writes (showWrittenValues: the values, the properties the write changed, and the
+ * derived capabilities that follow from them): the ViCare device and the extra devices of the
+ * same Viessmann device. Values and properties of a heating circuit show only on the devices of
+ * the same circuit. Nothing is sent, and setting a value from the app calls no capability
+ * listener; a device that cannot show them logs it, and the next poll shows them.
  * @param {WriteDevice} device the device written through
  * @param {Record<string, any>} values capability name → value written
+ * @param {WrittenProperty[]} [properties] what the commands of a derived write changed
  */
-async function showOnSharingDevices(device, values) {
-  const circuit = device._heatingCircuitId;
+async function showOnSharingDevices(device, values, properties = []) {
   for (const other of device.sharingDevices?.() || []) {
     if (other === device || other._uninitialized) continue;
-    const sameCircuit = circuit !== undefined && circuit !== null && String(other._heatingCircuitId) === String(circuit);
-    const shown = Object.fromEntries(Object.entries(values).filter(([name]) => sameCircuit || !onHeatingCircuit(name)));
-    if (Object.keys(shown).length === 0) continue;
+    const shown = Object.fromEntries(Object.entries(values).filter(([name]) => sameCircuit(device, other) || !onHeatingCircuit(name)));
+    const changed = sharedProperties(device, other, properties);
+    if (Object.keys(shown).length === 0 && changed.length === 0) continue;
     try {
-      await other.showWrittenValues(shown);
+      await other.showWrittenValues(shown, changed);
     } catch (error) {
       other.error('Could not show a write made through another device:', error);
     }
@@ -146,16 +188,19 @@ function writtenProperty(capabilityName, value, storedFeatures) {
 /**
  * Shows written values on the device at once: the capabilities written, then every derived
  * capability as the next poll will derive it, from the features the device last heard of with
- * the written values in place (no API call). The written values stay in those features
- * (recordWrittenValues), so that a later write of another value derives from them too, until the
- * next poll. Derived capabilities that were written themselves keep their written value.
+ * the written values in place (no API call): those of the configured capabilities written, and
+ * `properties`, what the commands of a derived write changed (a program switched on or off). They
+ * stay in those features (recordWrittenValues), so that a later write of another value derives
+ * from them too, until the next poll. Derived capabilities that were written themselves keep their
+ * written value.
  * @param {WriteDevice} device
  * @param {Record<string, any>} values capability name → value written
+ * @param {WrittenProperty[]} [properties]
  */
-async function showWrittenValues(device, values) {
+async function showWrittenValues(device, values, properties = []) {
   for (const [name, value] of Object.entries(values)) await device.setCapabilityValueIfPossible(name, value);
-  /** @type {{ path: string, propertyPath: string, value: any }[]} */
-  const writes = [];
+  /** @type {WrittenProperty[]} */
+  const writes = [...properties];
   for (const [name, value] of Object.entries(values)) {
     const write = writtenProperty(name, value, device._features);
     if (write) writes.push(write);
@@ -210,22 +255,25 @@ async function executeCommand(device, path, capability, value, { restoring = fal
 
 /**
  * After a write of several commands that stopped after its first step (a program switch that
- * ended one program but did not start the other): the value shown is no longer the device's, so
- * it shows as unknown until the next poll, here and on the devices sharing the poll (a retry
- * then sends only what is missing), and the device finishes or undoes the change once a poll
- * shows where it is (`afterPartialWrite`, boost.js → partlyWritten). Never throws.
+ * ended one program but did not start the other): what the steps that went through changed is
+ * kept in the features the device last heard of (`changed`, the program ended), here and on the
+ * devices sharing the poll, without deriving from them now; the value shown is no longer the
+ * device's, so it shows as unknown until the next poll (a retry then sends only what is missing),
+ * and the device finishes or undoes the change once a poll shows where it is (`afterPartialWrite`,
+ * boost.js → partlyWritten). Never throws.
  * @param {WriteDevice} device
  * @param {string} capabilityName
  * @param {any} previous the value shown before the write
  * @param {any} wanted
  * @param {unknown} error the partlyDoneError (commands.js)
+ * @param {WrittenProperty[]} changed
  */
-async function partlyWritten(device, capabilityName, previous, wanted, error) {
+async function partlyWritten(device, capabilityName, previous, wanted, error, changed) {
   try {
-    const circuit = device._heatingCircuitId;
-    const others = (device.sharingDevices?.() || []).filter((other) => other !== device && !other._uninitialized
-      && (!onHeatingCircuit(capabilityName) || (circuit != null && String(other._heatingCircuitId) === String(circuit))));
-    for (const shown of [device, ...others]) await shown.setCapabilityValueIfPossible(capabilityName, null, { trigger: false });
+    const others = (device.sharingDevices?.() || []).filter((other) => other !== device && !other._uninitialized);
+    for (const other of [device, ...others]) recordWrittenValues(other, sharedProperties(device, other, changed));
+    const shownOn = others.filter((other) => !onHeatingCircuit(capabilityName) || sameCircuit(device, other));
+    for (const shown of [device, ...shownOn]) await shown.setCapabilityValueIfPossible(capabilityName, null, { trigger: false });
     await device.afterPartialWrite?.(capabilityName, previous, wanted, error);
   } catch (followUpError) {
     device.error('Could not follow up a change that was only partly made:', followUpError);
@@ -268,11 +316,15 @@ async function writeCapability(device, capabilityName, value, { shownMayBeBehind
     });
   } catch (error) {
     const wanted = plan.values[capabilityName];
-    if (/** @type {any} */ (error)?.code === 'command_partly_done' && wanted !== undefined) await partlyWritten(device, capabilityName, previous, wanted, error);
+    const partlyDone = /** @type {any} */ (error);
+    if (partlyDone?.code === 'command_partly_done' && wanted !== undefined) {
+      await partlyWritten(device, capabilityName, previous, wanted, error, changedProperties(plan.commands.slice(0, partlyDone.sent)));
+    }
     throw error;
   }
-  await showWrittenValues(device, plan.values);
-  await showOnSharingDevices(device, plan.values);
+  const changed = changedProperties(plan.commands);
+  await showWrittenValues(device, plan.values, changed);
+  await showOnSharingDevices(device, plan.values, changed);
   return true;
 }
 

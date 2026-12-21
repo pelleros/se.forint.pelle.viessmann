@@ -95,6 +95,7 @@ const commandsSent = (device) => device.oAuth2Client.executeCommand.mock.calls.m
 
 afterEach(() => {
   jest.useRealTimers();
+  jest.restoreAllMocks();
 });
 
 describe('standard thermostat mode', () => {
@@ -359,6 +360,9 @@ describe('program picker', () => {
     };
 
     test.each(['0', '1'])('eco shows, its condition holds and normal ends it, on heating circuit %s', async (circuit) => {
+      // A regular (filtered) first poll: with a ViCare device, about 3 % of polls ask for every
+      // feature instead (pollPlan.isExtendedPoll), and this test reads the poll's filter
+      jest.spyOn(Math, 'random').mockReturnValue(0.5);
       const { device, listeners } = await pairedDevice('vitocal_222', { change: ecoOnWhileReduced(circuit) });
       const [{ filter }] = device.oAuth2Client.getFeatures.mock.calls.map(([request]) => request).filter((request) => request.filter);
       expect(filter.split(',')).toContain(`heating.circuits.${circuit}.operating.programs.eco`);

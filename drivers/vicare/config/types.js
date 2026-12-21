@@ -86,10 +86,21 @@
  */
 
 /**
+ * One command of a derived write. `properties`: what it changes in its feature (property path →
+ * value, e.g. `active.value` → true), which the device keeps in the features it last heard of
+ * once the command succeeded, so that what is derived from them follows it until the next poll.
+ * @typedef {object} DerivedCommand
+ * @property {string} path
+ * @property {string} command
+ * @property {Record<string, any>} parameters
+ * @property {Record<string, any>} [properties]
+ */
+
+/**
  * The commands a write to a derived capability sends, in order, and the capability values to
  * show once all of them succeeded.
  * @typedef {object} DerivedWrite
- * @property {{ path: string, command: string, parameters: Record<string, any> }[]} commands
+ * @property {DerivedCommand[]} commands
  * @property {Record<string, any>} values
  */
 

@@ -95,6 +95,7 @@ const commandsSent = (device) => device.oAuth2Client.executeCommand.mock.calls.m
 
 afterEach(() => {
   jest.useRealTimers();
+  jest.restoreAllMocks();
 });
 
 describe('standard thermostat mode', () => {
@@ -249,8 +250,8 @@ describe('program picker', () => {
       ['heating.circuits.0.operating.programs.comfort', 'activate', {}],
       ['heating.circuits.0.operating.programs.comfort', 'deactivate', {}],
     ]);
-    // The time program decides what follows: the next poll shows it
-    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('comfort');
+    // The time program decides what follows: until the next poll, the active program as last polled
+    expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('normal');
   });
 
   test('normal and reduced cannot be chosen while the time program runs', async () => {
@@ -359,6 +360,9 @@ describe('program picker', () => {
     };
 
     test.each(['0', '1'])('eco shows, its condition holds and normal ends it, on heating circuit %s', async (circuit) => {
+      // A regular (filtered) first poll: with a ViCare device, about 3 % of polls ask for every
+      // feature instead (pollPlan.isExtendedPoll), and this test reads the poll's filter
+      jest.spyOn(Math, 'random').mockReturnValue(0.5);
       const { device, listeners } = await pairedDevice('vitocal_222', { change: ecoOnWhileReduced(circuit) });
       const [{ filter }] = device.oAuth2Client.getFeatures.mock.calls.map(([request]) => request).filter((request) => request.filter);
       expect(filter.split(',')).toContain(`heating.circuits.${circuit}.operating.programs.eco`);
@@ -382,6 +386,113 @@ describe('program picker', () => {
       await device.onFeaturesUpdated(clone(dump), false);
       expect(device.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('reduced');
       expect(cards['heating-program-changed'].trigger.mock.calls).toEqual([[device, { program: 'reduced', programText: 'Reduced' }, {}]]);
+    });
+  });
+
+  describe('a program switched by the app stays shown when another write follows before the next poll', () => {
+    const PROGRAM = 'thermostat_mode.heatingProgram';
+    // The device's features on heating circuit `circuit`, with the active program, comfort and
+    // eco as given (the program commands as the API lists them then)
+    const programsOn = (circuit, { active = 'normal', comfort = false, eco = false } = {}) => (dump) => {
+      for (const entry of dump.data) entry.feature = entry.feature.replace(/^heating\.circuits\.0\./, `heating.circuits.${circuit}.`);
+      dump.data.find((entry) => entry.feature === 'heating.circuits').properties.enabled.value = [circuit];
+      const own = (path) => dump.data.find((entry) => entry.feature === resolveCircuitPath(path, circuit));
+      own(PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = active;
+      for (const [path, on] of [[PATHS.HEATING_CIRCUIT_0_COMFORT, comfort], [ECO_PROGRAM, eco]]) {
+        own(path).properties.active.value = on;
+        own(path).commands.activate.isExecutable = !on;
+        own(path).commands.deactivate.isExecutable = on;
+      }
+    };
+    const programTriggers = (cards) => cards['heating-program-changed'].trigger.mock.calls.map(([, tokens]) => tokens.program);
+
+    test.each(['0', '1'])('eco, then a set point, on heating circuit %s: eco still shows, no program trigger, and normal ends eco', async (circuit) => {
+      const { device, cards, listeners } = await pairedDevice('vitocal_222', { change: programsOn(circuit) });
+      const own = (path) => resolveCircuitPath(path, circuit);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('normal');
+      await listeners['set-device-program']({ device, program: { id: 'eco', name: 'Eco' } });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      cards['heating-program-changed'].trigger.mockClear();
+
+      await listeners['set-heating-thermostat']({ device, temperature: 22 });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      expect(programTriggers(cards)).toEqual([]);
+      expect(await listeners['device-program-is']({ device, program: { id: 'eco', name: 'Eco' } })).toBe(true);
+
+      await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
+      expect(commandsSent(device)).toEqual([
+        [own(ECO_PROGRAM), 'activate', {}],
+        [own(PATHS.HEATING_CIRCUIT_0_TARGET), 'setTemperature', { targetTemperature: 22 }],
+        [own(ECO_PROGRAM), 'deactivate', {}],
+      ]);
+    });
+
+    test('comfort switched to eco from the device view, then a set point: eco shows, comfort does not come back', async () => {
+      const { device, cards, listeners } = await pairedDevice('vitocal_222', { change: programsOn('0', { comfort: true }) });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+      await device.__listeners.get(PROGRAM)('eco');
+      cards['heating-program-changed'].trigger.mockClear();
+      await device.__listeners.get('target_temperature')(22);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      expect(programTriggers(cards)).toEqual([]);
+      await listeners['set-device-program']({ device, program: { id: 'reduced', name: 'Reduced' } });
+      expect(commandsSent(device).map(([path, command]) => [path, command])).toEqual([
+        [PATHS.HEATING_CIRCUIT_0_COMFORT, 'deactivate'],
+        [ECO_PROGRAM, 'activate'],
+        [PATHS.HEATING_CIRCUIT_0_TARGET, 'setTemperature'],
+        [ECO_PROGRAM, 'deactivate'],
+      ]);
+    });
+
+    test('normal ends eco and shows the active program as last polled: reduced where it names the time program\'s level (Vitocal 222-S)', async () => {
+      const {
+        device, cards, listeners, dump,
+      } = await pairedDevice('vitocal_222', { change: programsOn('0', { active: 'reduced', eco: true }) });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      cards['heating-program-changed'].trigger.mockClear();
+      await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
+      expect(commandsSent(device)).toEqual([[ECO_PROGRAM, 'deactivate', {}]]);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('reduced');
+      expect(programTriggers(cards)).toEqual(['reduced']);
+      // A set point before the next poll does not bring eco back
+      await listeners['set-heating-thermostat']({ device, temperature: 22 });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('reduced');
+      // The next poll shows eco off and the same level: no second trigger
+      programsOn('0', { active: 'reduced' })(dump);
+      await device.onFeaturesUpdated(clone(dump), false);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('reduced');
+      expect(programTriggers(cards)).toEqual(['reduced']);
+    });
+
+    test('normal ends eco where the active program names eco: eco shows until the next poll tells the program', async () => {
+      const {
+        device, cards, listeners, dump,
+      } = await pairedDevice('vitocal_222', { change: programsOn('0', { active: 'eco', eco: true }) });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      cards['heating-program-changed'].trigger.mockClear();
+      await listeners['set-device-program']({ device, program: { id: 'normal', name: 'Normal' } });
+      expect(commandsSent(device)).toEqual([[ECO_PROGRAM, 'deactivate', {}]]);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      expect(programTriggers(cards)).toEqual([]);
+      programsOn('0', { active: 'normal' })(dump);
+      await device.onFeaturesUpdated(clone(dump), false);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('normal');
+      expect(programTriggers(cards)).toEqual(['normal']);
+    });
+
+    test('a switch that stops halfway keeps only the step that went through: a set point after it does not show the program ended', async () => {
+      const { device, listeners } = await pairedDevice('vitocal_222', { change: programsOn('0', { comfort: true }) });
+      expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+      device.oAuth2Client.executeCommand
+        .mockResolvedValueOnce({ data: { success: true } })
+        .mockRejectedValueOnce(Object.assign(new Error('Internal Server Error'), { status: 500 }));
+      await expect(listeners['set-device-program']({ device, program: { id: 'eco', name: 'Eco' } }))
+        .rejects.toMatchObject({ code: 'command_partly_done' });
+      expect(device.getCapabilityValue(PROGRAM)).toBeNull();
+
+      await listeners['set-heating-thermostat']({ device, temperature: 22 });
+      // Comfort was ended; eco is as last polled (off) until a poll tells whether it started
+      expect(device.getCapabilityValue(PROGRAM)).toBe('normal');
     });
   });
 

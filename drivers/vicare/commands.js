@@ -262,15 +262,16 @@ async function sendCapabilityValue(device, path, capability, value, { check, res
 /**
  * The error of a write of several commands that stopped after an earlier command went through:
  * the user's text says the change was only partly made, followed by the failed command's text;
- * its status and Retry-After are kept.
+ * its status and Retry-After are kept, and `sent` is how many commands went through.
  * @param {CommandDevice} device
  * @param {unknown} error the failed command's error (from sendFeatureCommand)
- * @returns {Error & { code: string, status?: number, retryAfterMs?: number }}
+ * @param {number} sent
+ * @returns {Error & { code: string, sent: number, status?: number, retryAfterMs?: number }}
  */
-function partlyDoneError(device, error) {
+function partlyDoneError(device, error, sent) {
   const reason = error instanceof Error ? error.message : String(error);
   return Object.assign(userError(device, 'command_partly_done', { reason }), {
-    cause: error, status: /** @type {any} */ (error)?.status, retryAfterMs: /** @type {any} */ (error)?.retryAfterMs,
+    cause: error, sent, status: /** @type {any} */ (error)?.status, retryAfterMs: /** @type {any} */ (error)?.retryAfterMs,
   });
 }
 
@@ -280,9 +281,9 @@ function partlyDoneError(device, error) {
  * starts another). The account's allowance is checked for all of them before the first is sent,
  * so that it does not stop the write halfway (writeQuota.js); each still takes its own when it is
  * sent. `check` can refuse each command before it is sent. A command that fails after an earlier
- * one went through gets partlyDoneError. Once the last one succeeded, a later poll checks the
- * values in `confirm` (capability name → value). `restoring`: finishing or undoing a change
- * (boost.js), which the account's allowance never refuses.
+ * one went through gets partlyDoneError, which says how many went through. Once the last one
+ * succeeded, a later poll checks the values in `confirm` (capability name → value). `restoring`:
+ * finishing or undoing a change (boost.js), which the account's allowance never refuses.
  * @param {CommandDevice} device
  * @param {{ path: string, command: string, parameters: Record<string, any> }[]} commands
  * @param {{ check?: (command: { path: string, command: string, parameters: Record<string, any> }) => void,
@@ -308,7 +309,7 @@ async function sendCommands(device, commands, { check, confirm = {}, restoring =
     } catch (error) {
       if (index === 0) throw error;
       device.error(`Write stopped after ${index} of ${commands.length} commands`);
-      throw partlyDoneError(device, error);
+      throw partlyDoneError(device, error, index);
     }
   }
 }

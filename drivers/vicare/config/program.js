@@ -223,7 +223,9 @@ function shownProgram(read, context) {
  * one the device shows needs nothing while that is current (not `context.shownMayBeBehind`), and
  * otherwise is refused, since which program to end cannot be told. A program without the command
  * that switches it on is refused with the user's text; whether the command can run now is checked
- * when it is sent (commands.js).
+ * when it is sent (commands.js). Each command says that it switches its program's feature on or
+ * off (`active`), so that the device shows that program on or off until the next poll, also when
+ * another write derives the program again before it (shownProgram).
  * @param {string} value
  * @param {import('./types').DeviceContext} context
  * @returns {import('./types').DerivedWrite}
@@ -233,11 +235,13 @@ function switchProgram(value, context) {
   const current = context.currentValue?.('thermostat_mode.heatingProgram');
   /** @type {import('./types').DerivedWrite['commands']} */
   const commands = [];
-  /** @param {string} id @param {string} command */
+  /** @param {string} id @param {'activate' | 'deactivate'} command */
   const add = (id, command) => {
     const path = programPath(id, features);
     if (!path) throw Object.assign(new Error(`This device has no ${id} program`), { code: 'program_not_available' });
-    commands.push({ path, command, parameters: {} });
+    commands.push({
+      path, command, parameters: {}, properties: { 'active.value': command === 'activate' },
+    });
   };
   if (value === 'comfort' || value === 'eco') {
     if (programPath(value, features) && lacksSwitchOn(value, context)) {
@@ -256,7 +260,9 @@ function switchProgram(value, context) {
       });
     }
     add(current, 'deactivate');
-    // The time program decides what comes next; the next poll shows it
+    // The time program decides what comes next: until the next poll shows it, the active program
+    // as last polled (on some devices it names the time program's level while comfort or eco is
+    // on, on others that program itself)
     return { commands, values: {} };
   }
   throw new Error(`Unknown program: ${value}`);

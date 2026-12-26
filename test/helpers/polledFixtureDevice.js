@@ -88,6 +88,27 @@ async function polledFixtureDevice({
   };
 }
 
+/**
+ * Records the trigger cards that the device's value changes fire from now on: [card id, tokens].
+ * @param {any} device
+ * @returns {[string, Record<string, any>][]}
+ */
+function recordTriggers(device) {
+  // Required here, after the test has mocked homey-oauth2app
+  // eslint-disable-next-line global-require
+  const { FLOW_TRIGGERS } = require('../../drivers/vicare/flowCards');
+  // eslint-disable-next-line global-require
+  const { valueTriggerCards } = require('../../drivers/vicare/flowHandlers');
+  const fired = [];
+  const cards = valueTriggerCards({
+    flow: {
+      getDeviceTriggerCard: (id) => ({ trigger: async (target, tokens) => fired.push([id, tokens]) }),
+    },
+  }, Object.values(FLOW_TRIGGERS));
+  device.driver.getValueTriggers = (name) => cards.get(name) || [];
+  return fired;
+}
+
 module.exports = {
-  polledFixtureDevice, fakeTimers, readFixture, clone,
+  polledFixtureDevice, recordTriggers, fakeTimers, readFixture, clone,
 };

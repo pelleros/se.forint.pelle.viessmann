@@ -161,10 +161,30 @@ function runningStates(read, context = {}) {
   };
 }
 
+/** @type {(states: { phase: any, compressor?: boolean }) => 'defrost' | 'cooling' | undefined} */
+function defrostOrCooling({ phase, compressor }) {
+  if (DEFROST_PHASES.includes(String(phase))) return 'defrost';
+  return phase === 'cooling' && compressor ? 'cooling' : undefined;
+}
+
+/**
+ * Whether a heat pump charges the cylinder, outside defrost and cooling. That counts as heating
+ * for the whole charge, also with the compressor off: its heating rod may run before the device
+ * shows it. Not on a device with a burner, where the pump runs on for a while after the burner
+ * has stopped.
+ * @param {import('./types').FeatureReader} read
+ * @returns {boolean}
+ */
+function heatPumpCharges(read) {
+  const states = runningStates(read);
+  return states.compressor !== undefined && states.burner === undefined && !defrostOrCooling(states)
+    && read(HOT_WATER_CHARGING, 'active.value') === true;
+}
+
 /**
  * True while the compressor (in a heating phase), the burner, the heating rod or the fuel cell
- * (generating) runs, also for hot water; null (unknown) on a device that reports nothing but an
- * available heating rod.
+ * (generating) runs, also for hot water, and while a heat pump charges the cylinder
+ * (heatPumpCharges); null (unknown) on a device that reports nothing but an available heating rod.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {boolean | null | undefined}
@@ -174,7 +194,7 @@ function heatingNow(read, context) {
     burner, compressorHeating, heatingRod, fuelCell,
   } = runningStates(read, context);
   const states = [compressorHeating, burner, heatingRod, fuelCell];
-  if (states.includes(true)) return true;
+  if (states.includes(true) || heatPumpCharges(read)) return true;
   if (states.includes(false)) return false;
   return states.includes(null) ? null : undefined;
 }
@@ -196,32 +216,19 @@ function heatingHotWater(read, context) {
 }
 
 /**
- * Whether a heat pump charges the cylinder although nothing is known to heat: its heating rod may
- * run before the device shows it. Not on a device with a burner, where the pump runs on for a
- * while after the burner has stopped.
- * @param {import('./types').FeatureReader} read
- * @returns {boolean}
- */
-function chargingWithoutHeat(read) {
-  const { compressor, burner } = runningStates(read);
-  return compressor !== undefined && burner === undefined && read(HOT_WATER_CHARGING, 'active.value') === true;
-}
-
-/**
  * Defrost and cooling from the compressor's phase, hot water while heating it (heatingHotWater;
- * otherwise heating) or while a heat pump charges the cylinder (chargingWithoutHeat), else standby.
+ * otherwise heating), else standby.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {string | null | undefined}
  */
 function operatingState(read, context = {}) {
-  const { compressor, phase } = runningStates(read);
   const heating = heatingNow(read, context);
   if (heating === undefined || heating === null) return heating;
-  if (DEFROST_PHASES.includes(String(phase))) return 'defrost';
-  if (phase === 'cooling' && compressor) return 'cooling';
-  if (heating) return heatingHotWater(read, context) ? 'hotWater' : 'heating';
-  return chargingWithoutHeat(read) ? 'hotWater' : 'standby';
+  const other = defrostOrCooling(runningStates(read));
+  if (other) return other;
+  if (!heating) return 'standby';
+  return heatingHotWater(read, context) ? 'hotWater' : 'heating';
 }
 
 /**

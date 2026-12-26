@@ -12,7 +12,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const { HeatingRodRuntime, HOLD } = require('../heatingRod');
 const { PATHS } = require('../config');
 const { HOT_WATER_CHARGING } = require('../config/state');
-const { polledFixtureDevice, clone } = require('../../../test/helpers/polledFixtureDevice');
+const { polledFixtureDevice, recordTriggers, clone } = require('../../../test/helpers/polledFixtureDevice');
 
 const MINUTE = 60 * 1000;
 const POLL = 2 * MINUTE;
@@ -325,7 +325,7 @@ describe('a heat pump whose heating rod takes over a hot water charge', () => {
 
     // The compressor stops; the runtime is still the one from before the charge
     const waiting = {
-      state: 'hotWater', heating: false, rod: false, compressor: false,
+      state: 'hotWater', heating: true, rod: false, compressor: false,
     };
     expect(await poll(pump, '10:16:44', { '10:16:32': stops('pause') })).toEqual({ ...waiting, text: 'Hot water · 56.1 °C' });
     expect(await poll(pump, '10:18:44', { '10:18:10': water(56.4) })).toEqual({ ...waiting, text: 'Hot water · 56.4 °C' });
@@ -367,9 +367,77 @@ describe('a heat pump whose heating rod takes over a hot water charge', () => {
     now = time('10:27:00');
     const pump = await polledFixtureDevice({ change: (fresh) => Object.assign(fresh, clone(dump)) });
     expect(shown(pump.device)).toMatchObject({
-      state: 'hotWater', text: 'Hot water · 56.1 °C', heating: false, rod: null,
+      state: 'hotWater', text: 'Hot water · 56.1 °C', heating: true, rod: null,
     });
     expect(await poll(pump, '10:32:24', { '10:31:26': runtime(880211, 638318) })).toMatchObject({ state: 'hotWater', heating: true, rod: true });
+  });
+
+  // The cards about heating now and the operating state, as [id] or [id, state]
+  const cardsOf = (device) => {
+    const fired = recordTriggers(device);
+    return () => fired.splice(0).filter(([id]) => /^(heating-st|operating-state)/.test(id))
+      .map(([id, tokens]) => [id, tokens.state].filter(Boolean));
+  };
+  const START = [['heating-started'], ['operating-state-changed', 'hotWater']];
+  const END = [['heating-stopped'], ['operating-state-changed', 'standby']];
+
+  test('a whole charge fires its cards once: when it starts and when it ends', async () => {
+    const pump = await heatPump();
+    await poll(pump, '10:16:44', { '10:15:00': charge(false), '10:16:00': stops('off') });
+    const fired = cardsOf(pump.device);
+
+    // Charging starts a moment before the compressor
+    await poll(pump, '10:18:44', { '10:18:30': charge(true) });
+    expect(fired()).toEqual(START);
+    await poll(pump, '10:20:44', { '10:19:10': runs });
+    await poll(pump, '10:22:44', { '10:22:00': water(56.4) });
+    // The compressor stops, the rod takes over and is known to run after its first report
+    await poll(pump, '10:24:44', { '10:23:32': stops('pause') });
+    for (const minute of [26, 28, 30, 32]) await poll(pump, `10:${minute}:44`, { [`10:${minute}:00`]: stops('off') });
+    expect(shown(pump.device)).toMatchObject({ heating: true, rod: false });
+    await poll(pump, '10:34:44', { '10:33:10': runtime(879894, 638318) });
+    expect(shown(pump.device)).toMatchObject({ heating: true, rod: true });
+    await poll(pump, '10:36:44');
+    await poll(pump, '10:38:44', { '10:38:26': runtime(880211, 638318) });
+    expect(fired()).toEqual([]);
+
+    await poll(pump, '10:40:44', { '10:40:20': charge(false) });
+    expect(fired()).toEqual(END);
+    await poll(pump, '10:44:44', { '10:43:42': runtime(880325, 638318) });
+    await poll(pump, '10:52:44', { '10:52:00': water(59) });
+    expect(fired()).toEqual([]);
+  });
+
+  test('a charge between two times of heating the house fires only the operating state', async () => {
+    const pump = await heatPump();
+    await poll(pump, '10:16:44', { '10:15:00': charge(false) });
+    const fired = cardsOf(pump.device);
+    // The compressor pauses while the valve turns
+    await poll(pump, '10:18:44', { '10:18:00': charge(true), '10:18:20': stops('pause') });
+    await poll(pump, '10:20:44', { '10:19:00': runs });
+    await poll(pump, '10:30:44', { '10:30:00': charge(false) });
+    expect(fired()).toEqual([['operating-state-changed', 'hotWater'], ['operating-state-changed', 'heating']]);
+  });
+
+  test('a charge that ends before the compressor starts has a start and an end too', async () => {
+    const pump = await heatPump();
+    await poll(pump, '10:16:44', { '10:15:00': charge(false), '10:16:00': stops('off') });
+    const fired = cardsOf(pump.device);
+    await poll(pump, '10:18:44', { '10:18:30': charge(true) });
+    await poll(pump, '10:20:44', { '10:20:30': charge(false) });
+    expect(fired()).toEqual([...START, ...END]);
+  });
+
+  test('a restart during a charge, while the rod runs, fires nothing', async () => {
+    const pump = await heatPump();
+    await untilTheRodReports(pump, { '10:16:32': stops('off') });
+    expect(shown(pump.device)).toMatchObject({ heating: true, rod: true });
+    const fired = cardsOf(pump.device);
+    // Homey keeps the values; what the app knew of the runtime is gone
+    delete pump.device._heatingRod;
+    expect(await poll(pump, '10:28:44', { '10:28:00': water(58) })).toMatchObject({ state: 'hotWater', heating: true, rod: null });
+    expect(await poll(pump, '10:32:24', { '10:31:26': runtime(880211, 638318) })).toMatchObject({ heating: true, rod: true });
+    expect(fired()).toEqual([]);
   });
 
   test('defrost and cooling are shown as such while the rod runs', async () => {

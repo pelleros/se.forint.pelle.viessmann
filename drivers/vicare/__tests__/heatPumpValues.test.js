@@ -11,9 +11,7 @@
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
 const { FEATURES } = require('../config');
-const { FLOW_TRIGGERS } = require('../flowCards');
-const { valueTriggerCards } = require('../flowHandlers');
-const { polledFixtureDevice } = require('../../../test/helpers/polledFixtureDevice');
+const { polledFixtureDevice, recordTriggers } = require('../../../test/helpers/polledFixtureDevice');
 
 const FIXTURE = 'pyvicare/Vitocal262A_T2H-R290.json';
 const HEATING_ROD = 'heating.heatingRod';
@@ -118,13 +116,7 @@ test('a device that showed an available rod as running says once that heating st
   for (const [name, value] of Object.entries({
     measure_heatingrod_active: true, measure_heating_active: true, measure_operating_state: 'heating',
   })) device.__values.set(name, value);
-  const fired = [];
-  const cards = valueTriggerCards({
-    flow: {
-      getDeviceTriggerCard: (id) => ({ trigger: async (target, tokens) => fired.push([id, tokens]) }),
-    },
-  }, Object.values(FLOW_TRIGGERS));
-  device.driver.getValueTriggers = (name) => cards.get(name) || [];
+  const fired = recordTriggers(device);
 
   await device.onFeaturesUpdated(dump, false);
   expect(fired).toEqual([

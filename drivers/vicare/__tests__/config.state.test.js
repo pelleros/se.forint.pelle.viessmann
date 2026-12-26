@@ -119,28 +119,30 @@ describe('the heating rod', () => {
     }
   });
 
-  test('a heat pump that charges hot water with nothing known to heat: hot water, but not heating now', () => {
+  test('a heat pump that charges hot water heats, also with nothing known to run', () => {
     for (const [phase, runs] of [['pause', undefined], ['off', false], ['off', null]]) {
       const features = { ...compressor(false, phase), ...charging(true), [PATHS.HOT_WATER_TEMP]: { value: { value: 58 } } };
       const context = { language: 'en', ...byRuntime(runs), ...readings({}) };
       expect(operatingState(reader(features), context)).toBe('hotWater');
       expect(statusText(reader(features), context)).toBe('Hot water · 58 °C');
-      expect(heatingNow(reader(features), context)).toBe(false);
+      expect(heatingNow(reader(features), context)).toBe(true);
     }
-    expect(operatingState(reader({ ...compressor(false, 'off'), ...charging(false) }))).toBe('standby');
+    const notCharging = reader({ ...compressor(false, 'off'), ...charging(false) });
+    expect([operatingState(notCharging), heatingNow(notCharging)]).toEqual(['standby', false]);
   });
 
   test('a boiler, or a heat pump with a burner, whose pump runs on after a charge is on standby', () => {
-    expect(operatingState(reader({ ...burner(false), ...charging(true) }))).toBe('standby');
-    expect(operatingState(reader({ ...compressor(false, 'off'), ...burner(false), ...charging(true) }))).toBe('standby');
-    expect(operatingState(reader({ [PATHS.FUEL_CELL_PHASE]: { value: { value: 'standby' } }, ...charging(true) }))).toBe('standby');
+    for (const parts of [burner(false), { ...compressor(false, 'off'), ...burner(false) }, { [PATHS.FUEL_CELL_PHASE]: { value: { value: 'standby' } } }]) {
+      const features = reader({ ...parts, ...charging(true) });
+      expect([operatingState(features), heatingNow(features)]).toEqual(['standby', false]);
+    }
   });
 
   test('defrost and cooling go before hot water and the heating rod', () => {
     for (const [active, phase, state] of [[true, 'defrost', 'defrost'], [false, 'passive-defrost', 'defrost'], [true, 'cooling', 'cooling']]) {
       const features = { ...compressor(active, phase), ...charging(true) };
-      expect(operatingState(reader(features))).toBe(state);
-      expect(operatingState(reader(features), byRuntime(true))).toBe(state);
+      expect([operatingState(reader(features)), heatingNow(reader(features))]).toEqual([state, false]);
+      expect([operatingState(reader(features), byRuntime(true)), heatingNow(reader(features), byRuntime(true))]).toEqual([state, true]);
     }
   });
 });

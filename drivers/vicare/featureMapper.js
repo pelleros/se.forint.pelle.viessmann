@@ -42,6 +42,7 @@ const { sortByCapabilityOrder, derivedSource, addDerivedReadings } = require('./
  * @property {boolean} [isEnabled]
  * @property {Record<string, any>} [properties]
  * @property {Record<string, any>} [commands]
+ * @property {string} [timestamp] when it was reported
  */
 
 /** @typedef {{ data: Feature[] }} FeaturesResponse */
@@ -407,7 +408,11 @@ class FeatureMapper {
     const read = (path, propertyPath) => (connectedPath(path) ? readPropertyValue(reported.get(path)?.properties, propertyPath) : undefined);
     // Whether the response lists a feature at all (enabled or not)
     const reports = (/** @type {string} */ path) => reported.has(path);
-    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context: { ...context, reports }, absenceCounts });
+    const reportedAt = (/** @type {string} */ path) => {
+      const time = Date.parse(String(reported.get(path)?.timestamp));
+      return Number.isFinite(time) ? time : undefined;
+    };
+    return addDerivedReadings(this.DERIVED, read, connectedPath, readings, { context: { ...context, reports, reportedAt }, absenceCounts });
   }
 
   /**

@@ -6,7 +6,7 @@
 
 const { PATHS } = require('../config');
 const {
-  heatingRodActive, heatingNow, operatingState, statusText, formatNumber, HOT_WATER_CHARGING, STATES,
+  heatingRodActive, heatingNow, operatingState, statusText, formatNumber, HOT_WATER_CHARGING, STATES, HEAT_OUTPUT_VALID,
 } = require('../config/state');
 const { featureReader: reader } = require('../../../test/helpers/featureReader');
 const { APP_LANGUAGES } = require('../../../test/helpers/languages');
@@ -144,6 +144,57 @@ describe('the heating rod', () => {
       expect([operatingState(reader(features)), heatingNow(reader(features))]).toEqual([state, false]);
       expect([operatingState(reader(features), byRuntime(true)), heatingNow(reader(features), byRuntime(true))]).toEqual([state, true]);
     }
+  });
+});
+
+describe('the heat output', () => {
+  const NOW = Date.parse('2026-12-26T12:00:00Z');
+  const heatOutput = (value) => ({ [PATHS.HEAT_OUTPUT]: { value: { value } } });
+  const reportedBefore = (age) => ({
+    language: 'en', now: NOW, reportedAt: () => (age === undefined ? undefined : NOW - age), ...readings({}),
+  });
+  const show = (features, context = reportedBefore(0)) => [heatingNow, operatingState, statusText].map((derive) => derive(reader(features), context));
+  const STANDBY = [false, 'standby', 'Standby'];
+
+  test('above 0 counts as heating, whatever the compressor shows', () => {
+    for (const [active, phase] of [[true, 'off'], [true, 'pause'], [false, 'off'], [false, 'ready']]) {
+      expect(show({ ...compressor(active, phase), ...heatOutput(1.478) })).toEqual([true, 'heating', 'Heating']);
+      expect(show({ ...compressor(active, phase), ...heatOutput(1.478), ...charging(true) })).toEqual([true, 'hotWater', 'Hot water']);
+      expect(show({ ...compressor(active, phase), ...heatOutput(1.478), ...charging(false) })).toEqual([true, 'heating', 'Heating']);
+    }
+    expect(show({ ...heatingRodAvailable(true), ...heatOutput(1.478) })).toEqual([true, 'heating', 'Heating']);
+  });
+
+  test('0, missing or not a number changes nothing', () => {
+    const devices = [
+      compressor(false, 'off'), compressor(true, 'off'), compressor(true, 'ready'), burner(true), burner(false),
+      { ...compressor(false, 'off'), ...heatingRodStatus(true) }, { ...compressor(false, 'off'), ...charging(true) },
+      { [PATHS.FUEL_CELL_PHASE]: { value: { value: 'generation' } } }, heatingRodAvailable(true), compressor(true, 'defrost'),
+    ];
+    for (const features of devices) {
+      for (const value of [0, null, undefined, '1.5']) expect(show({ ...features, ...heatOutput(value) })).toEqual(show(features));
+    }
+  });
+
+  test('defrost and cooling go first', () => {
+    for (const phase of ['defrost', 'preparing-defrost', 'passive-defrost']) {
+      expect(show({ ...compressor(true, phase), ...heatOutput(2) })).toEqual([false, 'defrost', 'Defrost']);
+    }
+    expect(show({ ...compressor(true, 'cooling'), ...heatOutput(2) })).toEqual([false, 'cooling', 'Cooling']);
+  });
+
+  test('an old one does not count, and turns off nothing that is known to run', () => {
+    const producing = { ...compressor(true, 'off'), ...heatOutput(1.478) };
+    expect(show(producing, reportedBefore(HEAT_OUTPUT_VALID))).toEqual([true, 'heating', 'Heating']);
+    expect(show(producing, reportedBefore(HEAT_OUTPUT_VALID + 1))).toEqual(STANDBY);
+    expect(show({ ...compressor(true, 'ready'), ...heatOutput(1.478) }, reportedBefore(HEAT_OUTPUT_VALID + 1))).toEqual([true, 'heating', 'Heating']);
+    // Clocks can differ, and a timestamp can be missing
+    expect(show(producing, reportedBefore(-HEAT_OUTPUT_VALID * 2))).toEqual([true, 'heating', 'Heating']);
+    expect(show(producing, reportedBefore(undefined))).toEqual([true, 'heating', 'Heating']);
+  });
+
+  test('a device that reports nothing else about what it does gets no state from it', () => {
+    for (const value of [0, 1.478]) expect(show(heatOutput(value))).toEqual([undefined, undefined, undefined]);
   });
 });
 

@@ -280,11 +280,13 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     capabilityName => { value, gone }.
   */
   readCapabilityValues(response) {
+    const now = Date.now();
     return featureMapper.readValues(response, this.getRoles(), {
       language: this.homeyLanguage(),
       features: this._features,
       commandMetadata: this._commands,
-      heatingRodRuns: this._heatingRod?.running(Date.now()),
+      now,
+      heatingRodRuns: this._heatingRod?.running(now),
     });
   }
 

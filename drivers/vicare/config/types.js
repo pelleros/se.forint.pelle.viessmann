@@ -84,6 +84,9 @@
  *   its options must have before it does
  * @property {(path: string) => boolean} [reports] whether the response a derived value is
  *   computed from lists the feature at all (enabled or not)
+ * @property {(path: string) => number | undefined} [reportedAt] when the feature was reported
+ *   (epoch milliseconds), undefined without a timestamp
+ * @property {number} [now] the time the values are read at (epoch milliseconds)
  * @property {boolean} [shownMayBeBehind] a write from Homey asks for the value the device shows,
  *   but that value may be behind the heating system (echoGuard.js): a write that would send
  *   nothing because the value is in effect sends it again

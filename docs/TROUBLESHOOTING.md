@@ -187,8 +187,13 @@ If the Client ID belongs to an account without your heating system, create a cli
 account instead ([setup](#setup) steps 3 to 5), save its Client ID in the app's settings and then
 choose Repair.
 
-The app keeps checking, at most half an hour apart, and the devices become available again by
-themselves. Repair checks right away.
+If you are sure that you logged in with the right account and the message comes back after Repair,
+the fault is most likely at Viessmann, which has at times given this answer to accounts that do own
+their Client ID. Keep your client then: creating a new one doesn't help. If it lasts, contact
+Viessmann's developer support.
+
+In every case the app keeps checking, at most half an hour apart, and the devices become available
+again by themselves once Viessmann accepts the account. Repair checks right away.
 
 ### Values stopped updating ("Viessmann has sent no new values since …")
 

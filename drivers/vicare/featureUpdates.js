@@ -93,6 +93,7 @@ async function applyResponse(device, rawResponse, extendedResponse, { triggers }
       await addNewFeatures(device, response);
     }
     await addInferredRoles(device, response.data);
+    device.followHeatingRod?.(response);
 
     for (const [capabilityName, reading] of device.readCapabilityValues(response)) {
       if (reading.value !== undefined) {

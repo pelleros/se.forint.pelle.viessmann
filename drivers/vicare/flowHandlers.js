@@ -392,7 +392,8 @@ function registerAutocomplete(card, mapping) {
 
 /**
  * Registers the run listeners of the condition and action cards without a kind: a condition
- * answers with its capability's value, an action writes its first argument to its capability
+ * answers whether its capability is on (no while it is unknown), an action writes its first
+ * argument to its capability
  * (device.writeCapability: the feature path the device has, or a derived capability's commands).
  * A card that cannot be registered is logged; the others still work.
  * @param {{ homey: any, log: (...args: any[]) => void, error: (...args: any[]) => void }} driver
@@ -403,7 +404,7 @@ function registerPlainFlowCards(driver, { conditions, actions }) {
     driver.log(`Registering condition: ${condition.id}`);
     try {
       const card = driver.homey.flow.getConditionCard(condition.id);
-      card.registerRunListener(async (/** @type {CardArgs} */ args) => args.device.getCapabilityValue(condition.capability));
+      card.registerRunListener(async (/** @type {CardArgs} */ args) => args.device.getCapabilityValue(condition.capability) === true);
     } catch (error) {
       driver.error(`Failed to register condition ${condition.id}:`, error);
     }

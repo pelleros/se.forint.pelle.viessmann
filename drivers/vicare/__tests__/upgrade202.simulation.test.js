@@ -80,3 +80,18 @@ describe.each(Object.entries(baseline.devices))('upgrade from 2.0.2: %s', (name,
     }
   });
 });
+
+test('a Vitocal 222 that reports only how long its heating rod has run gets the rod last, without a full read', async () => {
+  const frozen = baseline.devices.vitocal_222.vicare;
+  const before = listOf(frozen.capabilities);
+  expect(before).not.toContain('measure_heatingrod_active');
+
+  const { client, device } = await startViCareDevice(findFixtureDevice('vitocal_222'), frozen);
+
+  const added = device.getCapabilities().slice(before.length);
+  expect(device.getCapabilities().slice(0, before.length)).toEqual(before);
+  expect(added).toContain('measure_heatingrod_active');
+  expect(device.getCapabilityOptions('measure_heatingrod_active').title.en).toBe('Heating rod running');
+  expect(device.getCapabilityValue('measure_heatingrod_active')).toBe(false);
+  expect(client.getFeatures.mock.calls.filter(([request]) => request.filter === undefined)).toEqual([]);
+});

@@ -147,8 +147,11 @@ describe('registration', () => {
     const device = { getCapabilityValue: jest.fn((name) => values[name]) };
 
     await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(true);
-    values.measure_heatingrod_active = false;
-    await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(false);
+    // Also while it is unknown, on a device that only reports that a rod is available
+    for (const value of [false, null]) {
+      values.measure_heatingrod_active = value;
+      await expect(cards['condition/heating-rod-is-running'].run({ device })).resolves.toBe(false);
+    }
     expect(FLOW_CONDITIONS.HEATING_ROD_RUNNING.capability).toBe('measure_heatingrod_active');
   });
 

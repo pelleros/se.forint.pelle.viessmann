@@ -66,7 +66,7 @@ const FLOW_CONDITIONS = {
   },
   HEATING_ROD_RUNNING: {
     id: 'heating-rod-is-running',
-    capability: capabilityOf(PATHS.HEATING_ROD),
+    capability: 'measure_heatingrod_active',
   },
   // The cards below fail while the value is unknown instead of answering false
   CIRCULATION_PUMP_RUNNING: {

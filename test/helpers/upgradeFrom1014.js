@@ -94,8 +94,8 @@ const PATHS_1014 = Object.freeze([
 function capabilitiesFor({ features, roles, constraints }, featurePaths = Object.values(PATHS), { storedRolesOnly = false, derived = true } = {}) {
   const allowed = storedRolesOnly ? roles : effectiveRoles(roles, inferRoles(features));
   const passes = (featurePath) => {
-    const { requireRole, group } = FEATURES[featurePath];
-    return features.includes(featurePath) && !group && (!requireRole || allowed.includes(requireRole));
+    const { requireRole } = FEATURES[featurePath];
+    return features.includes(featurePath) && (!requireRole || allowed.includes(requireRole));
   };
   const capabilities = new Set();
   for (const featurePath of featurePaths) {

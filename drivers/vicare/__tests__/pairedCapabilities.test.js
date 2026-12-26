@@ -61,12 +61,12 @@ test('options differ only in the keys the app sets', () => {
 test('a Vitocal 222 starts without a single capability or option write; added empty, it took over eighty', async () => {
   const vitocal = devices.find(({ name }) => name === 'vitocal_222');
   const fresh = await start(vitocal, { fromList: true });
-  expect(fresh.getCapabilities()).toHaveLength(42);
+  expect(fresh.getCapabilities()).toHaveLength(43);
   expect(calls(fresh)).toEqual({ addCapability: 0, removeCapability: 0, setCapabilityOptions: 0 });
   // Every capability added with its options, one call each
   const empty = await start(vitocal, { fromList: false });
-  expect(calls(empty).addCapability).toBe(42);
-  expect(calls(empty).setCapabilityOptions).toBeGreaterThanOrEqual(42);
+  expect(calls(empty).addCapability).toBe(43);
+  expect(calls(empty).setCapabilityOptions).toBeGreaterThanOrEqual(43);
 });
 
 describe.each(devices.map((fixture) => [fixture.name, fixture]))('%s', (name, fixture) => {

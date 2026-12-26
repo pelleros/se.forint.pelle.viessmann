@@ -78,6 +78,7 @@
     "api_limit": "De limiet van de Viessmann-API is bereikt. Probeer het na __time__ opnieuw.",
     "login_failed": "Viessmann heeft de aanmelding niet geaccepteerd. Heb je al een Viessmann-apparaat toegevoegd, open het dan, kies Repareren en probeer het daarna opnieuw. Sluit anders dit venster en voeg het apparaat opnieuw toe om opnieuw in te loggen.",
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; probeer het later opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
+    "client_not_owned": "Viessmann weigert de toegang: je bent ingelogd met een account waar de Client ID niet bij hoort. Sluit dit venster, log uit bij Viessmann in de browser, voeg het apparaat dan opnieuw toe en log in met het account waar de Client ID bij hoort.",
     "no_installations": "Er is geen verwarming gevonden voor dit Viessmann-account. Controleer in de ViCare-app dat je verwarming is ingesteld voor het account waarmee je bent ingelogd.",
     "no_heating_device": "Dit Viessmann-account heeft geen verwarmingsapparaat dat de app kan toevoegen (gevonden: __types__). Een rapport voor de ontwikkelaar helpt om ondersteuning toe te voegen.",
     "device_name": {
@@ -138,6 +139,7 @@
     "repair": "Aanmelden mislukt, open het apparaat en kies Repareren",
     "package_not_paid": "Viessmann weigert de toegang tot de gegevens van dit account. Dit is vaak een tijdelijk probleem bij Viessmann; de app probeert het elk uur opnieuw. Houdt het aan, neem dan contact op met de ontwikkelaarssupport van Viessmann.",
     "gateway_offline": "De Viessmann-gateway is offline. Controleer of hij stroom en een internetverbinding heeft.",
+    "client_not_owned": "Viessmann weigert de toegang: je bent ingelogd met een account waar de Client ID niet bij hoort. Log eerst uit bij Viessmann in de browser, kies dan Repareren en log in met het account waar de Client ID bij hoort.",
     "api_limit": "Limiet van de Viessmann-API bereikt, updates worden om __time__ hervat.",
     "command_refused": "Viessmann heeft de wijziging geweigerd (__detail__). Dit is soms een tijdelijke storing bij Viessmann; probeer het later opnieuw.",
     "try_again_in_minutes": "Probeer het over __minutes__ minuten opnieuw.",

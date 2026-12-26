@@ -13,7 +13,9 @@ const ViessmannDevice = require('../device');
 const { PATHS } = require('../config');
 const { FROZEN_AFTER } = require('../frozenValues');
 const { REFRESH_INTERVAL } = require('../deviceMonitor');
+const { apiError } = require('../../../lib/apiError');
 const pl = require('../../../locales/pl.json');
+const { clientNotOwnedBody, expectNoAccountIds } = require('../../../test/helpers/clientNotOwned');
 
 const MINUTE = 60 * 1000;
 const NOW = Date.parse('2026-11-26T11:00:00Z');
@@ -398,6 +400,14 @@ test('the health says Repair in Homey\'s language when only a new login helps', 
   device.homey.__ = (key) => key.split('.').reduce((node, part) => node?.[part], pl);
   device.recordPollError(Object.assign(new Error('Viessmann HTTP 401: Authentication failed, open the device and choose Repair'), { status: 401 }));
   expect(device.getMonitor().health.lastError.message).toBe(pl.errors.repair);
+});
+
+test('the health says, without any id, that the account does not own the Client ID', async () => {
+  const { device } = await createDevice();
+  device.homey.__ = (key) => key.split('.').reduce((node, part) => node?.[part], pl);
+  device.recordPollError(apiError({ status: 403, body: clientNotOwnedBody() }));
+  expect(device.getMonitor().health.lastError.message).toBe(pl.errors.client_not_owned);
+  expectNoAccountIds(device.getMonitor().health);
 });
 
 describe('the maintenance action', () => {

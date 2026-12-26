@@ -37,6 +37,7 @@ const { PLANNED_LIMIT } = require('../../lib/apiQuota');
 const {
   PairSession, summarizeInstallations, featureReadError, pairingError,
 } = require('./pairSession');
+const { repairDevice } = require('./repairSession');
 const { sourceDevices, deviceList } = require('./extraPairing');
 const { POLL_DRIVER } = require('./extraDevice');
 const { EXTRA_FLOW_CARDS } = require('./flowCards');
@@ -118,6 +119,13 @@ class ExtraDriver extends OAuth2Driver {
       this.error('Error in onPair:', error);
       throw error;
     }
+  }
+
+  // As on the ViCare device (driver.js)
+  async onRepair(socket, device) {
+    return repairDevice(socket, device, {
+      sdkOnRepair: () => super.onRepair(socket, device), getPollHost: () => this.pollHost(), onError: (...args) => this.error(...args),
+    });
   }
 
   async onPairListDevices({ oAuth2Client }) {

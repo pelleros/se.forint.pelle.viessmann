@@ -29,6 +29,7 @@
 //   lib/apiError.js       how long a poll waits after an error (retryDelay)
 //   lib/errorMessages.js  what a device says when its polls fail (pollErrorMessage)
 //   pairSession.js        the pairing views and the entries of the device list
+//   repairSession.js      Repair ends with what the first poll of the new login says
 //   deviceMetadata.js     what a device stores from its features
 //   flowHandlers.js       how the condition and action cards run
 
@@ -44,6 +45,7 @@ const { retryDelay } = require('../../lib/apiError');
 const {
   PairSession, deviceName, checkInstallations, summarizeInstallations, heatingDevices, featureReadError, pairedDevice, pairingError,
 } = require('./pairSession');
+const { repairDevice } = require('./repairSession');
 const {
   pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, isExtendedPoll, pollingKey, responseIsCurrent,
 } = require('./pollPlan');
@@ -391,6 +393,11 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
   }
 
+  // Why the last poll of a key failed, or undefined when it did not (repairSession.js)
+  lastPollError(deviceKey) {
+    return this._devicePollers.get(deviceKey)?.lastError;
+  }
+
   // Pauses the poller for a maintenance action of `device` (circuit change, refresh, "Sort
   // values") and keeps its backoff and Retry-After state. Only the key's main device pauses it,
   // and only while it runs: a device that stopped meanwhile (deleted or uninitialised while the
@@ -494,6 +501,13 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       this.error('Error in onPair:', error);
       throw error;
     }
+  }
+
+  // The SDK's Repair, which also says when the new login's account does not own the Client ID
+  async onRepair(socket, device) {
+    return repairDevice(socket, device, {
+      sdkOnRepair: () => super.onRepair(socket, device), getPollHost: () => this, onError: (...args) => this.error(...args),
+    });
   }
 
 };

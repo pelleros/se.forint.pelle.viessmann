@@ -82,6 +82,7 @@
     "api_limit": "Osiągnięto limit API Viessmann. Spróbuj ponownie po __time__.",
     "login_failed": "Viessmann nie zaakceptował logowania. Jeśli masz już dodane urządzenie Viessmann, otwórz je, wybierz Napraw i spróbuj ponownie. W przeciwnym razie zamknij to okno i dodaj urządzenie ponownie, aby zalogować się od nowa.",
     "package_not_paid": "Viessmann odmawia dostępu do danych tego konta. Często jest to chwilowy problem po stronie Viessmann; spróbuj ponownie później. Jeśli to się utrzymuje, skontaktuj się z pomocą dla deweloperów Viessmann.",
+    "client_not_owned": "Viessmann odmawia dostępu: zalogowano się na konto, do którego nie należy ten Client ID. Zamknij to okno, wyloguj się z Viessmann w przeglądarce, a potem dodaj urządzenie ponownie i zaloguj się na konto, do którego należy Client ID.",
     "no_installations": "Nie znaleziono instalacji grzewczej dla tego konta Viessmann. Sprawdź w aplikacji ViCare, czy twoja instalacja grzewcza jest skonfigurowana na koncie użytym do logowania.",
     "no_heating_device": "To konto Viessmann nie ma urządzenia grzewczego, które aplikacja może dodać (znaleziono: __types__). Raport dla dewelopera pomoże dodać jego obsługę.",
     "device_name": {
@@ -142,6 +143,7 @@
     "repair": "Uwierzytelnianie nie powiodło się, otwórz urządzenie i wybierz Napraw",
     "package_not_paid": "Viessmann odmawia dostępu do danych tego konta. Często jest to chwilowy problem po stronie Viessmann; aplikacja próbuje ponownie co godzinę. Jeśli to się utrzymuje, skontaktuj się z pomocą dla deweloperów Viessmann.",
     "gateway_offline": "Bramka Viessmann jest offline. Sprawdź, czy ma zasilanie i połączenie z internetem.",
+    "client_not_owned": "Viessmann odmawia dostępu: zalogowano się na konto, do którego nie należy ten Client ID. Najpierw wyloguj się z Viessmann w przeglądarce, potem wybierz Napraw i zaloguj się na konto, do którego należy Client ID.",
     "api_limit": "Osiągnięto limit API Viessmann, aktualizacje zostaną wznowione o __time__.",
     "command_refused": "Viessmann odrzucił zmianę (__detail__). Czasem jest to chwilowa usterka po stronie Viessmann; spróbuj ponownie później.",
     "try_again_in_minutes": "Spróbuj ponownie za __minutes__ min.",

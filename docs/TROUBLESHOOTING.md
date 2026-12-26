@@ -164,6 +164,32 @@ without contact. In a diagnostic report this often shows up as `invalid_grant`; 
 **Fix:** open the device in Homey, go to its settings (gear icon), choose **Repair** and log in with
 your ViCare account again. Your flows and settings stay as they are.
 
+### "You are logged in with an account that does not own the Client ID"
+
+Older versions show Viessmann's own answer instead: "Viessmann HTTP 403: … Only owner of client can
+use API."
+
+**Cause:** you have more than one Viessmann account, and Homey is logged in with another one than the
+account the Client ID was created with. Viessmann lets only the owner of a Client ID use it. Your
+phone's browser can still be logged in to Viessmann from before: the login, also in Repair, then goes
+through by itself within seconds, without asking for an account, and uses the wrong one again.
+
+**Fix:**
+
+1. Log out of Viessmann in the browser that opens when you log in from Homey, or delete that
+   browser's cookies for `viessmann-climatesolutions.com`.
+2. Open the device in Homey, go to its settings (gear icon) and choose **Repair**. If no Viessmann
+   device has been added yet, add the device again instead.
+3. Viessmann now asks for your email address and password. Log in with the account that owns the
+   Client ID. It has to be the account your heating system is linked to in the ViCare app.
+
+If the Client ID belongs to an account without your heating system, create a client with your ViCare
+account instead ([setup](#setup) steps 3 to 5), save its Client ID in the app's settings and then
+choose Repair.
+
+The app keeps checking, at most half an hour apart, and the devices become available again by
+themselves. Repair checks right away.
+
 ### Values stopped updating ("Viessmann has sent no new values since …")
 
 **Cause:** Viessmann's cloud keeps answering, but your heating system's internet module stopped

@@ -78,6 +78,7 @@
     "api_limit": "La limite de l'API Viessmann est atteinte. Réessayez après __time__.",
     "login_failed": "Viessmann n'a pas accepté la connexion. Si vous avez déjà ajouté un appareil Viessmann, ouvrez-le, choisissez Réparer, puis réessayez. Sinon, fermez cette fenêtre et ajoutez à nouveau l'appareil pour vous reconnecter.",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; réessayez plus tard. Si cela persiste, contactez le support développeurs de Viessmann.",
+    "client_not_owned": "Viessmann refuse l'accès : vous êtes connecté avec un compte auquel le Client ID n'appartient pas. Fermez cette fenêtre, déconnectez-vous de Viessmann dans le navigateur, puis ajoutez à nouveau l'appareil et connectez-vous avec le compte auquel le Client ID appartient.",
     "no_installations": "Aucun chauffage n'a été trouvé pour ce compte Viessmann. Vérifiez dans l'application ViCare que votre chauffage est configuré pour le compte avec lequel vous vous êtes connecté.",
     "no_heating_device": "Ce compte Viessmann n'a aucun appareil de chauffage que l'application peut ajouter (trouvé : __types__). Un rapport pour le développeur aide à en ajouter la prise en charge.",
     "device_name": {
@@ -138,6 +139,7 @@
     "repair": "Échec de l'authentification, ouvrez l'appareil et choisissez Réparer",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; l'app réessaie toutes les heures. Si cela persiste, contactez le support développeurs de Viessmann.",
     "gateway_offline": "La passerelle Viessmann est hors ligne. Vérifiez qu'elle est alimentée et connectée à Internet.",
+    "client_not_owned": "Viessmann refuse l'accès : vous êtes connecté avec un compte auquel le Client ID n'appartient pas. Déconnectez-vous d'abord de Viessmann dans le navigateur, puis choisissez Réparer et connectez-vous avec le compte auquel le Client ID appartient.",
     "api_limit": "Limite de l'API Viessmann atteinte, les mises à jour reprennent à __time__.",
     "command_refused": "Viessmann a refusé la modification (__detail__). Il s'agit parfois d'une panne temporaire chez Viessmann ; réessayez plus tard.",
     "try_again_in_minutes": "Réessayez dans __minutes__ minutes.",

@@ -518,6 +518,38 @@ describe('another program than normal, reduced, comfort and eco on a circuit', (
     }
   });
 
+  test('right after a switch from Homey, before a poll, every program stays offered', async () => {
+    // Comfort and eco as the device reports them while both are off
+    const bothOff = (dump) => {
+      active(dump, 'normal');
+      for (const program of ['comfort', 'eco']) {
+        const feature = dump.data.find((item) => item.feature === `heating.circuits.1.operating.programs.${program}`);
+        feature.properties.active.value = false;
+        feature.commands.activate.isExecutable = true;
+        feature.commands.deactivate.isExecutable = false;
+      }
+    };
+    const {
+      client, cards, dump, devices: [, second], poll,
+    } = await twoCircuits(FORCED_MODES, { change: bothOff });
+    const action = cards['action/set-circuit-program'];
+    const offered = async () => (await action.autocomplete.listener('', { device: second })).map(({ id }) => id);
+    for (const program of ['comfort', 'eco']) {
+      await action.run({ device: second, program: { id: program, name: program } });
+      expect(second.getCapabilityValue(PROGRAM)).toBe(program);
+      expect(await offered()).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    }
+    await action.run({ device: second, program: { id: 'normal', name: 'Normal' } });
+    expect(sent(client).map(([path, command]) => [path.split('.').pop(), command]))
+      .toEqual([['comfort', 'activate'], ['comfort', 'deactivate'], ['eco', 'activate'], ['eco', 'deactivate']]);
+    // A poll that says comfort is on and can be switched neither off nor on
+    const comfort = dump.data.find((item) => item.feature === 'heating.circuits.1.operating.programs.comfort');
+    comfort.properties.active.value = true;
+    comfort.commands.activate.isExecutable = false;
+    await poll();
+    expect(await offered()).toEqual(['none']);
+  });
+
   test('comfort the heating does not take during the holiday program is reported, with what runs instead', async () => {
     const { setup, devices: [, second], poll } = await circuits();
     let now = Date.parse('2026-11-26T12:00:00Z');

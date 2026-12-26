@@ -250,28 +250,43 @@ function programOptions(context) {
 }
 
 /**
+ * Whether the device's last commands are older than the program shown: comfort or eco shows as on,
+ * and its commands are those of a program that is off (it can be switched on, not off). So it is
+ * from a switch from Homey until the next poll; what the commands say about ending it, or about
+ * the other one that may just have ended, then holds no longer.
+ * @param {import('./types').DeviceContext} context
+ */
+function commandsBehind(context) {
+  const shown = context.currentValue?.(PICKER);
+  return SWITCHED.includes(shown) && canRun(shown, 'activate', context)
+    && programCommands(shown, context)?.deactivate?.isExecutable === false;
+}
+
+/**
  * Whether comfort or eco is on and cannot be ended now. Every switch to another program ends it
  * first (switchProgram), so none can be chosen meanwhile.
  * @param {import('./types').DeviceContext} context
  */
 function cannotBeEnded(context) {
   const shown = context.currentValue?.(PICKER);
-  return SWITCHED.includes(shown) && !canRun(shown, 'deactivate', context);
+  return SWITCHED.includes(shown) && !canRun(shown, 'deactivate', context) && !commandsBehind(context);
 }
 
 /**
  * The programs a Flow can switch the device to now. Comfort and eco: while the app can switch them
- * on, or off while they are on (or it is not known whether they are). Normal and reduced, which
- * end comfort or eco: where one of those can be chosen (a Flow made now can end it later), but not
- * while a program runs that they cannot end (RUNNING_ONLY). No program but the one shown while that
- * is comfort or eco and cannot be ended. None where the program only follows the time program.
+ * on, or off while they are on (or it is not known whether they are, or the commands are older than
+ * the program shown: commandsBehind). Normal and reduced, which end comfort or eco: where one of
+ * those can be chosen (a Flow made now can end it later), but not while a program runs that they
+ * cannot end (RUNNING_ONLY). No program but the one shown while that is comfort or eco and cannot
+ * be ended. None where the program only follows the time program.
  * @param {import('./types').DeviceContext} context
  * @returns {string[]}
  */
 function choosablePrograms(context) {
   const shown = context.currentValue?.(PICKER) ?? undefined;
+  const mayBeOn = (/** @type {string} */ id) => id === shown || shown === undefined || commandsBehind(context);
   const switchable = SWITCHED.filter((id) => offers(id, context)
-    && (canRun(id, 'activate', context) || ([id, undefined].includes(shown) && canRun(id, 'deactivate', context))));
+    && (canRun(id, 'activate', context) || (mayBeOn(id) && canRun(id, 'deactivate', context))));
   if (switchable.length === 0) return [];
   if (cannotBeEnded(context)) return switchable.filter((id) => id === shown);
   return programsFor(context.features).map((program) => program.id)

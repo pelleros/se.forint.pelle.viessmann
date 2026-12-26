@@ -269,6 +269,8 @@ describe('the programs a Flow can choose now, and why none', () => {
         expect(picker.noChoice(context(state))).toBe('command_not_executable');
       }
     }
+    // One that can be switched on but has no command to end it: only itself
+    expect(choices({ comfort: { activate: { isExecutable: true } }, eco: can(true, false), program: 'comfort' })).toEqual(['comfort']);
     // Neither can be switched: the time program decides
     expect(picker.noChoice(context({ comfort: can(false, false), eco: {}, program: 'comfort' }))).toBe('no_program_to_choose');
   });
@@ -283,9 +285,22 @@ describe('the programs a Flow can choose now, and why none', () => {
     expect(choices({ comfort: can(false, true), eco: can(true, false), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
   });
 
+  test('all four right after a switch from Homey, while the commands are still those from before it', () => {
+    // From the time program: the one switched on is still described as off
+    expect(choices({ ...READY, program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    expect(choices({ ...READY, program: 'eco' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    // From comfort to eco and back: the one that ended is still described as on, too
+    expect(choices({ comfort: can(false, true), eco: can(true, false), program: 'eco' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    expect(choices({ comfort: can(true, false), eco: can(false, true), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    // Not one the device could switch neither on nor off
+    expect(choices({ comfort: can(true, false), eco: can(false, false), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort']);
+  });
+
   // Every combination of what the device lets the app do with comfort and eco, for each program that
   // can be shown. Two offers are for later and not judged here: the program shown itself, and
-  // normal and reduced while the time program runs
+  // normal and reduced while the time program runs. A program shown as on whose commands are those
+  // of one that is off was just switched on from Homey: the commands are older, so ending it is
+  // possible, and so is switching on the other one, unless the device could do nothing with it
   test('it offers exactly the programs whose commands can all run', () => {
     const BOTH = [can(true, true), can(true, false), can(false, true), can(false, false)];
     const ONE = [{ activate: { isExecutable: true } }, { activate: { isExecutable: false } }, { deactivate: { isExecutable: true } }, {}];
@@ -293,7 +308,13 @@ describe('the programs a Flow can choose now, and why none', () => {
     const runs = (value, state) => {
       const { commandMetadata } = context(state);
       if (refusal(value, state) !== undefined) return false;
-      return picker.write(value, context(state)).commands.every(({ path, command }) => commandMetadata[path][command]?.isExecutable === true);
+      const executable = (path, command) => commandMetadata[path][command]?.isExecutable;
+      const shownPath = ['comfort', 'eco'].includes(state.program) ? programPath(state.program, ALL) : undefined;
+      const older = shownPath && executable(shownPath, 'activate') === true && executable(shownPath, 'deactivate') === false;
+      return picker.write(value, context(state)).commands.every(({ path, command }) => {
+        if (!older) return executable(path, command) === true;
+        return path === shownPath || executable(path, 'activate') === true || executable(path, 'deactivate') === true;
+      });
     };
     for (const program of [...all, ...RUNNING_ONLY.map(({ id }) => id)]) {
       const judged = all.filter((id) => id !== program && !(['normal', 'reduced'].includes(program) && ['normal', 'reduced'].includes(id)));

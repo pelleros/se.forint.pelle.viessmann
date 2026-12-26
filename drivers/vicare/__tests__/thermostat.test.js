@@ -717,6 +717,32 @@ describe('program picker', () => {
       expect((await offered()).map(({ id }) => id)).toEqual(FOUR);
     });
 
+    test('right after a switch from Homey, before a poll, every program stays offered and can be chosen', async () => {
+      const { device, listeners, poll } = await running(NORMAL);
+      const offered = async () => (await listeners['set-device-program:program']('', { device })).map(({ id }) => id);
+      const choose = (id) => listeners['set-device-program']({ device, program: { id, name: id } });
+      await choose('comfort');
+      expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+      expect(await offered()).toEqual(FOUR);
+      // Its commands now say that it is on; to eco, whose commands then are from before the switch
+      await poll({
+        active: 'comfort', comfort: [false, true], eco: [true, false], comfortOn: true,
+      });
+      expect(await offered()).toEqual(FOUR);
+      await choose('eco');
+      expect(device.getCapabilityValue(PROGRAM)).toBe('eco');
+      expect(await offered()).toEqual(FOUR);
+      await choose('normal');
+      expect(commandsSent(device).map(([path, command]) => [path, command])).toEqual([
+        [COMFORT, 'activate'], [COMFORT, 'deactivate'], [ECO_PROGRAM, 'activate'], [ECO_PROGRAM, 'deactivate'],
+      ]);
+      // A poll that says comfort is on and can be switched neither off nor on
+      await poll({
+        active: 'comfort', comfort: [false, false], eco: [true, false], comfortOn: true,
+      });
+      expect(await offered()).toEqual(['none']);
+    });
+
     test('a program the app cannot switch on has its entry while it runs', async () => {
       const activeProgram = (value) => (dump) => {
         dump.data.find((entry) => entry.feature === PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = value;

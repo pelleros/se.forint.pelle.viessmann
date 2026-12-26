@@ -260,8 +260,17 @@ describe('the programs a Flow can choose now, and why none', () => {
     expect(choices({ comfort: can(false, false), eco: {} })).toEqual([]);
   });
 
-  test('normal and reduced not while comfort or eco is on and cannot be ended', () => {
-    expect(choices({ comfort: can(false, false), eco: can(true, false), program: 'comfort' })).toEqual(['eco']);
+  test('no other program while comfort or eco is on and cannot be ended: every switch ends it first', () => {
+    const stuck = [can(false, false), { activate: { isExecutable: false } }];
+    for (const running of stuck) {
+      for (const state of [{ comfort: running, eco: can(true, false), program: 'comfort' }, { comfort: can(true, false), eco: running, program: 'eco' }]) {
+        expect(choices(state)).toEqual([]);
+        // Not that the program only follows the time program: the other one could be switched on
+        expect(picker.noChoice(context(state))).toBe('command_not_executable');
+      }
+    }
+    // Neither can be switched: the time program decides
+    expect(picker.noChoice(context({ comfort: can(false, false), eco: {}, program: 'comfort' }))).toBe('no_program_to_choose');
   });
 
   test('normal and reduced not while another program runs, which they cannot end', () => {
@@ -274,11 +283,30 @@ describe('the programs a Flow can choose now, and why none', () => {
     expect(choices({ comfort: can(false, true), eco: can(true, false), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
   });
 
-  test('what it offers, it does not refuse, except normal and reduced while the time program runs', () => {
-    const states = [READY, HOLIDAY, { ...HOLIDAY, comfort: can(false, true), program: 'comfort' }, { ...READY, program: 'standby' }, { ...READY, program: 'other' }];
-    for (const state of states) {
-      const followed = ['normal', 'reduced'].includes(state.program ?? 'normal');
-      for (const id of choices(state)) if (!followed || !['normal', 'reduced'].includes(id)) expect([id, refusal(id, state)]).toEqual([id, undefined]);
+  // Every combination of what the device lets the app do with comfort and eco, for each program that
+  // can be shown. Two offers are for later and not judged here: the program shown itself, and
+  // normal and reduced while the time program runs
+  test('it offers exactly the programs whose commands can all run', () => {
+    const BOTH = [can(true, true), can(true, false), can(false, true), can(false, false)];
+    const ONE = [{ activate: { isExecutable: true } }, { activate: { isExecutable: false } }, { deactivate: { isExecutable: true } }, {}];
+    const all = ['normal', 'reduced', 'comfort', 'eco'];
+    const runs = (value, state) => {
+      const { commandMetadata } = context(state);
+      if (refusal(value, state) !== undefined) return false;
+      return picker.write(value, context(state)).commands.every(({ path, command }) => commandMetadata[path][command]?.isExecutable === true);
+    };
+    for (const program of [...all, ...RUNNING_ONLY.map(({ id }) => id)]) {
+      const judged = all.filter((id) => id !== program && !(['normal', 'reduced'].includes(program) && ['normal', 'reduced'].includes(id)));
+      for (const comfort of [...BOTH, ...ONE]) {
+        for (const eco of [...BOTH, ...ONE]) {
+          const state = { comfort, eco, program };
+          const offered = choices(state).filter((id) => judged.includes(id));
+          const possible = judged.filter((id) => runs(id, state));
+          expect({ state, refused: offered.filter((id) => !possible.includes(id)) }).toEqual({ state, refused: [] });
+          // Nothing that can run is missing either, where the device can switch both on
+          if (comfort.activate && eco.activate) expect({ state, offered }).toEqual({ state, offered: possible });
+        }
+      }
     }
   });
 

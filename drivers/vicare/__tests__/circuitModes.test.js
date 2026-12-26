@@ -489,6 +489,35 @@ describe('another program than normal, reduced, comfort and eco on a circuit', (
     expect(triggered().map(([, program]) => program)).toEqual(['holiday', 'comfort', 'holiday']);
   });
 
+  test('comfort or eco on that cannot be ended: the Flow action offers no other program, and says that the change is not possible now', async () => {
+    const path = (program) => `heating.circuits.1.operating.programs.${program}`;
+    for (const [running, other] of [['comfort', 'eco'], ['eco', 'comfort']]) {
+      const state = (canEnd) => (dump) => {
+        const set = (program, on, activate, deactivate) => {
+          const feature = dump.data.find((item) => item.feature === path(program));
+          feature.properties.active.value = on;
+          feature.commands.activate.isExecutable = activate;
+          feature.commands.deactivate.isExecutable = deactivate;
+        };
+        active(dump, running);
+        set(running, true, false, canEnd);
+        set(other, false, true, false);
+      };
+      const {
+        client, cards, dump, devices: [, second], poll,
+      } = await twoCircuits(FORCED_MODES, { change: state(false) });
+      const action = cards['action/set-circuit-program'];
+      const offered = () => action.autocomplete.listener('', { device: second });
+      expect(second.getCapabilityValue(PROGRAM)).toBe(running);
+      expect(await offered()).toEqual([{ id: 'none', name: en.flow.command_not_executable }]);
+      await expect(action.run({ device: second, program: { id: other, name: other } })).rejects.toThrow(en.flow.command_not_executable);
+      expect(client.executeCommand).not.toHaveBeenCalled();
+      state(true)(dump);
+      await poll();
+      expect((await offered()).map(({ id }) => id)).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    }
+  });
+
   test('comfort the heating does not take during the holiday program is reported, with what runs instead', async () => {
     const { setup, devices: [, second], poll } = await circuits();
     let now = Date.parse('2026-11-26T12:00:00Z');

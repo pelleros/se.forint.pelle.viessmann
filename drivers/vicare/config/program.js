@@ -250,11 +250,21 @@ function programOptions(context) {
 }
 
 /**
+ * Whether comfort or eco is on and cannot be ended now. Every switch to another program ends it
+ * first (switchProgram), so none can be chosen meanwhile.
+ * @param {import('./types').DeviceContext} context
+ */
+function cannotBeEnded(context) {
+  const shown = context.currentValue?.(PICKER);
+  return SWITCHED.includes(shown) && !canRun(shown, 'deactivate', context);
+}
+
+/**
  * The programs a Flow can switch the device to now. Comfort and eco: while the app can switch them
  * on, or off while they are on (or it is not known whether they are). Normal and reduced, which
  * end comfort or eco: where one of those can be chosen (a Flow made now can end it later), but not
- * while comfort or eco is on and cannot be ended, nor while a program runs that they cannot end
- * (RUNNING_ONLY). None where the program only follows the time program.
+ * while a program runs that they cannot end (RUNNING_ONLY). No program but the one shown while that
+ * is comfort or eco and cannot be ended. None where the program only follows the time program.
  * @param {import('./types').DeviceContext} context
  * @returns {string[]}
  */
@@ -263,9 +273,9 @@ function choosablePrograms(context) {
   const switchable = SWITCHED.filter((id) => offers(id, context)
     && (canRun(id, 'activate', context) || ([id, undefined].includes(shown) && canRun(id, 'deactivate', context))));
   if (switchable.length === 0) return [];
-  const canEnd = SWITCHED.includes(shown) ? canRun(shown, 'deactivate', context) : !runningOnly(shown);
+  if (cannotBeEnded(context)) return switchable.filter((id) => id === shown);
   return programsFor(context.features).map((program) => program.id)
-    .filter((id) => (SWITCHED.includes(id) ? switchable.includes(id) : canEnd));
+    .filter((id) => (SWITCHED.includes(id) ? switchable.includes(id) : !runningOnly(shown)));
 }
 
 /**
@@ -277,6 +287,21 @@ function choosablePrograms(context) {
 function heldBy(context) {
   const forced = FORCED_MODES.includes(context.currentValue?.(OPERATING_MODE));
   return runningOnly(context.currentValue?.(PICKER))?.refusal ?? (forced ? 'command_not_executable' : undefined);
+}
+
+/**
+ * The user's text (`flow.<key>`) for why a Flow can choose no program now (choosablePrograms): the
+ * program running or a forced operating mode (heldBy), comfort or eco that is on and cannot be
+ * ended although the other one could be switched on, else that the device's program only follows
+ * the time program.
+ * @param {import('./types').DeviceContext} context
+ * @returns {string}
+ */
+function noChoice(context) {
+  const held = heldBy(context);
+  if (held) return held;
+  const stuck = cannotBeEnded(context) && SWITCHED.some((id) => offers(id, context) && canRun(id, 'activate', context));
+  return stuck ? 'command_not_executable' : 'no_program_to_choose';
 }
 
 /**
@@ -520,7 +545,7 @@ const DERIVED = [
     options: programOptions,
     followsCommands: ['setable', 'values'],
     choices: choosablePrograms,
-    noChoice: (context) => heldBy(context) ?? 'no_program_to_choose',
+    noChoice,
     write: switchProgram,
   },
 ];

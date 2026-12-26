@@ -700,6 +700,23 @@ describe('program picker', () => {
       await expect(device.__listeners.get(PROGRAM)('normal')).rejects.toThrow(en.flow.program_holiday_running);
     });
 
+    test('comfort on that cannot be ended: the Flow action offers nothing and says that the change is not possible now', async () => {
+      const stuck = {
+        active: 'comfort', comfort: [false, false], eco: [true, false], comfortOn: true,
+      };
+      const { device, listeners, poll } = await running(stuck);
+      const offered = () => listeners['set-device-program:program']('', { device });
+      const [only, ...others] = await offered();
+      expect(others).toEqual([]);
+      expect(only).toEqual({ id: 'none', name: en.flow.command_not_executable });
+      await expect(listeners['set-device-program']({ device, program: only })).rejects.toThrow(en.flow.command_not_executable);
+      // What a Flow saved earlier gets
+      await expect(listeners['set-device-program']({ device, program: { id: 'eco', name: 'Eco' } })).rejects.toThrow(en.flow.command_not_executable);
+      expect(commandsSent(device)).toEqual([]);
+      await poll({ ...stuck, comfort: [false, true] });
+      expect((await offered()).map(({ id }) => id)).toEqual(FOUR);
+    });
+
     test('a program the app cannot switch on has its entry while it runs', async () => {
       const activeProgram = (value) => (dump) => {
         dump.data.find((entry) => entry.feature === PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = value;

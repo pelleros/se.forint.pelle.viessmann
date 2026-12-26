@@ -78,6 +78,8 @@
  * @property {Map<string, any>} [readings]
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value
+ * @property {any} [nextValue] for a capability's `options`: the value it is about to show, which
+ *   its options must have before it does
  * @property {(path: string) => boolean} [reports] whether the response a derived value is
  *   computed from lists the feature at all (enabled or not)
  * @property {boolean} [shownMayBeBehind] a write from Homey asks for the value the device shows,
@@ -120,9 +122,11 @@
  * @property {(value: any, context: DeviceContext) => DerivedWrite} [write] makes the
  *   capability writable; throws a user-facing error for a value the device cannot take
  * @property {string[]} [followsCommands] options that depend on the commands the device can run
- *   now: set again after a poll that changed them
+ *   now or on the value shown: set again when a poll or a value shown changed them
  * @property {(context: DeviceContext) => string[]} [choices] the values a write can set now (a
  *   Flow action's autocomplete offers only these); without it, every value
+ * @property {(context: DeviceContext) => string} [noChoice] with `choices`: the key of the user's
+ *   text (`flow.<key>`) for why there are none now
  */
 
 /**

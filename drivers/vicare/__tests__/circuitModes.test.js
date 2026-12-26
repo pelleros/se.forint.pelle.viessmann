@@ -19,6 +19,7 @@ const { pollingKey } = require('../pollPlan');
 const { COMMANDS_SETTLE } = require('../commands');
 const { MODE_TITLES } = require('../config/modes');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
+const { pickerSteps } = require('../../../test/helpers/pickerSteps');
 const en = require('../../../locales/en.json');
 const {
   APP_VERSION, clone, extraHomey, addExtraDevice, fixtureClient,
@@ -153,7 +154,7 @@ describe('cards of the heating circuit driver', () => {
       { id: 'forcedReduced', name: MODE_TITLES.forcedReduced.sv },
       { id: 'forcedNormal', name: MODE_TITLES.forcedNormal.sv },
     ]);
-    expect((await choices('condition/circuit-program-is')).map((choice) => choice.name)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift']);
+    expect((await choices('condition/circuit-program-is')).map((choice) => choice.name)).toEqual(['Normal', 'Sänkt', 'Komfortdrift', 'Spardrift', 'Standby']);
   });
 
   test('conditions answer from the circuit\'s own value, and fail while it is unknown', async () => {
@@ -293,8 +294,7 @@ describe('writes per circuit', () => {
 
   test('programs: eco ends comfort first, on the circuit\'s own programs', async () => {
     const { client, devices: [, second] } = await twoCircuits(FORCED_MODES, { change: programsExecutable });
-    // Another program (standby) runs: the picker shows none
-    expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('standby');
     await second.writeCapability('thermostat_mode.heatingProgram', 'comfort');
     await second.writeCapability('thermostat_mode.heatingProgram', 'eco');
     expect(sent(client)).toEqual([
@@ -315,8 +315,7 @@ describe('writes per circuit', () => {
       client, cards, devices: [first, second],
     } = await twoCircuits(FORCED_MODES, { change: ecoOnWhileReduced });
     expect(second.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('eco');
-    // Circuit 0 runs another program (standby)
-    expect(first.getCapabilityValue('thermostat_mode.heatingProgram')).toBeNull();
+    expect(first.getCapabilityValue('thermostat_mode.heatingProgram')).toBe('standby');
     expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'eco', name: 'Eco' } })).toBe(true);
     expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'reduced', name: 'Reduced' } })).toBe(false);
 
@@ -352,8 +351,8 @@ describe('writes per circuit', () => {
     ]);
     // Eco is off; the active program as last polled shows until the next poll
     expect(second.getCapabilityValue(program)).toBe('normal');
-    // Circuit 0 runs another program (standby) throughout
-    expect(first.getCapabilityValue(program)).toBeNull();
+    // Circuit 0 is in standby throughout
+    expect(first.getCapabilityValue(program)).toBe('standby');
   });
 
   test('a program command the circuit cannot run now is refused before anything is sent, with the user\'s text', async () => {
@@ -370,6 +369,201 @@ describe('writes per circuit', () => {
     await second.writeCapability('thermostat_mode.heating', 'standby');
     await second.writeCapability('thermostat_mode.heatingProgram', 'comfort');
     expect(quota).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('another program than normal, reduced, comfort and eco on a circuit', () => {
+  const PROGRAM = 'thermostat_mode.heatingProgram';
+  const OFFERED = ['normal', 'reduced', 'comfort'];
+  const COMFORT = 'heating.circuits.1.operating.programs.comfortHeating';
+  const active = (dump, value) => setValue(dump, 'heating.circuits.1.operating.programs.active', 'value', value);
+  // Two circuits; `poll(program)`: circuit 1 runs it on the next poll, and what its picker did
+  async function circuits(options = {}) {
+    const made = await twoCircuits(TWO_CIRCUITS, { change: programsExecutable, ...options });
+    const { cards, dump, devices: [first, second] } = made;
+    const steps = pickerSteps(second, PROGRAM);
+    const firstSteps = pickerSteps(first, PROGRAM);
+    const triggers = cards['trigger/circuit-program-changed'].trigger;
+    triggers.mockClear();
+    return {
+      ...made,
+      steps,
+      firstSteps,
+      poll: async (program) => {
+        steps.length = 0;
+        active(dump, program);
+        await made.poll();
+        return [...steps];
+      },
+      triggered: () => triggers.mock.calls.map(([device, { program, programText }]) => [device === second ? 1 : 0, program, programText]),
+    };
+  }
+
+  test('the holiday program shows on the circuit it runs on: its entry before the value, gone after it, one trigger each way', async () => {
+    const { firstSteps, poll, triggered } = await circuits();
+    expect(await poll('normalHeating')).toEqual([]);
+    expect(await poll('holiday')).toEqual([[...OFFERED, 'holiday'], 'holiday']);
+    expect(await poll('holiday')).toEqual([]);
+    expect(await poll('standby')).toEqual([[...OFFERED, 'holiday', 'standby'], 'standby', [...OFFERED, 'standby']]);
+    expect(await poll('normalHeating')).toEqual(['normal', OFFERED]);
+    expect(await poll('normalHeating')).toEqual([]);
+    expect(triggered()).toEqual([[1, 'holiday', 'Holiday'], [1, 'standby', 'Standby'], [1, 'normal', 'Normal']]);
+    expect(firstSteps).toEqual([]);
+  });
+
+  test('after an upgrade from a version that showed nothing, the first poll shows it without a trigger', async () => {
+    const { devices: [, second], poll, triggered } = await circuits();
+    second.__values.set(PROGRAM, null);
+    expect(await poll('holiday')).toEqual([[...OFFERED, 'holiday'], 'holiday']);
+    expect(triggered()).toEqual([]);
+    await poll('normalHeating');
+    expect(triggered()).toEqual([[1, 'normal', 'Normal']]);
+  });
+
+  test('a circuit added while it runs has its entry, and keeps it over a restart', async () => {
+    const { devices: [, second] } = await circuits({
+      change: (dump) => {
+        programsExecutable(dump);
+        active(dump, 'holidayAtHome');
+      },
+    });
+    expect(second.getCapabilityValue(PROGRAM)).toBe('holidayAtHome');
+    expect(second.getCapabilityOptions(PROGRAM).values.map(({ id }) => id)).toEqual([...OFFERED, 'holidayAtHome']);
+    // The options are set again on every start
+    second.setCapabilityOptions = jest.fn(second.setCapabilityOptions);
+    await second.setUpCapabilities({ always: true });
+    const [[, options]] = second.setCapabilityOptions.mock.calls.filter(([name]) => name === PROGRAM);
+    expect(options.values.map(({ id }) => id)).toEqual([...OFFERED, 'holidayAtHome']);
+  });
+
+  test('normal and reduced say what runs, its own entry sends nothing, and the Flow action offers comfort only', async () => {
+    const {
+      client, cards, dump, devices: [, second], poll,
+    } = await circuits();
+    const action = cards['action/set-circuit-program'];
+    const offered = () => action.autocomplete.listener('', { device: second });
+    expect((await offered()).map(({ id }) => id)).toEqual(OFFERED);
+    await poll('holiday');
+    await second.__listeners.get(PROGRAM)('holiday');
+    await expect(second.__listeners.get(PROGRAM)('normal')).rejects.toThrow(en.flow.program_holiday_running);
+    await expect(action.run({ device: second, program: { id: 'reduced', name: 'Reduced' } })).rejects.toThrow(en.flow.program_holiday_running);
+    expect((await offered()).map(({ id }) => id)).toEqual(['comfort']);
+    expect(await cards['condition/circuit-program-is'].run({ device: second, program: { id: 'holiday', name: 'Holiday' } })).toBe(true);
+
+    for (const command of Object.values(dump.data.find((feature) => feature.feature === COMFORT).commands)) command.isExecutable = false;
+    await poll('holiday');
+    expect(await offered()).toEqual([{ id: 'none', name: en.flow.program_holiday_running }]);
+    expect(client.executeCommand).not.toHaveBeenCalled();
+  });
+
+  test('comfort during the holiday program shows as comfort until normal ends it', async () => {
+    const {
+      client, dump, devices: [, second], steps, poll, triggered,
+    } = await circuits();
+    await poll('holiday');
+    steps.length = 0;
+    await second.writeCapability(PROGRAM, 'comfort');
+    expect(steps).toEqual(['comfort', OFFERED]);
+    setValue(dump, COMFORT, 'active', true);
+    expect(await poll('holiday')).toEqual([]);
+    await second.writeCapability(PROGRAM, 'normal');
+    expect(steps).toEqual([[...OFFERED, 'holiday'], 'holiday']);
+    expect(sent(client)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'deactivate', {}]]);
+    expect(triggered().map(([, program]) => program)).toEqual(['holiday', 'comfort', 'holiday']);
+  });
+
+  test('with comfort as the active program, normal ends it and the next poll shows the holiday program again', async () => {
+    const {
+      client, dump, devices: [, second], steps, poll, triggered,
+    } = await circuits();
+    await poll('holiday');
+    await second.writeCapability(PROGRAM, 'comfort');
+    setValue(dump, COMFORT, 'active', true);
+    expect(await poll('comfortHeating')).toEqual([]);
+    await second.writeCapability(PROGRAM, 'normal');
+    expect(steps).toEqual([]);
+    expect(second.getCapabilityValue(PROGRAM)).toBe('comfort');
+    setValue(dump, COMFORT, 'active', false);
+    expect(await poll('holiday')).toEqual([[...OFFERED, 'holiday'], 'holiday']);
+    expect(sent(client)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'deactivate', {}]]);
+    expect(triggered().map(([, program]) => program)).toEqual(['holiday', 'comfort', 'holiday']);
+  });
+
+  test('comfort or eco on that cannot be ended: the Flow action offers no other program, and says that the change is not possible now', async () => {
+    const path = (program) => `heating.circuits.1.operating.programs.${program}`;
+    for (const [running, other] of [['comfort', 'eco'], ['eco', 'comfort']]) {
+      const state = (canEnd) => (dump) => {
+        const set = (program, on, activate, deactivate) => {
+          const feature = dump.data.find((item) => item.feature === path(program));
+          feature.properties.active.value = on;
+          feature.commands.activate.isExecutable = activate;
+          feature.commands.deactivate.isExecutable = deactivate;
+        };
+        active(dump, running);
+        set(running, true, false, canEnd);
+        set(other, false, true, false);
+      };
+      const {
+        client, cards, dump, devices: [, second], poll,
+      } = await twoCircuits(FORCED_MODES, { change: state(false) });
+      const action = cards['action/set-circuit-program'];
+      const offered = () => action.autocomplete.listener('', { device: second });
+      expect(second.getCapabilityValue(PROGRAM)).toBe(running);
+      expect(await offered()).toEqual([{ id: 'none', name: en.flow.command_not_executable }]);
+      await expect(action.run({ device: second, program: { id: other, name: other } })).rejects.toThrow(en.flow.command_not_executable);
+      expect(client.executeCommand).not.toHaveBeenCalled();
+      state(true)(dump);
+      await poll();
+      expect((await offered()).map(({ id }) => id)).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    }
+  });
+
+  test('right after a switch from Homey, before a poll, every program stays offered', async () => {
+    // Comfort and eco as the device reports them while both are off
+    const bothOff = (dump) => {
+      active(dump, 'normal');
+      for (const program of ['comfort', 'eco']) {
+        const feature = dump.data.find((item) => item.feature === `heating.circuits.1.operating.programs.${program}`);
+        feature.properties.active.value = false;
+        feature.commands.activate.isExecutable = true;
+        feature.commands.deactivate.isExecutable = false;
+      }
+    };
+    const {
+      client, cards, dump, devices: [, second], poll,
+    } = await twoCircuits(FORCED_MODES, { change: bothOff });
+    const action = cards['action/set-circuit-program'];
+    const offered = async () => (await action.autocomplete.listener('', { device: second })).map(({ id }) => id);
+    for (const program of ['comfort', 'eco']) {
+      await action.run({ device: second, program: { id: program, name: program } });
+      expect(second.getCapabilityValue(PROGRAM)).toBe(program);
+      expect(await offered()).toEqual(['normal', 'reduced', 'comfort', 'eco']);
+    }
+    await action.run({ device: second, program: { id: 'normal', name: 'Normal' } });
+    expect(sent(client).map(([path, command]) => [path.split('.').pop(), command]))
+      .toEqual([['comfort', 'activate'], ['comfort', 'deactivate'], ['eco', 'activate'], ['eco', 'deactivate']]);
+    // A poll that says comfort is on and can be switched neither off nor on
+    const comfort = dump.data.find((item) => item.feature === 'heating.circuits.1.operating.programs.comfort');
+    comfort.properties.active.value = true;
+    comfort.commands.activate.isExecutable = false;
+    await poll();
+    expect(await offered()).toEqual(['none']);
+  });
+
+  test('comfort the heating does not take during the holiday program is reported, with what runs instead', async () => {
+    const { setup, devices: [, second], poll } = await circuits();
+    let now = Date.parse('2026-11-26T12:00:00Z');
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    await poll('holiday');
+    await second.writeCapability(PROGRAM, 'comfort');
+    for (let i = 0; i < 2; i++) {
+      now += 2 * 60 * 1000;
+      await poll('holiday');
+    }
+    expect(second.getCapabilityValue(PROGRAM)).toBe('holiday');
+    expect(setup.homey.notifications.createNotification).toHaveBeenCalledTimes(1);
+    expect(second.setWarning).toHaveBeenCalledWith(expect.stringMatching(/Comfort.*Holiday|Holiday.*Comfort/));
+    jest.restoreAllMocks();
   });
 });
 

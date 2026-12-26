@@ -15,6 +15,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { RUNNING_ONLY } = require('../drivers/vicare/config/program');
+
 const ROOT = path.join(__dirname, '..');
 const OUTPUT = path.join(ROOT, 'docs/SUPPORTED-VALUES.md');
 const MATRIX_DIR = path.join(ROOT, 'drivers/vicare/__tests__');
@@ -24,6 +26,10 @@ const REPOSITORY = 'https://github.com/pelleros/se.forint.pelle.viessmann';
 const NOT_VALUES = new Set(['button.refreshFeatures']);
 // Values every device gets that say nothing about the model
 const ALWAYS = new Set(['alarm_problem']);
+
+// Programs a model shows only while they run (standby, holiday, ...): whether one ran when its
+// fixture was read says nothing about the model
+const ONLY_WHILE_RUNNING = { 'thermostat_mode.heatingProgram': RUNNING_ONLY.map(({ id }) => id) };
 
 const MODEL_NAMES = {
   vitocal_222: 'Vitocal 222',
@@ -102,7 +108,8 @@ const anchor = (text) => text.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(
 function valueText(capability, deviceOptions, configured) {
   const options = { ...configured[capability], ...deviceOptions[capability] };
   if (!options.title?.en) throw new Error(`No title for ${capability}`);
-  const choices = (options.values || []).map((value) => value.title?.en || value.id);
+  const choices = (options.values || []).filter((value) => !ONLY_WHILE_RUNNING[capability]?.includes(value.id))
+    .map((value) => value.title?.en || value.id);
   const hidden = options.uiComponent === null ? ' ¹' : '';
   return `${options.title.en}${choices.length > 0 ? `: ${choices.join(', ')}` : ''}${hidden}`;
 }

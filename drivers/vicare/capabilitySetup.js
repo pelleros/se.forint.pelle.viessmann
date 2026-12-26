@@ -250,37 +250,67 @@ function optionsTook(shown, wanted) {
 }
 
 /**
- * Whether options that follow the commands the device can run now (a derived capability's
- * `followsCommands`, such as the program picker's `setable`) differ from the current ones.
- * Pure.
- * @param {string[] | undefined} keys the options that follow the commands
- * @param {Record<string, any>} current the capability's options now
- * @param {Record<string, any>} wanted its options for the device's last commands
+ * Whether an option Homey shows has the content wanted: lists entry by entry, objects by the keys
+ * wanted, in any order (keys Homey may add count for nothing). Pure.
+ * @param {any} shown
+ * @param {any} wanted
  * @returns {boolean}
  */
-function commandOptionsChanged(keys, current, wanted) {
-  return (keys || []).some((key) => key in wanted && current[key] !== wanted[key]);
+function hasContent(shown, wanted) {
+  if (Array.isArray(wanted)) {
+    return Array.isArray(shown) && shown.length === wanted.length && wanted.every((entry, index) => hasContent(shown[index], entry));
+  }
+  if (wanted === null || typeof wanted !== 'object') return shown === wanted;
+  return shown !== null && typeof shown === 'object' && Object.keys(wanted).every((key) => hasContent(shown[key], wanted[key]));
 }
 
 /**
- * Sets the options of capabilities whose options follow the commands the device can run now
- * again, after a response changed them (only then: setting options is expensive). Never throws:
- * a failure is logged and the poll goes on.
+ * Whether options that follow the device (a derived capability's `followsCommands`: the program
+ * picker's `setable`, by the commands that can run now, and `values`, by the program shown too)
+ * differ from the current ones, by their content. Pure.
+ * @param {string[] | undefined} keys the options that follow the device
+ * @param {Record<string, any>} current the capability's options now
+ * @param {Record<string, any>} wanted its options for the device's last commands and value
+ * @returns {boolean}
+ */
+function commandOptionsChanged(keys, current, wanted) {
+  return (keys || []).some((key) => key in wanted && !hasContent(current[key], wanted[key]));
+}
+
+/**
+ * Sets a capability's options again when the ones that follow the device changed (only then:
+ * setting options is expensive), from its last commands and the value it shows. With `nextValue`,
+ * the options also have what that value needs: called with it before the value is shown, and
+ * without it afterwards, an entry a value needs is there before the value and goes away after it.
+ * Never throws: a failure is logged, and the next poll sets them.
+ * @param {any} device the ViessmannDevice
+ * @param {string} capabilityName
+ * @param {any} [nextValue] the value the capability is about to show
+ */
+async function followOptions(device, capabilityName, nextValue = undefined) {
+  const derived = featureMapper.derivedByName(capabilityName);
+  if (!derived?.followsCommands) return;
+  try {
+    const wanted = featureMapper.optionsFor(capabilityName, derived.sources[0], device._constraints, { ...device.deviceContext(), nextValue });
+    if (commandOptionsChanged(derived.followsCommands, capabilityOptionsOf(device, capabilityName) || {}, wanted)) {
+      await device.setCapabilityOptions(capabilityName, wanted);
+    }
+  } catch (error) {
+    device.error(`Could not update the options of ${capabilityName}:`, error);
+  }
+}
+
+/**
+ * Sets the options that follow the device again, on every capability that has some, after a
+ * response brought new commands (followOptions). Never throws: a failure is logged and the poll
+ * goes on.
  * @param {any} device the ViessmannDevice
  */
 async function followCommandOptions(device) {
   try {
-    const context = device.deviceContext();
-    for (const capabilityName of device.getCapabilities()) {
-      const derived = featureMapper.derivedByName(capabilityName);
-      if (!derived?.followsCommands) continue;
-      const wanted = featureMapper.optionsFor(capabilityName, derived.sources[0], device._constraints, context);
-      if (commandOptionsChanged(derived.followsCommands, capabilityOptionsOf(device, capabilityName) || {}, wanted)) {
-        await device.setCapabilityOptions(capabilityName, wanted);
-      }
-    }
+    for (const capabilityName of device.getCapabilities()) await followOptions(device, capabilityName);
   } catch (error) {
-    device.error('Could not update the options that follow the commands:', error);
+    device.error('Could not update the options that follow the device:', error);
   }
 }
 
@@ -379,6 +409,7 @@ module.exports = {
   optionsDiffer,
   initializeCapabilities,
   updateCapabilityOptions,
+  followOptions,
   followCommandOptions,
   commandOptionsChanged,
   capabilityOptionsOf,

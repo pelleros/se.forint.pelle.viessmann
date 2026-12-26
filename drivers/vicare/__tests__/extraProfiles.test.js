@@ -127,8 +127,8 @@ describe('heating circuit', () => {
       return valuesFor('circuit', context, response, readings(response)).get('thermostat_mode.heatingProgram');
     };
     expect(program('1')).toEqual({ value: 'eco', gone: false });
-    // Circuit 0's eco is off: another program (standby) runs there
-    expect(program('0')).toEqual({ value: null, gone: false });
+    // Circuit 0's eco is off: standby runs there
+    expect(program('0')).toEqual({ value: 'standby', gone: false });
   });
 
   test('writes go through the configured thermostat; the room temperature cannot be written', () => {

@@ -26,6 +26,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | forced normal / forced reduced (operating modes) | tile, Flow | Erzwungen normal / Erzwungen reduziert | Dagwerking / Nachtwerking | Normal forcé / Réduit forcé | Tvingad normal / Tvingad sänkt | Wymuszony normalny / Wymuszony zredukowany |
 | standby | tile | Standby | Stand-by | Veille | Standby | Czuwanie ¹ |
 | program: normal, reduced, comfort, eco | tile, Flow | Normal, Reduziert, Komfort, Eco | Normaal, Verlaagd, Comfort, Eco | Normal, Réduit, Confort, Éco | Normal, Sänkt, Komfortdrift, Spardrift | Normalny, Zredukowany, Komfortowy, Eko ¹ |
+| program shown while it runs: holiday, holiday at home, other program (and standby, as above) | tile, Flow | Urlaub, Urlaub zu Hause ¹, Anderes Programm | Vakantie, Vakantie thuis ¹, Ander programma | Vacances, Vacances à la maison ¹, Autre programme | Semester, Semester hemma ¹, Annat program | Wakacje, Wakacje w domu ¹, Inny program |
 | hot water mode: eco, comfort (on heat pumps efficient and efficientWithMinComfort, which ViCare calls the same) | tile, Flow | Eco, Komfort | Eco, Comfort | Éco, Confort | Spardrift, Komfortdrift | Eko, Komfortowy |
 | holiday program | tile, Flow | Urlaubsprogramm | vakantieprogramma | programme vacances | semesterprogram | program wakacyjny |
 | set point | tile, Flow | Solltemperatur, Sollwert | gewenste temperatuur | consigne | börvärde | temperatura wymagana |

@@ -55,9 +55,9 @@ optional devices. You don't need them unless one of these fits:
   such as Google Home or Amazon Alexa. It has the circuit's set point, heat/off (cool and auto only where the circuit can cool)
   and the room temperature where the circuit has a room sensor. It also has the circuit's own
   operating mode (every mode the circuit offers, such as forced normal and forced reduced) and its
-  program (normal, reduced, comfort, eco, as far as the circuit has them), with Flow cards to set
-  them, check them and react when they change. With two or more circuits, add one for each to set
-  them separately.
+  program (normal, reduced, comfort, eco, as far as the circuit has them, and holiday, standby or
+  another program while one runs), with Flow cards to set them, check them and react when they
+  change. With two or more circuits, add one for each to set them separately.
 - **ViCare – hot water (add-on):** add it if you want to control hot water with voice assistants such
   as Google Home or Amazon Alexa:
   it appears as a thermostat with the hot water set point and temperature, and heat/off where your
@@ -191,6 +191,21 @@ system is in a mode that overrides the setting, or when Viessmann does not pass 
 
 **Fix:** check the setting in the ViCare app and try again. The message goes away when the value
 shows up, or after a few hours.
+
+### The program shows Holiday, Standby or Other program, and Normal or Reduced cannot be chosen
+
+**Cause:** the heating system runs that program now, and the app shows it while it does. Normal and
+Reduced are not switched on directly: they follow your heating system's time program, which waits
+until the other program has ended.
+
+**Fix:**
+
+- **Holiday:** end the holiday program in the ViCare app or with the Flow card *End holiday program*,
+  or wait until it ends.
+- **Standby:** check the operating mode. In standby or with hot water only, the heating circuit does
+  not heat; choose a mode with heating. The time program then decides when Normal and Reduced run.
+- **Other program:** the heating system runs a program the app has no name for. The ViCare app shows
+  which one, and Normal and Reduced come back when it ends.
 
 ### A heating set point you change from Homey goes back after a few minutes
 

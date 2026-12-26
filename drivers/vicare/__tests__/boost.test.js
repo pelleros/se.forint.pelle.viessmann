@@ -1383,6 +1383,40 @@ describe('a program switch that stopped halfway', () => {
     expect(other.device.log).toHaveBeenCalledWith('The program was changed in the meantime, leaving it as it is');
   });
 
+  describe('while another program runs by then (holiday, standby, ...)', () => {
+    // What the device lets the app switch on now, as the poll that shows the program says
+    const canSwitchOn = (device, comfort, eco) => {
+      for (const [path, isExecutable] of [[COMFORT, comfort], [ECO, eco]]) {
+        device._commands[path] = { ...device._commands[path], activate: { ...device._commands[path].activate, isExecutable } };
+      }
+    };
+
+    test.each(['holiday', 'holidayAtHome', 'standby', 'other'])('%s: a program that cannot be switched on is given up at once, and told', async (program) => {
+      const { device, timers } = await stoppedHalfway(failedOnItsSide());
+      canSwitchOn(device, true, false);
+      await pollShows(device, timers, program);
+      expect(paths(device)).toHaveLength(2);
+      expect(device.getStoreValue(STORE_KEY)).toEqual({});
+      expect(notified(device)).toEqual([expect.stringContaining('did not take the change')]);
+      // Not tried again
+      await later(timers, GIVE_UP_MS);
+      expect(paths(device)).toHaveLength(2);
+      expect(notified(device)).toHaveLength(1);
+      expect(timers.timers.size).toBe(0);
+    });
+
+    test('one that can be switched on is switched on, once', async () => {
+      const { device, timers } = await stoppedHalfway(refused());
+      canSwitchOn(device, true, false);
+      await pollShows(device, timers, 'holiday');
+      expect(paths(device)).toEqual([[COMFORT, 'deactivate'], [ECO, 'activate'], [COMFORT, 'activate']]);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+      await later(timers, GIVE_UP_MS);
+      expect(paths(device)).toHaveLength(3);
+      expect(device.getStoreValue(STORE_KEY)).toEqual({});
+    });
+  });
+
   test('a retry before the next poll sends only the step that is missing', async () => {
     const { device } = await stoppedHalfway(failedOnItsSide());
     await device.writeCapability(PROGRAM, 'eco');

@@ -37,7 +37,9 @@
 //                   but did not start the other (capabilityWrites.js → partlyWritten). Once a poll
 //                   shows the device between programs, the switch is finished when the step that
 //                   failed is worth trying again (worthRetrying), else the previous program comes
-//                   back; a program shown by then is left as it is
+//                   back; comfort or eco shown by then is left as it is. While another program
+//                   runs (holiday, standby, ...), it is given up when the device cannot switch
+//                   the program on
 //
 // What has to be restored is kept in the store (key `boostRestores`) before the change is
 // sent, so a restart of Homey or the app does not lose it: on start, every pending restore is
@@ -80,6 +82,7 @@ const { userError, isUserError } = require('./userErrors');
 const { checkWrite, limitedWrite } = require('./writeLimits');
 const { WRITE_CHECK_AFTER } = require('./writeChecks');
 const { shownIsCurrent } = require('./echoGuard');
+const { runningOnly, choosablePrograms } = require('./config/program');
 const heatingCurve = require('./heatingCurve');
 
 const STORE_KEY = 'boostRestores';
@@ -137,13 +140,13 @@ function mayHaveTakenEffect(error) {
 
 /**
  * Whether a restore that failed with this error is worth trying again: not when Viessmann
- * refused it (HTTP 4xx, except a login that needs Repair, a timeout and too many requests) or
- * it is no valid command for the device. Pure.
+ * refused it (HTTP 4xx, except a login that needs Repair, a timeout and too many requests), it
+ * is no valid command for the device, or the restore itself says so (`final`). Pure.
  * @param {any} error
  * @returns {boolean}
  */
 function worthRetrying(error) {
-  if (INVALID_COMMAND.has(error?.code)) return false;
+  if (error?.final === true || INVALID_COMMAND.has(error?.code)) return false;
   if (error?.authenticationFailed || error?.cause?.authenticationFailed) return true;
   const status = error?.status;
   return !(typeof status === 'number' && status >= 400 && status < 500 && ![401, 408, 429].includes(status));
@@ -168,6 +171,7 @@ function retryDelay(attempts, error) {
  *   executeCommand: (path: string, capability: any, value: any, options?: { restoring?: boolean }) => Promise<any>,
  *   writeCapability?: (capabilityName: string, value: any, options?: { restoring?: boolean, shownMayBeBehind?: boolean }) => Promise<any>,
  *   checkOperatingMode?: (path: string, mode: any) => void,
+ *   deviceContext?: () => import('./config/types').DeviceContext,
  *   hasCapability?: (capabilityName: string) => boolean,
  *   log: (...args: any[]) => void,
  *   homey: { setTimeout: (fn: () => void, ms: number) => any, clearTimeout: (timer: any) => void,
@@ -298,7 +302,13 @@ const UNDO = {
         : 'The program was changed in the meantime, leaving it as it is');
       return;
     }
-    const target = restore.finish ? restore.boosted : restore.previous;
+    const target = /** @type {string} */ (restore.finish ? restore.boosted : restore.previous);
+    // Another program runs, for days perhaps: no use asking again and again for one the device
+    // says it cannot switch on meanwhile
+    if (runningOnly(current) && !choosablePrograms(device.deviceContext?.() ?? {}).includes(target)) {
+      device.log(`The program ${current} runs and ${target} cannot be switched on now`);
+      throw Object.assign(userError(device, 'command_not_executable'), { final: true });
+    }
     device.log(restore.finish ? `Finishing the program switch to ${target}` : `Switching back to the program ${target}`);
     await device.writeCapability?.(PROGRAM, target, { restoring: true, shownMayBeBehind: false });
   },

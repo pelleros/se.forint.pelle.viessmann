@@ -18,6 +18,7 @@ const { FEATURES, DERIVED } = require('../config');
 const {
   FLOW_CONDITIONS, FLOW_ACTIONS, FLOW_TRIGGERS, EXTRA_FLOW_CARDS,
 } = require('../flowCards');
+const { PROGRAMS, RUNNING_ONLY } = require('../config/program');
 const { profileOf } = require('../extraProfiles');
 const { EXTRA_DRIVERS } = require('../extraPairing');
 
@@ -78,6 +79,17 @@ test.each(composes)('the compose file of %s has only conditions, actions and tri
 
 test('the ViCare driver and the heating circuit have Flow cards of their own', () => {
   expect(composes.map(([driver]) => driver).sort()).toEqual(['heating-circuit', 'vicare']);
+});
+
+test.each([['vicare', 'heating-program-changed'], ['heating-circuit', 'circuit-program-changed']])('the hint of %s %s names every program a Flow can get, in every language', (driver, id) => {
+  const { hint } = composeOf(driver).triggers.find((card) => card.id === id);
+  expect(Object.keys(hint).sort()).toEqual(LANGUAGES);
+  const ids = [...PROGRAMS, ...RUNNING_ONLY].map((program) => program.id);
+  for (const [language, text] of Object.entries(hint)) {
+    // The ids themselves, without what a text explains in parentheses
+    const named = text.replace(/\([^)]*\)/g, '').split(/[^A-Za-z]+/).filter((word) => ids.includes(word));
+    expect({ language, named }).toEqual({ language, named: ids });
+  }
 });
 
 describe.each(cards)('%s', (name, driver, group, card) => {

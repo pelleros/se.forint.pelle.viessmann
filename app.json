@@ -298,12 +298,12 @@
           }
         ],
         "hint": {
-          "en": "The program is one of normal, reduced, comfort and eco; Program (text) is the same in your language.",
-          "de": "Das Programm ist normal, reduced, comfort oder eco; Programm (Text) ist dasselbe in deiner Sprache.",
-          "nl": "Het programma is normal, reduced, comfort of eco; Programma (tekst) is hetzelfde in je taal.",
-          "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
-          "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
-          "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
+          "en": "The program is one of normal, reduced, comfort, eco, holiday, holidayAtHome, standby and other (any other program); Program (text) is the same in your language.",
+          "de": "Das Programm ist normal, reduced, comfort, eco, holiday, holidayAtHome, standby oder other (jedes andere Programm); Programm (Text) ist dasselbe in deiner Sprache.",
+          "nl": "Het programma is normal, reduced, comfort, eco, holiday, holidayAtHome, standby of other (elk ander programma); Programma (tekst) is hetzelfde in je taal.",
+          "fr": "Le programme est normal, reduced, comfort, eco, holiday, holidayAtHome, standby ou other (tout autre programme) ; Programme (texte) est le même dans votre langue.",
+          "sv": "Programmet är normal, reduced, comfort, eco, holiday, holidayAtHome, standby eller other (alla andra program); Program (text) är detsamma på ditt språk.",
+          "pl": "Program to jedna z wartości: normal, reduced, comfort, eco, holiday, holidayAtHome, standby lub other (każdy inny program); Program (tekst) to ten sam program w twoim języku."
         }
       },
       {
@@ -1219,12 +1219,12 @@
           }
         ],
         "hint": {
-          "en": "The program is one of normal, reduced, comfort and eco; Program (text) is the same in your language.",
-          "de": "Das Programm ist normal, reduced, comfort oder eco; Programm (Text) ist dasselbe in deiner Sprache.",
-          "nl": "Het programma is normal, reduced, comfort of eco; Programma (tekst) is hetzelfde in je taal.",
-          "fr": "Le programme est normal, reduced, comfort ou eco ; Programme (texte) est le même dans votre langue.",
-          "sv": "Programmet är normal, reduced, comfort eller eco; Program (text) är detsamma på ditt språk.",
-          "pl": "Program to jedna z wartości: normal, reduced, comfort lub eco; Program (tekst) to ten sam program w twoim języku."
+          "en": "The program is one of normal, reduced, comfort, eco, holiday, holidayAtHome, standby and other (any other program); Program (text) is the same in your language.",
+          "de": "Das Programm ist normal, reduced, comfort, eco, holiday, holidayAtHome, standby oder other (jedes andere Programm); Programm (Text) ist dasselbe in deiner Sprache.",
+          "nl": "Het programma is normal, reduced, comfort, eco, holiday, holidayAtHome, standby of other (elk ander programma); Programma (tekst) is hetzelfde in je taal.",
+          "fr": "Le programme est normal, reduced, comfort, eco, holiday, holidayAtHome, standby ou other (tout autre programme) ; Programme (texte) est le même dans votre langue.",
+          "sv": "Programmet är normal, reduced, comfort, eco, holiday, holidayAtHome, standby eller other (alla andra program); Program (text) är detsamma på ditt språk.",
+          "pl": "Program to jedna z wartości: normal, reduced, comfort, eco, holiday, holidayAtHome, standby lub other (każdy inny program); Program (tekst) to ten sam program w twoim języku."
         }
       },
       {

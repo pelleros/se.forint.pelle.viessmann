@@ -35,6 +35,7 @@ const { featureMapper } = require('./featureMapper');
 const { recordFeatures } = require('./featureCards');
 const { fireValueTriggers, valueTitle } = require('./flowHandlers');
 const { addNewFeatures, addInferredRoles } = require('./deviceMetadata');
+const { followOptions } = require('./capabilitySetup');
 const { applyingPoll, fireAfterPoll } = require('./pollTriggers');
 
 /**
@@ -135,9 +136,10 @@ async function applyFeaturesResponse(device, rawResponse, extendedResponse, { tr
 
 /**
  * Shows a value on a capability the device has, as the capability shows it (after its value
- * mapping). When that changed, it tells the temporary changes (boost.js) and fires the triggers:
- * the cards with a kind (flowHandlers.js) and the capability's own trigger card, during a poll
- * after all of the poll's values. A failure is logged.
+ * mapping), with the options the value needs in place before it (the program picker's entry for a
+ * program it only has while it runs). When that changed, it tells the temporary changes (boost.js)
+ * and fires the triggers: the cards with a kind (flowHandlers.js) and the capability's own trigger
+ * card, during a poll after all of the poll's values. A failure is logged.
  * @param {any} device the ViessmannDevice
  * @param {string} capabilityName
  * @param {any} value
@@ -154,7 +156,10 @@ async function showValue(device, capabilityName, value, { trigger = true } = {})
     const currentValue = device.getCapabilityValue(capabilityName);
     const displayed = featureMapper.displayValue(capabilityName, value);
     if (currentValue === displayed) return;
+    const optionsFollow = featureMapper.derivedByName(capabilityName)?.followsCommands !== undefined;
+    if (optionsFollow) await followOptions(device, capabilityName, displayed);
     await device.setCapabilityValue(capabilityName, displayed);
+    if (optionsFollow) await followOptions(device, capabilityName);
     await device._boosts?.valueChanged(capabilityName, displayed);
     if (!trigger) return;
     // During a poll, after all of its values (pollTriggers.js)

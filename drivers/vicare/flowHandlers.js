@@ -158,6 +158,20 @@ function compareNumber(value, comparison, limit) {
 const NOTHING_TO_CHOOSE = 'none';
 
 /**
+ * The user's text for that choice: why the device has no value it can be set to now (the derived
+ * capability's `noChoice`), or that an entry must be chosen once it has some again.
+ * @param {any} device
+ * @param {string} capabilityName
+ * @returns {Error & { code: string }}
+ */
+function nothingToChoose(device, capabilityName) {
+  const derived = featureMapper.derivedByName(capabilityName);
+  const context = device.deviceContext();
+  if (derived?.choices && derived.choices(context).length > 0) return userError(device, 'choose_from_list');
+  return userError(device, derived?.noChoice?.(context) ?? 'no_program_to_choose');
+}
+
+/**
  * The values of the card's capability on the device (an enum, such as its operating modes) as
  * autocomplete choices, titled in Homey's language and filtered by what the user typed. With
  * `choosable` (an action), only the values the device can be set to now (a derived capability's
@@ -179,7 +193,7 @@ function capabilityChoices(device, capabilityName, query, { choosable = false } 
   if (derived?.choices && device && values.length > 0) {
     const allowed = derived.choices(device.deviceContext());
     values = values.filter((/** @type {{ id: string }} */ value) => allowed.includes(value.id));
-    if (values.length === 0) return [{ id: NOTHING_TO_CHOOSE, name: userError(device, 'no_program_to_choose').message }];
+    if (values.length === 0) return [{ id: NOTHING_TO_CHOOSE, name: nothingToChoose(device, capabilityName).message }];
   }
   const language = device?.homeyLanguage?.() || 'en';
   const search = String(query || '').toLowerCase();
@@ -267,7 +281,7 @@ const ACTIONS = {
   // Writes the capability value chosen in the card's `argument` (an autocomplete of the device's values)
   chooseValue: async (args, mapping) => {
     const id = chosenId(args, mapping);
-    if (mapping.choosable && id === NOTHING_TO_CHOOSE) throw userError(args.device, 'no_program_to_choose');
+    if (mapping.choosable && id === NOTHING_TO_CHOOSE) throw nothingToChoose(args.device, /** @type {string} */ (mapping.capability));
     await args.device.writeCapability(mapping.capability, id);
   },
   startHoliday: (args) => holiday.startHoliday(args.device, args.start, args.end),

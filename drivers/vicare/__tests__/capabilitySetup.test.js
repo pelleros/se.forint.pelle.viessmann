@@ -243,3 +243,16 @@ test('options that follow the commands are set again only when one of them chang
   expect(commandOptionsChanged(['setable'], {}, {})).toBe(false);
   expect(commandOptionsChanged(undefined, {}, { setable: true })).toBe(false);
 });
+
+test('a list among them is compared by its content', () => {
+  const entry = (id, title = { en: id, sv: id }) => ({ id, title });
+  const changed = (shown, wanted) => commandOptionsChanged(['setable', 'values'], { setable: true, values: shown }, { setable: true, values: wanted });
+  expect(changed([entry('normal'), entry('eco')], [entry('normal'), entry('eco')])).toBe(false);
+  // As Homey may give them back: keys in another order, and more of them
+  expect(changed([{ title: { sv: 'eco', en: 'eco' }, id: 'eco', extra: 1 }], [entry('eco')])).toBe(false);
+  expect(changed([entry('normal')], [entry('normal'), entry('eco')])).toBe(true);
+  expect(changed([entry('normal'), entry('eco')], [entry('normal')])).toBe(true);
+  expect(changed([entry('eco'), entry('normal')], [entry('normal'), entry('eco')])).toBe(true);
+  expect(changed([entry('eco', { en: 'Eco' })], [entry('eco', { en: 'Eco', sv: 'Spar' })])).toBe(true);
+  for (const none of [undefined, null, 'eco', [null], ['eco']]) expect(changed(none, [entry('eco')])).toBe(true);
+});

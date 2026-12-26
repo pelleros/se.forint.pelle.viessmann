@@ -206,6 +206,7 @@ class ExtraDevice extends OAuth2Device {
       operatingModes: this._operatingModes,
       language: this.homeyLanguage(),
       ownHistory: this._ownHistory === true,
+      currentValue: (name) => (this.hasCapability(name) ? this.getCapabilityValue(name) : undefined),
     };
   }
 
@@ -308,20 +309,24 @@ class ExtraDevice extends OAuth2Device {
     return false;
   }
 
-  // Options that follow the commands the Viessmann device can run now (the program picker's
-  // `setable`), set again after a poll that changed them; a failure is logged
+  // Options that follow the Viessmann device (the program picker's `setable` and `values`), set
+  // again after a poll that changed them
   async followCommandOptions() {
-    const context = this.extraContext();
-    const options = profiles.optionsFor(this.kind, context);
-    for (const { name, source } of profiles.profileOf(this.kind, context)) {
-      const keys = source ? featureMapper.derivedByName(source)?.followsCommands : undefined;
-      if (!this.hasCapability(name)) continue;
-      if (!keys || !options[name]) continue;
-      try {
-        if (commandOptionsChanged(keys, capabilityOptionsOf(this, name) || {}, options[name])) await this.setCapabilityOptions(name, options[name]);
-      } catch (error) {
-        this.error(`Could not update the options of ${name}:`, error);
-      }
+    for (const name of this.getCapabilities()) await this.followOptions(name);
+  }
+
+  // The same for one capability, as on the ViCare device (capabilitySetup.js → followOptions):
+  // with `nextValue` before the device shows it, without it afterwards; a failure is logged
+  async followOptions(name, nextValue = undefined) {
+    const context = { ...this.extraContext(), nextValue };
+    const { source } = profiles.profileOf(this.kind, context).find((capability) => capability.name === name) || {};
+    const keys = source ? featureMapper.derivedByName(source)?.followsCommands : undefined;
+    if (!keys) return;
+    try {
+      const wanted = profiles.optionsFor(this.kind, context)[name];
+      if (wanted && commandOptionsChanged(keys, capabilityOptionsOf(this, name) || {}, wanted)) await this.setCapabilityOptions(name, wanted);
+    } catch (error) {
+      this.error(`Could not update the options of ${name}:`, error);
     }
   }
 
@@ -495,14 +500,17 @@ class ExtraDevice extends OAuth2Device {
     }
   }
 
-  // Shows a value on one of the device's own capabilities and fires its trigger cards when it
-  // changed (its driver's cards with a kind, flowHandlers.js); a failure is logged
+  // Shows a value on one of the device's own capabilities, with the options it needs in place
+  // before it (followOptions), and fires its trigger cards when it changed (its driver's cards with
+  // a kind, flowHandlers.js); a failure is logged
   async showValue(name, value) {
     try {
       if (!this.hasCapability(name)) return;
       const previous = this.getCapabilityValue(name);
       if (previous === value) return;
+      await this.followOptions(name, value);
       await this.setValueWithOptions(name, value);
+      await this.followOptions(name);
       // During a poll, after all of its values (pollTriggers.js)
       await fireAfterPoll(() => fireValueTriggers(this, name, value, previous));
     } catch (error) {
@@ -527,7 +535,7 @@ class ExtraDevice extends OAuth2Device {
     const shown = refused ? undefined : this.getCapabilityValue(name);
     if (!refused && sameValue(shown, value)) return;
     const problem = refused ? `refused ${value}` : `shows ${shown} instead of ${value}`;
-    const options = profiles.optionsFor(this.kind, this.extraContext())[name];
+    const options = profiles.optionsFor(this.kind, { ...this.extraContext(), nextValue: value })[name];
     if (this._optionsRetried.has(name) || !options) {
       this.error(`[options] Homey ${problem} for ${name}`);
       if (refused) throw refused;

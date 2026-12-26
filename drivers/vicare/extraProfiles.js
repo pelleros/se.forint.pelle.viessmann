@@ -60,6 +60,9 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  * @property {Record<string, any>} [commandMetadata]
  * @property {{ id: string }[]} [operatingModes] the heating circuit's operating modes
  * @property {string} [language]
+ * @property {(name: string) => any} [currentValue] the value the device shows on a capability
+ * @property {any} [nextValue] the value a capability is about to show, which its options must
+ *   have before it does (a program the picker only has while it runs)
  * @property {boolean} [ownHistory] the device keeps the history (Insights) of its temperatures
  *   itself: no ViCare device shows them (keepsOwnHistory)
  */
@@ -202,7 +205,11 @@ function hotWaterModes(context) {
 function sourceOptions(source, context) {
   const path = featureMapper.commandTarget(source, context.features)?.path || '';
   return featureMapper.optionsFor(source, path, context.constraints, {
-    operatingModes: context.operatingModes, commandMetadata: context.commandMetadata, features: context.features,
+    operatingModes: context.operatingModes,
+    commandMetadata: context.commandMetadata,
+    features: context.features,
+    currentValue: context.currentValue,
+    nextValue: context.nextValue,
   });
 }
 
@@ -276,7 +283,8 @@ const CONFIGURED = {
       // The ViCare device's program picker, with the circuit's own programs: the active program,
       // and each program's own feature, which a switch writes to and which shows whether comfort
       // or eco is on. They are polled with the rest (no extra call): which of a program's
-      // commands can run depends on the program running
+      // commands can run depends on the program running. The picker has the same name as its
+      // source, so its options read the program the device shows (config/program.js)
       name: 'thermostat_mode.heatingProgram',
       source: 'thermostat_mode.heatingProgram',
       paths: [PATHS.HEATING_CIRCUIT_0_PROGRAM, ...PROGRAMS.flatMap((program) => program.paths)],

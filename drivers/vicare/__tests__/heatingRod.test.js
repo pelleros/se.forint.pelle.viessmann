@@ -136,6 +136,42 @@ describe('the runtime', () => {
     expect(follow(runningRod(), time('10:10:30'), { levels: seconds(1540, 500), at: time('10:10:00') })).toBe(true);
   });
 
+  test('a rod that has stopped and starts again runs from the next report, also a partial one', () => {
+    const rod = runningRod();
+    expect(follow(rod, time('10:10:30'), { levels: seconds(1400, 500), at: time('10:10:00') })).toBe(false);
+    expect(follow(rod, time('10:15:30'), { levels: seconds(1460, 500), at: time('10:15:00') })).toBe(true);
+    // Known to run again, so the next partial report is a stop
+    expect(follow(rod, time('10:20:30'), { levels: seconds(1520, 500), at: time('10:20:00') })).toBe(false);
+  });
+
+  test('a partial report after an unknown state stays unknown until a report shows more', () => {
+    const first = () => {
+      const rod = new HeatingRodRuntime();
+      expect(follow(rod, time('10:05:30'), { levels: seconds(1300, 500), at: time('10:05:00') })).toBeNull();
+      return rod;
+    };
+    const afterGap = () => {
+      const rod = runningRod();
+      expect(follow(rod, time('10:35:30'), { levels: seconds(1500, 500), at: time('10:35:00') })).toBeNull();
+      return rod;
+    };
+    for (const [rod, runtime, start] of [[first(), 1300, time('10:05:00')], [afterGap(), 1500, time('10:35:00')]]) {
+      const report = (minutes, added) => follow(rod, start + (minutes + 0.5) * MINUTE, { levels: seconds(runtime + added, 500), at: start + minutes * MINUTE });
+      expect(report(5, 100)).toBeNull();
+      // Not longer than any other report
+      expect(rod.running(start + 5 * MINUTE + HOLD)).toBeNull();
+      expect(rod.running(start + 5 * MINUTE + HOLD + 1)).toBe(false);
+      // The next full interval: running
+      expect(report(10, 400)).toBe(true);
+    }
+  });
+
+  test('a rod that was off for a while before the first response has started with a partial report', () => {
+    const rod = new HeatingRodRuntime();
+    follow(rod, time('10:00:30'), { levels: seconds(1000, 500), at: time('09:50:00'), heard: time('10:00:00') });
+    expect(follow(rod, time('10:02:30'), { levels: seconds(1060, 500), at: time('10:02:00') })).toBe(true);
+  });
+
   test('a rod that starts between two reports runs, although it ran only part of the time', () => {
     const rod = new HeatingRodRuntime();
     follow(rod, time('10:00:30'), { levels: seconds(1000, 500), at: time('06:00:00'), heard: time('10:00:00') });
@@ -203,6 +239,12 @@ describe('the end of hot water charging', () => {
     expect(follow(rod, time('10:10:30'), { levels: seconds(1360, 500), at: time('10:10:00'), ...ended })).toBe(false);
     // Heating the house now
     expect(follow(rod, time('10:15:30'), { levels: seconds(1660, 500), at: time('10:15:00'), ...ended })).toBe(true);
+  });
+
+  test('a rod that starts for the heating soon after the end runs from its first report, also a partial one', () => {
+    const rod = runningRod(charged);
+    expect(follow(rod, time('10:10:30'), { levels: seconds(1360, 500), at: time('10:10:00'), ...ended })).toBe(false);
+    expect(follow(rod, time('10:15:30'), { levels: seconds(1420, 500), at: time('10:15:00'), ...ended })).toBe(true);
   });
 
   test('a report right after the end counts as from before it, when no poll came between', () => {

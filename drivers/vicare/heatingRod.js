@@ -31,8 +31,9 @@
 // A longer runtime says that the rod ran, not that it still does. It counts only when it was
 // reported while the device was followed, so the first response after a start, a gap (a failed
 // poll, an outage) and a counter that went down are only where the next comparison starts. Two
-// signs say that the rod has stopped: a report that adds less than the time since the one before
-// it, and the end of hot water charging, after which only a runtime measured since then counts.
+// signs say that a running rod has stopped: a report that adds less than the time since the one
+// before it, and the end of hot water charging, after which only a runtime measured since then
+// counts.
 //
 // Pure; kept in memory only, so that nothing from before a restart counts.
 
@@ -48,7 +49,8 @@ const MINUTE = 60 * 1000;
 // reports, and room for a late one. A rod that stops right after a report shows as running for at
 // most this long
 const HOLD = 7 * MINUTE;
-// A report that adds this much less than the time since the one before it: the rod has stopped
+// A report that adds this much less than the time since the one before it: the rod ran only part of
+// that time, so it has started or stopped
 const STOPPED = 90 * 1000;
 
 /**
@@ -152,9 +154,11 @@ class HeatingRodRuntime {
     // The runtime can be from before the end of charging: from the report before on, but no longer
     // before the last response than a report takes
     if (chargeEndedAt > Math.max(before.at, before.heardAt - HOLD)) return false;
-    // It ran at the report before too (one that was not overdue), but only part of the time since
-    const ranBefore = before.heardAt - this.changedAt <= HOLD;
-    return !(ranBefore && ran < report.at - before.at - STOPPED);
+    if (ran >= report.at - before.at - STOPPED) return true;
+    // It ran only part of the time: a rod that ran before has stopped, one that was off has
+    // started, and after an unknown state it can be either
+    const ranBefore = this.running(before.heardAt);
+    return ranBefore === null ? null : !ranBefore;
   }
 
   /**

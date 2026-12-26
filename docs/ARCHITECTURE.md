@@ -227,7 +227,7 @@ The mapping between feature responses and capabilities, as pure functions withou
 A runtime says that the rod ran, not that it still does, so:
 
 - the first response after a start only starts the comparison, and so does a counter that went down, a stage that appears or disappears, and a gap (nothing was reported for longer than the poll interval plus `HOLD`: failed polls, or a heating system that sent nothing). The value is empty (unknown) until the runtime grows again or `HOLD` has passed since its last report, then off;
-- a report that adds at least 90 seconds less than the time since the report before it, in which the rod ran too, means that it has stopped;
+- a report that adds at least 90 seconds less than the time since the report before it holds only part of that time. After a rod that ran it means that the rod has stopped, after one that was off that it has started, and after an unknown state it stays unknown until the next report (it can be either, and is not shown as running meanwhile);
 - when hot water charging ends, a running rod counts as stopped, and so does a report that can hold time from before the end.
 
 A runtime that shows no running rod is never taken as "nothing heats": a device that reports nothing else gets no operating state from it.

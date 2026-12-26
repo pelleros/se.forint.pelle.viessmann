@@ -14,7 +14,7 @@ const { APP_LANGUAGES } = require('../../../test/helpers/languages');
 const compressor = (active, phase) => ({ [PATHS.COMPRESSOR]: { active: { value: active }, phase: { value: phase } } });
 const charging = (active) => ({ [HOT_WATER_CHARGING]: { active: { value: active } } });
 const burner = (active) => ({ [PATHS.BURNER]: { active: { value: active } } });
-const heatingRod = (active) => ({ [PATHS.HEATING_ROD]: { active: { value: active } } });
+const heatingRodAvailable = (active) => ({ [PATHS.HEATING_ROD]: { active: { value: active } } });
 const heatingRodStatus = (overall) => ({ [PATHS.HEATING_ROD_STATUS]: { overall: { value: overall } } });
 const readings = (values) => ({ readings: new Map(Object.entries(values).map(([name, value]) => [name, { value }])) });
 
@@ -61,19 +61,44 @@ test('the status text is built from reported values only, in Homey\'s language',
 describe('the heating rod', () => {
   const byRuntime = (heatingRodRuns) => ({ heatingRodRuns });
 
-  test('runs as the device reports it, else as its status says, else by its runtime', () => {
-    expect(heatingRodActive(reader({ ...heatingRod(false), ...heatingRodStatus(true) }), byRuntime(true))).toBe(false);
-    expect(heatingRodActive(reader({ ...heatingRod(true), ...heatingRodStatus(false) }), byRuntime(false))).toBe(true);
-    expect(heatingRodActive(reader(heatingRodStatus(false)), byRuntime(true))).toBe(false);
-    expect(heatingRodActive(reader(heatingRodStatus(true)), byRuntime(false))).toBe(true);
-    expect([true, false, null, undefined].map((runs) => heatingRodActive(reader({}), byRuntime(runs)))).toEqual([true, false, null, undefined]);
+  test('runs as its status says, else by its runtime; an available rod alone is unknown', () => {
+    for (const available of [{}, heatingRodAvailable(true), heatingRodAvailable(false)]) {
+      expect(heatingRodActive(reader({ ...available, ...heatingRodStatus(false) }), byRuntime(true))).toBe(false);
+      expect(heatingRodActive(reader({ ...available, ...heatingRodStatus(true) }), byRuntime(false))).toBe(true);
+    }
+    const runtimes = [true, false, null, undefined];
+    expect(runtimes.map((runs) => heatingRodActive(reader({}), byRuntime(runs)))).toEqual([true, false, null, undefined]);
+    expect(runtimes.map((runs) => heatingRodActive(reader(heatingRodAvailable(true)), byRuntime(runs)))).toEqual([true, false, null, null]);
+    // No rod available: none that runs
+    expect(runtimes.map((runs) => heatingRodActive(reader(heatingRodAvailable(false)), byRuntime(runs)))).toEqual([false, false, false, false]);
     expect(heatingRodActive(reader({}))).toBeUndefined();
   });
 
+  test('an available rod is not heating: the compressor alone decides', () => {
+    const hotWater = { [PATHS.HOT_WATER_TEMP]: { value: { value: 58 } } };
+    const context = { language: 'en', ...readings({}) };
+    const show = (features) => [heatingNow(reader(features), context), operatingState(reader(features), context), statusText(reader(features), context)];
+    for (const [active, phase] of [[false, 'ready'], [false, 'off'], [true, 'off'], [true, 'pause']]) {
+      const features = { ...compressor(active, phase), ...heatingRodAvailable(true), ...hotWater };
+      expect(show(features)).toEqual([false, 'standby', 'Standby · hot water 58 °C']);
+    }
+    const running = { ...compressor(true, 'ready'), ...heatingRodAvailable(true), ...hotWater };
+    expect(show(running)).toEqual([true, 'heating', 'Heating · hot water 58 °C']);
+  });
+
+  test('with nothing but an available rod, what the device does is unknown; without a rod nothing heats', () => {
+    const states = (features, context = {}) => [heatingNow, operatingState, statusText].map((derive) => derive(reader(features), { language: 'en', ...context }));
+    expect(states(heatingRodAvailable(true))).toEqual([null, null, null]);
+    expect(states(heatingRodAvailable(true), byRuntime(true))).toEqual([true, 'heating', 'Heating · heating rod']);
+    expect(states(heatingRodAvailable(true), byRuntime(false))).toEqual([null, null, null]);
+    expect(states(heatingRodAvailable(false))).toEqual([false, 'standby', 'Standby']);
+  });
+
   test.each([
-    ['reported', heatingRod(true), undefined],
     ['by its status', heatingRodStatus(true), undefined],
+    ['by its status, and available', { ...heatingRodStatus(true), ...heatingRodAvailable(true) }, undefined],
     ['by its runtime', {}, true],
+    ['by its runtime, and available', heatingRodAvailable(true), true],
   ])('running (%s): heating, or hot water while it is charged', (_, reported, runs) => {
     const off = { ...compressor(false, 'off'), ...reported };
     const context = { language: 'en', ...byRuntime(runs), ...readings({}) };
@@ -158,6 +183,7 @@ describe('a one-time charge on a boiler that does not report charging', () => {
       state: readings.get('measure_operating_state').value,
       heating: readings.get('measure_heating_active').value,
       text: readings.get('measure_status_text').value,
+      rod: readings.get('measure_heatingrod_active').value,
       feature,
     };
   }
@@ -202,14 +228,33 @@ describe('a one-time charge on a boiler that does not report charging', () => {
     expect(states('pyvicare/Vitodens200W_B2HF', setActive(ONE_TIME_CHARGE, true), { stored }).state).toBe('heating');
   });
 
-  test('a heat pump that reports the heating rod but no charging shows the rod as heating', () => {
-    for (const name of ['Vitocal250A', 'Vitocal250A_NoiseReduction', 'Vitocal250A_TwoCircuits', 'Vitocal252A']) {
-      const { state, text, feature } = states(`pyvicare/${name}`);
-      expect(feature(HOT_WATER_CHARGING)).toBeUndefined();
-      expect([name, state]).toEqual([name, 'heating']);
-      expect(text).toMatch(/^Heating · heating rod · hot water [\d.]+ °C$/);
-    }
-    expect(states('pyvicare/Vitocal262A_T2H-R290')).toMatchObject({ state: 'standby', heating: false });
+  // The heat pumps that report an available heating rod, with what their compressor does
+  test.each([
+    ['Vitocal222S', true, 'ready', 'Heating · hot water 50.9 °C'],
+    ['Vitocal250A', false, 'ready', 'Standby · hot water 46.8 °C'],
+    ['Vitocal250A_NoiseReduction', true, 'ready', 'Heating · hot water 48.3 °C'],
+    ['Vitocal250A_TwoCircuits', false, 'ready', 'Standby · hot water 54.8 °C'],
+    ['Vitocal252A', true, 'ready', 'Heating · hot water 35.6 °C'],
+  ])('%s with an available heating rod: only the compressor (active %s, %s) counts', (name, active, phase, text) => {
+    const { feature, ...shown } = states(`pyvicare/${name}`);
+    expect(feature(PATHS.HEATING_ROD).properties.active.value).toBe(true);
+    expect(feature(PATHS.COMPRESSOR).properties).toMatchObject({ active: { value: active }, phase: { value: phase } });
+    expect(shown).toEqual({
+      state: active ? 'heating' : 'standby', heating: active, text, rod: null,
+    });
+  });
+
+  test('a compressor that is on but whose phase is off, with an available heating rod: standby', () => {
+    const phaseOff = (data) => {
+      data.find((entry) => entry.feature === PATHS.COMPRESSOR).properties.phase.value = 'off';
+    };
+    expect(states('pyvicare/Vitocal250A', both(setActive(PATHS.COMPRESSOR, true), phaseOff))).toMatchObject({
+      state: 'standby', heating: false, text: 'Standby · hot water 46.8 °C', rod: null,
+    });
+  });
+
+  test('a heat pump without a heating rod: no rod that runs', () => {
+    expect(states('pyvicare/Vitocal262A_T2H-R290')).toMatchObject({ state: 'standby', heating: false, rod: false });
   });
 
   test('a heat pump is unchanged by a one-time charge', () => {

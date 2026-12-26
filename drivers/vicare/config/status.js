@@ -37,7 +37,8 @@ const PATHS = {
   COMPRESSOR_POWER: 'heating.compressors.0.sensors.power',
   BURNER: 'heating.burners.0',
   BURNER_MODULATION: 'heating.burners.0.modulation',
-  // Read by state.js, which decides whether the rod runs (measure_heatingrod_active)
+  // Read by state.js, which decides whether the rod runs (measure_heatingrod_active): whether a
+  // rod is available, and its status
   HEATING_ROD: 'heating.heatingRod',
   HEATING_ROD_STATUS: 'heating.heatingRod.status',
   FUEL_CELL_PHASE: 'fuelCell.operating.phase',

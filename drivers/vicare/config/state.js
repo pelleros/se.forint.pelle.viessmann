@@ -25,9 +25,9 @@
 // What the device is doing right now, combined from the running states of the compressor, the
 // burner, the heating rod and the fuel cell: heating now (yes/no, the tile's on/off look), the
 // operating state (heating, hot water, defrost, cooling, standby) and a short status text; and
-// whether the heating rod runs, from the first that the device reports: the rod, the rod's status,
-// or its runtime (heatingRod.js). Everything is built from values the device reports; when they
-// are missing, the value is left empty.
+// whether the heating rod runs, from the rod's status or else its runtime (heatingRod.js). A rod
+// that is only known to be available is not a running one. Everything is built from values the
+// device reports; when they are missing, the value is left empty.
 
 const { PATHS: STATUS_PATHS } = require('./status');
 const { PATHS: THERMOSTAT_PATHS } = require('./thermostat');
@@ -110,32 +110,37 @@ const formatNumber = (value, language) => {
 };
 
 /**
- * Whether the heating rod runs, as the device reports it: the rod itself, else its status;
- * undefined when it reports neither.
+ * Whether the heating rod runs, as the device reports it: its status, else false when no rod is
+ * available (`active`) and null, unknown, when one is; undefined when it reports neither.
  * @param {import('./types').FeatureReader} read
- * @returns {boolean | undefined}
+ * @returns {boolean | null | undefined}
  */
 function reportedHeatingRod(read) {
-  const active = read(HEATING_ROD, 'active.value');
-  if (typeof active === 'boolean') return active;
   const overall = read(HEATING_ROD_STATUS, 'overall.value');
-  return typeof overall === 'boolean' ? overall : undefined;
+  if (typeof overall === 'boolean') return overall;
+  const available = read(HEATING_ROD, 'active.value');
+  if (typeof available !== 'boolean') return undefined;
+  return available ? null : false;
 }
 
 /**
  * Whether the heating rod runs: as reported, else by its runtime (heatingRod.js: null when that
- * cannot tell yet); undefined on a device that reports none of them.
+ * cannot tell yet); null on a device that only reports that a rod is available, undefined on one
+ * that reports nothing about it.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {boolean | null | undefined}
  */
 function heatingRodActive(read, context = {}) {
-  return reportedHeatingRod(read) ?? context.heatingRodRuns;
+  const reported = reportedHeatingRod(read);
+  if (typeof reported === 'boolean' || context.heatingRodRuns === undefined) return reported;
+  return context.heatingRodRuns;
 }
 
 /**
- * The running states this response reports: undefined for what it does not report. The heating
- * rod's runtime only says when the rod runs (true), never that nothing heats.
+ * The running states this response reports: undefined for what it does not report, null for a
+ * heating rod that is available and may run. The heating rod's runtime only says when the rod
+ * runs (true), never that nothing heats.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  */
@@ -145,7 +150,8 @@ function runningStates(read, context = {}) {
   const burnerActive = read(BURNER, 'active.value');
   const compressor = typeof compressorActive === 'boolean' ? compressorActive : undefined;
   const burner = typeof burnerActive === 'boolean' ? burnerActive : undefined;
-  const heatingRod = reportedHeatingRod(read) ?? (context.heatingRodRuns || undefined);
+  const reportedRod = reportedHeatingRod(read);
+  const heatingRod = typeof reportedRod === 'boolean' ? reportedRod : context.heatingRodRuns || reportedRod;
   const compressorHeating = compressor === undefined ? undefined
     : compressor && !NOT_HEATING_PHASES.includes(String(phase));
   const fuelCellPhase = read(FUEL_CELL_PHASE, 'value.value');
@@ -157,18 +163,20 @@ function runningStates(read, context = {}) {
 
 /**
  * True while the compressor (in a heating phase), the burner, the heating rod or the fuel cell
- * (generating) runs, also for hot water.
+ * (generating) runs, also for hot water; null (unknown) on a device that reports nothing but an
+ * available heating rod.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
- * @returns {boolean | undefined}
+ * @returns {boolean | null | undefined}
  */
 function heatingNow(read, context) {
   const {
     burner, compressorHeating, heatingRod, fuelCell,
   } = runningStates(read, context);
   const states = [compressorHeating, burner, heatingRod, fuelCell];
-  if (states.every((state) => state === undefined)) return undefined;
-  return states.includes(true);
+  if (states.includes(true)) return true;
+  if (states.includes(false)) return false;
+  return states.includes(null) ? null : undefined;
 }
 
 /**
@@ -204,12 +212,12 @@ function chargingWithoutHeat(read) {
  * otherwise heating) or while a heat pump charges the cylinder (chargingWithoutHeat), else standby.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
- * @returns {string | undefined}
+ * @returns {string | null | undefined}
  */
 function operatingState(read, context = {}) {
   const { compressor, phase } = runningStates(read);
   const heating = heatingNow(read, context);
-  if (heating === undefined) return undefined;
+  if (heating === undefined || heating === null) return heating;
   if (DEFROST_PHASES.includes(String(phase))) return 'defrost';
   if (phase === 'cooling' && compressor) return 'cooling';
   if (heating) return heatingHotWater(read, context) ? 'hotWater' : 'heating';
@@ -220,7 +228,7 @@ function operatingState(read, context = {}) {
  * E.g. "Heating · compressor 55 % · hot water 47.5 °C", from this response's readings.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} context
- * @returns {string | undefined}
+ * @returns {string | null | undefined}
  */
 function statusText(read, context) {
   const { language } = context;
@@ -248,7 +256,8 @@ function statusText(read, context) {
     parts.push(`${label}${formatNumber(hotWater, language)} °C`);
   }
   if (reading('measure_holiday_active') === true) parts.push(translate(STATUS_WORDS.holiday, language));
-  return parts.length > 0 ? parts.join(' · ') : undefined;
+  if (parts.length === 0) return state === null ? null : undefined;
+  return parts.join(' · ');
 }
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
@@ -267,7 +276,7 @@ const HEATING_ROD_CAPABILITY = createActiveCapability('heatingrod', {
 const DERIVED = [
   {
     capabilityName: HEATING_ROD_CAPABILITY.capabilityName,
-    sources: [HEATING_ROD, HEATING_ROD_STATUS, HEATING_ROD_RUNTIME],
+    sources: [HEATING_ROD_STATUS, HEATING_ROD_RUNTIME, HEATING_ROD],
     derive: heatingRodActive,
     capabilityOptions: HEATING_ROD_CAPABILITY.capabilityOptions,
   },

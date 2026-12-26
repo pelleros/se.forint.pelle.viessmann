@@ -217,11 +217,12 @@ The mapping between feature responses and capabilities, as pure functions withou
 
 ## Heating rod
 
-`measure_heatingrod_active` (also behind the condition `heating-rod-is-running`), heating now, the operating state and the status text use the first of these that the device reports (`heatingRodActive` in `config/state.js`):
+`measure_heatingrod_active` (also behind the condition `heating-rod-is-running`), heating now, the operating state and the status text decide whether the heating rod runs in this order (`heatingRodActive` in `config/state.js`):
 
-1. `heating.heatingRod` → `active`;
-2. `heating.heatingRod.status` → `overall`;
-3. the runtime per stage, `heating.heatingRod.runtime`, a counter in seconds (`heatingRod.js`, one `HeatingRodRuntime` per device, in memory only). A runtime that has grown since the last response counts as running until 7 minutes (`HOLD`) after the feature's own timestamp, when the next report is overdue, so also while several polls in a row show the same number.
+1. `heating.heatingRod.status` → `overall`, where the device reports it.
+2. `heating.heatingRod` → `active` says whether a rod is available, never that it runs: without one (false) none runs.
+3. The runtime per stage, `heating.heatingRod.runtime`, a counter in seconds (`heatingRod.js`, one `HeatingRodRuntime` per device, in memory only). A runtime that has grown since the last response counts as running until 7 minutes (`HOLD`) after the feature's own timestamp, when the next report is overdue, so also while several polls in a row show the same number.
+4. With an available rod and none of the others it is unknown: the value is empty, the condition answers no, and heating now, the operating state and the status text follow the compressor, the burner and the fuel cell alone (empty, too, on a device that reports none of those). The rod's energy, starts and hours (`heating.heatingRod.power.consumption.summary.*`, `heating.heatingRod.statistics`) are not used for this, since a new figure does not say when the rod ran.
 
 A runtime says that the rod ran, not that it still does, so:
 
@@ -305,7 +306,7 @@ The program picker shows comfort or eco while that program's own feature reports
 
 Defined by hand in each driver's `driver.flow.compose.json`, with their texts inline in every app language: the ViCare driver's, and the heating circuit's (below). Homey adds the device argument with `driver_id=<driver>` to each, so a driver's cards are offered only on its own devices. Card ids are app-wide: `registry.test.js` checks that no id is used twice, and none listed in `registry.json` → `unusableFlowCardIds` (ids that saved Flows already use for a card this app never had, such as `set-hot-water-mode`). `flowCards.js` maps each card id to the capability it works on. `driver.js` registers the trigger cards and keeps them per capability; `flowHandlers.js` → `registerFlowCards` registers the condition and action cards. Cards without a `kind` read or write their capability directly:
 
-- Conditions `compressor-is-running`, `burner-is-running`, `heating-rod-is-running`: the current capability value.
+- Conditions `compressor-is-running`, `burner-is-running`, `heating-rod-is-running`: whether the capability is on; no while it is unknown.
 - Actions `set-operating-mode` (deprecated in 2.0.0: `"deprecated": true` hides it when Flows are built and it runs on in the Flows that use it; `set-device-operating-mode` offers the device's own modes instead, forced normal and forced reduced where the circuit's mode command takes them, and the heating circuit devices' `set-circuit-operating-mode` the same per circuit), `set-heating-thermostat`, `set-hot-water-thermostat`, `set-hot-water-thermostat2`, `do-one-time-hot-water-charge`, `set-fuelcell-mode`, `set-heating-reduced-thermostat`, `set-heating-comfort-thermostat`, `set-hot-water-hysteresis`: the run listener writes the first argument with `device.writeCapability` (see *Commands*).
 - Trigger `heating-mode-changed` (tokens `mode`, the code, and `modeText`, its title in Homey's language as `valueTitle` in `flowHandlers.js` gives it), fired from `setCapabilityValueIfPossible` (`featureUpdates.js` → `showValue`) through `driver.getTriggerCard` (null for a capability without a card of its own), like the value triggers only for a change from a known value to a known value (not for the first value after adding the device, a value that comes back after a gap, or one that is gone). A trigger that fails is logged with its capability.
 - Event triggers (`event: true` in `flowCards.js`): `fault-reported`, `logbook-entry-added`, `event-logged`, `event-code-logged`, fired by `deviceMonitor.js` through `driver.triggerEvent` with their own tokens. Their `$filter` is `alarm_problem`, which every device has.

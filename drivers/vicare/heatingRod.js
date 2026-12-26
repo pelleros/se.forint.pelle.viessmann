@@ -22,8 +22,8 @@
 
 'use strict';
 
-// Whether the electric heating rod runs, on a device that reports only how long it has run
-// (config/state.js uses it where the device does not report the rod itself). The runtime per stage
+// Whether the electric heating rod runs, on a device that reports how long it has run
+// (config/state.js uses it where the device does not report the rod's status). The runtime per stage
 // is a counter in seconds. Several polls in a row can show the same number while the rod runs, so a
 // report with a longer runtime counts as running until the next one is overdue (HOLD). The times
 // are the feature's own (when the number was reported), not the polls'.

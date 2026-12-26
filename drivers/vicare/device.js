@@ -62,8 +62,6 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     // device (clientListeners.js). A repair runs this again and keeps the ones noted first
     this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
     this._clientListenersBefore = undefined;
-    // From here on the device has the login it is started with (repairSession.js)
-    this._startedAt = Date.now();
     // The polling key is known before the first await, so that onOAuth2Deleted and
     // onOAuth2Uninit can stop polling at any moment (pairings before 1.0.4 keep it in data)
     this._uninitialized = false;

@@ -303,18 +303,20 @@ describe('polling: the account does not own the Client ID (HTTP 403)', () => {
   test('a successful poll makes the device available again, without a restart', async () => {
     const driver = createDriver();
     const device = createPolledDevice();
+    const login = {};
+    device.oAuth2Client = { getLogin: () => login };
     device.getFeatures.mockRejectedValueOnce(clientNotOwned()).mockRejectedValueOnce(clientNotOwned());
 
     const nextPoll = await startPolling(driver, device);
     await nextPoll();
     expect(device.getAvailable()).toBe(false);
-    await expect(driver.pollSince(DEVICE_KEY, NOW, 0)).resolves.toMatchObject({ error: { status: 403 } });
+    await expect(driver.pollWith(DEVICE_KEY, login, 0)).resolves.toMatchObject({ error: { status: 403 } });
 
     await nextPoll();
     expect(device.getAvailable()).toBe(true);
     expect(device.onFeaturesUpdated).toHaveBeenCalled();
     expect(lastDelay(driver)).toBe(POLL_INTERVAL);
-    await expect(driver.pollSince(DEVICE_KEY, NOW, 0)).resolves.toMatchObject({ error: undefined });
+    await expect(driver.pollWith(DEVICE_KEY, login, 0)).resolves.toEqual({ login, error: undefined });
   });
 
   test('any other 403 is still handled like other errors', async () => {

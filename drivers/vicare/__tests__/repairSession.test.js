@@ -41,9 +41,14 @@ const notOwned = () => apiError({ status: 403, body: clientNotOwnedBody() });
 // as a browser that is still logged in to Viessmann does
 function createHomey() {
   const setup = extraHomey();
+  let login = {};
   const client = Object.assign(fixtureClient(findFixtureDevice(FIXTURE).features), {
     getAuthorizationUrl: jest.fn(() => 'https://login.example/authorize'),
-    getTokenByCode: jest.fn(async () => ({})),
+    getLogin: () => login,
+    // As the real client (ViessmannOAuth2Client.http.test.js): another login from here on
+    getTokenByCode: jest.fn(async () => {
+      login = {};
+    }),
     save: jest.fn(async () => {}),
   });
   setup.homey.app = { getOAuth2Client: () => client };
@@ -120,14 +125,13 @@ async function repair(setup, device) {
   return told;
 }
 
+// Lets everything that waits for nothing else go on
+const immediate = () => new Promise((resolve) => {
+  setImmediate(resolve);
+});
+
 beforeEach(() => {
   jest.spyOn(Math, 'random').mockReturnValue(0.5); // never the extended poll
-  // A clock that moves on at every look, so that a poll started before a login is older than it
-  let now = Date.parse('2026-01-15T12:00:00Z');
-  jest.spyOn(Date, 'now').mockImplementation(() => {
-    now += 1;
-    return now;
-  });
 });
 afterEach(() => {
   jest.restoreAllMocks();
@@ -185,7 +189,7 @@ test('a login that fails is told as before', async () => {
 });
 
 // The device that is not repaired keeps the poll the two share going meanwhile, so a poll of the old
-// login can run, be paused or wait. Only a poll that started after the login says what Repair says.
+// login can run, be paused or wait. Only a poll made with the new login says what Repair says.
 // The old login does not own the Client ID; a wait that Repair would sit out never ends here (the
 // timers are recorded, not run), except the poll that comes right after a running one
 describe.each([
@@ -220,21 +224,30 @@ describe.each([
     getFeatures().mockClear();
   }
 
-  // Starts a poll, and repairs the device while it runs. Returns how to answer that poll, and what
-  // Repair has told so far and in the end
-  async function repairDuringPoll() {
+  // Starts a poll, and repairs the device while it runs; or starts it during Repair, when Repair
+  // makes the `at` call of the client: just before 'getTokenByCode' puts the new token in place, or
+  // in 'save', after that and before the device starts again. Returns how to answer that poll, and
+  // what Repair tells in the end
+  async function repairDuringPoll({ at } = {}) {
     let answer;
     getFeatures().mockImplementationOnce(() => new Promise((resolve, reject) => {
       answer = { resolve: async () => resolve(await rightAnswer()), reject };
     }));
-    poller.start().catch(() => {});
+    const start = () => poller.start().catch(() => {});
+    if (at) {
+      const call = setup.client[at].getMockImplementation();
+      setup.client[at].mockImplementationOnce(async (...args) => {
+        start();
+        return call(...args);
+      });
+    } else {
+      start();
+    }
     let ended = false;
     const told = repair(setup, device).finally(() => {
       ended = true;
     });
-    await new Promise((resolve) => {
-      setImmediate(resolve);
-    });
+    await immediate();
     // Repair waits for the poll after this one, and has asked Viessmann nothing itself
     expect(ended).toBe(false);
     expect(getFeatures()).toHaveBeenCalledTimes(1);
@@ -292,6 +305,42 @@ describe.each([
     expect(getFeatures()).toHaveBeenCalledTimes(1);
     await poller.start();
     expect(device.getAvailable()).toBe(true);
+  });
+
+  test('a poll that starts just before the new token and fails is not the new login\'s error', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll({ at: 'getTokenByCode' });
+    answer.reject(notOwned());
+
+    await expect(told).resolves.toEqual([['authorized']]);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+  });
+
+  test('a poll that starts between the new token and the device\'s start counts: the wrong account', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll({ at: 'save' });
+    answer.reject(notOwned());
+
+    await expect(told).resolves.toEqual([['error', CLIENT_NOT_OWNED]]);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+  });
+
+  test('a poll that starts between the new token and the device\'s start counts: the right account', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll({ at: 'save' });
+    let answerNext;
+    getFeatures().mockImplementationOnce(() => new Promise((resolve) => {
+      answerNext = resolve;
+    }));
+    await answer.resolve();
+
+    // Repair is done with this poll. The device was not in it yet: it is in the one right after
+    await expect(told).resolves.toEqual([['authorized']]);
+    await immediate();
+    answerNext(await rightAnswer());
+    await immediate();
+    expect(device.getAvailable()).toBe(true);
+    expect(getFeatures()).toHaveBeenCalledTimes(2);
   });
 
   test('a poll paused by a maintenance action: not the old login\'s error', async () => {

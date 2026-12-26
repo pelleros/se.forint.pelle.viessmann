@@ -27,8 +27,9 @@
 // Viessmann, so the login can go through by itself with the same account as before, and nothing is
 // repaired when that account does not own the Client ID. So Repair ends with what the device's
 // first poll with the new login says: that account problem as Repair's error, or else success. It
-// makes no API call of its own. Only a poll that started after the login counts: extra devices keep
-// a shared poll going during Repair, so one of the old login can still run, or be the last one.
+// makes no API call of its own. Only a poll made with the new login counts (the OAuth client's
+// getLogin): devices that share the poll keep it going during Repair, so one of the old login can
+// still run, or be the last one.
 
 const { apiStateMessage } = require('../../lib/errorMessages');
 const { apiErrorState, API_STATES } = require('../../lib/apiError');
@@ -64,9 +65,10 @@ async function within(homey, promise, ms) {
  * @param {any} device
  */
 async function firstPollOf(pollHost, device) {
+  const login = device.oAuth2Client.getLogin();
   // The device's own start of the poll first: it may have to try other failed polls before it
   await device._firstPoll;
-  return pollHost.pollSince(device.getPollingKey(), device._startedAt, FIRST_POLL_WAIT);
+  return pollHost.pollWith(device.getPollingKey(), login, FIRST_POLL_WAIT);
 }
 
 /**

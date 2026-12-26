@@ -122,9 +122,6 @@ class ExtraDevice extends OAuth2Device {
   /** @type {Set<string>} capabilities whose options were set again after Homey refused a value */
   _optionsRetried = new Set();
 
-  /** @type {number} when the device was last started, with the login it has now (repairSession.js) */
-  _startedAt = 0;
-
   /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
   _ownHistory = false;
 
@@ -149,7 +146,6 @@ class ExtraDevice extends OAuth2Device {
     // device (clientListeners.js). A repair runs this again and keeps the ones noted first
     this._ownClientListeners ??= ownListeners(this, this._clientListenersBefore);
     this._clientListenersBefore = undefined;
-    this._startedAt = Date.now();
     this._uninitialized = false;
     this._installationId = this.getStoreValue('installationId');
     this._gatewaySerial = this.getStoreValue('gatewaySerial');

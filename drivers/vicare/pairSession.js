@@ -30,7 +30,7 @@
 // specific messages and what the pairing log says about the account.
 
 const { translate, apiStateMessage } = require('../../lib/errorMessages');
-const { apiErrorState, isAuthenticationFailure } = require('../../lib/apiError');
+const { apiErrorState, isAuthenticationFailure, API_STATES } = require('../../lib/apiError');
 const { collectReport, summarizeReport } = require('../../lib/report');
 const { isVerifiedClientId } = require('../../lib/verifiedClientId');
 
@@ -186,9 +186,20 @@ function pairedDevice(gateway, device, metadata, { name, version }) {
 }
 
 /**
+ * Whether the app has a saved login (of devices added before), which pairing then uses without
+ * logging in again (homey-oauth2app keeps one login per app).
+ * @param {any} homey
+ * @returns {boolean}
+ */
+function hasSavedLogin(homey) {
+  return Object.keys(homey?.app?.getSavedOAuth2Sessions?.() || {}).length > 0;
+}
+
+/**
  * The error to show while adding a device: a translated message for a known API state, or for a
  * login Viessmann did not accept (the saved login of devices added before, or a new one), instead
- * of the API's English text.
+ * of the API's English text. When the account does not own the Client ID, a saved login is only
+ * replaced by Repair of a device that has it, so the message is then the one the devices show.
  * @param {any} homey
  * @param {any} error
  * @param {number} [now]
@@ -196,7 +207,8 @@ function pairedDevice(gateway, device, metadata, { name, version }) {
  */
 function pairingError(homey, error, now = Date.now()) {
   const retryAt = Number.isFinite(error?.retryAfterMs) ? now + error.retryAfterMs : undefined;
-  const message = apiStateMessage(homey, error, { retryAt, pairing: true });
+  const repairFirst = apiErrorState(error) === API_STATES.CLIENT_NOT_OWNED && hasSavedLogin(homey);
+  const message = apiStateMessage(homey, error, { retryAt, pairing: !repairFirst });
   if (message) return new Error(message, { cause: error });
   if (isAuthenticationFailure(error)) {
     return Object.assign(new Error(translate(homey, 'pair.login_failed'), { cause: error }), {
@@ -309,10 +321,9 @@ class PairSession {
     const { settings } = this.homey;
     const clientId = settings.get('clientId');
     const saved = typeof clientId === 'string' && clientId.trim() !== '';
-    const savedLogins = this.homey.app?.getSavedOAuth2Sessions?.() || {};
     return {
       saved,
-      verified: saved && (isVerifiedClientId(settings, clientId) || Object.keys(savedLogins).length > 0),
+      verified: saved && (isVerifiedClientId(settings, clientId) || hasSavedLogin(this.homey)),
       clientId: saved ? clientId : '',
       redirectUri: this.homey.app?.getConfig?.()?.redirectUrl || DEFAULT_REDIRECT_URI,
     };

@@ -29,6 +29,7 @@
 //   lib/apiError.js       how long a poll waits after an error (retryDelay)
 //   lib/errorMessages.js  what a device says when its polls fail (pollErrorMessage)
 //   pairSession.js        the pairing views and the entries of the device list
+//   repairSession.js      Repair ends with what the first poll of the new login says
 //   deviceMetadata.js     what a device stores from its features
 //   flowHandlers.js       how the condition and action cards run
 
@@ -44,6 +45,7 @@ const { retryDelay } = require('../../lib/apiError');
 const {
   PairSession, deviceName, checkInstallations, summarizeInstallations, heatingDevices, featureReadError, pairedDevice, pairingError,
 } = require('./pairSession');
+const { repairDevice } = require('./repairSession');
 const {
   pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, isExtendedPoll, pollingKey, responseIsCurrent,
 } = require('./pollPlan');
@@ -302,6 +304,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       getInterval: () => this._groupInterval(deviceKey),
       poll: async (isStopped) => this._poll(deviceKey, isStopped),
       retryDelay,
+      getLogin: () => this._pollSource(deviceKey)?.oAuth2Client?.getLogin?.(),
       onError: async (error, consecutiveErrors, { nextPollAt } = {}) => {
         this.error(`Error polling device ${maskDeviceKey(deviceKey)}:`, error);
         const target = this._pollTargets.get(deviceKey);
@@ -323,13 +326,19 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     await poller.start();
   }
 
+  // The device whose login a poll of the key uses: the main device, or the first follower
+  _pollSource(deviceKey) {
+    const target = this._pollTargets.get(deviceKey);
+    return target?.main || [...(target?.followers || [])][0];
+  }
+
   // One request for every device of the key: the main device's (with the followers' paths), or
   // the first follower's. Only the main device asks for all features now and then
   async _poll(deviceKey, isStopped) {
     const target = this._pollTargets.get(deviceKey);
     const main = target?.main;
     const followers = [...(target?.followers || [])];
-    const source = main || followers[0];
+    const source = this._pollSource(deviceKey);
     if (!source) return;
     const extendedRequest = Boolean(main) && isExtendedPoll();
     const extraPaths = [...new Set(followers.flatMap((follower) => follower.pollPaths()))];
@@ -389,6 +398,12 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   _pollerWaiting(deviceKey) {
     const poller = this._devicePollers.get(deviceKey);
     return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
+  }
+
+  // The last poll of a key made with a login (the OAuth client's getLogin), or undefined when none
+  // comes within `ms` (DevicePoller.pollWith; for repairSession.js)
+  async pollWith(deviceKey, login, ms) {
+    return this._devicePollers.get(deviceKey)?.pollWith(login, ms);
   }
 
   // Pauses the poller for a maintenance action of `device` (circuit change, refresh, "Sort
@@ -494,6 +509,13 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       this.error('Error in onPair:', error);
       throw error;
     }
+  }
+
+  // The SDK's Repair, which also says when the new login's account does not own the Client ID
+  async onRepair(socket, device) {
+    return repairDevice(socket, device, {
+      sdkOnRepair: () => super.onRepair(socket, device), getPollHost: () => this, onError: (...args) => this.error(...args),
+    });
   }
 
 };

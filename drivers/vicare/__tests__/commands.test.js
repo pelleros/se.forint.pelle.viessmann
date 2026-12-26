@@ -12,9 +12,12 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const {
   capabilityCommand, sendFeatureCommand, sendCapabilityValue, sendCommands,
 } = require('../commands');
+const { worthRetrying } = require('../boost');
 const { getCapability, PATHS } = require('../config');
+const { apiError: apiErrorOf } = require('../../../lib/apiError');
 const { ApiQuota, DAILY_LIMIT, WRITE_BURST_LIMIT } = require('../../../lib/apiQuota');
 const sv = require('../../../locales/sv.json');
+const { clientNotOwnedBody, expectNoAccountIds } = require('../../../test/helpers/clientNotOwned');
 
 const CURVE = 'heating.circuits.0.heating.curve';
 const METADATA = {
@@ -161,6 +164,16 @@ describe('sendFeatureCommand', () => {
       }));
       expect(target.error).toHaveBeenCalledWith('Error executing command:', apiError);
     }
+  });
+
+  test('a write with an account that does not own the Client ID says so in the user\'s language, without any id', async () => {
+    const target = Object.assign(device(), { homey: { __: (key) => key.split('.').reduce((node, part) => node?.[part], sv) } });
+    target.oAuth2Client.executeCommand.mockRejectedValueOnce(apiErrorOf({ status: 403, body: clientNotOwnedBody() }));
+    const error = await sendFeatureCommand(target, CURVE, 'setCurve', { slope: 1, shift: 0 }).catch((caught) => caught);
+    expect(error).toMatchObject({ message: sv.errors.client_not_owned, status: 403 });
+    // Undoing a temporary change is tried again: a new login helps, as after an expired one
+    expect(worthRetrying(error)).toBe(true);
+    expectNoAccountIds(target.error.mock.calls.flat().map(String));
   });
 
   test('a failure on Viessmann\'s side (5xx) asks to try again later, in the user\'s language; the log keeps the details', async () => {

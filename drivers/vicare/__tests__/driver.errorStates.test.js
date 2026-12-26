@@ -3,8 +3,8 @@
 'use strict';
 
 // What the user sees, and how often the app polls, when Viessmann refuses access to the account
-// (HTTP 402), the API quota is used up (HTTP 429) or the gateway is offline; while polling and
-// while adding a device.
+// (HTTP 402), the API quota is used up (HTTP 429), the gateway is offline or the account does not
+// own the Client ID (HTTP 403); while polling and while adding a device.
 
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +14,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 
 const ViessmannDriver = require('../driver');
 const { apiError } = require('../../../lib/apiError');
+const { clientNotOwnedBody, expectNoAccountIds } = require('../../../test/helpers/clientNotOwned');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8'));
@@ -31,6 +32,10 @@ const PACKAGE_NOT_PAID = "Viessmann is refusing access to this account's data. "
 const PACKAGE_NOT_PAID_PAIRING = "Viessmann is refusing access to this account's data. "
   + "This is often a temporary problem at Viessmann; try again later. If it lasts, contact Viessmann's developer support.";
 const GATEWAY_OFFLINE = 'The Viessmann gateway is offline. Check that it has power and an internet connection.';
+const CLIENT_NOT_OWNED = 'Viessmann refuses access: you are logged in with an account that does not own the Client ID. '
+  + 'First log out of Viessmann in the browser, then choose Repair and log in with the account that owns the Client ID.';
+const CLIENT_NOT_OWNED_PAIRING = 'Viessmann refuses access: you are logged in with an account that does not own the Client ID. '
+  + 'Close this window, log out of Viessmann in the browser, then add the device again and log in with the account that owns the Client ID.';
 const apiLimit = (time) => `Viessmann API limit reached, updates resume at ${time}.`;
 
 const packageNotPaid = (message = 'User does not have access to the given feature.') => apiError({
@@ -42,6 +47,7 @@ const rateLimited = (retryAfter) => apiError({
 const gatewayOffline = () => apiError({
   status: 400, body: { errorType: 'DEVICE_COMMUNICATION_ERROR', extendedPayload: { reason: 'GATEWAY_OFFLINE' } },
 });
+const clientNotOwned = () => apiError({ status: 403, body: clientNotOwnedBody() });
 
 function createDriver() {
   const driver = new ViessmannDriver();
@@ -240,6 +246,93 @@ describe('polling: the gateway is offline', () => {
   });
 });
 
+describe('polling: the account does not own the Client ID (HTTP 403)', () => {
+  const createFollower = () => ({
+    ...createPolledDevice(),
+    pollPaths: jest.fn(() => []),
+    onSharedFeatures: jest.fn(async () => true),
+    recordPollError: jest.fn(),
+  });
+
+  test('says so at the first failed poll, on the ViCare device and the add-on devices, without any id', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    const nextPoll = await startPolling(driver, device);
+    const addOn = createFollower();
+    await driver.follow(DEVICE_KEY, addOn);
+    device.getFeatures.mockRejectedValue(clientNotOwned());
+
+    await nextPoll();
+
+    for (const shown of [device, addOn]) {
+      expect(shown.setUnavailable).toHaveBeenCalledTimes(1);
+      expect(shown.setUnavailable).toHaveBeenCalledWith(CLIENT_NOT_OWNED);
+    }
+    // The log, which a diagnostic report carries, has no ids either
+    const [, logged] = driver.error.mock.calls.find(([text]) => text.startsWith('Error polling device'));
+    expectNoAccountIds(`${logged.message} ${logged.stack}`);
+  });
+
+  test('says so on an add-on device that polls without a ViCare device', async () => {
+    const driver = createDriver();
+    const addOn = createFollower();
+    addOn.getFeatures.mockRejectedValue(clientNotOwned());
+
+    await driver.follow(DEVICE_KEY, addOn);
+
+    expect(addOn.setUnavailable).toHaveBeenCalledWith(CLIENT_NOT_OWNED);
+  });
+
+  test('keeps the usual backoff, which is at most about 50 polls a day', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getFeatures.mockRejectedValue(clientNotOwned());
+
+    const nextPoll = await startPolling(driver, device);
+    const delays = [lastDelay(driver)];
+    while (Date.now() < NOW + 24 * HOUR) {
+      await nextPoll();
+      delays.push(lastDelay(driver));
+    }
+
+    expect(delays.slice(0, 5).map((delay) => delay / MINUTE)).toEqual([4, 8, 16, 30, 30]);
+    expect(device.getFeatures.mock.calls.length).toBeLessThanOrEqual(52);
+    expect(device.setUnavailable).toHaveBeenLastCalledWith(CLIENT_NOT_OWNED);
+  });
+
+  test('a successful poll makes the device available again, without a restart', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    const login = {};
+    device.oAuth2Client = { getLogin: () => login };
+    device.getFeatures.mockRejectedValueOnce(clientNotOwned()).mockRejectedValueOnce(clientNotOwned());
+
+    const nextPoll = await startPolling(driver, device);
+    await nextPoll();
+    expect(device.getAvailable()).toBe(false);
+    await expect(driver.pollWith(DEVICE_KEY, login, 0)).resolves.toMatchObject({ error: { status: 403 } });
+
+    await nextPoll();
+    expect(device.getAvailable()).toBe(true);
+    expect(device.onFeaturesUpdated).toHaveBeenCalled();
+    expect(lastDelay(driver)).toBe(POLL_INTERVAL);
+    await expect(driver.pollWith(DEVICE_KEY, login, 0)).resolves.toEqual({ login, error: undefined });
+  });
+
+  test('any other 403 is still handled like other errors', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getFeatures.mockRejectedValue(apiError({ status: 403, body: { errorType: 'UNKNOWN', message: 'Unknown' } }));
+
+    const nextPoll = await startPolling(driver, device);
+    await nextPoll();
+    expect(device.setUnavailable).not.toHaveBeenCalled();
+
+    await nextPoll();
+    expect(device.setUnavailable).toHaveBeenCalledWith('Viessmann HTTP 403: Write access or API permission denied — UNKNOWN: Unknown');
+  });
+});
+
 describe('adding a device', () => {
   const INSTALLATIONS = fixture('vitocal_222_installations.json');
   const FEATURES = fixture('vitocal_222_features.json');
@@ -270,6 +363,28 @@ describe('adding a device', () => {
 
     expect(error.message).toBe(PACKAGE_NOT_PAID_PAIRING);
     expect(error.cause.status).toBe(402);
+  });
+
+  test.each([
+    ['the features', () => client({ features: () => Promise.reject(clientNotOwned()) })],
+    ['the installations', () => client({ installations: clientNotOwned() })],
+    // The account is the cause, not the gateway the installation list reports offline
+    ['the features of an offline gateway', () => client({ installations: offline('gateway'), features: () => Promise.reject(clientNotOwned()) })],
+  ])('an account that does not own the Client ID is explained for %s, without Repair or ids', async (_, createClient) => {
+    const driver = createDriver();
+    const error = await driver.onPairListDevices({ oAuth2Client: createClient() }).catch((caught) => caught);
+
+    expect(error.message).toBe(CLIENT_NOT_OWNED_PAIRING);
+    expect(error.cause.status).toBe(403);
+    expectNoAccountIds(JSON.stringify(driver.error.mock.calls.map((call) => call.map(String))));
+  });
+
+  test('with a saved login, which adding a device uses again, it says Repair', async () => {
+    const driver = createDriver();
+    driver.homey.app = { getSavedOAuth2Sessions: () => ({ 'session-1': {} }) };
+    const oAuth2Client = client({ installations: clientNotOwned() });
+
+    await expect(driver.onPairListDevices({ oAuth2Client })).rejects.toThrow(CLIENT_NOT_OWNED);
   });
 
   test('a used-up quota says when to try again', async () => {

@@ -78,6 +78,7 @@
     "api_limit": "Viessmanns API-gräns är nådd. Försök igen efter kl. __time__.",
     "login_failed": "Viessmann godtog inte inloggningen. Har du redan lagt till en Viessmann-enhet, öppna den, välj Reparera och försök sedan igen. Annars stänger du det här fönstret och lägger till enheten igen för att logga in på nytt.",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; försök igen senare. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
+    "client_not_owned": "Viessmann nekar åtkomst: du är inloggad med ett konto som inte äger Client ID:t. Stäng det här fönstret, logga ut från Viessmann i webbläsaren, lägg sedan till enheten igen och logga in med kontot som äger Client ID:t.",
     "no_installations": "Inget värmesystem hittades för det här Viessmann-kontot. Kontrollera i ViCare-appen att ditt värmesystem är inställt för kontot du loggade in med.",
     "no_heating_device": "Det här Viessmann-kontot har ingen värmeenhet som appen kan lägga till (hittade: __types__). En rapport till utvecklaren hjälper till att lägga till stöd för den.",
     "device_name": {
@@ -138,6 +139,7 @@
     "repair": "Inloggningen misslyckades, öppna enheten och välj Reparera",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
+    "client_not_owned": "Viessmann nekar åtkomst: du är inloggad med ett konto som inte äger Client ID:t. Logga först ut från Viessmann i webbläsaren, välj sedan Reparera och logga in med kontot som äger Client ID:t.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",
     "command_refused": "Viessmann avvisade ändringen (__detail__). Det är ibland ett tillfälligt fel hos Viessmann; försök igen senare.",
     "try_again_in_minutes": "Försök igen om __minutes__ minuter.",

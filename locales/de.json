@@ -78,6 +78,7 @@
     "api_limit": "Das Limit der Viessmann-API ist erreicht. Versuche es nach __time__ Uhr erneut.",
     "login_failed": "Viessmann hat die Anmeldung nicht angenommen. Wenn du schon ein Viessmann-Gerät hinzugefügt hast, öffne es, wähle Reparieren und versuche es dann erneut. Andernfalls schließe dieses Fenster und füge das Gerät erneut hinzu, um dich neu anzumelden.",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; versuche es später erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
+    "client_not_owned": "Viessmann verweigert den Zugriff: Du bist mit einem Konto angemeldet, dem die Client ID nicht gehört. Schließe dieses Fenster, melde dich im Browser bei Viessmann ab, füge das Gerät dann erneut hinzu und melde dich mit dem Konto an, dem die Client ID gehört.",
     "no_installations": "Für dieses Viessmann-Konto wurde keine Heizung gefunden. Prüfe in der ViCare-App, dass deine Heizung für das Konto eingerichtet ist, mit dem du dich angemeldet hast.",
     "no_heating_device": "Dieses Viessmann-Konto hat kein Heizgerät, das die App hinzufügen kann (gefunden: __types__). Ein Bericht für den Entwickler hilft, Unterstützung dafür hinzuzufügen.",
     "device_name": {
@@ -138,6 +139,7 @@
     "repair": "Anmeldung fehlgeschlagen, öffne das Gerät und wähle Reparieren",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; die App versucht es jede Stunde erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
     "gateway_offline": "Das Viessmann-Gateway ist offline. Prüfe, ob es Strom und eine Internetverbindung hat.",
+    "client_not_owned": "Viessmann verweigert den Zugriff: Du bist mit einem Konto angemeldet, dem die Client ID nicht gehört. Melde dich zuerst im Browser bei Viessmann ab, wähle dann Reparieren und melde dich mit dem Konto an, dem die Client ID gehört.",
     "api_limit": "Limit der Viessmann-API erreicht, ab __time__ Uhr wird wieder aktualisiert.",
     "command_refused": "Viessmann hat die Änderung abgelehnt (__detail__). Das ist manchmal ein vorübergehender Fehler bei Viessmann; versuche es später erneut.",
     "try_again_in_minutes": "Versuche es in __minutes__ Minuten erneut.",

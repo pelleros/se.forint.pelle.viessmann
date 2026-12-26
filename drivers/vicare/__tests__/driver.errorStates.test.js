@@ -308,13 +308,13 @@ describe('polling: the account does not own the Client ID (HTTP 403)', () => {
     const nextPoll = await startPolling(driver, device);
     await nextPoll();
     expect(device.getAvailable()).toBe(false);
-    expect(driver.lastPollError(DEVICE_KEY)).toMatchObject({ status: 403 });
+    await expect(driver.pollSince(DEVICE_KEY, NOW, 0)).resolves.toMatchObject({ error: { status: 403 } });
 
     await nextPoll();
     expect(device.getAvailable()).toBe(true);
     expect(device.onFeaturesUpdated).toHaveBeenCalled();
     expect(lastDelay(driver)).toBe(POLL_INTERVAL);
-    expect(driver.lastPollError(DEVICE_KEY)).toBeUndefined();
+    await expect(driver.pollSince(DEVICE_KEY, NOW, 0)).resolves.toMatchObject({ error: undefined });
   });
 
   test('any other 403 is still handled like other errors', async () => {

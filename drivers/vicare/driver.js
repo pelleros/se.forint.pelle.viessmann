@@ -393,9 +393,10 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return Boolean(poller && (poller.failures > 0 || Date.now() < poller.retryAt));
   }
 
-  // Why the last poll of a key failed, or undefined when it did not (repairSession.js)
-  lastPollError(deviceKey) {
-    return this._devicePollers.get(deviceKey)?.lastError;
+  // The poll of a key that started at `since` or later, or undefined when none comes within `ms`
+  // (DevicePoller.pollSince; for repairSession.js)
+  async pollSince(deviceKey, since, ms) {
+    return this._devicePollers.get(deviceKey)?.pollSince(since, ms);
   }
 
   // Pauses the poller for a maintenance action of `device` (circuit change, refresh, "Sort

@@ -27,30 +27,46 @@
 // Viessmann, so the login can go through by itself with the same account as before, and nothing is
 // repaired when that account does not own the Client ID. So Repair ends with what the device's
 // first poll with the new login says: that account problem as Repair's error, or else success. It
-// makes no API call of its own.
+// makes no API call of its own. Only a poll that started after the login counts: extra devices keep
+// a shared poll going during Repair, so one of the old login can still run, or be the last one.
 
 const { apiStateMessage } = require('../../lib/errorMessages');
 const { apiErrorState, API_STATES } = require('../../lib/apiError');
 
-// Repair waits at most this long for the first poll; a problem found later shows on the device
+// Repair waits at most this long for that poll; a problem found later shows on the device
 const FIRST_POLL_WAIT = 10 * 1000;
 
 /**
- * Waits for a promise, but not longer than `ms`. Never rejects.
+ * What a promise resolves to, or undefined when that takes longer than `ms`.
  * @param {any} homey
- * @param {Promise<unknown> | undefined} promise
+ * @param {Promise<any>} promise
  * @param {number} ms
- * @returns {Promise<void>}
+ * @returns {Promise<any>}
  */
-async function settledWithin(homey, promise, ms) {
+async function within(homey, promise, ms) {
   let timer;
-  await Promise.race([
-    Promise.resolve(promise).catch(() => {}),
-    new Promise((resolve) => {
-      timer = homey.setTimeout(resolve, ms);
-    }),
-  ]);
-  homey.clearTimeout(timer);
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((resolve) => {
+        timer = homey.setTimeout(() => resolve(undefined), ms);
+      }),
+    ]);
+  } finally {
+    homey.clearTimeout(timer);
+  }
+}
+
+/**
+ * The first poll with the device's new login, or undefined when none is on its way (the poll is
+ * paused, or waits after a failure).
+ * @param {any} pollHost
+ * @param {any} device
+ */
+async function firstPollOf(pollHost, device) {
+  // The device's own start of the poll first: it may have to try other failed polls before it
+  await device._firstPoll;
+  return pollHost.pollSince(device.getPollingKey(), device._startedAt, FIRST_POLL_WAIT);
 }
 
 /**
@@ -60,14 +76,13 @@ async function settledWithin(homey, promise, ms) {
  * @returns {Promise<string | null>}
  */
 async function loginProblem(pollHost, device) {
-  await settledWithin(pollHost.homey, device._firstPoll, FIRST_POLL_WAIT);
-  const error = pollHost.lastPollError(device.getPollingKey());
-  return apiErrorState(error) === API_STATES.CLIENT_NOT_OWNED ? apiStateMessage(pollHost.homey, error) : null;
+  const poll = await within(pollHost.homey, firstPollOf(pollHost, device), FIRST_POLL_WAIT);
+  return apiErrorState(poll?.error) === API_STATES.CLIENT_NOT_OWNED ? apiStateMessage(pollHost.homey, poll.error) : null;
 }
 
 /**
  * Runs the SDK's onRepair with its 'authorized' (the login worked, Repair is done) held until the
- * repaired device's first poll has answered, and replaced by the error when there is a loginProblem.
+ * first poll with the new login has answered, and replaced by the error when there is a loginProblem.
  * @param {any} socket the repair session
  * @param {any} device
  * @param {{ sdkOnRepair: () => Promise<void> | void, getPollHost: () => any, onError: (...args: any[]) => void }} options

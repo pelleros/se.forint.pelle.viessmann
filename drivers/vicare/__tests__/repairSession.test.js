@@ -122,6 +122,12 @@ async function repair(setup, device) {
 
 beforeEach(() => {
   jest.spyOn(Math, 'random').mockReturnValue(0.5); // never the extended poll
+  // A clock that moves on at every look, so that a poll started before a login is older than it
+  let now = Date.parse('2026-01-15T12:00:00Z');
+  jest.spyOn(Date, 'now').mockImplementation(() => {
+    now += 1;
+    return now;
+  });
 });
 afterEach(() => {
   jest.restoreAllMocks();
@@ -178,16 +184,149 @@ test('a login that fails is told as before', async () => {
   await expect(repair(setup, device)).resolves.toEqual([['error', 'Viessmann login rejected']]);
 });
 
-test('Repair of the ViCare device while an add-on device keeps the poll says it too, on both', async () => {
-  const setup = createHomey();
-  const device = await addMainDevice(setup);
-  const circuit = await addCircuit(setup);
-  setup.client.getFeatures.mockRejectedValue(notOwned());
+// The device that is not repaired keeps the poll the two share going meanwhile, so a poll of the old
+// login can run, be paused or wait. Only a poll that started after the login says what Repair says.
+// The old login does not own the Client ID; a wait that Repair would sit out never ends here (the
+// timers are recorded, not run), except the poll that comes right after a running one
+describe.each([
+  ['the ViCare device', 'main'],
+  ['an add-on device', 'circuit'],
+])('Repair of %s while another device keeps the poll', (_, repaired) => {
+  let setup;
+  let devices;
+  let device;
+  let poller;
+  let rightAnswer;
+  const getFeatures = () => setup.client.getFeatures;
 
-  await expect(repair(setup, device)).resolves.toEqual([['error', CLIENT_NOT_OWNED]]);
+  beforeEach(async () => {
+    setup = createHomey();
+    const { setTimeout: record } = setup.homey;
+    setup.homey.setTimeout = jest.fn((callback, ms) => {
+      if (ms === 0) setImmediate(callback);
+      return record(callback, ms);
+    });
+    rightAnswer = getFeatures().getMockImplementation();
+    devices = { main: await addMainDevice(setup), circuit: await addCircuit(setup) };
+    device = devices[repaired];
+    poller = setup.vicare._devicePollers.get(device.getPollingKey());
+  });
 
-  expect(device.setUnavailable).toHaveBeenLastCalledWith(CLIENT_NOT_OWNED);
-  expect(circuit.setUnavailable).toHaveBeenLastCalledWith(CLIENT_NOT_OWNED);
+  // A poll with the login the devices have now
+  async function poll(error) {
+    getFeatures().mockRejectedValueOnce(error);
+    await poller.start();
+    expect(device.getAvailable()).toBe(false);
+    getFeatures().mockClear();
+  }
+
+  // Starts a poll, and repairs the device while it runs. Returns how to answer that poll, and what
+  // Repair has told so far and in the end
+  async function repairDuringPoll() {
+    let answer;
+    getFeatures().mockImplementationOnce(() => new Promise((resolve, reject) => {
+      answer = { resolve: async () => resolve(await rightAnswer()), reject };
+    }));
+    poller.start().catch(() => {});
+    let ended = false;
+    const told = repair(setup, device).finally(() => {
+      ended = true;
+    });
+    await new Promise((resolve) => {
+      setImmediate(resolve);
+    });
+    // Repair waits for the poll after this one, and has asked Viessmann nothing itself
+    expect(ended).toBe(false);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+    return { answer, told };
+  }
+
+  test('the same wrong account again: Repair and both devices say so', async () => {
+    getFeatures().mockRejectedValue(notOwned());
+    await poll(notOwned());
+
+    await expect(repair(setup, device)).resolves.toEqual([['error', CLIENT_NOT_OWNED]]);
+
+    expect(devices.main.setUnavailable).toHaveBeenLastCalledWith(CLIENT_NOT_OWNED);
+    expect(devices.circuit.setUnavailable).toHaveBeenLastCalledWith(CLIENT_NOT_OWNED);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+  });
+
+  test('the account that owns the Client ID: both devices are available again', async () => {
+    await poll(notOwned());
+
+    await expect(repair(setup, device)).resolves.toEqual([['authorized']]);
+
+    expect(devices.main.getAvailable()).toBe(true);
+    expect(devices.circuit.getAvailable()).toBe(true);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+  });
+
+  test('a poll of the old login that works does not hide that the new login is wrong', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll();
+    getFeatures().mockRejectedValue(notOwned());
+    await answer.resolve();
+
+    await expect(told).resolves.toEqual([['error', CLIENT_NOT_OWNED]]);
+    expect(getFeatures()).toHaveBeenCalledTimes(2);
+  });
+
+  test('a poll of the old login that works, and then the right new login', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll();
+    await answer.resolve();
+
+    await expect(told).resolves.toEqual([['authorized']]);
+    expect(device.getAvailable()).toBe(true);
+    expect(getFeatures()).toHaveBeenCalledTimes(2);
+  });
+
+  test('a poll of the old login that fails during Repair is not the new login\'s error', async () => {
+    await poll(notOwned());
+    const { answer, told } = await repairDuringPoll();
+    answer.reject(notOwned());
+
+    // The next poll comes after the usual backoff: Repair does not wait for it
+    await expect(told).resolves.toEqual([['authorized']]);
+    expect(getFeatures()).toHaveBeenCalledTimes(1);
+    await poller.start();
+    expect(device.getAvailable()).toBe(true);
+  });
+
+  test('a poll paused by a maintenance action: not the old login\'s error', async () => {
+    await poll(notOwned());
+    await setup.vicare._pausePolling(device.getPollingKey(), devices.main);
+    expect(poller.paused).toBe(true);
+
+    await expect(repair(setup, device)).resolves.toEqual([['authorized']]);
+
+    // The ViCare device lets go of its pause when it starts again; the add-on device leaves it
+    expect(getFeatures()).toHaveBeenCalledTimes(repaired === 'main' ? 1 : 0);
+    expect(device.getAvailable()).toBe(repaired === 'main');
+  });
+
+  test('a first poll with the new login that a maintenance action drops: Repair ends as before', async () => {
+    await poll(notOwned());
+    getFeatures().mockImplementationOnce(async () => {
+      setup.vicare._pausePolling(device.getPollingKey(), devices.main).catch(() => {});
+      throw notOwned();
+    });
+    await expect(repair(setup, device)).resolves.toEqual([['authorized']]);
+  });
+
+  test('a wait that Viessmann asked for still stands: Repair does not sit it out', async () => {
+    await poll(Object.assign(notOwned(), { retryAfterMs: 60 * 60 * 1000 }));
+
+    await expect(repair(setup, device)).resolves.toEqual([['authorized']]);
+
+    expect(getFeatures()).not.toHaveBeenCalled();
+  });
+
+  test('nothing was wrong: Repair does not wait for the next poll', async () => {
+    await expect(repair(setup, device)).resolves.toEqual([['authorized']]);
+    expect(device.getAvailable()).toBe(true);
+  });
 });
 
 test('a slow first poll does not hold Repair', async () => {

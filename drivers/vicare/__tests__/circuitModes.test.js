@@ -472,6 +472,23 @@ describe('another program than normal, reduced, comfort and eco on a circuit', (
     expect(triggered().map(([, program]) => program)).toEqual(['holiday', 'comfort', 'holiday']);
   });
 
+  test('with comfort as the active program, normal ends it and the next poll shows the holiday program again', async () => {
+    const {
+      client, dump, devices: [, second], steps, poll, triggered,
+    } = await circuits();
+    await poll('holiday');
+    await second.writeCapability(PROGRAM, 'comfort');
+    setValue(dump, COMFORT, 'active', true);
+    expect(await poll('comfortHeating')).toEqual([]);
+    await second.writeCapability(PROGRAM, 'normal');
+    expect(steps).toEqual([]);
+    expect(second.getCapabilityValue(PROGRAM)).toBe('comfort');
+    setValue(dump, COMFORT, 'active', false);
+    expect(await poll('holiday')).toEqual([[...OFFERED, 'holiday'], 'holiday']);
+    expect(sent(client)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'deactivate', {}]]);
+    expect(triggered().map(([, program]) => program)).toEqual(['holiday', 'comfort', 'holiday']);
+  });
+
   test('comfort the heating does not take during the holiday program is reported, with what runs instead', async () => {
     const { setup, devices: [, second], poll } = await circuits();
     let now = Date.parse('2026-11-26T12:00:00Z');

@@ -674,6 +674,32 @@ describe('program picker', () => {
       expect(triggered().map(({ program }) => program)).toEqual(['comfort', 'holiday']);
     });
 
+    test('holiday, comfort, normal, holiday: with comfort as the active program, all four can be chosen, and it shows until a poll after it ended', async () => {
+      const {
+        device, listeners, steps, poll, triggered,
+      } = await running(HOLIDAY);
+      const offered = async () => (await listeners['set-device-program:program']('', { device })).map(({ id }) => id);
+      const comfortOn = {
+        active: 'comfort', comfort: [false, true], eco: [true, false], comfortOn: true,
+      };
+      await device.__listeners.get(PROGRAM)('comfort');
+      expect(await poll(comfortOn)).toEqual([]);
+      expect(await offered()).toEqual(FOUR);
+
+      steps.length = 0;
+      await device.__listeners.get(PROGRAM)('normal');
+      expect(commandsSent(device)).toEqual([[COMFORT, 'activate', {}], [COMFORT, 'deactivate', {}]]);
+      // The active program as last polled, until the next poll
+      expect(steps).toEqual([]);
+      expect(device.getCapabilityValue(PROGRAM)).toBe('comfort');
+      expect(await poll(HOLIDAY)).toEqual([[...FOUR, 'holiday'], 'holiday']);
+      expect(await poll(HOLIDAY)).toEqual([]);
+      expect(triggered().map(({ program }) => program)).toEqual(['comfort', 'holiday']);
+      // Refused with the holiday program's text again
+      expect(await offered()).toEqual(['comfort']);
+      await expect(device.__listeners.get(PROGRAM)('normal')).rejects.toThrow(en.flow.program_holiday_running);
+    });
+
     test('a program the app cannot switch on has its entry while it runs', async () => {
       const activeProgram = (value) => (dump) => {
         dump.data.find((entry) => entry.feature === PATHS.HEATING_CIRCUIT_0_PROGRAM).properties.value.value = value;

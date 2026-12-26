@@ -270,6 +270,8 @@ describe('the programs a Flow can choose now, and why none', () => {
     for (const { id } of RUNNING_ONLY) expect(choices({ ...READY, program: id })).toEqual(['comfort', 'eco']);
     // Comfort on during the holiday program: normal ends it
     expect(choices({ ...HOLIDAY, comfort: can(false, true), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort']);
+    // ... and eco is a choice again where it can be switched on then
+    expect(choices({ comfort: can(false, true), eco: can(true, false), program: 'comfort' })).toEqual(['normal', 'reduced', 'comfort', 'eco']);
   });
 
   test('what it offers, it does not refuse, except normal and reduced while the time program runs', () => {

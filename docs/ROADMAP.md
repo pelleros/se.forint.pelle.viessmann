@@ -16,6 +16,8 @@ The app requires Homey 13.5 or later since 2.0. Homeys on older versions keep th
 - Change the operating mode for a while, or heat hot water once, from a Flow; both switch back by themselves.
 - See today's gas and electricity use so far, next to yesterday's figures.
 - A condition for the heating curve shift, clearer names for the room set points, and the volumetric flow among the diagnostic values.
+- See in the program picker when a holiday program or standby is running.
+- A clear message when the app is logged in with the wrong Viessmann account.
 
 ## Under consideration
 

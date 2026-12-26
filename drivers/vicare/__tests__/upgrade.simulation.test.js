@@ -107,8 +107,8 @@ const PATHS_1014 = [
 function capabilitiesFor({ features, roles }, featurePaths = Object.values(PATHS), { storedRolesOnly = false, derived = true } = {}) {
   const allowed = storedRolesOnly ? roles : effectiveRoles(roles, inferRoles(features));
   const passes = (featurePath) => {
-    const { requireRole, group } = ViessmannDevice.FEATURES[featurePath];
-    return features.includes(featurePath) && !group && (!requireRole || allowed.includes(requireRole));
+    const { requireRole } = ViessmannDevice.FEATURES[featurePath];
+    return features.includes(featurePath) && (!requireRole || allowed.includes(requireRole));
   };
   const capabilities = new Set();
   for (const featurePath of featurePaths) {
@@ -414,6 +414,7 @@ describe('upgrade from 1.0.14: Vitocal 222 paired with only the main buffer sens
     'measure_cop_number.dhw',
     'measure_cop_number.heating',
     'measure_cop_number.total',
+    'measure_heatingrod_active',
   ];
   // Values 2.0.0 reads from features the device already stored at pairing: among them the daily
   // compressor figures, the problem alarm and maintenance action that every device gets, and the
@@ -461,7 +462,7 @@ describe('upgrade from 1.0.14: Vitocal 222 paired with only the main buffer sens
       PATHS.BUFFER_TEMP, PATHS.BUFFER_TEMP_TOP, PATHS.COMPRESSOR_POWER, PATHS.COP_TOTAL, PATHS.COP_HEATING, PATHS.COP_DHW,
     ]));
     expect(device.getCapabilityValue('measure_temperature.buffer')).toBe(34.5);
-    expect(ADDED.map((id) => device.getCapabilityValue(id))).toEqual([42, 3, 3.4, 3.3]);
+    expect(ADDED.map((id) => device.getCapabilityValue(id))).toEqual([42, 3, 3.4, 3.3, false]);
   });
 
   test('when the refresh fails the buffer still reads the top sensor, nothing is removed and only the stored features add values', async () => {

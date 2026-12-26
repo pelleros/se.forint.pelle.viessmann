@@ -19,10 +19,10 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocal 200](#vitocal-200) | 38 | 50 | 1 heating circuit, hot water |
 | [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 16 | 16 | – |
 | [Vitocal 200-S](#vitocal-200-s) | 36 | 50 | 1 heating circuit, hot water |
-| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 38 | 2 heating circuits |
+| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 35 | 39 | 2 heating circuits |
 | [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 40 | 51 | 1 heating circuit, hot water |
 | [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 52 | 1 heating circuit, hot water |
-| [Vitocal 222](#vitocal-222) | 41 | 50 | 1 heating circuit, hot water |
+| [Vitocal 222](#vitocal-222) | 42 | 51 | 1 heating circuit, hot water |
 | [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 50 | 1 heating circuit, hot water |
 | [Vitocal 222-S](#vitocal-222-s) | 49 | 56 | 1 heating circuit, hot water |
 | [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 50 | 1 heating circuit, hot water |
@@ -32,9 +32,9 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocal 252](#vitocal-252) | 42 | 53 | 1 heating circuit, hot water |
 | [Vitocal 252-A](#vitocal-252-a) | 50 | 56 | 1 heating circuit, hot water |
 | [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 32 | hot water |
-| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 52 | 1 heating circuit, hot water |
+| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 44 | 53 | 1 heating circuit, hot water |
 | [Vitocal 333-G](#vitocal-333-g) | 38 | 52 | 1 heating circuit, hot water |
-| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 50 | 2 heating circuits, hot water |
+| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 44 | 51 | 2 heating circuits, hot water |
 | [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 51 | 1 heating circuit, hot water |
 | [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 40 | 1 heating circuit |
 | [Boiler with solar thermal](#boiler-with-solar-thermal) | 44 | 48 | 1 heating circuit, hot water |
@@ -313,6 +313,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
+- Heating rod running
 - Heating circulation pump
 - COP total (average)
 - COP heating (average)
@@ -452,6 +453,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
+- Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
 - COP total (average)
@@ -970,6 +972,7 @@ Optional extra devices: hot water.
 - Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
+- Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
 - COP total (average)
@@ -1065,6 +1068,7 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (compressor)
 - Compressor runtime
 - Compressor starts
+- Heating rod running
 - Heating circulation pump
 - Hot water circulation pump
 - COP total (average)

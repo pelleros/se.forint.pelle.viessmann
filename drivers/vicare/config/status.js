@@ -22,10 +22,10 @@
 
 'use strict';
 
-// What the heat generator is doing right now: compressor, burner and heating rod running,
-// compressor load, burner modulation, the fuel cell's phase and, in the diagnostic group, the
-// heat pump's primary circuit speed; and whether something is wrong: faults the heating
-// system reports, its logbook, and the device's problem alarm and maintenance action.
+// What the heat generator is doing right now: compressor and burner running, compressor load,
+// burner modulation, the fuel cell's phase and, in the diagnostic group, the heat pump's primary
+// circuit speed; and whether something is wrong: faults the heating system reports, its logbook,
+// and the device's problem alarm and maintenance action.
 
 const {
   RUNNING_STATE_TEXTS, createActiveCapability, createModulationCapability,
@@ -37,7 +37,9 @@ const PATHS = {
   COMPRESSOR_POWER: 'heating.compressors.0.sensors.power',
   BURNER: 'heating.burners.0',
   BURNER_MODULATION: 'heating.burners.0.modulation',
+  // Read by state.js, which decides whether the rod runs (measure_heatingrod_active)
   HEATING_ROD: 'heating.heatingRod',
+  HEATING_ROD_STATUS: 'heating.heatingRod.status',
   FUEL_CELL_PHASE: 'fuelCell.operating.phase',
   PRIMARY_CIRCUIT_SPEED: 'heating.primaryCircuit.sensors.rotation',
   // Read by faultLog.js: faults (alarm_problem, warning, trigger) and logbook entries (trigger)
@@ -66,14 +68,10 @@ const FEATURES = {
     }, RUNNING_STATE_TEXTS.burner)],
   },
   [PATHS.HEATING_ROD]: {
-    capabilities: [createActiveCapability('heatingrod', {
-      en: 'Heating rod running',
-      de: 'Heizstab in Betrieb',
-      nl: 'Elektrisch element actief',
-      fr: 'Résistance électrique en marche',
-      sv: 'Elpatron igång',
-      pl: 'Grzałka elektryczna pracuje',
-    }, RUNNING_STATE_TEXTS.heatingRod)],
+    capabilities: [],
+  },
+  [PATHS.HEATING_ROD_STATUS]: {
+    capabilities: [],
   },
   [PATHS.COMPRESSOR_POWER]: {
     requireRole: 'type:heatpump',

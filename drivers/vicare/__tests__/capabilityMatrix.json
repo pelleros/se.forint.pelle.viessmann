@@ -258,6 +258,7 @@
         "measure_compressor_number.compressorRuntimePerStartYesterday",
         "measure_compressor_number.compressorHours",
         "measure_compressor_number.compressorStarts",
+        "measure_heatingrod_active",
         "measure_pump_active.circuit0",
         "measure_pump_active.dhwCirculation",
         "measure_cop_number.total",
@@ -273,6 +274,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/outside-temperature-is",
@@ -1808,6 +1810,7 @@
         "measure_compressor_number.compressorRuntimePerStartYesterday",
         "measure_compressor_number.compressorHours",
         "measure_compressor_number.compressorStarts",
+        "measure_heatingrod_active",
         "measure_pump_active.circuit0",
         "measure_cop_number.total",
         "measure_cop_number.heating",
@@ -1822,6 +1825,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/outside-temperature-is",
         "condition/heating-curve-shift-is",
@@ -2958,6 +2962,7 @@
         "measure_compressor_number.compressorRuntimePerStartYesterday",
         "measure_compressor_number.compressorHours",
         "measure_compressor_number.compressorStarts",
+        "measure_heatingrod_active",
         "measure_pump_active.circuit0",
         "measure_pump_active.dhwCirculation",
         "measure_cop_number.total",
@@ -2973,6 +2978,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/outside-temperature-is",
@@ -3069,6 +3075,7 @@
         "measure_compressor_number.compressorRuntimePerStartYesterday",
         "measure_compressor_number.compressorHours",
         "measure_compressor_number.compressorStarts",
+        "measure_heatingrod_active",
         "measure_pump_active.circuit0",
         "measure_pump_active.dhwCirculation",
         "measure_cop_number.total",
@@ -3085,6 +3092,7 @@
       },
       "flowCards": [
         "condition/compressor-is-running",
+        "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
         "condition/outside-temperature-is",

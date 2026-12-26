@@ -138,6 +138,8 @@ describe('a device', () => {
     await device.onSettings({ newSettings: { heatingCircuit: 'auto', diagnosticValues: false }, changedKeys: ['diagnosticValues'] });
     expect(device.getCapabilities()).toEqual(before);
     expect(device.removeCapability.mock.calls.map(([id]) => id).sort()).toEqual([...DIAGNOSTIC_ON_HEAT_PUMP].sort());
+    // Whether the heating rod runs is in no group, although it is read from the hours per stage
+    expect(before).toContain('measure_heatingrod_active');
   });
 
   test('turning a group on or off keeps the device\'s own operating modes and a unit a poll gave', async () => {

@@ -51,6 +51,7 @@ const { enabledGroups } = require('./optionalGroups');
 const { pollFilter, pollingKey } = require('./pollPlan');
 const { boostsOf } = require('./boost');
 const { listenersBefore, ownListeners, releaseClient } = require('./clientListeners');
+const { HeatingRodRuntime } = require('./heatingRod');
 
 module.exports = class ViessmannDevice extends OAuth2Device {
 
@@ -267,13 +268,24 @@ module.exports = class ViessmannDevice extends OAuth2Device {
     return applyFeaturesResponse(this, rawResponse, extendedResponse, options);
   }
 
+  // The heating rod's runtime in a new response, before its values are read (heatingRod.js)
+  followHeatingRod(response) {
+    this._heatingRod ??= new HeatingRodRuntime();
+    this._heatingRod.update(response, { now: Date.now(), pollInterval: this.driver?._calculatePollInterval?.(this) });
+  }
+
   /*
     Reads every capability's value from a (circuit-normalized) features response, for the
     capabilities this device's roles allow (see FeatureMapper.readValues). Returns
     capabilityName => { value, gone }.
   */
   readCapabilityValues(response) {
-    return featureMapper.readValues(response, this.getRoles(), { language: this.homeyLanguage(), features: this._features, commandMetadata: this._commands });
+    return featureMapper.readValues(response, this.getRoles(), {
+      language: this.homeyLanguage(),
+      features: this._features,
+      commandMetadata: this._commands,
+      heatingRodRuns: this._heatingRod?.running(Date.now()),
+    });
   }
 
   // `trigger: false` updates the value without firing its trigger cards

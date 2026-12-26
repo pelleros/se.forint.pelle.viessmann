@@ -202,8 +202,9 @@ class FeatureMapper {
    * order of new devices (config/order.js; PATHS order within the same place). A capability
    * fed by several paths is listed once per path; a derived capability once, with its first
    * stored source. Features of an optional group count only when the group is in
-   * `enabledGroups`. A capability with an `available` condition is listed only when the
-   * condition holds for the stored features and constraints.
+   * `enabledGroups`; a derived capability is in no group, whatever its sources are in. A
+   * capability with an `available` condition is listed only when the condition holds for the
+   * stored features and constraints.
    * @param {string[]} storedFeatures
    * @param {string[]} roles
    * @param {string[]} [enabledGroups]
@@ -222,8 +223,7 @@ class FeatureMapper {
       }
     }
     for (const derived of this.DERIVED) {
-      const path = derivedSource(derived, storedFeatures,
-        (source) => this.hasRequiredRole(source, roles) && this.isInEnabledGroup(source, enabledGroups));
+      const path = derivedSource(derived, storedFeatures, (source) => this.hasRequiredRole(source, roles));
       if (path) result.push({ path, capability: derived });
     }
     return sortByCapabilityOrder(result, this.config.CAPABILITY_ORDER || []);
@@ -237,17 +237,20 @@ class FeatureMapper {
    * @param {string[]} storedFeatures
    * @param {(path: string) => boolean} allowPath
    * @param {Record<string, Record<string, any>>} [constraints] the stored constraints
-   * @param {{ availability?: boolean }} [options] `availability: false` leaves out the conditions
-   *   of a feature's capabilities (`available`, such as a room set point's)
+   * @param {{ availability?: boolean, enabledGroups?: string[] }} [options] `availability: false`
+   *   leaves out the conditions of a feature's capabilities (`available`, such as a room set
+   *   point's); `enabledGroups`: a feature of another optional group does not produce its
+   *   capabilities (a derived capability is in no group)
    * @returns {boolean}
    */
-  isProduced(capabilityName, storedFeatures, allowPath, constraints = undefined, { availability = true } = {}) {
+  isProduced(capabilityName, storedFeatures, allowPath, constraints = undefined, { availability = true, enabledGroups } = {}) {
     const derived = this.derivedByName(capabilityName);
     if (derived) return Boolean(derivedSource(derived, storedFeatures, allowPath));
     const metadata = { features: storedFeatures, constraints };
     return Object.values(this.PATHS).some((path) => this.isAvailable(path, storedFeatures)
       && (this.FEATURES[path]?.capabilities || []).some((capability) => capability.capabilityName === capabilityName
         && (!availability || !capability.available || capability.available(metadata) !== false))
+      && (!enabledGroups || this.isInEnabledGroup(path, enabledGroups))
       && allowPath(path));
   }
 

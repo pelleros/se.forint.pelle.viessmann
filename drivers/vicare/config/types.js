@@ -76,6 +76,8 @@
  * @property {Record<string, any>} [commandMetadata] the commands per feature path, as last read
  * @property {string[]} [capabilities] the capabilities the device has
  * @property {Map<string, any>} [readings]
+ * @property {boolean | null} [heatingRodRuns] whether the heating rod runs by its runtime
+ *   (heatingRod.js): null when that cannot tell yet, undefined without a runtime
  * @property {string} [language]
  * @property {(capabilityName: string) => any} [currentValue] the device's current value
  * @property {any} [nextValue] for a capability's `options`: the value it is about to show, which
@@ -108,7 +110,8 @@
 
 /**
  * A capability computed from one or more features, possibly of other theme modules. It is
- * added when one of its `sources` is stored (and allowed by that path's `requireRole`).
+ * added when one of its `sources` is stored (and allowed by that path's `requireRole`), also a
+ * source whose own capabilities are in an optional group that is off.
  * @typedef {object} DerivedCapabilityConfig
  * @property {string} capabilityName
  * @property {string[]} sources feature paths it reads; they must be in PATHS to be polled

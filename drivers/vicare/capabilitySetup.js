@@ -76,14 +76,14 @@ async function initializeCapabilities(device) {
   const roles = device.getRoles();
   const groups = device.getEnabledGroups();
   const roleAllows = (/** @type {string} */ path) => !hasRoleTags(device._roles) || featureMapper.hasRequiredRole(path, roles);
-  const keepAllowed = (/** @type {string} */ path) => featureMapper.isInEnabledGroup(path, groups) && roleAllows(path);
+  const isProduced = (/** @type {string} */ name, options = {}) => featureMapper.isProduced(name, device._features, roleAllows, device._constraints, options);
 
   for (const existingCap of device.getCapabilities()) {
-    if (featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints)) continue;
+    if (isProduced(existingCap, { enabledGroups: groups })) continue;
     let reason;
     if (RETIRED_CAPABILITIES.includes(existingCap)) reason = 'retired';
-    else if (featureMapper.isProduced(existingCap, device._features, roleAllows, device._constraints)) reason = 'its group is off';
-    else if (featureMapper.isProduced(existingCap, device._features, keepAllowed, device._constraints, { availability: false })) reason = 'not for this device';
+    else if (isProduced(existingCap)) reason = 'its group is off';
+    else if (isProduced(existingCap, { enabledGroups: groups, availability: false })) reason = 'not for this device';
     if (!reason) {
       device.log(`Kept capability: ${existingCap} (no stored feature produces it)`);
       continue;

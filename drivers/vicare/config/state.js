@@ -23,14 +23,17 @@
 'use strict';
 
 // What the device is doing right now, combined from the running states of the compressor, the
-// burner, the heating rod and the fuel cell: heating now (yes/no, the tile's on/off look), the operating state (heating, hot
-// water, defrost, cooling, standby) and a short status text. Everything is built from values the
-// device reports; when they are missing, the value is left empty.
+// burner, the heating rod and the fuel cell: heating now (yes/no, the tile's on/off look), the
+// operating state (heating, hot water, defrost, cooling, standby) and a short status text; and
+// whether the heating rod runs, from the first that the device reports: the rod, the rod's status,
+// or its runtime (heatingRod.js). Everything is built from values the device reports; when they
+// are missing, the value is left empty.
 
 const { PATHS: STATUS_PATHS } = require('./status');
 const { PATHS: THERMOSTAT_PATHS } = require('./thermostat');
-const { RUNNING_STATE_TEXTS } = require('./templates');
+const { RUNNING_STATE_TEXTS, createActiveCapability } = require('./templates');
 const { PATHS: TEMPERATURE_PATHS } = require('./temperatures');
+const { PATHS: ENERGY_PATHS } = require('./energy');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {};
@@ -39,8 +42,9 @@ const PATHS = {};
 const HOT_WATER_CHARGING = 'heating.dhw.charging';
 
 const {
-  COMPRESSOR, BURNER, HEATING_ROD, FUEL_CELL_PHASE,
+  COMPRESSOR, BURNER, HEATING_ROD, HEATING_ROD_STATUS, FUEL_CELL_PHASE,
 } = STATUS_PATHS;
+const { HEATING_ROD_RUNTIME } = ENERGY_PATHS;
 
 const { titleTrue, titleFalse } = RUNNING_STATE_TEXTS.compressor;
 const YES_NO = { titleTrue, titleFalse };
@@ -106,17 +110,42 @@ const formatNumber = (value, language) => {
 };
 
 /**
- * The running states this response reports: undefined for what it does not report.
+ * Whether the heating rod runs, as the device reports it: the rod itself, else its status;
+ * undefined when it reports neither.
  * @param {import('./types').FeatureReader} read
+ * @returns {boolean | undefined}
  */
-function runningStates(read) {
+function reportedHeatingRod(read) {
+  const active = read(HEATING_ROD, 'active.value');
+  if (typeof active === 'boolean') return active;
+  const overall = read(HEATING_ROD_STATUS, 'overall.value');
+  return typeof overall === 'boolean' ? overall : undefined;
+}
+
+/**
+ * Whether the heating rod runs: as reported, else by its runtime (heatingRod.js: null when that
+ * cannot tell yet); undefined on a device that reports none of them.
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} [context]
+ * @returns {boolean | null | undefined}
+ */
+function heatingRodActive(read, context = {}) {
+  return reportedHeatingRod(read) ?? context.heatingRodRuns;
+}
+
+/**
+ * The running states this response reports: undefined for what it does not report. The heating
+ * rod's runtime only says when the rod runs (true), never that nothing heats.
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} [context]
+ */
+function runningStates(read, context = {}) {
   const compressorActive = read(COMPRESSOR, 'active.value');
   const phase = read(COMPRESSOR, 'phase.value');
   const burnerActive = read(BURNER, 'active.value');
   const compressor = typeof compressorActive === 'boolean' ? compressorActive : undefined;
   const burner = typeof burnerActive === 'boolean' ? burnerActive : undefined;
-  const heatingRodActive = read(HEATING_ROD, 'active.value');
-  const heatingRod = typeof heatingRodActive === 'boolean' ? heatingRodActive : undefined;
+  const heatingRod = reportedHeatingRod(read) ?? (context.heatingRodRuns || undefined);
   const compressorHeating = compressor === undefined ? undefined
     : compressor && !NOT_HEATING_PHASES.includes(String(phase));
   const fuelCellPhase = read(FUEL_CELL_PHASE, 'value.value');
@@ -130,12 +159,13 @@ function runningStates(read) {
  * True while the compressor (in a heating phase), the burner, the heating rod or the fuel cell
  * (generating) runs, also for hot water.
  * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} [context]
  * @returns {boolean | undefined}
  */
-function heatingNow(read) {
+function heatingNow(read, context) {
   const {
     burner, compressorHeating, heatingRod, fuelCell,
-  } = runningStates(read);
+  } = runningStates(read, context);
   const states = [compressorHeating, burner, heatingRod, fuelCell];
   if (states.every((state) => state === undefined)) return undefined;
   return states.includes(true);
@@ -158,20 +188,32 @@ function heatingHotWater(read, context) {
 }
 
 /**
- * Hot water while heating it (heatingHotWater; otherwise heating), defrost and cooling from the
- * compressor's phase, else standby.
+ * Whether a heat pump charges the cylinder although nothing is known to heat: its heating rod may
+ * run before the device shows it. Not on a device with a burner, where the pump runs on for a
+ * while after the burner has stopped.
+ * @param {import('./types').FeatureReader} read
+ * @returns {boolean}
+ */
+function chargingWithoutHeat(read) {
+  const { compressor, burner } = runningStates(read);
+  return compressor !== undefined && burner === undefined && read(HOT_WATER_CHARGING, 'active.value') === true;
+}
+
+/**
+ * Defrost and cooling from the compressor's phase, hot water while heating it (heatingHotWater;
+ * otherwise heating) or while a heat pump charges the cylinder (chargingWithoutHeat), else standby.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {string | undefined}
  */
 function operatingState(read, context = {}) {
   const { compressor, phase } = runningStates(read);
-  const heating = heatingNow(read);
+  const heating = heatingNow(read, context);
   if (heating === undefined) return undefined;
   if (DEFROST_PHASES.includes(String(phase))) return 'defrost';
   if (phase === 'cooling' && compressor) return 'cooling';
   if (heating) return heatingHotWater(read, context) ? 'hotWater' : 'heating';
-  return 'standby';
+  return chargingWithoutHeat(read) ? 'hotWater' : 'standby';
 }
 
 /**
@@ -189,7 +231,7 @@ function statusText(read, context) {
   if (state) parts.push(translate(STATES[state], language));
   const {
     compressor, burner, heatingRod, fuelCell,
-  } = runningStates(read);
+  } = runningStates(read, context);
   const compressorLoad = reading('measure_compressor_number.compressorModulation');
   const burnerModulation = reading('measure_burner_number.burnerModulation');
   if (compressor && typeof compressorLoad === 'number') {
@@ -212,11 +254,26 @@ function statusText(read, context) {
 /** @type {import('./types').ConfigModule['FEATURES']} */
 const FEATURES = {};
 
+const HEATING_ROD_CAPABILITY = createActiveCapability('heatingrod', {
+  en: 'Heating rod running',
+  de: 'Heizstab in Betrieb',
+  nl: 'Elektrisch element actief',
+  fr: 'Résistance électrique en marche',
+  sv: 'Elpatron igång',
+  pl: 'Grzałka elektryczna pracuje',
+}, RUNNING_STATE_TEXTS.heatingRod);
+
 /** @type {import('./types').DerivedCapabilityConfig[]} */
 const DERIVED = [
   {
+    capabilityName: HEATING_ROD_CAPABILITY.capabilityName,
+    sources: [HEATING_ROD, HEATING_ROD_STATUS, HEATING_ROD_RUNTIME],
+    derive: heatingRodActive,
+    capabilityOptions: HEATING_ROD_CAPABILITY.capabilityOptions,
+  },
+  {
     capabilityName: 'measure_heating_active',
-    sources: [COMPRESSOR, BURNER, HEATING_ROD, FUEL_CELL_PHASE],
+    sources: [COMPRESSOR, BURNER, HEATING_ROD, HEATING_ROD_STATUS, FUEL_CELL_PHASE],
     derive: heatingNow,
     capabilityOptions: {
       title: {
@@ -235,7 +292,7 @@ const DERIVED = [
   },
   {
     capabilityName: 'measure_operating_state',
-    sources: [COMPRESSOR, BURNER, HEATING_ROD, FUEL_CELL_PHASE],
+    sources: [COMPRESSOR, BURNER, HEATING_ROD, HEATING_ROD_STATUS, FUEL_CELL_PHASE],
     derive: operatingState,
     capabilityOptions: {
       title: {
@@ -246,7 +303,7 @@ const DERIVED = [
   },
   {
     capabilityName: 'measure_status_text',
-    sources: [COMPRESSOR, BURNER, HEATING_ROD, FUEL_CELL_PHASE],
+    sources: [COMPRESSOR, BURNER, HEATING_ROD, HEATING_ROD_STATUS, FUEL_CELL_PHASE],
     derive: statusText,
     capabilityOptions: {
       title: {
@@ -258,5 +315,5 @@ const DERIVED = [
 ];
 
 module.exports = {
-  PATHS, FEATURES, DERIVED, STATES, HOT_WATER_CHARGING, heatingNow, operatingState, statusText, formatNumber,
+  PATHS, FEATURES, DERIVED, STATES, HOT_WATER_CHARGING, heatingRodActive, heatingNow, operatingState, statusText, formatNumber,
 };

@@ -39,6 +39,12 @@ const DEFAULT_REDIRECT_URI = 'https://callback.athom.com/oauth2/callback';
 // The check's result is reused by the device list for this long
 const LIST_REUSE = 5 * 60 * 1000;
 const CLIENT_ID_PATTERN = /^\S{8,128}$/;
+// The Viessmann device types that are added as a ViCare device: a heating system that is one
+// device (`heating`), and the two parts of a heat pump that is several devices: its system
+// controller (heating circuits, hot water, energy) and its outdoor unit (compressor)
+const SYSTEM_CONTROLLER = 'systemController';
+const OUTDOOR_UNIT = 'outdoorUnit';
+const HEATING_DEVICE_TYPES = Object.freeze(['heating', SYSTEM_CONTROLLER, OUTDOOR_UNIT]);
 
 /** @typedef {(key: string, tags?: Record<string, unknown>) => string} Translate */
 
@@ -58,7 +64,8 @@ function modelName(modelId) {
 }
 
 /**
- * The name of a new device: its model, or what it is; a second one of the same name gets a number.
+ * The name of a new device: its model, or what it is (an outdoor unit, else by its role; a system
+ * controller without a role stands for the heat pump); a second one of the same name gets a number.
  * @param {any} device the device in the installations response
  * @param {string[]} taken names already given in this pairing
  * @param {Translate} t
@@ -69,9 +76,11 @@ function deviceName(device, taken, t) {
   const roles = Array.isArray(device?.roles) ? device.roles.join(' ') : '';
   let name;
   if (model) name = `Viessmann ${model}`;
+  else if (device?.deviceType === OUTDOOR_UNIT) name = t('pair.device_name.outdoor_unit');
   else if (/heatpump/i.test(roles)) name = t('pair.device_name.heat_pump');
   else if (/fuelcell/i.test(roles)) name = t('pair.device_name.fuel_cell');
   else if (/boiler/i.test(roles)) name = t('pair.device_name.boiler');
+  else if (device?.deviceType === SYSTEM_CONTROLLER) name = t('pair.device_name.heat_pump');
   else name = t('pair.device_name.other');
   let unique = name;
   for (let number = 2; taken.includes(unique); number++) unique = `${name} ${number}`;
@@ -80,7 +89,7 @@ function deviceName(device, taken, t) {
 
 /**
  * Throws a specific message when the login works but there is nothing to add: no installation,
- * or no device of type heating (with the types the account has).
+ * or no device of a type in HEATING_DEVICE_TYPES (with the types the account has).
  * @param {any} installations the installations response
  * @param {Translate} t
  */
@@ -88,7 +97,7 @@ function checkInstallations(installations, t) {
   const list = Array.isArray(installations?.data) ? installations.data : [];
   const devices = list.flatMap((installation) => installation?.gateways || []).flatMap((gateway) => gateway?.devices || []);
   if (list.length === 0) throw new Error(t('pair.no_installations'));
-  if (!devices.some((device) => device?.deviceType === 'heating')) {
+  if (!devices.some((device) => HEATING_DEVICE_TYPES.includes(device?.deviceType))) {
     const types = [...new Set(devices.map((device) => [device?.deviceType, device?.modelId].filter(Boolean).join(' ')))];
     throw new Error(t('pair.no_heating_device', { types: types.join(', ') || '–' }));
   }
@@ -112,7 +121,7 @@ function summarizeInstallations(response) {
 }
 
 /**
- * The devices that can be added, of type heating, with their gateway, in the order of the
+ * The devices that can be added (HEATING_DEVICE_TYPES) with their gateway, in the order of the
  * installations response.
  * @param {any} installations the installations response (checked with checkInstallations)
  * @returns {Generator<{ gateway: any, device: any }>}
@@ -121,7 +130,7 @@ function* heatingDevices(installations) {
   for (const installation of installations.data) {
     for (const gateway of installation.gateways) {
       for (const device of gateway.devices) {
-        if (device.deviceType === 'heating') yield { gateway, device };
+        if (HEATING_DEVICE_TYPES.includes(device.deviceType)) yield { gateway, device };
       }
     }
   }
@@ -377,6 +386,8 @@ class PairSession {
 }
 
 module.exports = {
+  HEATING_DEVICE_TYPES,
+  SYSTEM_CONTROLLER,
   PairSession,
   modelName,
   deviceName,

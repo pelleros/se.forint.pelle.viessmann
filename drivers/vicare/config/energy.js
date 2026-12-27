@@ -40,6 +40,7 @@ const {
   createCopCapability, createStatisticsCapabilities, createFuelCellStatisticsCapabilities, STARTS_COUNTER, HOURS_COUNTER,
   CAPABILITY_TEMPLATES,
 } = require('./templates');
+const { isOutdoorUnit } = require('../heatPumpParts');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
@@ -436,7 +437,9 @@ const FEATURES = {
   },
   // Homey Energy shows the device from its measure_power. The inverter's output is the second
   // choice, on devices that report no consumption of their own: the compressor's power only, which
-  // its title says
+  // its title says. An outdoor unit never gets it (undefined: not added, and not taken from a
+  // device that has it): its system controller has the consumption of the whole heat pump, and
+  // Homey Energy would count the compressor twice
   [PATHS.POWER_CONSUMPTION]: {
     capabilities: [powerCapability({
       en: 'Power consumption', de: 'Leistungsaufnahme', nl: 'Opgenomen vermogen', fr: 'Puissance consommée', sv: 'Effektförbrukning', pl: 'Pobór mocy',
@@ -444,14 +447,17 @@ const FEATURES = {
   },
   [PATHS.INVERTER_POWER]: {
     fallbackFor: PATHS.POWER_CONSUMPTION,
-    capabilities: [powerCapability({
-      en: 'Power consumption (compressor)',
-      de: 'Leistungsaufnahme (Verdichter)',
-      nl: 'Opgenomen vermogen (compressor)',
-      fr: 'Puissance consommée (compresseur)',
-      sv: 'Effektförbrukning (kompressor)',
-      pl: 'Pobór mocy (sprężarka)',
-    })],
+    capabilities: [{
+      ...powerCapability({
+        en: 'Power consumption (compressor)',
+        de: 'Leistungsaufnahme (Verdichter)',
+        nl: 'Opgenomen vermogen (compressor)',
+        fr: 'Puissance consommée (compresseur)',
+        sv: 'Effektförbrukning (kompressor)',
+        pl: 'Pobór mocy (sprężarka)',
+      }),
+      available: ({ features }) => (isOutdoorUnit(features) ? undefined : true),
+    }],
   },
   [PATHS.ELECTRICITY_TOTAL]: {
     capabilities: [

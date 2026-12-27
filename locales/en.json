@@ -89,6 +89,7 @@
         "heat_pump": "Viessmann heat pump",
         "boiler": "Viessmann boiler",
         "fuel_cell": "Viessmann fuel cell",
+        "outdoor_unit": "Outdoor unit",
         "other": "Viessmann heating"
       },
       "client_id": {

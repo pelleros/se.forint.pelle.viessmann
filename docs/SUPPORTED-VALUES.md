@@ -17,7 +17,8 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocal 111-S](#vitocal-111-s) | 39 | 52 | 1 heating circuit, hot water |
 | [Vitocal 151-A](#vitocal-151-a) | 40 | 51 | 1 heating circuit, hot water |
 | [Vitocal 200](#vitocal-200) | 38 | 50 | 1 heating circuit, hot water |
-| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 16 | 16 | – |
+| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 15 | 16 | – |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 39 | 56 | 1 heating circuit, hot water |
 | [Vitocal 200-S](#vitocal-200-s) | 36 | 50 | 1 heating circuit, hot water |
 | [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 35 | 39 | 2 heating circuits |
 | [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 40 | 51 | 1 heating circuit, hot water |
@@ -64,7 +65,6 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Room Control One](#room-control-one) | 2 | 8 | – |
 | [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
 | [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 38 | 54 | 1 heating circuit, hot water |
 | [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
 | [Vitocharge03](#vitocharge03) | 2 | 8 | – |
 | [Vitocharge05](#vitocharge05) | 2 | 8 | – |
@@ -234,10 +234,53 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - System pressure
-- Power consumption (compressor)
 - Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
+
+### Vitocal 200-A (system controller)
+
+- Room – Normal
+- Thermostat mode: Heat, Off ¹
+- Operating mode: Heating, Standby
+- Program: Normal, Reduced, Comfort
+- Heating thermostat ¹
+- Room – Comfort
+- Room – Reduced
+- Hot water
+- Hot water one-time charge: Active, Inactive
+- Hot water mode: Comfort, Eco, Off
+- Hot water temperature
+- Outside temperature
+- Heating circuit target temperature
+- Heating supply temperature
+- Holiday program
+- Heating curve shift
+- Heating curve slope
+- Hot water hygiene
+- Hot water hysteresis
+- Heating now
+- Operating state
+- Status
+- Problem
+- Frost protection
+- Heating rod running
+- Heating circulation pump
+- Hot water circulation pump
+- Power consumption
+- Heat output
+- Electricity today (Viessmann)
+- Electricity today, heating (Viessmann)
+- Electricity today, hot water (Viessmann)
+- Electricity yesterday (Viessmann)
+- Electricity yesterday, heating (Viessmann)
+- Electricity yesterday, hot water (Viessmann)
+- SPF total
+- SPF heating
+- SPF hot water
+- Sort values
+
+Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocal 200-S
 
@@ -2227,49 +2270,6 @@ Optional extra devices: 1 heating circuit, hot water.
 
 - Problem
 - Sort values
-
-### Vitocal 200-A (system controller)
-
-- Room – Normal
-- Thermostat mode: Heat, Off ¹
-- Operating mode: Heating, Standby
-- Program: Normal, Reduced, Comfort
-- Heating thermostat ¹
-- Room – Comfort
-- Room – Reduced
-- Hot water
-- Hot water one-time charge: Active, Inactive
-- Hot water mode: Comfort, Eco, Off
-- Hot water temperature
-- Heating circuit target temperature
-- Heating supply temperature
-- Holiday program
-- Heating curve shift
-- Heating curve slope
-- Hot water hygiene
-- Hot water hysteresis
-- Heating now
-- Operating state
-- Status
-- Problem
-- Frost protection
-- Heating rod running
-- Heating circulation pump
-- Hot water circulation pump
-- Power consumption
-- Heat output
-- Electricity today (Viessmann)
-- Electricity today, heating (Viessmann)
-- Electricity today, hot water (Viessmann)
-- Electricity yesterday (Viessmann)
-- Electricity yesterday, heating (Viessmann)
-- Electricity yesterday, hot water (Viessmann)
-- SPF total
-- SPF heating
-- SPF hot water
-- Sort values
-
-Optional extra devices: 1 heating circuit, hot water.
 
 ### Vitocharge Evolution08
 

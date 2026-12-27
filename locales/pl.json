@@ -89,6 +89,7 @@
       "heat_pump": "Pompa ciepła Viessmann",
       "boiler": "Kocioł Viessmann",
       "fuel_cell": "Ogniwo paliwowe Viessmann",
+      "outdoor_unit": "Jednostka zewnętrzna",
       "other": "Ogrzewanie Viessmann"
     },
     "client_id": {

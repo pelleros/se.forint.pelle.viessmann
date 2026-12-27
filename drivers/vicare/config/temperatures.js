@@ -51,7 +51,13 @@ const PATHS = {
   COMPRESSOR_INLET_TEMP: 'heating.compressors.0.sensors.temperature.inlet',
   COMPRESSOR_OUTLET_TEMP: 'heating.compressors.0.sensors.temperature.outlet',
   COMPRESSOR_AMBIENT_TEMP: 'heating.compressors.0.sensors.temperature.ambient',
+  // The outside temperature of a heat pump's system controller
+  SYSTEM_OUTSIDE_TEMP: 'system.temperature.outside',
 };
+
+const OUTSIDE = createTemperatureCapability('outside', {
+  en: 'Outside temperature', de: 'Außentemperatur', nl: 'Buitentemperatuur', fr: 'Température extérieure', sv: 'Utetemperatur', pl: 'Temperatura zewnętrzna',
+});
 
 const HOT_WATER_MIDDLE = createTemperatureCapability('hotWaterMiddle', {
   en: 'Hot water middle temperature',
@@ -70,9 +76,12 @@ const FEATURES = {
     })],
   },
   [PATHS.OUTSIDE_TEMP]: {
-    capabilities: [createTemperatureCapability('outside', {
-      en: 'Outside temperature', de: 'Außentemperatur', nl: 'Buitentemperatuur', fr: 'Température extérieure', sv: 'Utetemperatur', pl: 'Temperatura zewnętrzna',
-    })],
+    capabilities: [OUTSIDE],
+  },
+  // Read only when the heating system's own sensor reports no value
+  [PATHS.SYSTEM_OUTSIDE_TEMP]: {
+    fallbackFor: PATHS.OUTSIDE_TEMP,
+    capabilities: [OUTSIDE],
   },
   [PATHS.BUFFER_TEMP]: {
     capabilities: [createTemperatureCapability('buffer', {

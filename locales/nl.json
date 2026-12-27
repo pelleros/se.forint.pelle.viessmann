@@ -85,6 +85,7 @@
       "heat_pump": "Viessmann warmtepomp",
       "boiler": "Viessmann ketel",
       "fuel_cell": "Viessmann brandstofcel",
+      "outdoor_unit": "Buitenunit",
       "other": "Viessmann verwarming"
     },
     "client_id": {

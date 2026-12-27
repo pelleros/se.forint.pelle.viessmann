@@ -85,6 +85,7 @@
       "heat_pump": "Viessmann Wärmepumpe",
       "boiler": "Viessmann Heizkessel",
       "fuel_cell": "Viessmann Brennstoffzelle",
+      "outdoor_unit": "Außeneinheit",
       "other": "Viessmann Heizung"
     },
     "client_id": {

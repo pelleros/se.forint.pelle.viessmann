@@ -107,7 +107,7 @@ test('a heating rod that runs by its status counts as heating now and shows in t
   expect(device.getCapabilityValue('measure_heatingrod_active')).toBe(true);
   expect(device.getCapabilityValue('measure_compressor_active')).toBe(false);
   expect(device.getCapabilityValue('measure_heating_active')).toBe(true);
-  expect(device.getCapabilityValue('measure_status_text')).toBe('Heating · heating rod · hot water 55.3 °C');
+  expect(device.getCapabilityValue('measure_status_text')).toBe('Hot water · heating rod · 55.3 °C');
 });
 
 test('a device that showed an available rod as running says once that heating stopped, and stays off', async () => {
@@ -151,7 +151,8 @@ describe('a heat pump that produces heat while its compressor\'s phase is off', 
     change(dump);
   });
   const shown = (device) => ['heating_active', 'operating_state', 'status_text', 'heatingrod_active'].map((name) => device.getCapabilityValue(`measure_${name}`));
-  const HEATING = [true, 'heating', 'Heating · hot water 55.3 °C', null];
+  // It has no heating circuit: all its heat is for hot water
+  const HEATING = [true, 'hotWater', 'Hot water · 55.3 °C', null];
   const STANDBY = [false, 'standby', 'Standby · hot water 55.3 °C', null];
 
   test('is shown as heating, until its heat output is 0', async () => {

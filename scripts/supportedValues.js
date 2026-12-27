@@ -86,8 +86,13 @@ function modelName(key) {
   ].join('');
 }
 
-/** @param {string[]} capabilities */
-function deviceType(capabilities) {
+/**
+ * @param {string} key
+ * @param {string[]} capabilities
+ */
+function deviceType(key, capabilities) {
+  // The part of a heat pump that does not report the compressor
+  if (key.endsWith('_SystemController')) return 'heatPump';
   const has = (prefix) => capabilities.some((capability) => capability.startsWith(prefix));
   if (has('measure_fuelcell_')) return 'fuelCell';
   if (has('measure_compressor_') && has('measure_burner_')) return 'hybrid';
@@ -135,7 +140,7 @@ function render(matrix, extraMatrix) {
     // Devices the app does not add as a heating device (rooms, gateways, ventilation, batteries)
     .filter(([, device]) => device.capabilities.some((capability) => !NOT_VALUES.has(capability) && !ALWAYS.has(capability)))
     .map(([key, device]) => ({
-      key, device, base: modelName(key), type: deviceType(device.capabilities), extra: extraMatrix.devices[key],
+      key, device, base: modelName(key), type: deviceType(key, device.capabilities), extra: extraMatrix.devices[key],
     }))
     .sort((a, b) => a.base.localeCompare(b.base, 'en', { numeric: true }) || a.key.localeCompare(b.key))
     .map((model) => {

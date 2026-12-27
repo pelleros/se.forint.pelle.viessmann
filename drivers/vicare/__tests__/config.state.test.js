@@ -281,19 +281,20 @@ describe('a one-time charge on a boiler that does not report charging', () => {
     expect(states('pyvicare/Vitodens200W_B2HF', setActive(ONE_TIME_CHARGE, true), { stored }).state).toBe('heating');
   });
 
-  // The heat pumps that report an available heating rod, with what their compressor does
+  // The heat pumps that report an available heating rod, with what their compressor does. The valve
+  // of the Vitocal 252-A is on hot water
   test.each([
-    ['Vitocal222S', true, 'ready', 'Heating · hot water 50.9 °C'],
-    ['Vitocal250A', false, 'ready', 'Standby · hot water 46.8 °C'],
-    ['Vitocal250A_NoiseReduction', true, 'ready', 'Heating · hot water 48.3 °C'],
-    ['Vitocal250A_TwoCircuits', false, 'ready', 'Standby · hot water 54.8 °C'],
-    ['Vitocal252A', true, 'ready', 'Heating · hot water 35.6 °C'],
-  ])('%s with an available heating rod: only the compressor (active %s, %s) counts', (name, active, phase, text) => {
+    ['Vitocal222S', true, 'ready', 'heating', 'Heating · hot water 50.9 °C'],
+    ['Vitocal250A', false, 'ready', 'standby', 'Standby · hot water 46.8 °C'],
+    ['Vitocal250A_NoiseReduction', true, 'ready', 'heating', 'Heating · hot water 48.3 °C'],
+    ['Vitocal250A_TwoCircuits', false, 'ready', 'standby', 'Standby · hot water 54.8 °C'],
+    ['Vitocal252A', true, 'ready', 'hotWater', 'Hot water · 35.6 °C'],
+  ])('%s with an available heating rod: only the compressor (active %s, %s) counts', (name, active, phase, state, text) => {
     const { feature, ...shown } = states(`pyvicare/${name}`);
     expect(feature(PATHS.HEATING_ROD).properties.active.value).toBe(true);
     expect(feature(PATHS.COMPRESSOR).properties).toMatchObject({ active: { value: active }, phase: { value: phase } });
     expect(shown).toEqual({
-      state: active ? 'heating' : 'standby', heating: active, text, rod: null,
+      state, heating: active, text, rod: null,
     });
   });
 

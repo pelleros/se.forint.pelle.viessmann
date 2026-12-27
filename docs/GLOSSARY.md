@@ -14,6 +14,7 @@ values on the device, short), **Flow** (card sentences with the argument filled 
 | --- | --- | --- | --- | --- | --- | --- |
 | heating system | prose | Heizung, Anlage | verwarming, installatie | chauffage, installation | värmesystem, anläggning | instalacja grzewcza |
 | heat pump | prose, names | Wärmepumpe | warmtepomp | pompe à chaleur | värmepump | pompa ciepła |
+| outdoor unit (of a heat pump) | names | Außeneinheit | buitenunit | unité extérieure | utedel | jednostka zewnętrzna |
 | boiler | prose, names | Kessel | ketel | chaudière | panna | kocioł |
 | fuel cell | tile | Brennstoffzelle | brandstofcel | pile à combustible | bränslecell | ogniwo paliwowe |
 | compressor | tile | Verdichter | compressor | compresseur | kompressor | sprężarka |

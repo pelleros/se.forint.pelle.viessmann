@@ -23,12 +23,13 @@
 'use strict';
 
 // Adding extra devices (extraProfiles.js): which Viessmann devices of the account can have them
-// (heating devices for heating circuits and hot water, the ViCare Smart Climate device for rooms),
-// and the entries of the device list: one per enabled heating circuit, one for hot water, one per
-// room with a temperature sensor, each with a short name and what the device stores. Pure;
-// extraDriver.js reads the installations and each Viessmann device's features once.
+// (heating devices and system controllers for heating circuits and hot water, the ViCare Smart
+// Climate device for rooms), and the entries of the device list: one per enabled heating circuit,
+// one for hot water, one per room with a temperature sensor, each with a short name and what the
+// device stores. Pure; extraDriver.js reads the installations and each Viessmann device's
+// features once.
 
-const { modelName, deviceName } = require('./pairSession');
+const { modelName, deviceName, SYSTEM_CONTROLLER } = require('./pairSession');
 const { readDeviceMetadata } = require('./deviceMetadata');
 const { enabledCircuits, featureEntries, circuitNumber } = require('./heatingCircuit');
 const { isConnected } = require('./featureMapper');
@@ -42,8 +43,11 @@ const { profileOf, capabilitiesFor, optionsFor } = require('./extraProfiles');
 
 // The driver of each kind (frozen once released: devices belong to their driver)
 const EXTRA_DRIVERS = { circuit: 'heating-circuit', hotWater: 'hot-water', room: 'room' };
-// The Viessmann device type each kind is listed for
-const SOURCE_TYPES = { circuit: 'heating', hotWater: 'heating', room: 'roomControl' };
+// The Viessmann device types each kind is listed for
+/** @type {Record<ExtraKind, readonly string[]>} */
+const SOURCE_TYPES = {
+  circuit: ['heating', SYSTEM_CONTROLLER], hotWater: ['heating', SYSTEM_CONTROLLER], room: ['roomControl'],
+};
 
 // A circuit name that only says which circuit it is (a default name, in any app language)
 const DEFAULT_CIRCUIT_NAME = /^(heating circuit|heizkreis|hk|verwarmingscircuit|circuit de chauffage|circuit|värmekrets|krets)\s*\d+$/i;
@@ -74,7 +78,7 @@ function sourceDevices(kind, installations) {
   const list = Array.isArray(installations?.data) ? installations.data : [];
   return list.flatMap((installation) => (installation?.gateways || [])
     .flatMap((gateway) => (gateway?.devices || [])
-      .filter((device) => device?.deviceType === SOURCE_TYPES[kind])
+      .filter((device) => SOURCE_TYPES[kind].includes(device?.deviceType))
       .map((device) => ({ gateway, device }))));
 }
 

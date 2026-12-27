@@ -8,7 +8,7 @@
 jest.mock('homey-oauth2app', () => require('./helpers/fakeHomeyOAuth2App'));
 
 const api = require('../api');
-const { BEGIN } = require('../lib/report');
+const { BEGIN, END } = require('../lib/report');
 
 const GATEWAY_SERIAL = '7637415022052208';
 const BOILER_SERIAL = '7723181102328103';
@@ -57,6 +57,7 @@ describe('Web API', () => {
     expect(report.devices).toHaveLength(1);
     expect(homey.app.log).toHaveBeenCalledTimes(summaryLines);
     expect(homey.app.log.mock.calls[0][0]).toContain(BEGIN);
+    expect(homey.app.log).toHaveBeenLastCalledWith(END);
     expectNothingIdentifying(JSON.stringify(homey.app.log.mock.calls));
   });
 

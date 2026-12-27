@@ -13,7 +13,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const { OAuth2Driver } = require('homey-oauth2app');
 const Driver = require('../driver');
 const { apiError } = require('../../../lib/apiError');
-const { BEGIN } = require('../../../lib/report');
+const { BEGIN, END } = require('../../../lib/report');
 
 const {
   modelName, deviceName, checkInstallations, summarizeInstallations, heatingDevices, reportedOffline, featureReadError, pairedDevice, pairingError,
@@ -333,8 +333,13 @@ describe('check after the login', () => {
     await socket.call('pair_check');
     const { report, summaryLines } = await socket.call('prepare_report');
     expect(report.devices).toEqual([expect.objectContaining({ deviceType: 'heating', error: expect.objectContaining({ status: 402 }) })]);
-    expect(summaryLines).toBeGreaterThan(2);
-    expect(driver.log).toHaveBeenCalledWith(expect.stringContaining(BEGIN));
+    // As many lines as the view says, from the heading to the end
+    const logged = driver.log.mock.calls.map(([line]) => String(line));
+    const summary = logged.slice(logged.findIndex((line) => line.includes(BEGIN)));
+    expect(summary).toHaveLength(summaryLines);
+    expect(summary).toEqual([
+      expect.stringContaining(BEGIN), expect.stringMatching(/^installation /), expect.stringMatching(/^ {2}gateway /), expect.stringMatching(/^device .*"status":402/), END,
+    ]);
     expect(JSON.stringify(driver.log.mock.calls)).not.toContain('7637415022052208');
     expect(client.getInstallations).toHaveBeenCalledTimes(2);
   });

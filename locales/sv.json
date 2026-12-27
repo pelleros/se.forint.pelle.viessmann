@@ -85,6 +85,7 @@
       "heat_pump": "Viessmann värmepump",
       "boiler": "Viessmann panna",
       "fuel_cell": "Viessmann bränslecell",
+      "outdoor_unit": "Utedel",
       "other": "Viessmann värme"
     },
     "client_id": {

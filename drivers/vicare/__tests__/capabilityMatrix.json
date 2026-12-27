@@ -1432,13 +1432,10 @@
         "measure_compressor_number.compressorHours",
         "measure_compressor_number.compressorStarts",
         "measure_pressure.system",
-        "measure_power",
         "button.refreshFeatures",
         "button.sortCapabilities"
       ],
-      "options": {
-        "measure_power": {"title":{"en":"Power consumption (compressor)","de":"Leistungsaufnahme (Verdichter)","nl":"Opgenomen vermogen (compressor)","fr":"Puissance consommée (compresseur)","sv":"Effektförbrukning (kompressor)","pl":"Pobór mocy (sprężarka)"}}
-      },
+      "options": {},
       "flowCards": [
         "condition/compressor-is-running",
         "condition/system-pressure-is",
@@ -1475,6 +1472,7 @@
         "thermostat_mode.hotWaterOneTimeCharge",
         "thermostat_mode.hotWater",
         "measure_temperature.hotWater",
+        "measure_temperature.outside",
         "measure_temperature.circuit0",
         "measure_temperature.circuit0_supply",
         "measure_holiday_active",
@@ -1517,6 +1515,7 @@
         "condition/heating-rod-is-running",
         "condition/circulation-pump-is-running",
         "condition/hot-water-circulation-pump-is-running",
+        "condition/outside-temperature-is",
         "condition/supply-temperature-is",
         "condition/hot-water-temperature-is",
         "condition/heating-curve-shift-is",
@@ -1556,6 +1555,7 @@
         "trigger/circulation-pump-stopped",
         "trigger/hot-water-circulation-pump-started",
         "trigger/hot-water-circulation-pump-stopped",
+        "trigger/outside-temperature-changed",
         "trigger/supply-temperature-changed",
         "trigger/hot-water-temperature-changed",
         "trigger/fault-reported",

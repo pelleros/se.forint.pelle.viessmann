@@ -85,6 +85,7 @@
       "heat_pump": "Pompe à chaleur Viessmann",
       "boiler": "Chaudière Viessmann",
       "fuel_cell": "Pile à combustible Viessmann",
+      "outdoor_unit": "Unité extérieure",
       "other": "Chauffage Viessmann"
     },
     "client_id": {

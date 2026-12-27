@@ -27,16 +27,23 @@
 // tile's on/off look), the operating state (heating, hot water, defrost, cooling, standby) and a
 // short status text; and whether the heating rod runs, from the rod's status or else its runtime
 // (heatingRod.js). A rod that is only known to be available is not a running one. Everything is
-// built from values the device reports; when they are missing, the value is left empty.
+// built from values the device reports; when they are missing, the value is left empty. A heat pump
+// can be several devices (heatPumpParts.js): its outdoor unit cannot say what the heat is for, and
+// its system controller says so by its four/three-way valve.
 
 const { PATHS: STATUS_PATHS } = require('./status');
 const { PATHS: THERMOSTAT_PATHS } = require('./thermostat');
 const { RUNNING_STATE_TEXTS, createActiveCapability } = require('./templates');
 const { PATHS: TEMPERATURE_PATHS } = require('./temperatures');
 const { PATHS: ENERGY_PATHS } = require('./energy');
+const { PATHS: PROGRAM_PATHS } = require('./program');
+const { isOutdoorUnit } = require('../heatPumpParts');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
-const PATHS = {};
+const PATHS = {
+  // Where a heat pump's valve sends the heat (see controllerState)
+  VALVE_POSITION: 'heating.valves.fourThreeWay.position',
+};
 
 // Hot water charging is mapped in the hot water module; read here only to tell hot water apart
 const HOT_WATER_CHARGING = 'heating.dhw.charging';
@@ -44,7 +51,7 @@ const HOT_WATER_CHARGING = 'heating.dhw.charging';
 const {
   COMPRESSOR, BURNER, HEATING_ROD, HEATING_ROD_STATUS, FUEL_CELL_PHASE,
 } = STATUS_PATHS;
-const { HEATING_ROD_RUNTIME, HEAT_OUTPUT } = ENERGY_PATHS;
+const { HEATING_ROD_RUNTIME, HEAT_OUTPUT, POWER_CONSUMPTION } = ENERGY_PATHS;
 
 const { titleTrue, titleFalse } = RUNNING_STATE_TEXTS.compressor;
 const YES_NO = { titleTrue, titleFalse };
@@ -52,6 +59,13 @@ const YES_NO = { titleTrue, titleFalse };
 // Compressor phases in which a running compressor does not heat
 const DEFROST_PHASES = ['defrost', 'preparing-defrost', 'passive-defrost'];
 const NOT_HEATING_PHASES = ['cooling', 'pause', 'off', ...DEFROST_PHASES];
+
+// The valve positions with one meaning. Any other says too little: the one of the second heating
+// circuit is also the one of a defrost
+const VALVE_HOT_WATER = 'domesticHotWater';
+const VALVE_HEATING = 'climateCircuitOne';
+// Programs that cool (normalCooling), not their energy saving ones (normalCoolingEnergySaving)
+const COOLING_PROGRAM = /Cooling$/;
 
 // How long a heat output counts as heating after it was reported, so that the last one of a
 // heating system that sends nothing more does not count for good
@@ -201,10 +215,30 @@ function producesHeat(read, { now, reportedAt } = {}) {
 }
 
 /**
+ * What the heat of a heat pump's system controller is for. It reports no compressor, burner or hot
+ * water charging, only a heat output and the position of the four/three-way valve: hot water,
+ * heating, or null where the valve cannot tell (VALVE_HEATING). `mayCool`: a cooling program is
+ * active, so the output may be cooling. Undefined on every other device: one with a compressor, a
+ * burner or charging is judged by those, also when it reports the valve.
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} [context]
+ * @returns {{ use: 'hotWater' | 'heating' | null, mayCool: boolean } | undefined}
+ */
+function controllerState(read, { reports, features } = {}) {
+  const has = (/** @type {string} */ path) => Boolean(reports?.(path) || features?.includes(path));
+  if (!has(PATHS.VALVE_POSITION) || [COMPRESSOR, BURNER, HOT_WATER_CHARGING].some(has)) return undefined;
+  const position = read(PATHS.VALVE_POSITION, 'value.value');
+  if (position === VALVE_HOT_WATER) return { use: 'hotWater', mayCool: false };
+  const mayCool = COOLING_PROGRAM.test(String(read(PROGRAM_PATHS.HEATING_CIRCUIT_0_PROGRAM, 'value.value')));
+  return { use: position === VALVE_HEATING && !mayCool ? 'heating' : null, mayCool };
+}
+
+/**
  * True while the compressor (in a heating phase), the burner, the heating rod or the fuel cell
  * (generating) runs, also for hot water, while a heat pump charges the cylinder (heatPumpCharges)
  * and while the device produces heat (producesHeat); null (unknown) on a device that reports
- * nothing but an available heating rod, undefined on one that reports none of these states.
+ * nothing but an available heating rod and on a system controller whose output may be cooling,
+ * undefined on one that reports none of these states.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {boolean | null | undefined}
@@ -215,7 +249,8 @@ function heatingNow(read, context) {
   } = runningStates(read, context);
   const states = [compressorHeating, burner, heatingRod, fuelCell];
   if (states.every((state) => state === undefined)) return undefined;
-  if (states.includes(true) || heatPumpCharges(read) || producesHeat(read, context)) return true;
+  if (states.includes(true) || heatPumpCharges(read)) return true;
+  if (producesHeat(read, context)) return controllerState(read, context)?.mayCool ? null : true;
   return states.includes(false) ? false : null;
 }
 
@@ -237,7 +272,9 @@ function heatingHotWater(read, context) {
 
 /**
  * Defrost and cooling from the compressor's phase, hot water while heating it (heatingHotWater;
- * otherwise heating), else standby.
+ * otherwise heating), else standby. A part of a heat pump says only what it knows, else null: the
+ * outdoor unit not what it heats, the system controller not whether it defrosts or cools (standby
+ * is certain there with a valve that says heating or hot water, or while it uses no power).
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {string | null | undefined}
@@ -247,7 +284,10 @@ function operatingState(read, context = {}) {
   if (heating === undefined || heating === null) return heating;
   const other = defrostOrCooling(runningStates(read));
   if (other) return other;
-  if (!heating) return 'standby';
+  const controller = controllerState(read, context);
+  if (!heating) return controller?.use === null && read(POWER_CONSUMPTION, 'value.value') !== 0 ? null : 'standby';
+  if (controller) return controller.use;
+  if (isOutdoorUnit(context.features)) return null;
   return heatingHotWater(read, context) ? 'hotWater' : 'heating';
 }
 
@@ -288,7 +328,9 @@ function statusText(read, context) {
 }
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
-const FEATURES = {};
+const FEATURES = {
+  [PATHS.VALVE_POSITION]: { capabilities: [] },
+};
 
 const HEATING_ROD_CAPABILITY = createActiveCapability('heatingrod', {
   en: 'Heating rod running',

@@ -18,7 +18,8 @@ The app requires Homey 13.5 or later since 2.0. Homeys on older versions keep th
 - A condition for the heating curve shift, clearer names for the room set points, and the volumetric flow among the diagnostic values.
 - See in the program picker when a holiday program or standby is running.
 - A clear message when the app is logged in with the wrong Viessmann account.
-- A more accurate status for heat pumps, also while the heating rod runs.
+- A more accurate status for heat pumps, also for hot water and while the heating rod runs.
+- Support for the newer Vitocal 200-A heat pumps.
 
 ## Under consideration
 

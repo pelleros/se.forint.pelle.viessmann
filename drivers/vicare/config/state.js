@@ -28,8 +28,9 @@
 // short status text; and whether the heating rod runs, from the rod's status or else its runtime
 // (heatingRod.js). A rod that is only known to be available is not a running one. Everything is
 // built from values the device reports; when they are missing, the value is left empty. A heat pump
-// can be several devices (heatPumpParts.js): its outdoor unit cannot say what the heat is for, and
-// its system controller says so by its four/three-way valve.
+// that does not report hot water charging says what the heat is for by its four/three-way valve, or
+// heats nothing but hot water. One can also be several devices (heatPumpParts.js): its outdoor unit
+// cannot say what the heat is for, its system controller says so by the valve.
 
 const { PATHS: STATUS_PATHS } = require('./status');
 const { PATHS: THERMOSTAT_PATHS } = require('./thermostat');
@@ -37,11 +38,11 @@ const { RUNNING_STATE_TEXTS, createActiveCapability } = require('./templates');
 const { PATHS: TEMPERATURE_PATHS } = require('./temperatures');
 const { PATHS: ENERGY_PATHS } = require('./energy');
 const { PATHS: PROGRAM_PATHS } = require('./program');
-const { isOutdoorUnit } = require('../heatPumpParts');
+const { isOutdoorUnit, heatsOnlyHotWater } = require('../heatPumpParts');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
-  // Where a heat pump's valve sends the heat (see controllerState)
+  // Where a heat pump's valve sends the heat (see controllerState and heatPumpHeatsHotWater)
   VALVE_POSITION: 'heating.valves.fourThreeWay.position',
 };
 
@@ -60,8 +61,8 @@ const YES_NO = { titleTrue, titleFalse };
 const DEFROST_PHASES = ['defrost', 'preparing-defrost', 'passive-defrost'];
 const NOT_HEATING_PHASES = ['cooling', 'pause', 'off', ...DEFROST_PHASES];
 
-// The valve positions with one meaning. Any other says too little: the one of the second heating
-// circuit is also the one of a defrost
+// The valve positions with one meaning. Any other says too little on its own: the one of the second
+// heating circuit is also the one of a defrost
 const VALVE_HOT_WATER = 'domesticHotWater';
 const VALVE_HEATING = 'climateCircuitOne';
 // Programs that cool (normalCooling), not their energy saving ones (normalCoolingEnergySaving)
@@ -215,18 +216,26 @@ function producesHeat(read, { now, reportedAt } = {}) {
 }
 
 /**
+ * Whether the device has a feature: this response lists it (enabled or not), or it is stored.
+ * @param {import('./types').DeviceContext} context
+ * @param {string} path
+ * @returns {boolean}
+ */
+const hasFeature = ({ reports, features }, path) => Boolean(reports?.(path) || features?.includes(path));
+
+/**
  * What the heat of a heat pump's system controller is for. It reports no compressor, burner or hot
  * water charging, only a heat output and the position of the four/three-way valve: hot water,
  * heating, or null where the valve cannot tell (VALVE_HEATING). `mayCool`: a cooling program is
  * active, so the output may be cooling. Undefined on every other device: one with a compressor, a
- * burner or charging is judged by those, also when it reports the valve.
+ * burner or charging is judged by those, also when it reports the valve (heatPumpHeatsHotWater).
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} [context]
  * @returns {{ use: 'hotWater' | 'heating' | null, mayCool: boolean } | undefined}
  */
-function controllerState(read, { reports, features } = {}) {
-  const has = (/** @type {string} */ path) => Boolean(reports?.(path) || features?.includes(path));
-  if (!has(PATHS.VALVE_POSITION) || [COMPRESSOR, BURNER, HOT_WATER_CHARGING].some(has)) return undefined;
+function controllerState(read, context = {}) {
+  if (!hasFeature(context, PATHS.VALVE_POSITION)) return undefined;
+  if ([COMPRESSOR, BURNER, HOT_WATER_CHARGING].some((path) => hasFeature(context, path))) return undefined;
   const position = read(PATHS.VALVE_POSITION, 'value.value');
   if (position === VALVE_HOT_WATER) return { use: 'hotWater', mayCool: false };
   const mayCool = COOLING_PROGRAM.test(String(read(PROGRAM_PATHS.HEATING_CIRCUIT_0_PROGRAM, 'value.value')));
@@ -255,16 +264,33 @@ function heatingNow(read, context) {
 }
 
 /**
+ * Whether the heat of a heat pump that does not report charging is for hot water: its valve says
+ * so or, on one without the valve, it has nothing else to heat (heatsOnlyHotWater). In any other
+ * position it is heating: a defrost shows in the compressor's phase. Not on a device with a
+ * burner (reported or stored).
+ * @param {import('./types').FeatureReader} read
+ * @param {import('./types').DeviceContext} context
+ * @returns {boolean}
+ */
+function heatPumpHeatsHotWater(read, context) {
+  if (!hasFeature(context, COMPRESSOR) || hasFeature(context, BURNER)) return false;
+  if (hasFeature(context, PATHS.VALVE_POSITION)) return read(PATHS.VALVE_POSITION, 'value.value') === VALVE_HOT_WATER;
+  return heatsOnlyHotWater(context.features);
+}
+
+/**
  * Whether the device heats hot water now (while it heats): the cylinder is being charged, or, on
- * a device that does not report charging at all (not in this response, not stored), a one-time
- * charge runs while the burner does and no compressor.
+ * a device that does not report charging at all (not in this response, not stored), its valve or
+ * its lack of heating circuits says so (heatPumpHeatsHotWater), or a one-time charge runs while
+ * the burner does and no compressor.
  * @param {import('./types').FeatureReader} read
  * @param {import('./types').DeviceContext} context
  * @returns {boolean}
  */
 function heatingHotWater(read, context) {
   if (read(HOT_WATER_CHARGING, 'active.value') === true) return true;
-  if (context.reports?.(HOT_WATER_CHARGING) || context.features?.includes(HOT_WATER_CHARGING)) return false;
+  if (hasFeature(context, HOT_WATER_CHARGING)) return false;
+  if (heatPumpHeatsHotWater(read, context)) return true;
   // A running one-time charge on a boiler that doesn't report charging
   const { compressor, burner } = runningStates(read);
   return burner === true && compressor !== true && read(THERMOSTAT_PATHS.HOT_WATER_CHARGE, 'active.value') === true;

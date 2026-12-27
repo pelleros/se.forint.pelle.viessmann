@@ -4,12 +4,14 @@
 
 // A heat pump that is several Viessmann devices, a Vitocal 200-A of the OBNG series: pairing lists
 // its system controller and its outdoor unit as two ViCare devices, the heating circuit and the
-// hot water come from the system controller, and each shows only what it knows. No other model is
-// affected by the values that are read for them.
+// hot water come from the system controller, and each shows only what it knows. Of the values that
+// are read for them, other models follow only the valve, and only heat pumps that do not report hot
+// water charging (heatPumpHotWater.test.js).
 
 // eslint-disable-next-line global-require
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
+const { isDeepStrictEqual } = require('util');
 const ViessmannDevice = require('../device');
 const { PATHS } = require('../config');
 const { heatingNow, operatingState, statusText } = require('../config/state');
@@ -284,9 +286,9 @@ describe('the operating state of a system controller', () => {
     expect(statusText(reader(features), { language: 'en', features: Object.keys(features) })).toBe('hot water 51.4 °C');
   });
 
-  test('a device that reports a compressor, a burner or charging is judged by those, whatever its valve says', () => {
-    for (const valve of ['domesticHotWater', 'climatCircuitTwoDefrost']) {
-      expect(states({ valve, output: 3, extra: { [PATHS.COMPRESSOR]: { active: { value: true }, phase: { value: 'heating' } } } })).toEqual([true, 'heating']);
+  test('a device that reports a compressor, a burner or charging is no system controller: its state is never empty', () => {
+    for (const [valve, state] of [['domesticHotWater', 'hotWater'], ['climatCircuitTwoDefrost', 'heating']]) {
+      expect(states({ valve, output: 3, extra: { [PATHS.COMPRESSOR]: { active: { value: true }, phase: { value: 'heating' } } } })).toEqual([true, state]);
       expect(states({ valve, power: 1, extra: { [PATHS.COMPRESSOR]: { active: { value: false }, phase: { value: 'off' } } } })).toEqual([false, 'standby']);
       expect(states({ valve, extra: { [PATHS.BURNER]: { active: { value: true } } } })).toEqual([true, 'heating']);
       expect(states({ valve, output: 3, extra: { [PATHS.HOT_WATER_CHARGING]: { active: { value: false } } } })).toEqual([true, 'heating']);
@@ -296,7 +298,10 @@ describe('the operating state of a system controller', () => {
 
 describe('the other models', () => {
   const others = loadFixtureDevices().filter(({ name }) => ![CONTROLLER_FIXTURE, OUTDOOR_FIXTURE].includes(name));
-  // The state values and the outside temperature of a fixture, with its compressor running or not
+  // The heat pumps whose operating state follows the valve: they report it, but no charging
+  const FOLLOW_VALVE = ['Vitocal222S', 'Vitocal250A', 'Vitocal250A_NoiseReduction', 'Vitocal250A_TwoCircuits', 'Vitocal252A'].map((name) => `pyvicare/${name}`);
+  const STATE_VALUES = ['measure_operating_state', 'measure_status_text'];
+  // Every value of a fixture, with its compressor running or not
   function values({ features, identity }, running, change) {
     const dump = clone(features);
     const feature = (path) => dump.data.find((item) => item.feature === path && item.isEnabled);
@@ -305,40 +310,52 @@ describe('the other models', () => {
     change(feature, dump);
     const metadata = readDeviceMetadata(dump, 'auto');
     const roles = effectiveRoles(identity.roles, inferRoles(metadata.features, dump.data));
-    const readings = featureMapper.readValues(dump, roles, { features: metadata.features, language: 'en' });
-    return ['measure_heating_active', 'measure_operating_state', 'measure_status_text', 'measure_temperature.outside'].map((name) => readings.get(name));
+    return featureMapper.readValues(dump, roles, { features: metadata.features, language: 'en' });
   }
+  // The capabilities whose values differ
+  const differing = (some, other) => [...new Set([...some.keys(), ...other.keys()])].filter((name) => !isDeepStrictEqual(some.get(name), other.get(name)));
 
-  test('some report the valve, and none is an outdoor unit', () => {
-    const reports = (path) => others.filter(({ features }) => features.data.some((item) => item.feature === path && item.isEnabled));
-    expect(reports(PATHS.VALVE_POSITION).length).toBeGreaterThanOrEqual(5);
+  test('five report the valve, and none is an outdoor unit', () => {
+    const reports = (path) => others.filter(({ features }) => features.data.some((item) => item.feature === path && item.isEnabled)).map(({ name }) => name);
+    expect(reports(PATHS.VALVE_POSITION).sort()).toEqual(FOLLOW_VALVE);
     expect(reports(PATHS.SYSTEM_OUTSIDE_TEMP)).toEqual([]);
     expect(others.filter(({ features }) => isOutdoorUnit(readDeviceMetadata(features, 'auto').features))).toEqual([]);
     expect(isOutdoorUnit(undefined)).toBe(false);
   });
 
-  test.each(others.map((fixture) => [fixture.name, fixture]))('%s: the same values, whatever the valve says', (_, fixture) => {
+  test.each(others.map((fixture) => [fixture.name, fixture]))('%s: the valve changes nothing but the state while it heats hot water', (name, fixture) => {
+    const followed = [];
     for (const running of [true, false]) {
       const without = values(fixture, running, (feature, dump) => {
         dump.data = dump.data.filter((item) => item.feature !== PATHS.VALVE_POSITION);
       });
+      const heats = without.get('measure_heating_active').value;
       for (const position of ['domesticHotWater', 'climateCircuitOne', 'climatCircuitTwoDefrost']) {
-        expect(values(fixture, running, (feature) => {
+        const shownValues = values(fixture, running, (feature) => {
           const valve = feature(PATHS.VALVE_POSITION);
           if (valve) valve.properties.value.value = position;
-        })).toEqual(without);
+        });
+        const follows = FOLLOW_VALVE.includes(name) && heats && position === 'domesticHotWater';
+        expect(differing(shownValues, without)).toEqual(follows ? STATE_VALUES : []);
+        if (!follows) continue;
+        followed.push(running);
+        expect([without, shownValues].map((shownBy) => shownBy.get('measure_operating_state').value)).toEqual(['heating', 'hotWater']);
+        expect(shownValues.get('measure_status_text').value).toMatch(/^Hot water · /);
       }
     }
+    // Each of them does while its compressor runs, and no other model does
+    expect(followed.includes(true)).toBe(FOLLOW_VALVE.includes(name));
   });
 
   test('a heating system\'s own outside sensor goes first; the other one stands in for it', () => {
     const fixture = findFixtureDevice('pyvicare/Vitocal250A');
     const system = { feature: PATHS.SYSTEM_OUTSIDE_TEMP, isEnabled: true, properties: { status: { value: 'connected' }, value: { value: -40 } } };
-    expect(values(fixture, false, (feature, dump) => dump.data.unshift(system)).pop().value).toBe(12.2);
-    expect(values(fixture, false, (feature, dump) => {
+    const outside = (change) => values(fixture, false, change).get('measure_temperature.outside').value;
+    expect(outside((feature, dump) => dump.data.unshift(system))).toBe(12.2);
+    expect(outside((feature, dump) => {
       feature(PATHS.OUTSIDE_TEMP).properties.status.value = 'notConnected';
       dump.data.push(system);
-    }).pop().value).toBe(-40);
+    })).toBe(-40);
   });
 });
 

@@ -4,7 +4,8 @@
 
 // What the user sees, and how often the app polls, when Viessmann refuses access to the account
 // (HTTP 402), the API quota is used up (HTTP 429), the gateway is offline or the account does not
-// own the Client ID (HTTP 403); while polling and while adding a device.
+// own the Client ID (HTTP 403), and when Viessmann cannot be reached; while polling and while
+// adding a device.
 
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +16,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const ViessmannDriver = require('../driver');
 const { apiError } = require('../../../lib/apiError');
 const { clientNotOwnedBody, expectNoAccountIds } = require('../../../test/helpers/clientNotOwned');
+const { NETWORK_ERRORS, dnsFailure, requestTimeout } = require('../../../test/helpers/networkErrors');
 
 const FIXTURES_DIR = path.join(__dirname, '../../../test/fixtures');
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8'));
@@ -36,6 +38,8 @@ const CLIENT_NOT_OWNED = 'Viessmann refuses access: you are logged in with an ac
   + 'First log out of Viessmann in the browser, then choose Repair and log in with the account that owns the Client ID.';
 const CLIENT_NOT_OWNED_PAIRING = 'Viessmann refuses access: you are logged in with an account that does not own the Client ID. '
   + 'Close this window, log out of Viessmann in the browser, then add the device again and log in with the account that owns the Client ID.';
+const UNREACHABLE = "Homey can't reach Viessmann. Check the internet connection and any DNS filter or ad blocker in your network.";
+const POLLS_FAILED = 'Getting data from Viessmann failed several times in a row. The app keeps trying.';
 const apiLimit = (time) => `Viessmann API limit reached, updates resume at ${time}.`;
 
 const packageNotPaid = (message = 'User does not have access to the given feature.') => apiError({
@@ -69,6 +73,14 @@ function createPolledDevice() {
     }),
   };
 }
+
+// An extra device that shares the poll
+const createFollower = () => ({
+  ...createPolledDevice(),
+  pollPaths: jest.fn(() => []),
+  onSharedFeatures: jest.fn(async () => true),
+  recordPollError: jest.fn(),
+});
 
 // The timers that schedule the next poll (the poll deadline is shorter than the interval)
 const pollTimers = (driver) => driver.homey.setTimeout.mock.calls
@@ -247,13 +259,6 @@ describe('polling: the gateway is offline', () => {
 });
 
 describe('polling: the account does not own the Client ID (HTTP 403)', () => {
-  const createFollower = () => ({
-    ...createPolledDevice(),
-    pollPaths: jest.fn(() => []),
-    onSharedFeatures: jest.fn(async () => true),
-    recordPollError: jest.fn(),
-  });
-
   test('says so at the first failed poll, on the ViCare device and the add-on devices, without any id', async () => {
     const driver = createDriver();
     const device = createPolledDevice();
@@ -330,6 +335,138 @@ describe('polling: the account does not own the Client ID (HTTP 403)', () => {
 
     await nextPoll();
     expect(device.setUnavailable).toHaveBeenCalledWith('Viessmann HTTP 403: Write access or API permission denied — UNKNOWN: Unknown');
+  });
+});
+
+describe('polling: Viessmann cannot be reached', () => {
+  // Runs `count` polls (the first when polling starts) and returns the wait after each, in minutes
+  async function waits(driver, device, count) {
+    const nextPoll = await startPolling(driver, device);
+    const delays = [lastDelay(driver) / MINUTE];
+    while (delays.length < count) {
+      await nextPoll();
+      delays.push(lastDelay(driver) / MINUTE);
+    }
+    return { delays, nextPoll };
+  }
+
+  test.each(NETWORK_ERRORS)('%s: polls again within 5 minutes and says what to check after exactly three failures', async (_, createError) => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getFeatures.mockRejectedValue(createError());
+
+    const nextPoll = await startPolling(driver, device);
+    expect(lastDelay(driver)).toBe(4 * MINUTE);
+    await nextPoll();
+    expect(lastDelay(driver)).toBe(5 * MINUTE);
+    expect(device.setUnavailable).not.toHaveBeenCalled();
+
+    await nextPoll();
+    expect(device.setUnavailable).toHaveBeenCalledTimes(1);
+    expect(device.setUnavailable).toHaveBeenCalledWith(UNREACHABLE);
+    for (let polls = 0; polls < 10; polls++) {
+      await nextPoll();
+      expect(lastDelay(driver)).toBe(5 * MINUTE);
+    }
+    expect(device.setUnavailable).toHaveBeenLastCalledWith(UNREACHABLE);
+    expect(device.setUnavailable).not.toHaveBeenCalledWith(REPAIR);
+  });
+
+  test('the first poll that works makes the device available, at the normal interval', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getFeatures.mockRejectedValue(dnsFailure());
+    const { nextPoll } = await waits(driver, device, 6);
+    expect(device.getAvailable()).toBe(false);
+
+    device.getFeatures.mockResolvedValue({ data: [] });
+    await nextPoll();
+    expect(device.getAvailable()).toBe(true);
+    expect(device.onFeaturesUpdated).toHaveBeenCalledTimes(1);
+    expect(lastDelay(driver)).toBe(POLL_INTERVAL);
+
+    // The failures are forgotten: one more is said nothing about
+    device.setUnavailable.mockClear();
+    device.getFeatures.mockRejectedValueOnce(dnsFailure());
+    await nextPoll();
+    expect(device.setUnavailable).not.toHaveBeenCalled();
+    expect(lastDelay(driver)).toBe(4 * MINUTE);
+  });
+
+  test('timeouts keep the usual backoff and say that getting data fails', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getFeatures.mockRejectedValue(requestTimeout());
+
+    const { delays } = await waits(driver, device, 5);
+
+    expect(delays).toEqual([4, 8, 16, 30, 30]);
+    expect(device.setUnavailable).toHaveBeenCalledTimes(3);
+    expect(device.setUnavailable).toHaveBeenLastCalledWith(POLLS_FAILED);
+  });
+
+  test('mixed errors count together; each poll waits and says what fits its own error', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    for (const error of [dnsFailure(), apiError({ status: 503, statusText: 'Service Unavailable' }), dnsFailure(), requestTimeout(), dnsFailure()]) {
+      device.getFeatures.mockRejectedValueOnce(error);
+    }
+
+    const { delays } = await waits(driver, device, 6);
+
+    expect(delays).toEqual([4, 8, 5, 30, 5, 2]);
+    expect(device.setUnavailable.mock.calls.map(([message]) => message)).toEqual([UNREACHABLE, POLLS_FAILED, UNREACHABLE]);
+  });
+
+  test('the waits Viessmann asked for still stand between network errors', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    for (const error of [dnsFailure(), rateLimited(String(2 * 60 * 60)), dnsFailure(), packageNotPaid(), dnsFailure()]) {
+      device.getFeatures.mockRejectedValueOnce(error);
+    }
+
+    const { delays } = await waits(driver, device, 5);
+
+    expect(delays).toEqual([4, 120, 5, 60, 5]);
+  });
+
+  test('a poll interval longer than 5 minutes is the wait', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    device.getPollSetting = (name) => (name === 'pollInterval' ? '15' : undefined);
+    device.getFeatures.mockRejectedValue(dnsFailure());
+
+    const { delays } = await waits(driver, device, 4);
+
+    expect(delays).toEqual([15, 15, 15, 15]);
+    expect(device.setUnavailable).toHaveBeenLastCalledWith(UNREACHABLE);
+  });
+
+  test('extra devices that share the poll say the same and come back with it', async () => {
+    const driver = createDriver();
+    const device = createPolledDevice();
+    const nextPoll = await startPolling(driver, device);
+    const addOn = createFollower();
+    await driver.follow(DEVICE_KEY, addOn);
+    device.getFeatures.mockRejectedValue(dnsFailure());
+
+    await nextPoll();
+    await nextPoll();
+    for (const shown of [device, addOn]) expect(shown.setUnavailable).not.toHaveBeenCalled();
+    await nextPoll();
+    for (const shown of [device, addOn]) {
+      expect(shown.setUnavailable).toHaveBeenCalledTimes(1);
+      expect(shown.setUnavailable).toHaveBeenCalledWith(UNREACHABLE);
+    }
+    expect(lastDelay(driver)).toBe(5 * MINUTE);
+
+    device.getFeatures.mockResolvedValue({ data: [] });
+    addOn.onSharedFeatures.mockClear();
+    await nextPoll();
+    expect(device.getAvailable()).toBe(true);
+    // The extra device makes itself available when it has its values (extraDevice.js)
+    expect(addOn.onSharedFeatures).toHaveBeenCalledTimes(1);
+    expect(lastDelay(driver)).toBe(POLL_INTERVAL);
   });
 });
 

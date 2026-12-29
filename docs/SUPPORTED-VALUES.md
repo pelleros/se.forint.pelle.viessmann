@@ -38,7 +38,7 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 44 | 51 | 2 heating circuits, hot water |
 | [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 51 | 1 heating circuit, hot water |
 | [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 40 | 1 heating circuit |
-| [Boiler with solar thermal](#boiler-with-solar-thermal) | 44 | 48 | 1 heating circuit, hot water |
+| [Boiler with solar thermal](#boiler-with-solar-thermal) | 46 | 48 | 1 heating circuit, hot water |
 | [Vitodens 050-W](#vitodens-050-w) | 25 | 33 | 1 heating circuit, hot water |
 | [Vitodens 100 (BHC)](#vitodens-100-bhc) | 25 | 33 | 1 heating circuit, hot water |
 | [Vitodens 100-NA](#vitodens-100-na) | 31 | 25 | hot water |
@@ -56,7 +56,7 @@ The COP values are long-term averages the heat pump works out itself and change 
 | [Vitodens 300-W](#vitodens-300-w) | 39 | 45 | 2 heating circuits, hot water |
 | [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 48 | 57 | 2 heating circuits, hot water |
 | [Vitodens 333-F](#vitodens-333-f) | 37 | 48 | 2 heating circuits, hot water |
-| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 46 | 49 | 1 heating circuit, hot water |
+| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 48 | 49 | 1 heating circuit, hot water |
 | [Vitola Uniferral](#vitola-uniferral) | 32 | 45 | 1 heating circuit, hot water |
 | [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 47 | 1 heating circuit, hot water |
 | [Vitovalor PT2](#vitovalor-pt2) | 55 | 54 | 1 heating circuit, hot water |
@@ -1256,6 +1256,8 @@ Optional extra devices: 1 heating circuit.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
+- Solar thermal yield today
+- Solar thermal yield yesterday
 - Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
@@ -2038,6 +2040,8 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
+- Solar thermal yield today
+- Solar thermal yield yesterday
 - Sort values
 
 With the device setting *Diagnostic values*: Volumetric flow.

@@ -5494,6 +5494,56 @@
       "uiState": false,
       "icon": "/assets/pump.svg"
     },
+    "measure_solar_today": {
+      "type": "number",
+      "title": {
+        "en": "Solar thermal yield today",
+        "de": "Solarertrag heute",
+        "nl": "Opbrengst zonnewarmte vandaag",
+        "fr": "Production solaire thermique aujourd'hui",
+        "sv": "Solvärme i dag",
+        "pl": "Uzysk solarny dziś"
+      },
+      "units": {
+        "en": "kWh",
+        "de": "kWh",
+        "nl": "kWh",
+        "fr": "kWh",
+        "sv": "kWh",
+        "pl": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/solar.svg"
+    },
+    "measure_solar_yesterday": {
+      "type": "number",
+      "title": {
+        "en": "Solar thermal yield yesterday",
+        "de": "Solarertrag gestern",
+        "nl": "Opbrengst zonnewarmte gisteren",
+        "fr": "Production solaire thermique hier",
+        "sv": "Solvärme i går",
+        "pl": "Uzysk solarny wczoraj"
+      },
+      "units": {
+        "en": "kWh",
+        "de": "kWh",
+        "nl": "kWh",
+        "fr": "kWh",
+        "sv": "kWh",
+        "pl": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/solar.svg"
+    },
     "measure_something_active": {
       "type": "boolean",
       "title": {

@@ -13,6 +13,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const ViessmannDriver = require('../driver');
 const { apiError } = require('../../../lib/apiError');
 const { POLL_TIMEOUT, STOP_TIMEOUT } = require('../../../lib/DevicePoller');
+const { dnsFailure } = require('../../../test/helpers/networkErrors');
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -142,6 +143,41 @@ describe.each([1, 2, 3, 4, 5])('%i device(s)', (count) => {
   });
 });
 
+// A poll whose API call answers 401 and whose login renewal then has no connection makes one call
+// (ViessmannOAuth2Client.http.test.js), so the calls are at most the polls
+describe.each([1, 2, 3, 5, 10])('%i device(s) that cannot reach Viessmann all day', (count) => {
+  test('make no more calls than the plan, and poll at the normal interval afterwards', async () => {
+    const { driver, known } = createDriver();
+    const interval = BASE_INTERVAL * count;
+    let connected = false;
+    const devices = Array.from({ length: count }, (_, index) => createDevice(`offline-${index}`, async () => {
+      if (!connected) throw dnsFailure();
+      return { data: [] };
+    }));
+    known.push(...devices);
+    for (const device of devices) await startDevice(driver, device);
+
+    await jest.advanceTimersByTimeAsync(DAY);
+
+    const wait = Math.max(interval, 5 * MINUTE);
+    for (const device of devices) {
+      gaps(device.polls).forEach((gap) => expect(gap).toBeGreaterThanOrEqual(interval));
+      gaps(device.polls).slice(1).forEach((gap) => expect(gap).toBe(wait));
+    }
+    expect(callsBetween(devices, 0, DAY)).toBeLessThanOrEqual(TARGET_PER_DAY);
+
+    // Back within one wait
+    connected = true;
+    const from = Date.now();
+    await jest.advanceTimersByTimeAsync(HOUR);
+    for (const device of devices) {
+      const after = device.polls.filter((time) => time > from);
+      expect(after[0] - from).toBeLessThanOrEqual(wait);
+      gaps(after).forEach((gap) => expect(gap).toBe(interval));
+    }
+  });
+});
+
 describe.each([2, 3, 4, 5])('adding device number %i while the others poll', (count) => {
   test('existing pollers slow down at their next scheduling and the quota holds', async () => {
     const { driver, known } = createDriver();
@@ -188,7 +224,7 @@ describe('requests that never answer (e.g. a half-open connection)', () => {
     expect(hanging.polls.length).toBeGreaterThan(40);
     gaps(hanging.polls).forEach((gap) => expect(gap).toBeGreaterThanOrEqual(2 * BASE_INTERVAL));
     expect(healthy.polls.length).toBeGreaterThanOrEqual(TARGET_PER_DAY / 2);
-    expect(hanging.setUnavailable).toHaveBeenCalledWith('Multiple communication errors');
+    expect(hanging.setUnavailable).toHaveBeenCalledWith('Getting data from Viessmann failed several times in a row. The app keeps trying.');
 
     // Deleting the device while one of its polls hangs
     const poller = driver._devicePollers.get('hanging');

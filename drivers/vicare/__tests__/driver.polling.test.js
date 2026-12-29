@@ -41,8 +41,10 @@ jest.mock('homey-oauth2app', () => ({
 const ViessmannDriver = require('../driver');
 const ViessmannDevice = require('../device');
 const { apiError, tokenError } = require('../../../lib/apiError');
+const { dnsFailure, requestTimeout } = require('../../../test/helpers/networkErrors');
 
 const REPAIR = 'Authentication failed, open the device and choose Repair';
+const POLLS_FAILED = 'Getting data from Viessmann failed several times in a row. The app keeps trying.';
 const { PATHS } = require('../config');
 
 const DEVICE_KEY = '123456-0000000000000000-0';
@@ -217,8 +219,8 @@ describe('ViessmannDriver polling errors', () => {
   test.each([
     ['the IdP answers HTTP 503', () => tokenError({ status: 503, statusText: 'Service Unavailable', body: '<html></html>' })],
     ['the IdP answers another 4xx', () => tokenError({ status: 400, body: { error: 'invalid_request' } })],
-    ['the token request times out', () => Object.assign(new Error('network timeout at: https://iam.example/token'), { type: 'request-timeout' })],
-    ['the token request has no network', () => Object.assign(new Error('request to https://iam.example/token failed, reason: ENOTFOUND'), { code: 'ENOTFOUND' })],
+    ['the token request times out', requestTimeout],
+    ['the token request has no network', dnsFailure],
   ])('a temporary refresh failure (%s) backs off without a Repair prompt', async (_, createError) => {
     const driver = createDriver();
     const device = createPolledDevice();
@@ -255,7 +257,7 @@ describe('ViessmannDriver polling errors', () => {
     await nextPoll();
     expect(device.setUnavailable).toHaveBeenCalledTimes(1);
     // Network errors can contain request URLs with installation ids: use a generic message
-    expect(device.setUnavailable).toHaveBeenCalledWith('Multiple communication errors');
+    expect(device.setUnavailable).toHaveBeenCalledWith(POLLS_FAILED);
   });
 
   test('after three failures an API error shows its own (safe) message', async () => {
@@ -426,7 +428,7 @@ describe('ViessmannDriver polling after the device is deleted', () => {
     });
 
     expect(rejections).toEqual([]);
-    expect(device.setUnavailable).toHaveBeenCalledWith('Multiple communication errors');
+    expect(device.setUnavailable).toHaveBeenCalledWith(POLLS_FAILED);
     expect(driver.error).toHaveBeenCalledWith(expect.stringContaining(LOGGED_KEY), deviceNotFound);
     expectNoIdsLogged(driver);
   });

@@ -146,6 +146,8 @@
     "gateway_offline": "Bramka Viessmann jest offline. Sprawdź, czy ma zasilanie i połączenie z internetem.",
     "client_not_owned": "Viessmann odmawia dostępu: zalogowano się na konto, do którego nie należy ten Client ID. Najpierw wyloguj się z Viessmann w przeglądarce, potem wybierz Napraw i zaloguj się na konto, do którego należy Client ID.",
     "api_limit": "Osiągnięto limit API Viessmann, aktualizacje zostaną wznowione o __time__.",
+    "unreachable": "Homey nie może połączyć się z Viessmann. Sprawdź połączenie z internetem oraz ewentualny filtr DNS lub bloker reklam w swojej sieci.",
+    "polls_failed": "Pobieranie danych z Viessmann nie powiodło się kilka razy z rzędu. Aplikacja próbuje dalej.",
     "command_refused": "Viessmann odrzucił zmianę (__detail__). Czasem jest to chwilowa usterka po stronie Viessmann; spróbuj ponownie później.",
     "try_again_in_minutes": "Spróbuj ponownie za __minutes__ min.",
     "try_again_in_one_minute": "Spróbuj ponownie za 1 minutę."

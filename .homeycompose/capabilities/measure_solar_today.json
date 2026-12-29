@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Solar thermal yield today",
+    "de": "Solarertrag heute",
+    "nl": "Opbrengst zonnewarmte vandaag",
+    "fr": "Production solaire thermique aujourd'hui",
+    "sv": "Solvärme i dag",
+    "pl": "Uzysk solarny dziś"
+  },
+  "units": {
+    "en": "kWh",
+    "de": "kWh",
+    "nl": "kWh",
+    "fr": "kWh",
+    "sv": "kWh",
+    "pl": "kWh"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "decimals": 1,
+  "icon": "/assets/solar.svg"
+}

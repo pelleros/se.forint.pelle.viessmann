@@ -68,6 +68,7 @@ not read as the program itself.
 | set points: Room – Normal, Room – Comfort, Room – Reduced, Hot water, Hot water 2 | Raum – Normal, Raum – Komfort, Raum – Reduziert, Warmwasser, Warmwasser 2 | Kamer – Normaal, Kamer – Comfort, Kamer – Verlaagd, Warm water, Warm water 2 | Ambiance – Normal, Ambiance – Confort, Ambiance – Réduit, Eau chaude, Eau chaude 2 | Rum – Normal, Rum – Komfort, Rum – Sänkt, Varmvatten, Varmvatten 2 | Pomieszczenie – Normalna, Pomieszczenie – Komfortowa, Pomieszczenie – Zredukowana, Cwu, Cwu 2 ¹ |
 | Starts today / yesterday / in the last hour (compressor) | Starts heute / gestern / letzte Stunde (Verdichter) | Starts vandaag / gisteren / afgelopen uur (compressor) | Démarrages aujourd'hui / hier / dernière heure (compresseur) | Starter i dag / i går / senaste timmen (kompressor) | Starty dziś / wczoraj / w ostatniej godzinie (sprężarka) |
 | Electricity / Gas today / yesterday, heating / hot water (Viessmann) | Strom / Gas heute / gestern, Heizen / Warmwasser (Viessmann) | Stroom / Gas vandaag / gisteren, verwarming / warm water (Viessmann) | Électricité / Gaz aujourd'hui / hier, chauffage / eau chaude (Viessmann) | El / Gas i dag / i går, värme / varmvatten (Viessmann) | Prąd / Gaz dziś / wczoraj, ogrzewanie / cwu (Viessmann) |
+| Solar thermal yield today / yesterday (heat from solar collectors, not electricity from solar panels) | Solarertrag heute / gestern | Opbrengst zonnewarmte vandaag / gisteren | Production solaire thermique aujourd'hui / hier | Solvärme i dag / i går | Uzysk solarny dziś / wczoraj |
 | supply / return of a circuit | Vorlauf / Rücklauf … | Aanvoer / Retour … | Départ / Retour … | Framledning / Retur … | Zasilanie / Powrót … |
 | hot water top / middle / bottom | Warmwasser oben / Mitte / unten | Warm water boven / midden / onder | Eau chaude haut / milieu / bas | Varmvatten övre / mitten / nedre | Cwu na górze / pośrodku / na dole |
 | heating circulation pump, hot water circulation pump | Heizkreispumpe, Zirkulationspumpe Warmwasser | Verwarmingspomp, Circulatiepomp warm water | Circulateur chauffage, Pompe de bouclage eau chaude | Värmekretspump, VVC-pump | Pompa obiegu grzewczego, Pompa cyrkulacyjna cwu |
@@ -90,6 +91,7 @@ not read as the program itself.
 | diagnostic report | Diagnosebericht | diagnoserapport | rapport de diagnostic | diagnostikrapport | raport diagnostyczny |
 | thermostat mode: heat, cool, auto, off | Heizen, Kühlen, Automatisch, Aus | Verwarmen, Koelen, Automatisch, Uit | Chauffage, Refroidissement, Automatique, Arrêt | Värme, Kyla, Auto, Av | Ogrzewanie, Chłodzenie, Automatyczny, Wył |
 | API call | API-Aufruf | API-aanroep | appel API | API-anrop | wywołanie API |
+| DNS filter, ad blocker | DNS-Filter, Werbeblocker | DNS-filter, adblocker | filtre DNS, bloqueur de publicités | DNS-filter, annonsblockerare | filtr DNS, bloker reklam |
 | address | du | je | vous | du | ty |
 
 ¹ Not confirmed in the manufacturer's or Homey's wording in that language yet; a native speaker's

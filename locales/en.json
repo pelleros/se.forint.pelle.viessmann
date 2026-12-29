@@ -146,6 +146,8 @@
       "gateway_offline": "The Viessmann gateway is offline. Check that it has power and an internet connection.",
       "client_not_owned": "Viessmann refuses access: you are logged in with an account that does not own the Client ID. First log out of Viessmann in the browser, then choose Repair and log in with the account that owns the Client ID.",
       "api_limit": "Viessmann API limit reached, updates resume at __time__.",
+      "unreachable": "Homey can't reach Viessmann. Check the internet connection and any DNS filter or ad blocker in your network.",
+      "polls_failed": "Getting data from Viessmann failed several times in a row. The app keeps trying.",
       "command_refused": "Viessmann refused the change (__detail__). This is sometimes a temporary fault at Viessmann; try again later.",
       "try_again_in_minutes": "Try again in __minutes__ minutes.",
       "try_again_in_one_minute": "Try again in 1 minute."

@@ -143,16 +143,37 @@ Before the first device is added, there is no login to use.
 prepare the report while adding it instead: right after the Viessmann login, choose "Can't find
 your device or values missing?"; it works without adding a device.
 
-### Device unavailable: "Multiple communication errors" or "Viessmann HTTP …"
+### Device unavailable: "Homey can't reach Viessmann", "Multiple communication errors" or "Viessmann HTTP …"
 
-**Cause:** the app could not reach Viessmann three times in a row. This is usually a temporary
-Viessmann outage, an internet problem at home or the [daily API limit](#viessmann-api-limits). When
-Viessmann did answer, the device shows that answer instead, for example
-"Viessmann HTTP 503: Service Unavailable".
+**Cause:** three updates in a row failed. The message says how:
 
-**Fix:** usually nothing. The app keeps trying, waiting longer between attempts while the problem
-lasts (at most 30 minutes), and the device becomes available again as soon as Viessmann answers. If it stays unavailable for more than an hour or two while the ViCare app works,
-your login has probably expired: see the next problem.
+- **"Homey can't reach Viessmann"**: Homey gets no connection to Viessmann. The internet connection
+  is down, something in your network blocks Viessmann's addresses, often a DNS filter or ad blocker
+  such as Pi-hole or AdGuard, or (less often) Viessmann itself is down. The ViCare app can still
+  work, for example over mobile data.
+- **"Viessmann HTTP …"**: Viessmann answered with an error, for example
+  "Viessmann HTTP 503: Service Unavailable". This is usually a temporary Viessmann outage or the
+  [daily API limit](#viessmann-api-limits).
+- **"Getting data from Viessmann failed several times in a row"**: Viessmann did not answer in time,
+  or its answer could not be read. This is usually temporary too.
+
+Older versions of the app say "Multiple communication errors" for the first and the last of these.
+
+**Fix when Homey can't reach Viessmann:**
+
+1. Check that the internet works in the network Homey is in.
+2. If you use a DNS filter or ad blocker, allow these two addresses in it:
+   - `api.viessmann-climatesolutions.com`
+   - `iam.viessmann-climatesolutions.com`
+3. Restart your router, then Homey.
+
+The app tries again every 5 minutes (or at the device's update interval, when that is longer), and
+the device becomes available again by itself once the connection is back.
+
+**Fix for the other messages:** usually nothing. The app keeps trying, waiting longer between
+attempts while the problem lasts (at most 30 minutes), and the device becomes available again as
+soon as Viessmann answers. If it stays unavailable for more than an hour or two while the ViCare app
+works, your login has probably expired: see the next problem.
 
 ### Device unavailable after weeks or months: "Authentication failed" or connection lost
 

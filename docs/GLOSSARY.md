@@ -91,6 +91,7 @@ not read as the program itself.
 | diagnostic report | Diagnosebericht | diagnoserapport | rapport de diagnostic | diagnostikrapport | raport diagnostyczny |
 | thermostat mode: heat, cool, auto, off | Heizen, Kühlen, Automatisch, Aus | Verwarmen, Koelen, Automatisch, Uit | Chauffage, Refroidissement, Automatique, Arrêt | Värme, Kyla, Auto, Av | Ogrzewanie, Chłodzenie, Automatyczny, Wył |
 | API call | API-Aufruf | API-aanroep | appel API | API-anrop | wywołanie API |
+| DNS filter, ad blocker | DNS-Filter, Werbeblocker | DNS-filter, adblocker | filtre DNS, bloqueur de publicités | DNS-filter, annonsblockerare | filtr DNS, bloker reklam |
 | address | du | je | vous | du | ty |
 
 ¹ Not confirmed in the manufacturer's or Homey's wording in that language yet; a native speaker's

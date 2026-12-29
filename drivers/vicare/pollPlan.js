@@ -29,7 +29,7 @@
 // poller, and whether a poll's last response is still current for an extra device that joins.
 // Pure; driver.js asks for a device's interval, and deviceSettings.js refuses settings that plan
 // too many calls (see lib/apiQuota.js). The wait after a failed poll is lib/apiError.js →
-// retryDelay.
+// retryDelay and maxBackoff.
 
 const { callsPerDay, PLANNED_LIMIT } = require('../../lib/apiQuota');
 const { PATHS } = require('./config');

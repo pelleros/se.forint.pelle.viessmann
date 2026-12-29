@@ -26,7 +26,7 @@
 // to the Homey SDK; the logic is in
 //   pollPlan.js           how often a device is polled and what a poll asks for
 //   lib/DevicePoller.js   the polling loop: no overlap, backoff, Retry-After
-//   lib/apiError.js       how long a poll waits after an error (retryDelay)
+//   lib/apiError.js       how long a poll waits after an error (retryDelay, maxBackoff)
 //   lib/errorMessages.js  what a device says when its polls fail (pollErrorMessage)
 //   pairSession.js        the pairing views and the entries of the device list
 //   repairSession.js      Repair ends with what the first poll of the new login says
@@ -41,7 +41,7 @@ const { registerFlowCards, valueTriggerCards } = require('./flowHandlers');
 const { readDeviceMetadata } = require('./deviceMetadata');
 const { pairedCapabilities } = require('./capabilitySetup');
 const { pollErrorMessage, translate } = require('../../lib/errorMessages');
-const { retryDelay } = require('../../lib/apiError');
+const { retryDelay, maxBackoff } = require('../../lib/apiError');
 const {
   PairSession, deviceName, checkInstallations, summarizeInstallations, heatingDevices, featureReadError, pairedDevice, pairingError,
 } = require('./pairSession');
@@ -304,6 +304,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       getInterval: () => this._groupInterval(deviceKey),
       poll: async (isStopped) => this._poll(deviceKey, isStopped),
       retryDelay,
+      maxBackoff,
       getLogin: () => this._pollSource(deviceKey)?.oAuth2Client?.getLogin?.(),
       onError: async (error, consecutiveErrors, { nextPollAt } = {}) => {
         this.error(`Error polling device ${maskDeviceKey(deviceKey)}:`, error);

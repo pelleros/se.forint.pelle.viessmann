@@ -73,8 +73,6 @@ const FIXED_UNITS = Object.freeze({
   measure_solar_today: 'kWh',
   measure_solar_yesterday: 'kWh',
 });
-// Capabilities whose feature gives the unit on the day values or as a property of its own (`unit`)
-const OWN_UNIT = Object.freeze(['measure_solar_today', 'measure_solar_yesterday']);
 
 const round = (value, decimals) => Math.round(value * (10 ** decimals)) / (10 ** decimals);
 /**
@@ -101,16 +99,15 @@ function powerInWatts(properties) {
  * read (`dayValueReadAt`), up to that reading, and `day[1]` the complete day before it. So they are
  * today's and yesterday's only when the values were read today (in Homey's time zone, and not
  * more than a few minutes ahead of the clock); values read before today are stale and give no
- * figure, not 0. The unit is the response's.
+ * figure, not 0. The unit is the response's: on `day`, else the feature's own `unit` property.
  * @param {Record<string, any> | undefined} properties
  * @param {number} index 0 for today so far, 1 for yesterday
  * @param {number} now epoch milliseconds
  * @param {string} timeZone
- * @param {string} [reportedUnit] the unit where it is not on the day values
  * @returns {{ value: number | null, units: string | undefined }}
  */
-function dayConsumption(properties, index, now, timeZone, reportedUnit) {
-  const unit = ENERGY_UNITS[properties?.day?.unit ?? reportedUnit];
+function dayConsumption(properties, index, now, timeZone) {
+  const unit = ENERGY_UNITS[properties?.day?.unit ?? properties?.unit?.value];
   const days = properties?.day?.value;
   const readAt = Date.parse(properties?.dayValueReadAt?.value);
   if (!unit) return { value: null, units: undefined };
@@ -244,10 +241,8 @@ class ComputedValues {
     }
     if (CONSUMPTION_KINDS.includes(kind)) {
       // Without a time zone the day is unknown, but the unit is not
-      const base = name.split('.')[0];
-      const ownUnit = OWN_UNIT.includes(base) ? properties.unit?.value : undefined;
-      const consumption = dayConsumption(properties, CONSUMPTION_DAYS[kind], now, timeZone || 'UTC', ownUnit);
-      const fixed = FIXED_UNITS[base];
+      const consumption = dayConsumption(properties, CONSUMPTION_DAYS[kind], now, timeZone || 'UTC');
+      const fixed = FIXED_UNITS[name.split('.')[0]];
       if (!consumption.units || (fixed && consumption.units !== fixed)) return { value: null };
       return { value: timeZone ? consumption.value : null, units: consumption.units };
     }

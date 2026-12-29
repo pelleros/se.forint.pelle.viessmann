@@ -998,7 +998,13 @@
         "thermostat_mode.heatingProgram": {"setable":true},
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
-        "target_temperature.heatingReduced": {"min":3,"max":37}
+        "target_temperature.heatingReduced": {"min":3,"max":37},
+        "measure_gas_today.total": {"units":"kWh"},
+        "measure_gas_today.heating": {"units":"kWh"},
+        "measure_gas_today.hotWater": {"units":"kWh"},
+        "measure_gas_yesterday.total": {"units":"kWh"},
+        "measure_gas_yesterday.heating": {"units":"kWh"},
+        "measure_gas_yesterday.hotWater": {"units":"kWh"}
       },
       "flowCards": [
         "condition/burner-is-running",
@@ -4429,7 +4435,13 @@
         "thermostat_mode.heatingProgram": {"values":[{"id":"normal","title":{"en":"Normal","de":"Normal","nl":"Normaal","fr":"Normal","sv":"Normal","pl":"Normalny"}},{"id":"reduced","title":{"en":"Reduced","de":"Reduziert","nl":"Verlaagd","fr":"Réduit","sv":"Sänkt","pl":"Zredukowany"}},{"id":"comfort","title":{"en":"Comfort","de":"Komfort","nl":"Comfort","fr":"Confort","sv":"Komfortdrift","pl":"Komfortowy"}},{"id":"eco","title":{"en":"Eco","de":"Eco","nl":"Eco","fr":"Éco","sv":"Spardrift","pl":"Eko"}},{"id":"standby","title":{"en":"Standby","de":"Standby","nl":"Stand-by","fr":"Veille","sv":"Standby","pl":"Czuwanie"}}],"setable":true},
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
-        "target_temperature.heatingReduced": {"min":3,"max":37}
+        "target_temperature.heatingReduced": {"min":3,"max":37},
+        "measure_gas_today.total": {"units":"kWh"},
+        "measure_gas_today.heating": {"units":"kWh"},
+        "measure_gas_today.hotWater": {"units":"kWh"},
+        "measure_gas_yesterday.total": {"units":"kWh"},
+        "measure_gas_yesterday.heating": {"units":"kWh"},
+        "measure_gas_yesterday.hotWater": {"units":"kWh"}
       },
       "flowCards": [
         "condition/burner-is-running",
@@ -4656,7 +4668,11 @@
         "target_temperature.heating": {"min":3,"max":37,"uiComponent":null},
         "target_temperature.heatingComfort": {"min":4,"max":37},
         "target_temperature.heatingReduced": {"min":3,"max":37},
-        "target_temperature.hotWater": {"max":90}
+        "target_temperature.hotWater": {"max":90},
+        "measure_gas_today.heating": {"units":"kWh"},
+        "measure_gas_today.hotWater": {"units":"kWh"},
+        "measure_gas_yesterday.heating": {"units":"kWh"},
+        "measure_gas_yesterday.hotWater": {"units":"kWh"}
       },
       "flowCards": [
         "condition/burner-is-running",

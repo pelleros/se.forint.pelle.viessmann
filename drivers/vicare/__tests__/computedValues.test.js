@@ -188,6 +188,57 @@ describe('today\'s consumption so far', () => {
   });
 });
 
+describe('the unit as a property of its own, beside the day values', () => {
+  const READ_AT = '2026-11-26T10:00:00Z';
+  const ownUnit = (values, unit, readAt = READ_AT) => ({
+    day: { type: 'array', value: values },
+    dayValueReadAt: { type: 'string', value: readAt },
+    unit: { type: 'string', value: unit },
+  });
+
+  test('is read like the one on the day values; an unknown or missing one gives nothing', () => {
+    expect(todayConsumption(ownUnit([0.419, 2.1], 'kilowattHour'), NOON, TZ)).toEqual({ value: 0.419, units: 'kWh' });
+    expect(yesterdayConsumption(ownUnit([1.3, 1.5], 'cubicMeter'), NOON, TZ)).toEqual({ value: 1.5, units: 'm³' });
+    expect(todayConsumption(ownUnit([1.3, 1.5], 'cubicMeter', '2026-11-25T10:00:00Z'), NOON, TZ)).toEqual({ value: null, units: 'm³' });
+    expect(todayConsumption(ownUnit([1, 2], 'liter'), NOON, TZ)).toEqual({ value: null, units: undefined });
+    expect(todayConsumption(ownUnit([1, 2], undefined), NOON, TZ)).toEqual({ value: null, units: undefined });
+  });
+
+  test('comes after the one on the day values', () => {
+    expect(todayConsumption({ ...days([1250, 0], READ_AT, 'wattHour'), unit: { value: 'cubicMeter' } }, NOON, TZ)).toEqual({ value: 1.25, units: 'kWh' });
+    expect(todayConsumption({ ...days([1, 0], READ_AT, 'liter'), unit: { value: 'kilowattHour' } }, NOON, TZ)).toEqual({ value: null, units: undefined });
+  });
+
+  test('gives gas in the unit reported, electricity and solar yield only in kWh', () => {
+    const { values } = new ComputedValues().read({
+      data: [
+        feature(PATHS.GAS_TOTAL, ownUnit([1.3, 1.5], 'cubicMeter')),
+        feature(PATHS.GAS_HEATING, ownUnit([22, 33], 'kilowattHour')),
+        feature(PATHS.ELECTRICITY_TOTAL, ownUnit([0.1, 0.2], 'kilowattHour')),
+        feature(PATHS.ELECTRICITY_HEATING, ownUnit([1, 2], 'cubicMeter')),
+        feature(PATHS.SOLAR_YIELD, ownUnit([1, 2], 'cubicMeter')),
+      ],
+    }, [], { now: NOON, timeZone: TZ });
+    expect(values.get('measure_gas_today.total')).toEqual({ value: 1.3, units: 'm³' });
+    expect(values.get('measure_gas_yesterday.total')).toEqual({ value: 1.5, units: 'm³' });
+    expect(values.get('measure_gas_today.heating')).toEqual({ value: 22, units: 'kWh' });
+    expect(values.get('measure_gas_yesterday.heating')).toEqual({ value: 33, units: 'kWh' });
+    expect(values.get('measure_electricity_today.total')).toEqual({ value: 0.1, units: 'kWh' });
+    expect(values.get('measure_electricity_yesterday.total')).toEqual({ value: 0.2, units: 'kWh' });
+    expect(values.get('measure_electricity_today.heating')).toEqual({ value: null });
+    expect(values.get('measure_solar_today')).toEqual({ value: null });
+  });
+
+  test('every enabled feature with day values in the fixtures has a unit the app knows', () => {
+    const paths = Object.entries(PATHS).filter(([name]) => /^(GAS|ELECTRICITY)_|^SOLAR_YIELD$/.test(name)).map(([, path]) => path);
+    const figures = loadPyViCareFixtures().flatMap(({ name, dump }) => dump.data
+      .filter((item) => paths.includes(item.feature) && item.isEnabled && item.properties?.day)
+      .map(({ feature: path, properties }) => [name, path, todayConsumption({ ...properties, dayValueReadAt: { value: READ_AT } }, NOON, TZ)]));
+    expect(figures.length).toBeGreaterThan(50);
+    expect(figures.filter(([, , { value, units }]) => value === null || units === undefined)).toEqual([]);
+  });
+});
+
 describe('the solar yield', () => {
   const fixtures = loadPyViCareFixtures();
   const reported = ({ dump }) => dump.data.find(({ feature: path }) => path === PATHS.SOLAR_YIELD);
@@ -217,14 +268,6 @@ describe('the solar yield', () => {
     const { dayValueReadAt, ...unread } = evening;
     expect(solar(unread)).toEqual(empty);
     expect(solar(days([5.2, 3.1], 'not a date'))).toEqual(empty);
-  });
-
-  test('the unit on the day values comes before the one of its own', () => {
-    const readAt = '2026-11-26T10:00:00Z';
-    expect(solar({ ...days([1250, 3000], readAt, 'wattHour'), unit: { value: 'kilowattHour' } })).toEqual([{ value: 1.25, units: 'kWh' }, { value: 3, units: 'kWh' }]);
-    expect(solar({ day: { value: [0.419, 2.1] }, dayValueReadAt: { value: readAt }, unit: { value: 'kilowattHour' } }))
-      .toEqual([{ value: 0.419, units: 'kWh' }, { value: 2.1, units: 'kWh' }]);
-    expect(solar({ day: { value: [1, 2] }, dayValueReadAt: { value: readAt } })).toEqual([{ value: null }, { value: null }]);
   });
 
   test('is only shown in kWh', () => {

@@ -20,11 +20,13 @@ The app requires Homey 13.5 or later since 2.0. Homeys on older versions keep th
 - A clear message when the app is logged in with the wrong Viessmann account.
 - A more accurate status for heat pumps, also for hot water and while the heating rod runs.
 - Support for the newer Vitocal 200-A heat pumps.
+- See today's and yesterday's solar thermal yield, where your system has solar collectors.
+- A clear message when Homey can't reach Viessmann, and quicker updates once it can again.
 
 ## Under consideration
 
 - A dashboard widget.
-- Solar, battery and ventilation values, where your system reports them.
+- Battery and ventilation values, where your system reports them.
 - Hot water heat pumps.
 
 ## How to help

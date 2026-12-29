@@ -359,6 +359,9 @@ describe('the other models', () => {
   });
 });
 
+// Simulates a whole day with every device, which takes about 5 seconds in CI: Jest's usual limit
+const WHOLE_DAY_TIMEOUT = 30 * 1000;
+
 test('the heat pump, its outdoor unit, the add-ons and the rooms stay within the daily API calls', async () => {
   jest.useFakeTimers({ now: Date.parse('2026-12-27T00:00:00Z') });
   jest.spyOn(Math, 'random').mockReturnValue(0.5);
@@ -382,4 +385,4 @@ test('the heat pump, its outdoor unit, the add-ons and the rooms stay within the
   // A little more than planned at most: an add-on that joins may bring the next poll forward once
   expect(client.getFeatures.mock.calls.length).toBeLessThanOrEqual(planned + 3);
   expect([calls('0') >= 355, calls('1') >= 355, calls('RoomControl-1') >= 95]).toEqual([true, true, true]);
-});
+}, WHOLE_DAY_TIMEOUT);

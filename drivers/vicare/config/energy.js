@@ -238,8 +238,8 @@ const HEATING_ROD_STAGES = ['One', 'Two'].map((word, index) => ({
 
 /**
  * Viessmann's figure for today's consumption so far or for yesterday's, from the day values of a
- * consumption feature. The unit is the one the response gives (electricity in kWh; gas in m³ or
- * kWh).
+ * consumption feature; also the solar yield's, from its production feature (solar.js). The unit is
+ * the one the response gives (electricity and solar yield in kWh; gas in m³ or kWh).
  * @param {'consumptionToday' | 'consumptionYesterday'} computed
  * @returns {(capabilityName: string, title: Translated, units: string) => CapabilityConfig} with
  *   `units` the usual unit, which the response's unit replaces on the device
@@ -581,4 +581,6 @@ const FEATURES = {
   },
 };
 
-module.exports = { PATHS, FEATURES };
+module.exports = {
+  PATHS, FEATURES, todayCapability, yesterdayCapability,
+};

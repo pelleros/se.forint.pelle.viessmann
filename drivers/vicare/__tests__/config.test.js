@@ -1237,6 +1237,46 @@ describe('Config functions', () => {
           },
         ],
       },
+      'heating.solar.power.production': {
+        capabilities: [
+          {
+            capabilityName: 'measure_solar_yesterday',
+            propertyPath: 'day.value',
+            computed: 'consumptionYesterday',
+            capabilityOptions: {
+              title: {
+                en: 'Solar thermal yield yesterday',
+                de: 'Solarertrag gestern',
+                nl: 'Opbrengst zonnewarmte gisteren',
+                fr: 'Production solaire thermique hier',
+                sv: 'Solvärme i går',
+              },
+              units: 'kWh',
+              decimals: 1,
+              preventInsights: false,
+              preventTag: false,
+            },
+          },
+          {
+            capabilityName: 'measure_solar_today',
+            propertyPath: 'day.value',
+            computed: 'consumptionToday',
+            capabilityOptions: {
+              title: {
+                en: 'Solar thermal yield today',
+                de: 'Solarertrag heute',
+                nl: 'Opbrengst zonnewarmte vandaag',
+                fr: 'Production solaire thermique aujourd\'hui',
+                sv: 'Solvärme i dag',
+              },
+              units: 'kWh',
+              decimals: 1,
+              preventInsights: false,
+              preventTag: false,
+            },
+          },
+        ],
+      },
       'heating.sensors.pressure.supply': {
         capabilities: [{
           capabilityName: 'measure_pressure.system',

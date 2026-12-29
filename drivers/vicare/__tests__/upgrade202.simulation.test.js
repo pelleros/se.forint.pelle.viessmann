@@ -13,6 +13,7 @@
 jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth2App'));
 
 const registry = require('./registry.json');
+const { PATHS } = require('../config');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const {
   baseline, storeHash, listOf, startViCareDevice, startExtraDevices,
@@ -53,6 +54,9 @@ describe.each(Object.entries(baseline.devices))('upgrade from 2.0.2: %s', (name,
     // Viessmann's consumption figures for today so far come next to yesterday's
     const today = before.filter((id) => /^measure_(electricity|gas)_yesterday\./.test(id)).map((id) => id.replace('_yesterday.', '_today.'));
     expect(after).toEqual(expect.arrayContaining(today));
+    // The solar yield comes on every device that stored its feature, and on no other
+    const solar = paired.features.includes(PATHS.SOLAR_YIELD) ? ['measure_solar_today', 'measure_solar_yesterday'] : [];
+    expect(after.filter((id) => id.startsWith('measure_solar_'))).toEqual(solar);
     // The store keeps the keys 2.0.2 used
     expect(Object.keys(device.getStore())).toEqual(expect.arrayContaining(baseline.storeKeys.vicare
       .filter((key) => key in paired || ['installationId', 'gatewaySerial', 'deviceId', 'roles', 'version', 'OAuth2SessionId'].includes(key))));

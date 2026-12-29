@@ -74,6 +74,8 @@
     "measure_pump_active.dhwCirculation": {"title":{"en":"Hot water circulation pump","de":"Zirkulationspumpe Warmwasser","nl":"Circulatiepomp warm water","fr":"Pompe de bouclage eau chaude","sv":"VVC-pump","pl":"Pompa cyrkulacyjna cwu"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Hot water circulation pump started","de":"Zirkulationspumpe Warmwasser gestartet","nl":"Circulatiepomp warm water gestart","fr":"Pompe de bouclage eau chaude démarrée","sv":"Cirkulationspump varmvatten startade","pl":"Pompa cyrkulacyjna cwu uruchomiona"},"insightsTitleFalse":{"en":"Hot water circulation pump stopped","de":"Zirkulationspumpe Warmwasser gestoppt","nl":"Circulatiepomp warm water gestopt","fr":"Pompe de bouclage eau chaude arrêtée","sv":"Cirkulationspump varmvatten stannade","pl":"Pompa cyrkulacyjna cwu zatrzymana"}},
     "measure_pump_active.dhwPrimary": {"title":{"en":"Hot water loading pump","de":"Speicherladepumpe","nl":"Boilerlaadpomp","fr":"Pompe de charge eau chaude","sv":"Laddpump varmvatten","pl":"Pompa ładująca podgrzewacz cwu"},"preventInsights":false,"preventTag":true,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Hot water loading pump started","de":"Speicherladepumpe gestartet","nl":"Boilerlaadpomp gestart","fr":"Pompe de charge eau chaude démarrée","sv":"Laddpump varmvatten startade","pl":"Pompa ładująca podgrzewacz cwu uruchomiona"},"insightsTitleFalse":{"en":"Hot water loading pump stopped","de":"Speicherladepumpe gestoppt","nl":"Boilerlaadpomp gestopt","fr":"Pompe de charge eau chaude arrêtée","sv":"Laddpump varmvatten stannade","pl":"Pompa ładująca podgrzewacz cwu zatrzymana"}},
     "measure_pump_active.solarCircuit": {"title":{"en":"Solar pump","de":"Solarkreispumpe","nl":"Zonnepomp","fr":"Pompe solaire","sv":"Solpump","pl":"Pompa solarna"},"preventInsights":false,"preventTag":false,"titleTrue":{"en":"Yes","de":"Ja","nl":"Ja","fr":"Oui","sv":"Ja","pl":"Tak"},"titleFalse":{"en":"No","de":"Nein","nl":"Nee","fr":"Non","sv":"Nej","pl":"Nie"},"insightsTitleTrue":{"en":"Solar pump started","de":"Solarkreispumpe gestartet","nl":"Zonnepomp gestart","fr":"Pompe solaire démarrée","sv":"Solpumpen startade","pl":"Pompa solarna uruchomiona"},"insightsTitleFalse":{"en":"Solar pump stopped","de":"Solarkreispumpe gestoppt","nl":"Zonnepomp gestopt","fr":"Pompe solaire arrêtée","sv":"Solpumpen stannade","pl":"Pompa solarna zatrzymana"}},
+    "measure_solar_today": {"title":{"en":"Solar thermal yield today","de":"Solarertrag heute","nl":"Opbrengst zonnewarmte vandaag","fr":"Production solaire thermique aujourd'hui","sv":"Solvärme i dag","pl":"Uzysk solarny dziś"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
+    "measure_solar_yesterday": {"title":{"en":"Solar thermal yield yesterday","de":"Solarertrag gestern","nl":"Opbrengst zonnewarmte gisteren","fr":"Production solaire thermique hier","sv":"Solvärme i går","pl":"Uzysk solarny wczoraj"},"units":"kWh","decimals":1,"preventInsights":false,"preventTag":false},
     "measure_speed_number.primaryCircuit": {"title":{"en":"Primary circuit speed","de":"Drehzahl Primärkreis","nl":"Toerental primair circuit","fr":"Vitesse circuit primaire","sv":"Varvtal primärkrets","pl":"Prędkość obrotowa obiegu pierwotnego"},"units":"%","decimals":0,"preventInsights":false,"preventTag":true},
     "measure_spf_number.dhw": {"title":{"en":"SPF hot water","de":"JAZ Warmwasser","nl":"SPF warm water","fr":"SPF eau chaude","sv":"SPF varmvatten","pl":"SPF dla cwu"},"decimals":1,"preventInsights":false,"preventTag":false},
     "measure_spf_number.heating": {"title":{"en":"SPF heating","de":"JAZ Heizen","nl":"SPF verwarming","fr":"SPF chauffage","sv":"SPF värme","pl":"SPF dla ogrzewania"},"decimals":1,"preventInsights":false,"preventTag":false},
@@ -985,6 +987,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
+        "measure_solar_today",
+        "measure_solar_yesterday",
         "button.refreshFeatures",
         "button.sortCapabilities"
       ],
@@ -4756,6 +4760,8 @@
         "measure_gas_yesterday.total",
         "measure_gas_yesterday.heating",
         "measure_gas_yesterday.hotWater",
+        "measure_solar_today",
+        "measure_solar_yesterday",
         "button.refreshFeatures",
         "button.sortCapabilities"
       ],

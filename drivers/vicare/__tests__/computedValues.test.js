@@ -3,15 +3,16 @@
 'use strict';
 
 // The values a device computes itself (computedValues.js): power in W from the device's own
-// reading, Viessmann's consumption figures for today so far and for yesterday, and which daily
-// figures of the starts counters a device gets (the counting itself: dailyCounters.test.js). Each
-// is empty (null) without a sound basis.
+// reading, Viessmann's figures (consumption, solar yield) for today so far and for yesterday, and
+// which daily figures of the starts counters a device gets (the counting itself:
+// dailyCounters.test.js). Each is empty (null) without a sound basis.
 
 const {
   ComputedValues, powerInWatts, todayConsumption, yesterdayConsumption,
 } = require('../computedValues');
 const { localDate } = require('../dailyCounters');
 const { PATHS } = require('../config');
+const { loadPyViCareFixtures } = require('../../../test/helpers/pyvicareFixtures');
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -184,6 +185,61 @@ describe('today\'s consumption so far', () => {
   test('without a known time zone there is no figure', () => {
     const { values } = new ComputedValues().read({ data: [feature(PATHS.GAS_TOTAL, days([4.9, 6.2], '2026-11-26T10:00:00Z', 'cubicMeter'))] }, [], { now: NOON });
     expect(values.get('measure_gas_today.total')).toEqual({ value: null, units: 'm³' });
+  });
+});
+
+describe('the solar yield', () => {
+  const fixtures = loadPyViCareFixtures();
+  const reported = ({ dump }) => dump.data.find(({ feature: path }) => path === PATHS.SOLAR_YIELD);
+  const solar = (properties, now = NOON) => {
+    const { values } = new ComputedValues().read({ data: [feature(PATHS.SOLAR_YIELD, properties)] }, [], { now, timeZone: TZ });
+    return [values.get('measure_solar_today'), values.get('measure_solar_yesterday')];
+  };
+
+  test.each([
+    ['Vitodens343F_B3UF.json', 'on the day values', 0.3, 0],
+    ['Solar.json', 'as a property of its own', 19.773, 20.642],
+  ])('%s, with the unit %s: today and yesterday in kWh', (name, _, today, yesterday) => {
+    const { properties } = reported(fixtures.find((fixture) => fixture.name === name));
+    expect(solar({ ...properties, dayValueReadAt: { value: '2026-11-26T10:36:00Z' } }))
+      .toEqual([{ value: today, units: 'kWh' }, { value: yesterday, units: 'kWh' }]);
+    // As stored in the fixture, read long ago: neither figure
+    expect(solar(properties)).toEqual([{ value: null, units: 'kWh' }, { value: null, units: 'kWh' }]);
+  });
+
+  test('is empty while the day values are stale or do not say when they were read', () => {
+    const empty = [{ value: null, units: 'kWh' }, { value: null, units: 'kWh' }];
+    const evening = days([5.2, 3.1], '2026-11-25T20:00:00Z');
+    expect(solar(evening, Date.parse('2026-11-25T21:00:00Z'))).toEqual([{ value: 5.2, units: 'kWh' }, { value: 3.1, units: 'kWh' }]);
+    // 00:05 the next day in Stockholm, until the first figures of the new day
+    expect(solar(evening, Date.parse('2026-11-25T23:05:00Z'))).toEqual(empty);
+    expect(solar(days([0, 5.2], '2026-11-25T23:04:00Z'), Date.parse('2026-11-25T23:05:00Z'))).toEqual([{ value: 0, units: 'kWh' }, { value: 5.2, units: 'kWh' }]);
+    const { dayValueReadAt, ...unread } = evening;
+    expect(solar(unread)).toEqual(empty);
+    expect(solar(days([5.2, 3.1], 'not a date'))).toEqual(empty);
+  });
+
+  test('the unit on the day values comes before the one of its own', () => {
+    const readAt = '2026-11-26T10:00:00Z';
+    expect(solar({ ...days([1250, 3000], readAt, 'wattHour'), unit: { value: 'kilowattHour' } })).toEqual([{ value: 1.25, units: 'kWh' }, { value: 3, units: 'kWh' }]);
+    expect(solar({ day: { value: [0.419, 2.1] }, dayValueReadAt: { value: readAt }, unit: { value: 'kilowattHour' } }))
+      .toEqual([{ value: 0.419, units: 'kWh' }, { value: 2.1, units: 'kWh' }]);
+    expect(solar({ day: { value: [1, 2] }, dayValueReadAt: { value: readAt } })).toEqual([{ value: null }, { value: null }]);
+  });
+
+  test('is only shown in kWh', () => {
+    expect(solar(days([1250, 3000], '2026-11-26T10:00:00Z', 'wattHour'))).toEqual([{ value: 1.25, units: 'kWh' }, { value: 3, units: 'kWh' }]);
+    expect(solar(days([1, 2], '2026-11-26T10:00:00Z', 'cubicMeter'))).toEqual([{ value: null }, { value: null }]);
+  });
+
+  test('has no figure where the feature is switched off or missing, as without solar collectors', () => {
+    const withoutSolar = fixtures.filter((fixture) => !reported(fixture)?.isEnabled);
+    expect(withoutSolar).toHaveLength(fixtures.length - 2);
+    for (const { dump } of withoutSolar) {
+      const { values } = new ComputedValues().read(dump, [], { now: NOON, timeZone: TZ });
+      expect(values.get('measure_solar_today')?.value ?? null).toBeNull();
+      expect(values.get('measure_solar_yesterday')?.value ?? null).toBeNull();
+    }
   });
 });
 

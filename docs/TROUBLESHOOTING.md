@@ -241,11 +241,14 @@ until the other program has ended.
 ### A heating set point you change from Homey goes back after a few minutes
 
 **Cause:** your rooms are controlled by ViCare room thermostats (ViCare Smart Climate). The room
-control can set the heating circuit's temperature itself, so a set point changed from Homey or a
-Flow is replaced by its own value at the next update. The heating curve is not affected.
+control can set the heating circuit's temperature itself, so it takes a set point changed from
+Homey or a Flow back to its own value, often within about a minute; Homey shows it at the next
+update. The heating curve is not affected.
 
 **Fix:** change room temperatures in the ViCare app. From Homey, use the heating curve cards
-(*Set heating curve shift* or *Change heating curve shift for a while*) instead.
+(*Set heating curve shift* or *Change heating curve shift for a while*) instead. If the set points
+should be controlled from Homey, a heating installer can switch ViCare Smart Climate off in ViGuide
+(the setting is not available in the normal user view).
 
 ### New values don't show in Home Assistant or another bridge after an update
 
@@ -353,8 +356,10 @@ yesterday" and "Gas yesterday" are Viessmann's own figures for the previous day,
 heating system reports, and they are the ones to compare with the ViCare app. They stay empty when
 Viessmann has no complete figure for yesterday. "Electricity today" and "Gas today" are
 Viessmann's figures for the day so far; they change when Viessmann updates its figure, and stay
-empty after midnight until Viessmann has one for the new day. For your own sums per hour, day or
-month, use an app such as Power by the Hour on these values.
+empty after midnight until Viessmann has one for the new day. "Solar thermal yield today" and
+"Solar thermal yield yesterday" work the same way: they are the heat from your solar collectors, in
+kWh, and Homey Energy does not count them. For your own sums per hour, day or month, use an app
+such as Power by the Hour on these values.
 
 ## Sending a useful report
 

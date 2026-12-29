@@ -23,10 +23,10 @@
 'use strict';
 
 // Values the device computes from a features response instead of copying a property: the
-// capabilities marked `computed` in the config (power in W, Viessmann's consumption for today so
-// far and for yesterday, and the daily figures of the starts counters, see dailyCounters.js). No
-// Homey dependency; the device stores the state of the daily counters (store key
-// `dailyCounters`).
+// capabilities marked `computed` in the config (power in W, Viessmann's consumption and solar yield
+// for today so far and for yesterday, and the daily figures of the starts counters, see
+// dailyCounters.js). No Homey dependency; the device stores the state of the daily counters (store
+// key `dailyCounters`).
 //
 // Every value has a sound basis or is empty (null): a unit the app does not know, a day figure
 // that is not from the day it is shown for, a counter without a midnight baseline or one that
@@ -49,7 +49,8 @@ const { updateDailyCounter, startsInLastHour, localDate } = require('./dailyCoun
 
 const MINUTE = 60 * 1000;
 const DAILY_KINDS = Object.freeze(['startsToday', 'startsYesterday', 'runtimePerStartYesterday']);
-// Viessmann's consumption figures: the index in the feature's day values (0 today so far, 1 yesterday)
+// Viessmann's day figures (consumption, solar yield): the index in the feature's day values (0 today
+// so far, 1 yesterday)
 /** @type {Readonly<Record<string, number>>} */
 const CONSUMPTION_DAYS = Object.freeze({ consumptionToday: 0, consumptionYesterday: 1 });
 const CONSUMPTION_KINDS = Object.freeze(Object.keys(CONSUMPTION_DAYS));
@@ -64,8 +65,16 @@ const ENERGY_UNITS = Object.freeze({
   wattHour: { units: 'kWh', factor: 0.001 },
   cubicMeter: { units: 'm³', factor: 1 },
 });
-// Capabilities whose figure is only shown in this unit (electricity); others take the response's unit
-const FIXED_UNITS = Object.freeze({ measure_electricity_today: 'kWh', measure_electricity_yesterday: 'kWh' });
+// Capabilities whose figure is only shown in this unit (electricity, solar yield); others take the
+// response's unit
+const FIXED_UNITS = Object.freeze({
+  measure_electricity_today: 'kWh',
+  measure_electricity_yesterday: 'kWh',
+  measure_solar_today: 'kWh',
+  measure_solar_yesterday: 'kWh',
+});
+// Capabilities whose feature gives the unit on the day values or as a property of its own (`unit`)
+const OWN_UNIT = Object.freeze(['measure_solar_today', 'measure_solar_yesterday']);
 
 const round = (value, decimals) => Math.round(value * (10 ** decimals)) / (10 ** decimals);
 /**
@@ -88,8 +97,8 @@ function powerInWatts(properties) {
 }
 
 /**
- * A consumption figure from a feature's day values: `day[0]` is the day the values were read
- * (`dayValueReadAt`), up to that reading, and `day[1]` the complete day before it. So they are
+ * A consumption or yield figure from a feature's day values: `day[0]` is the day the values were
+ * read (`dayValueReadAt`), up to that reading, and `day[1]` the complete day before it. So they are
  * today's and yesterday's only when the values were read today (in Homey's time zone, and not
  * more than a few minutes ahead of the clock); values read before today are stale and give no
  * figure, not 0. The unit is the response's.
@@ -97,10 +106,11 @@ function powerInWatts(properties) {
  * @param {number} index 0 for today so far, 1 for yesterday
  * @param {number} now epoch milliseconds
  * @param {string} timeZone
+ * @param {string} [reportedUnit] the unit where it is not on the day values
  * @returns {{ value: number | null, units: string | undefined }}
  */
-function dayConsumption(properties, index, now, timeZone) {
-  const unit = ENERGY_UNITS[properties?.day?.unit];
+function dayConsumption(properties, index, now, timeZone, reportedUnit) {
+  const unit = ENERGY_UNITS[properties?.day?.unit ?? reportedUnit];
   const days = properties?.day?.value;
   const readAt = Date.parse(properties?.dayValueReadAt?.value);
   if (!unit) return { value: null, units: undefined };
@@ -234,8 +244,10 @@ class ComputedValues {
     }
     if (CONSUMPTION_KINDS.includes(kind)) {
       // Without a time zone the day is unknown, but the unit is not
-      const consumption = dayConsumption(properties, CONSUMPTION_DAYS[kind], now, timeZone || 'UTC');
-      const fixed = FIXED_UNITS[name.split('.')[0]];
+      const base = name.split('.')[0];
+      const ownUnit = OWN_UNIT.includes(base) ? properties.unit?.value : undefined;
+      const consumption = dayConsumption(properties, CONSUMPTION_DAYS[kind], now, timeZone || 'UTC', ownUnit);
+      const fixed = FIXED_UNITS[base];
       if (!consumption.units || (fixed && consumption.units !== fixed)) return { value: null };
       return { value: timeZone ? consumption.value : null, units: consumption.units };
     }

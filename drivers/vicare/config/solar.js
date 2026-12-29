@@ -23,16 +23,20 @@
 'use strict';
 
 // Solar thermal collectors, where the installation reports them: the collector temperature,
-// the hot water temperature the solar controller measures and whether the solar pump runs.
+// the hot water temperature the solar controller measures, whether the solar pump runs and
+// Viessmann's figures for the yield today so far and yesterday. The yield is heat, not
+// electricity: its own capabilities, no power or meter, so that Homey Energy does not count it.
 
 const { createTemperatureCapability } = require('./templates');
 const { createOnOffCapability } = require('./pumps');
+const { todayCapability, yesterdayCapability } = require('./energy');
 
 /** @type {import('./types').ConfigModule['PATHS']} */
 const PATHS = {
   SOLAR_COLLECTOR_TEMP: 'heating.solar.sensors.temperature.collector',
   SOLAR_HOT_WATER_TEMP: 'heating.solar.sensors.temperature.dhw',
   SOLAR_PUMP: 'heating.solar.pumps.circuit',
+  SOLAR_YIELD: 'heating.solar.power.production',
 };
 
 /** @type {import('./types').ConfigModule['FEATURES']} */
@@ -84,6 +88,26 @@ const FEATURES = {
         pl: 'Pompa solarna zatrzymana',
       },
     })],
+  },
+  [PATHS.SOLAR_YIELD]: {
+    capabilities: [
+      yesterdayCapability('measure_solar_yesterday', {
+        en: 'Solar thermal yield yesterday',
+        de: 'Solarertrag gestern',
+        nl: 'Opbrengst zonnewarmte gisteren',
+        fr: 'Production solaire thermique hier',
+        sv: 'Solvärme i går',
+        pl: 'Uzysk solarny wczoraj',
+      }, 'kWh'),
+      todayCapability('measure_solar_today', {
+        en: 'Solar thermal yield today',
+        de: 'Solarertrag heute',
+        nl: 'Opbrengst zonnewarmte vandaag',
+        fr: 'Production solaire thermique aujourd\'hui',
+        sv: 'Solvärme i dag',
+        pl: 'Uzysk solarny dziś',
+      }, 'kWh'),
+    ],
   },
 };
 

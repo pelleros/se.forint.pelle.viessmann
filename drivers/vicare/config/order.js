@@ -169,8 +169,8 @@ const CAPABILITIES = Object.freeze([
   'measure_pressure.refrigerantLow',
   'measure_pressure*',
   'measure_flow_number*',
-  // 7. Energy and efficiency of the whole heating system: power, heat output, consumption, COP,
-  //    SPF
+  // 7. Energy and efficiency of the whole heating system: power, heat output, consumption, solar
+  //    yield, COP, SPF
   'measure_power*',
   'measure_heat_output',
   'meter_*',
@@ -178,6 +178,8 @@ const CAPABILITIES = Object.freeze([
   'measure_electricity_yesterday*',
   'measure_gas_today*',
   'measure_gas_yesterday*',
+  'measure_solar_today',
+  'measure_solar_yesterday',
   'measure_cop_number*',
   'measure_spf_number*',
   // 8. Everything else (diagnostics, the maintenance actions) comes after these

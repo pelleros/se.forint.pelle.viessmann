@@ -69,8 +69,10 @@ optional devices. You don't need them unless one of these fits:
 They use the Viessmann login the app already has, so there is no second login. Heating circuits
 and hot water share the updates of the ViCare device and cost no extra API calls; they also work
 without the ViCare device. Rooms are a device of their own at Viessmann and are read every 15
-minutes, about 96 calls a day for all rooms together. If the list is empty, the app says why: for
-example, the account has no Smart Climate rooms.
+minutes, about 96 calls a day for all rooms together. With a
+[home battery](#home-battery-and-solar-panels) on the same gateway they are updated together with it
+instead, at no extra calls. If the list is empty, the app says why: for example, the account has no
+Smart Climate rooms.
 
 ### Home battery and solar panels
 
@@ -86,8 +88,22 @@ read-only and also work without the *ViCare* device:
 Homey Energy uses both. If you already have your battery or solar panels in Homey through another
 app, don't add them here too: Homey Energy would count them twice.
 
-They use the Viessmann login the app already has and are read every 5 minutes, about 288 calls a day
-for both together. A value your system starts to report later is added by itself. When Viessmann has
+They use the Viessmann login the app already has. The app asks for everything on the same gateway
+with one request: the battery, the solar panels, the *ViCare* device with its heating circuits and
+hot water, and the rooms. They are then all updated as often as the *ViCare* device, every 2 minutes
+by default, and cost no calls beyond its own. Where that is not possible they make calls of their
+own:
+
+- On another gateway than the *ViCare* device, the battery and its solar panels are read every 5
+  minutes, about 288 calls a day for both together.
+- Without a *ViCare* device they are read every 2 minutes, about 720 calls a day.
+- If Viessmann does not answer that request, the app reads each device on its own for a while, the
+  rooms every 15 minutes as usual, and tries again later. You don't have to do anything.
+
+A device that has had nothing new to report for half an hour is read on its own once, to tell whether
+it is only quiet or offline.
+
+A value your system starts to report later is added by itself. When Viessmann has
 sent nothing new from the system for 6 hours, the device says so and stops showing its current
 values until new ones arrive; the energy values stay.
 
@@ -445,9 +461,9 @@ sent when the calls left today are needed for the regular updates, or after 20 c
 account within 10 minutes.
 
 The optional heating circuit and hot water devices share these updates and add no calls; Smart
-Climate rooms add about 96 calls a day (see [Optional extra devices](#optional-extra-devices)), a
-home battery with its solar panels about 288 (see
-[Home battery and solar panels](#home-battery-and-solar-panels)).
+Climate rooms add about 96 calls a day (see [Optional extra devices](#optional-extra-devices)). With a
+home battery, everything on its gateway shares one request, so that neither the battery nor the rooms
+add calls (see [Home battery and solar panels](#home-battery-and-solar-panels)).
 
 You can choose a fixed interval per device in its settings (Updates and API calls); each choice
 shows the calls a day it needs, and a choice that would leave too few calls for your account is

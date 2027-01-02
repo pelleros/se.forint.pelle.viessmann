@@ -105,6 +105,16 @@ test('features are answered like the API: filtered, without disabled features, w
   await expect(client.getFeature({ featureName: 'no.such.feature' })).rejects.toThrow(/no feature/);
 });
 
+test('a request for a whole gateway gives every device of it its features, filtered like a device\'s own', async () => {
+  const { fixture, client } = fixtureClient('pyvicare/Vitocharge03');
+  const { gatewaySerial, deviceId } = fixture.identity;
+  const own = await client.getFeatures({ filter: 'ess.stateOfCharge,ess.power' });
+  const { data } = await client.getGatewayFeatures({ gatewaySerial, filter: 'ess.stateOfCharge,ess.power' });
+  expect(data.map(({ feature }) => feature)).toEqual(own.data.map(({ feature }) => feature));
+  expect(new Set(data.map((feature) => feature.deviceId))).toEqual(new Set([String(deviceId)]));
+  await expect(client.getGatewayFeatures({ gatewaySerial: 'another' })).resolves.toEqual({ data: [] });
+});
+
 describe.each(['vitocal_222', 'vitodens_200_e3', 'vitovalor_pt2', 'pyvicare/Vitocal250A_TwoCircuits'])('%s', (name) => {
   test('pairs and starts with the capabilities of the capability matrix', async () => {
     const { device, paired, fixture } = await pairAndStart(name);

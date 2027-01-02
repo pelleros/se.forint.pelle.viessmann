@@ -42,8 +42,8 @@ const AUTO_INTERVAL_PER_DEVICE = 2 * 60 * 1000;
 // Rooms of ViCare Smart Climate: their own Viessmann device, read slowly (room values change
 // slowly), about 96 calls a day for all rooms together
 const ROOM_POLL_INTERVAL = 15 * 60 * 1000;
-// A home battery and its solar panels: also a Viessmann device of their own, about 288 calls a day
-// for both together
+// A home battery and its solar panels: also a Viessmann device of their own. Read on their own beside
+// a heating device, about 288 calls a day for both together (energyInterval)
 const ENERGY_POLL_INTERVAL = 5 * 60 * 1000;
 
 /**
@@ -88,6 +88,16 @@ function followersInterval(followers) {
 }
 
 /**
+ * How often a home battery is read on its own: every 5 minutes where a heating device of the login is
+ * polled too, and as often as a heating device where none is.
+ * @param {{ heating: boolean, batteries: number }} polled what is polled for the login
+ * @returns {number}
+ */
+function energyInterval({ heating, batteries }) {
+  return heating ? ENERGY_POLL_INTERVAL : Math.min(ENERGY_POLL_INTERVAL, pollInterval('auto', batteries));
+}
+
+/**
  * The API calls a day of polls shared by extra devices without a main device (their Viessmann
  * device is polled for them alone, see driver.js): one entry per poll, its interval in ms.
  * @param {number[]} intervals
@@ -95,6 +105,16 @@ function followersInterval(followers) {
  */
 function sharedPollCallsPerDay(intervals) {
   return intervals.reduce((calls, interval) => calls + callsPerDay(interval / 60000), 0);
+}
+
+/**
+ * The API calls a day saved by reading devices with one request (gatewayReader.js), which comes at
+ * the shortest of their intervals.
+ * @param {number[]} intervals the devices' own, in ms
+ * @returns {number}
+ */
+function callsSavedTogether(intervals) {
+  return sharedPollCallsPerDay(intervals) - sharedPollCallsPerDay([Math.min(...intervals)]);
 }
 
 /**
@@ -157,6 +177,8 @@ module.exports = {
   plannedCallsPerDay,
   sharedPollCallsPerDay,
   followersInterval,
+  energyInterval,
+  callsSavedTogether,
   withinPlan,
   isExtendedPoll,
   pollFilter,

@@ -111,8 +111,14 @@ function createFixtureClient(BaseClient, fixture) {
       return { data: [] };
     }
 
-    async getGatewayFeatures() {
-      return { data: [] };
+    // The same features for every device of the gateway, each with the id of its device
+    /** @param {{ gatewaySerial?: string, filter?: string }} [request] */
+    async getGatewayFeatures({ gatewaySerial, filter } = {}) {
+      const { data } = await this.getFeatures({ filter });
+      const gateways = (fixture.installations?.data || []).flatMap((/** @type {any} */ installation) => installation.gateways || []);
+      const devices = gateways.filter((/** @type {any} */ gateway) => gateway.serial === gatewaySerial)
+        .flatMap((/** @type {any} */ gateway) => gateway.devices || []);
+      return { data: devices.flatMap((/** @type {any} */ device) => data.map(({ uri, ...feature }) => ({ ...feature, deviceId: String(device.id) }))) };
     }
 
     // The fixtures have no event log

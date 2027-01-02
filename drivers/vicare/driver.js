@@ -25,6 +25,7 @@
 // rooms; see extraDevice.js). This class holds the pollers and the trigger cards and wires them
 // to the Homey SDK; the logic is in
 //   pollPlan.js           how often a device is polled and what a poll asks for
+//   gatewayReader.js      one request for every device of a gateway with a home battery
 //   lib/DevicePoller.js   the polling loop: no overlap, backoff, Retry-After
 //   lib/apiError.js       how long a poll waits after an error (retryDelay, maxBackoff)
 //   lib/errorMessages.js  what a device says when its polls fail (pollErrorMessage)
@@ -47,8 +48,11 @@ const {
 } = require('./pairSession');
 const { repairDevice } = require('./repairSession');
 const {
-  pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, isExtendedPoll, pollingKey, responseIsCurrent,
+  pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, energyInterval, callsSavedTogether,
+  isExtendedPoll, pollingKey, responseIsCurrent,
 } = require('./pollPlan');
+const GatewayReader = require('./gatewayReader');
+const GatewayPart = require('./gatewayPart');
 const { matchesEventCode } = require('./eventLog');
 const { maskId, maskDeviceKey } = require('../../lib/logPrivacy');
 
@@ -64,6 +68,15 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   _devicePollers = new Map();
   // The Homey devices that share each poller (see Polling below)
   _pollTargets = new Map();
+  // Reads the devices of a gateway with a home battery together (gatewayReader.js)
+  _gatewayReader = new GatewayReader({
+    askings: () => this._askings(),
+    readOwn: (asking) => this._readOwn(asking),
+    pollerOf: (deviceKey) => this._devicePollers.get(deviceKey),
+    log: (...args) => this.log(...args),
+    error: (...args) => this.error(...args),
+  });
+
   _triggerCards = new Map();
   // Triggers the app fires for events (flowCards.js `event: true`), by card id
   _eventTriggerCards = new Map();
@@ -143,14 +156,17 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     Without a main device the first follower makes the request, at the automatic interval or the
     followers' own (rooms); a main device added later takes over, and when it is deleted the
     followers keep polling.
+    On a gateway with a home battery a poll's answer comes from one request for all its devices
+    (gatewayReader.js).
   */
 
-  // The Homey devices of a polling key: { main, followers, lastResponse, lastResponseAt }
+  // The Homey devices of a polling key: { main, followers, lastResponse, lastResponseAt }, and what
+  // the reads of their gateway know of it (`part`)
   _pollTarget(deviceKey) {
     let target = this._pollTargets.get(deviceKey);
     if (!target) {
       target = {
-        main: undefined, followers: new Set(), lastResponse: undefined, lastResponseAt: 0,
+        main: undefined, followers: new Set(), lastResponse: undefined, lastResponseAt: 0, part: new GatewayPart(),
       };
       this._pollTargets.set(deviceKey, target);
     }
@@ -158,33 +174,70 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
   }
 
   // A device's poll interval: its setting, or automatic (see pollPlan.js)
-  _calculatePollInterval(device) {
-    return pollInterval(device?.getPollSetting?.('pollInterval'), this._polledDeviceCount());
+  _calculatePollInterval(device, count = this._polledDeviceCount()) {
+    return pollInterval(device?.getPollSetting?.('pollInterval'), count);
+  }
+
+  // How often a device of this driver is updated: at its poll interval, or more often when a read
+  // for its gateway brings it along
+  updateInterval(device) {
+    return Math.min(this._calculatePollInterval(device), this._updateInterval(device.getPollingKey?.()));
+  }
+
+  // The same for a polling key: the shortest interval of the devices read together
+  _updateInterval(deviceKey) {
+    const together = this._gatewayReader.shared().find((keys) => keys.includes(deviceKey)) || [deviceKey];
+    return Math.min(...together.map((key) => this._groupInterval(key)));
   }
 
   // Heating devices polled at the automatic interval: the devices of this driver, and the
-  // Viessmann devices polled only for extra devices (rooms have an interval of their own)
-  _polledDeviceCount() {
+  // Viessmann devices polled only for extra devices (rooms and a home battery have an interval of
+  // their own). Those read `together` count as one
+  _polledDeviceCount(together = this._gatewayReader.shared()) {
     const devices = this.getDevices();
     const keys = new Set(devices.map((device) => device.getPollingKey?.()).filter(Boolean));
     let count = devices.length;
     for (const [key, target] of this._pollTargets) {
-      const followers = [...target.followers];
-      if (!target.main && !keys.has(key) && followers.length > 0 && followersInterval(followers) === undefined) count += 1;
+      if (!target.main && !keys.has(key) && this._isHeating(target)) count += 1;
+    }
+    for (const group of together) {
+      count -= Math.max(0, group.filter((key) => this._isHeating(this._pollTargets.get(key))).length - 1);
     }
     return count;
   }
 
+  // Whether a polling key is a heating device: it has a ViCare device, or extra devices without an
+  // interval of their own
+  _isHeating(target) {
+    if (target.main) return true;
+    return target.followers.size > 0 && followersInterval([...target.followers]) === undefined;
+  }
+
   // The interval of a key's poller: its main device's, else the followers' own or automatic
-  _groupInterval(deviceKey) {
+  _groupInterval(deviceKey, count = this._polledDeviceCount()) {
     const target = this._pollTargets.get(deviceKey);
-    if (target?.main) return this._calculatePollInterval(target.main);
-    return followersInterval([...(target?.followers || [])]) ?? this._calculatePollInterval();
+    if (target?.main) return this._calculatePollInterval(target.main, count);
+    const followers = [...(target?.followers || [])];
+    if (followers.some((follower) => follower.sharesGatewayRead?.())) return this._batteryInterval(followers[0]);
+    return followersInterval(followers) ?? this._calculatePollInterval(undefined, count);
+  }
+
+  // The interval of a home battery's poller (pollPlan.js → energyInterval)
+  _batteryInterval(battery) {
+    const sessionId = battery.getStoreValue('OAuth2SessionId');
+    const ofLogin = [...this._pollTargets.values()].filter(({ main, followers }) => (main || [...followers][0])?.getStoreValue?.('OAuth2SessionId') === sessionId);
+    const heating = this.getDevices().some((device) => device.getStoreValue?.('OAuth2SessionId') === sessionId)
+      || ofLogin.some((target) => this._isHeating(target));
+    const batteries = ofLogin.filter(({ followers }) => [...followers].some((follower) => follower.sharesGatewayRead?.()));
+    return energyInterval({ heating, batteries: batteries.length });
   }
 
   // The API calls a day the devices of a Viessmann login plan; `changed` holds the settings of a
-  // device whose change is being saved. Polls made only for extra devices count too
+  // device whose change is being saved: with them the account must also manage when every device is
+  // read on its own. Polls made only for extra devices count too
   plannedCallsPerDay(sessionId, changed = {}) {
+    const together = changed.device ? [] : this._gatewayReader.shared();
+    const count = this._polledDeviceCount(together);
     const settings = this.getDevices()
       .filter((device) => device.getStoreValue?.('OAuth2SessionId') === sessionId)
       .map((device) => (device === changed.device ? changed.settings : {
@@ -192,17 +245,20 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       }));
     const sharedPolls = [...this._pollTargets.entries()]
       .filter(([, target]) => !target.main && [...target.followers][0]?.getStoreValue?.('OAuth2SessionId') === sessionId)
-      .map(([key]) => this._groupInterval(key));
-    return plannedCallsPerDay(settings, this._polledDeviceCount()) + sharedPollCallsPerDay(sharedPolls);
+      .map(([key]) => this._groupInterval(key, count));
+    const saved = together
+      .filter(([key]) => this._pollSource(key)?.getStoreValue?.('OAuth2SessionId') === sessionId)
+      .reduce((calls, keys) => calls + callsSavedTogether(keys.map((key) => this._groupInterval(key, count))), 0);
+    return plannedCallsPerDay(settings, count) + sharedPollCallsPerDay(sharedPolls) - saved;
   }
 
   // The extra devices whose Viessmann device is polled for them alone (rooms, or heating circuits
-  // and hot water without a ViCare device), with that poll's interval: for the health on the
+  // and hot water without a ViCare device), with how often they are updated: for the health on the
   // settings page
   sharedPollDevices() {
     return [...this._pollTargets.entries()]
       .filter(([, target]) => !target.main)
-      .flatMap(([key, target]) => [...target.followers].map((device) => ({ device, interval: this._groupInterval(key) })));
+      .flatMap(([key, target]) => [...target.followers].map((device) => ({ device, interval: this._updateInterval(key) })));
   }
 
   async _updateAllPollingIntervals() {
@@ -302,7 +358,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     const poller = new DevicePoller({
       homey: this.homey,
       getInterval: () => this._groupInterval(deviceKey),
-      poll: async (isStopped) => this._poll(deviceKey, isStopped),
+      poll: async (isStopped, answer) => this._poll(deviceKey, isStopped, answer),
       retryDelay,
       maxBackoff,
       getLogin: () => this._pollSource(deviceKey)?.oAuth2Client?.getLogin?.(),
@@ -323,6 +379,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     // Registered before the first poll, so that _stopPolling (e.g. when the device is
     // deleted) also stops a poll that is still in progress
     this._devicePollers.set(deviceKey, poller);
+    this._gatewayReader.deviceAdded(this._pollSource(deviceKey));
     this.log(`Performing initial poll for device: ${maskDeviceKey(deviceKey)}`);
     await poller.start();
   }
@@ -333,18 +390,47 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
     return target?.main || [...(target?.followers || [])][0];
   }
 
+  // What every followed Viessmann device asks for now. Nothing without a home battery or solar
+  // panels: then no device is read together with another
+  _askings() {
+    const shares = [...this._pollTargets.values()].some(({ followers }) => [...followers].some((follower) => follower.sharesGatewayRead?.()));
+    return shares ? [...this._devicePollers.keys()].map((deviceKey) => this._asking(deviceKey)).filter(Boolean) : [];
+  }
+
+  // What the devices of a key ask for now (gatewayReader.js → Asking), or undefined without any
+  _asking(deviceKey) {
+    const target = this._pollTargets.get(deviceKey);
+    const source = this._pollSource(deviceKey);
+    if (!target || !source) return undefined;
+    const followers = [...target.followers];
+    return {
+      deviceKey,
+      source,
+      main: target.main,
+      followers,
+      extraPaths: [...new Set(followers.flatMap((follower) => follower.pollPaths()))],
+      ownInterval: target.main ? 0 : followersInterval(followers) ?? 0,
+      part: target.part,
+    };
+  }
+
   // One request for every device of the key: the main device's (with the followers' paths), or
   // the first follower's. Only the main device asks for all features now and then
-  async _poll(deviceKey, isStopped) {
+  async _readOwn(asking) {
+    const { source, main, extraPaths } = asking;
+    const extended = Boolean(main) && isExtendedPoll();
+    const request = extraPaths.length > 0 ? { useFilter: !extended, extraPaths } : { useFilter: !extended };
+    return { ...asking, features: await source.getFeatures(request), extended };
+  }
+
+  // A poll of the key: the answer of a request, or the one another device's poll brought
+  async _poll(deviceKey, isStopped, answer) {
     const target = this._pollTargets.get(deviceKey);
-    const main = target?.main;
-    const followers = [...(target?.followers || [])];
-    const source = this._pollSource(deviceKey);
-    if (!source) return;
-    const extendedRequest = Boolean(main) && isExtendedPoll();
-    const extraPaths = [...new Set(followers.flatMap((follower) => follower.pollPaths()))];
-    const request = extraPaths.length > 0 ? { useFilter: !extendedRequest, extraPaths } : { useFilter: !extendedRequest };
-    const features = await source.getFeatures(request);
+    const asking = this._asking(deviceKey);
+    if (!asking) return;
+    const {
+      main, followers, features, extended,
+    } = answer || await this._gatewayReader.read(asking);
     // The device was deleted or its polling restarted while the request was running
     if (isStopped()) return;
     target.lastResponse = features;
@@ -353,7 +439,7 @@ module.exports = class ViessmannDriver extends OAuth2Driver {
       if (!main.getAvailable()) {
         await this._setDeviceAvailability(main, deviceKey, true);
       }
-      await main.onFeaturesUpdated(features, extendedRequest);
+      await main.onFeaturesUpdated(features, extended);
     }
     for (const follower of followers) {
       if (target.followers.has(follower)) await this._handTo(follower, features);

@@ -439,13 +439,35 @@ class ExtraDevice extends OAuth2Device {
 
   // The request when this device polls for its Viessmann device (no ViCare device for it)
   async getFeatures({ useFilter = false, extraPaths = [] } = {}) {
-    const paths = extraPaths.length > 0 ? extraPaths : this.pollPaths();
     return this.oAuth2Client.getFeatures({
       installationId: this._installationId,
       gatewaySerial: this._gatewaySerial,
       deviceId: this._deviceId,
-      filter: useFilter ? [...new Set(paths)].join(',') : undefined,
+      filter: useFilter ? this.featureFilter(extraPaths) : undefined,
     });
+  }
+
+  // What that request asks for: the paths of every extra device that shares the poll
+  featureFilter(extraPaths = []) {
+    const paths = extraPaths.length > 0 ? extraPaths : this.pollPaths();
+    return [...new Set(paths)].join(',');
+  }
+
+  /**
+   * The features of every device on this device's gateway, or only the names in `filter`
+   * (gatewayReader.js).
+   * @param {{ filter?: string }} [request]
+   */
+  async getGatewayFeatures({ filter } = {}) {
+    return this.oAuth2Client.getGatewayFeatures({
+      installationId: this._installationId, gatewaySerial: this._gatewaySerial, filter,
+    });
+  }
+
+  // Whether every followed device on the gateway is read with one request because of this device
+  // (gatewayReader.js)
+  sharesGatewayRead() {
+    return profiles.KINDS[this.kind].gatewayRead === true;
   }
 
   recordPollError(error) {

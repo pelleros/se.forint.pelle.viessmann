@@ -12,7 +12,7 @@ jest.mock('homey-oauth2app', () => require('../../../test/helpers/fakeHomeyOAuth
 const { extraEntries } = require('../extraPairing');
 const { translate } = require('../../../lib/errorMessages');
 const { apiError } = require('../../../lib/apiError');
-const { pollingKey, ENERGY_POLL_INTERVAL } = require('../pollPlan');
+const { pollingKey } = require('../pollPlan');
 const { findFixtureDevice } = require('../../../test/helpers/fixtureDevices');
 const {
   APP_VERSION, clone, extraHomey, addExtraDevice, fixtureClient,
@@ -61,7 +61,7 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-test('the battery and its solar panels share one request, every 5 minutes, and show their values', async () => {
+test('the battery and its solar panels share one request, every 2 minutes without a heating device, and show their values', async () => {
   const {
     setup, client, battery, solar,
   } = await addSystem();
@@ -77,9 +77,9 @@ test('the battery and its solar panels share one request, every 5 minutes, and s
   expect(request).toMatchObject(IDS);
   expect(request.filter.split(',').sort()).toEqual([...new Set([...battery.pollPaths(), ...solar.pollPaths()])].sort());
 
-  expect(setup.vicare._groupInterval(KEY)).toBe(ENERGY_POLL_INTERVAL);
-  expect(setup.vicare.plannedCallsPerDay('session-1')).toBe(288);
-  // No heating device: the heat pump's automatic interval stays 2 minutes
+  expect(setup.vicare._groupInterval(KEY)).toBe(2 * MINUTE);
+  expect(setup.vicare.plannedCallsPerDay('session-1')).toBe(720);
+  // It is no heating device: a heat pump's automatic interval stays 2 minutes
   expect(setup.vicare._calculatePollInterval()).toBe(2 * MINUTE);
   // Read-only, and nothing of a heating device
   for (const device of [battery, solar]) {

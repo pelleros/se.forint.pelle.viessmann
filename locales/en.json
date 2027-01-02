@@ -46,7 +46,7 @@
       },
       "extra_devices": {
         "title": "Optional extra devices",
-        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together. If you have a Viessmann home battery (Vitocharge), add it with ViCare – home battery and its solar panels with ViCare – solar panels (both read-only)."
+        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together. If you have a Viessmann home battery (Vitocharge), add it with ViCare – home battery and its solar panels with ViCare – solar panels (both read-only). On the same gateway they are updated together with the ViCare device, and then the rooms are too, at no extra calls; otherwise they make calls of their own."
       },
       "health": {
         "title": "Status",
@@ -137,21 +137,21 @@
         "room": {
           "title": "ViCare Smart Climate rooms",
           "who": "Add this for each ViCare Smart Climate room you want to see in Homey: its temperature, humidity and set point, read-only (Viessmann's free API cannot change rooms).",
-          "shared": "It uses the app's Viessmann login. At Viessmann the rooms are a device of their own: they are read every 15 minutes, about 96 API calls a day for all rooms together.",
+          "shared": "It uses the app's Viessmann login. At Viessmann the rooms are a device of their own: they are read every 15 minutes, about 96 API calls a day for all rooms together. With a Viessmann home battery on the same gateway they are updated together with it, at no extra calls.",
           "none": "This Viessmann account has no ViCare Smart Climate room with a temperature."
         },
         "battery": {
           "name": "Home battery",
           "title": "Home battery",
           "who": "Add this if you have a Viessmann home battery (Vitocharge) and want to see it in Homey and in Homey Energy: its level, whether it charges or discharges, its power, and the energy charged and discharged. Read-only: Homey cannot control the battery.",
-          "shared": "It uses the app's Viessmann login and also works without the ViCare device. Solar panels connected to the battery are a device of their own: ViCare – solar panels.",
+          "shared": "It uses the app's Viessmann login and also works without the ViCare device. It is updated together with a ViCare device on the same gateway and then costs no extra API calls; otherwise it makes calls of its own. Solar panels connected to the battery are a device of their own: ViCare – solar panels.",
           "none": "This Viessmann account has no home battery the app can add."
         },
         "solarPanels": {
           "name": "Solar panels",
           "title": "Solar panels",
           "who": "Add this if you have solar panels connected to a Viessmann home battery (Vitocharge) and want to see them in Homey and in Homey Energy: their power now and the energy they have produced.",
-          "shared": "It uses the app's Viessmann login and also works without the ViCare device. The battery is a device of its own: ViCare – home battery.",
+          "shared": "It uses the app's Viessmann login and also works without the ViCare device. It is updated together with a ViCare device on the same gateway and then costs no extra API calls; otherwise it makes calls of its own. The battery is a device of its own: ViCare – home battery.",
           "none": "This Viessmann account has no solar panels the app can add. They are found through a Viessmann home battery (Vitocharge)."
         }
       }

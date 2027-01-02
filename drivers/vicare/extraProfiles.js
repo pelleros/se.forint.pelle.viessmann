@@ -65,6 +65,8 @@ const { ENERGY_PATHS, BATTERY, SOLAR_PANELS } = require('./energyStorage');
  *   ViCare device where it shows them too, or always this device; unset without temperatures
  * @property {number} [pollInterval] its own interval when its Viessmann device is polled for it
  *   alone, else the automatic one
+ * @property {boolean} [gatewayRead] every followed device on its gateway is read with one request
+ *   (gatewayReader.js), so that it is updated as often as the heat pump at no extra calls
  * @property {string} [lifeSign] a feature that changes all the time: when nothing new comes for
  *   hours although it is reported, the system has stopped sending values (lifeSigns)
  */
@@ -76,8 +78,12 @@ const KINDS = Object.freeze({
   room: {
     addOn: true, ownSource: true, history: 'own', pollInterval: ROOM_POLL_INTERVAL,
   },
-  battery: { ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, lifeSign: ENERGY_PATHS.GRID_POWER },
-  solarPanels: { ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, lifeSign: ENERGY_PATHS.GRID_POWER },
+  battery: {
+    ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, gatewayRead: true, lifeSign: ENERGY_PATHS.GRID_POWER,
+  },
+  solarPanels: {
+    ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, gatewayRead: true, lifeSign: ENERGY_PATHS.GRID_POWER,
+  },
 });
 
 /**

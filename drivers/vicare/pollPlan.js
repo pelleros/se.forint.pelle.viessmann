@@ -42,6 +42,9 @@ const AUTO_INTERVAL_PER_DEVICE = 2 * 60 * 1000;
 // Rooms of ViCare Smart Climate: their own Viessmann device, read slowly (room values change
 // slowly), about 96 calls a day for all rooms together
 const ROOM_POLL_INTERVAL = 15 * 60 * 1000;
+// A home battery and its solar panels: also a Viessmann device of their own, about 288 calls a day
+// for both together
+const ENERGY_POLL_INTERVAL = 5 * 60 * 1000;
 
 /**
  * A device's poll interval in milliseconds: its setting in minutes (at least 2), or automatic.
@@ -69,7 +72,8 @@ function plannedCallsPerDay(settings, deviceCount) {
 
 /**
  * The interval extra devices ask for when their Viessmann device is polled for them alone (rooms
- * are read slowly): the longest of them, or undefined for the automatic interval.
+ * are read slowly, a home battery less often than the heating): the longest of them, or undefined
+ * for the automatic interval.
  * @param {{ pollInterval?: () => number | undefined }[]} followers
  * @returns {number | undefined}
  */
@@ -160,6 +164,7 @@ module.exports = {
   pollingKey,
   AUTO_INTERVAL_PER_DEVICE,
   ROOM_POLL_INTERVAL,
+  ENERGY_POLL_INTERVAL,
   PLANNED_LIMIT,
   EXTENDED_POLL_SHARE,
 };

@@ -13,6 +13,8 @@ Heating circuits: the app uses heating circuit 1, or the first enabled circuit w
 
 Optional extra devices: in "Add device" the app also offers *ViCare – heating circuit (add-on)*, *ViCare – hot water (add-on)* and *ViCare – Smart Climate room (add-on)*. Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa, or its own operating mode and program, forced modes included), hot water you want to control with a voice assistant, or the rooms of ViCare Smart Climate (read-only). They use the same Viessmann login and share the updates of the ViCare device, so heating circuits and hot water cost no extra API calls; rooms are read every 15 minutes. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#optional-extra-devices), and for Google Home the [Google Home and voice](docs/GOOGLE-HOME.md) guide.
 
+Home battery and solar panels: if you have a Viessmann home battery (Vitocharge), add *ViCare – home battery* and, for the solar panels connected to it, *ViCare – solar panels*. Both are read-only, appear in Homey Energy and also work without the ViCare device. Don't add them if you already have them in Homey through another app: Homey Energy would count them twice. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#home-battery-and-solar-panels).
+
 ## Guides
 
 - [Google Home and voice](docs/GOOGLE-HOME.md): control the heating and hot water with Google Home and by voice (also in [Deutsch](docs/GOOGLE-HOME.de.md), [Nederlands](docs/GOOGLE-HOME.nl.md), [Français](docs/GOOGLE-HOME.fr.md), [Svenska](docs/GOOGLE-HOME.sv.md) and [Polski](docs/GOOGLE-HOME.pl.md)).

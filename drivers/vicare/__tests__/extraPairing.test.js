@@ -27,6 +27,8 @@ test('data.ids: the Viessmann device\'s id with the kind and the circuit or room
   expect(extraDataId('circuit', IDS, '1')).toBe('900001-9999000000000001-0-circuit-1');
   expect(extraDataId('hotWater', IDS)).toBe('900001-9999000000000001-0-hotwater');
   expect(extraDataId('room', { ...IDS, deviceId: 'RoomControl-1' }, '2')).toBe('900001-9999000000000001-RoomControl-1-room-2');
+  expect(extraDataId('battery', { ...IDS, deviceId: 'battery-1' })).toBe('900001-9999000000000001-battery-1-battery');
+  expect(extraDataId('solarPanels', { ...IDS, deviceId: 'battery-1' })).toBe('900001-9999000000000001-battery-1-solar');
 });
 
 test('circuits and hot water are listed for heating devices, rooms for the Smart Climate device', () => {
@@ -124,6 +126,54 @@ test('a circuit with a name of its own is named so; Viessmann\'s default name is
   expect(extraEntries('circuit', sourceOf(), named, { t, version: '2.0.0' }).map((entry) => entry.name)).toEqual(['Heating circuit 1', 'Upstairs']);
   expect(extraEntries('circuit', sourceOf(), named, { t, version: '2.0.0', withModel: true }).map((entry) => entry.name))
     .toEqual(['Vitocal 250 heating circuit 1', 'Vitocal 250 Upstairs']);
+});
+
+describe('a home battery system', () => {
+  const batterySource = (deviceId = 'battery-1') => sourceOf(deviceId, 'E3_VitoCharge_06_Lag');
+  const without = (fixture, pattern) => ({ data: findFixtureDevice(fixture).features.data.filter((feature) => !pattern.test(feature.feature)) });
+  const list = (kind, rawResponse) => extraEntries(kind, batterySource(), rawResponse, { t, version: '2.0.0' });
+
+  test('is listed from its own Viessmann device, never from a heating device', () => {
+    const devices = ['heating', 'roomControl', 'electricityStorage'].map((deviceType, id) => ({ id: String(id), deviceType }));
+    const installations = { data: [{ gateways: [{ devices }] }] };
+    for (const kind of ['battery', 'solarPanels']) expect(sourceDevices(kind, installations).map(({ device }) => device.id)).toEqual(['2']);
+    for (const kind of ['circuit', 'hotWater']) expect(sourceDevices(kind, installations).map(({ device }) => device.id)).toEqual(['0']);
+  });
+
+  test('is two devices, the battery and its solar panels, each with only what the system reports', () => {
+    const [battery] = entriesOf('battery', 'pyvicare/Vitocharge03', batterySource());
+    expect(battery).toMatchObject({ name: 'Home battery', data: { id: '900001-9999000000000001-battery-1-battery' } });
+    expect(battery.capabilities).toEqual(['measure_battery', 'battery_charging_state', 'measure_power', 'meter_power.charged', 'meter_power.discharged']);
+    // Homey's own titles and units, except for the two meters, which need to be told apart
+    expect(Object.keys(battery.capabilitiesOptions)).toEqual(['meter_power.charged', 'meter_power.discharged']);
+    expect(Object.keys(battery.store)).not.toContain('heatingCircuitId');
+    expect(battery.store.features).not.toContain('photovoltaic.production.current');
+
+    const [solar] = entriesOf('solarPanels', 'pyvicare/Vitocharge03', batterySource());
+    expect(solar).toMatchObject({ name: 'Solar panels', data: { id: '900001-9999000000000001-battery-1-solar' }, capabilities: ['measure_power', 'meter_power'] });
+
+    // A system that has not reported charged energy yet
+    expect(entriesOf('battery', 'pyvicare/Vitocharge05', batterySource())[0].capabilities).not.toContain('meter_power.charged');
+  });
+
+  test('without a battery or without solar panels lists only the other', () => {
+    const noBattery = without('pyvicare/Vitocharge03', /^ess\.(stateOfCharge|power)$/);
+    expect(list('battery', noBattery)).toEqual([]);
+    expect(list('solarPanels', noBattery)).toHaveLength(1);
+    const noSolar = without('pyvicare/Vitocharge03', /^photovoltaic/);
+    expect(list('solarPanels', noSolar)).toEqual([]);
+    expect(list('battery', noSolar)).toHaveLength(1);
+    for (const kind of ['battery', 'solarPanels']) {
+      expect(entriesOf(kind, 'pyvicare/Vitocal250A')).toEqual([]);
+      expect(list(kind, /** @type {any} */ ({}))).toEqual([]);
+    }
+  });
+
+  test('a second battery in the account gets a number, not a model', () => {
+    const rawResponse = findFixtureDevice('pyvicare/Vitocharge03').features;
+    const reads = ['battery-1', 'battery-2'].map((id) => ({ source: batterySource(id), rawResponse }));
+    expect(deviceList('battery', reads, { t, version: '2.0.0' }).map((entry) => entry.name)).toEqual(['Home battery', 'Home battery 2']);
+  });
 });
 
 describe('the device list', () => {

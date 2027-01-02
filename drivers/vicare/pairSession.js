@@ -45,6 +45,8 @@ const CLIENT_ID_PATTERN = /^\S{8,128}$/;
 const SYSTEM_CONTROLLER = 'systemController';
 const OUTDOOR_UNIT = 'outdoorUnit';
 const HEATING_DEVICE_TYPES = Object.freeze(['heating', SYSTEM_CONTROLLER, OUTDOOR_UNIT]);
+// A home battery system: added as ViCare – home battery and ViCare – solar panels (extraPairing.js)
+const BATTERY_SYSTEM = 'electricityStorage';
 
 /** @typedef {(key: string, tags?: Record<string, unknown>) => string} Translate */
 
@@ -89,7 +91,8 @@ function deviceName(device, taken, t) {
 
 /**
  * Throws a specific message when the login works but there is nothing to add: no installation,
- * or no device of a type in HEATING_DEVICE_TYPES (with the types the account has).
+ * or no device of a type in HEATING_DEVICE_TYPES (with the types the account has; an account with
+ * a home battery is told where to add that).
  * @param {any} installations the installations response
  * @param {Translate} t
  */
@@ -98,6 +101,7 @@ function checkInstallations(installations, t) {
   const devices = list.flatMap((installation) => installation?.gateways || []).flatMap((gateway) => gateway?.devices || []);
   if (list.length === 0) throw new Error(t('pair.no_installations'));
   if (!devices.some((device) => HEATING_DEVICE_TYPES.includes(device?.deviceType))) {
+    if (devices.some((device) => device?.deviceType === BATTERY_SYSTEM)) throw new Error(t('pair.only_battery'));
     const types = [...new Set(devices.map((device) => [device?.deviceType, device?.modelId].filter(Boolean).join(' ')))];
     throw new Error(t('pair.no_heating_device', { types: types.join(', ') || '–' }));
   }
@@ -388,6 +392,7 @@ class PairSession {
 module.exports = {
   HEATING_DEVICE_TYPES,
   SYSTEM_CONTROLLER,
+  BATTERY_SYSTEM,
   PairSession,
   modelName,
   deviceName,

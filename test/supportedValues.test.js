@@ -18,7 +18,7 @@ test('the page is up to date (regenerate it with `npm run values`)', () => {
 });
 
 test('the page shows no capability ids or Viessmann feature names', () => {
-  expect(page).not.toMatch(/\b(measure|target|thermostat|alarm|button)_\w+/);
+  expect(page).not.toMatch(/\b(measure|meter|battery|target|thermostat|alarm|button)_\w+/);
   expect(page).not.toMatch(/\b(heating|dhw|fuelCell|device)\.[a-z]/);
 });
 
@@ -43,6 +43,11 @@ test.each([
 test('a second system of the same model gets its own name', () => {
   expect(page).toContain('### Vitodens 200 (E3, second system)');
   expect(page).toContain('### Vitocal 222 (second system)');
+});
+
+test('the home battery and its solar panels are listed with the titles Homey shows', () => {
+  expect(page).toContain('Battery, Battery charging state, Power, Charged energy, Discharged energy.');
+  expect(page).toContain('The solar panels connected to it are another: Power, Energy.');
 });
 
 test('the output path is in docs/', () => {

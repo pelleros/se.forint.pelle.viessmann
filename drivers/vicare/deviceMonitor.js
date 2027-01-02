@@ -115,6 +115,12 @@ class DeviceMonitor {
     return this.device.homey;
   }
 
+  // The warning's text about values that stopped updating; an extra device may have its own
+  /** @returns {string | undefined} */
+  get frozenText() {
+    return undefined;
+  }
+
   // What the store key knownMessages holds: reported faults, logbook and event log positions
   knownMessages() {
     return { ...this.faultLog.state, events: this.eventPosition };
@@ -348,7 +354,7 @@ class DeviceMonitor {
       await this.device.setCapabilityValueIfPossible(PROBLEM_CAPABILITY, faults.length > 0 || frozenSince !== null);
     }
     const writes = [...this.writeProblems].map(([name, { wanted, actual, restore }]) => this.writeProblem(name, wanted, actual, restore));
-    const warning = warningText(this.homey, { faults, frozenSince, writes });
+    const warning = warningText(this.homey, { faults, frozenSince, writes }, this.frozenText);
     // Unknown after a start (Homey keeps a warning across restarts): set or cleared once then. A
     // call that fails is tried again on the next poll
     if (warning === this.warning) return;

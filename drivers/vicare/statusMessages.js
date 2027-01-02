@@ -103,12 +103,13 @@ function writeMessage(homey, {
  * The device's warning for its current problems, or '' when there are none.
  * @param {any} homey
  * @param {{ faults: string[], frozenSince: number | null, writes: WriteProblem[] }} problems
+ * @param {string} [frozenKey] the text about values that stopped updating
  * @returns {string}
  */
-function warningText(homey, { faults, frozenSince, writes }) {
+function warningText(homey, { faults, frozenSince, writes }, frozenKey = 'status.frozen') {
   const messages = [];
   if (faults.length > 0) messages.push(translate(homey, 'status.fault', { codes: faults.join(', ') }));
-  if (frozenSince !== null) messages.push(translate(homey, 'status.frozen', { time: formatDateTime(homey, frozenSince) }));
+  if (frozenSince !== null) messages.push(translate(homey, frozenKey, { time: formatDateTime(homey, frozenSince) }));
   for (const problem of writes) messages.push(writeMessage(homey, problem));
   return messages.join(' ');
 }

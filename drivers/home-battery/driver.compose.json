@@ -1,0 +1,92 @@
+{
+  "id": "home-battery",
+  "name": {
+    "en": "ViCare – home battery",
+    "de": "ViCare – Hausbatterie",
+    "nl": "ViCare – thuisbatterij",
+    "fr": "ViCare – batterie domestique",
+    "sv": "ViCare – hembatteri",
+    "pl": "ViCare – magazyn energii"
+  },
+  "class": "battery",
+  "capabilities": [
+    "measure_battery",
+    "battery_charging_state",
+    "measure_power",
+    "meter_power.charged",
+    "meter_power.discharged"
+  ],
+  "capabilitiesOptions": {
+    "meter_power.charged": {
+      "title": {
+        "en": "Charged energy",
+        "de": "Geladene Energie",
+        "nl": "Geladen energie",
+        "fr": "Énergie chargée",
+        "sv": "Laddad energi",
+        "pl": "Energia ładowania"
+      }
+    },
+    "meter_power.discharged": {
+      "title": {
+        "en": "Discharged energy",
+        "de": "Entladene Energie",
+        "nl": "Ontladen energie",
+        "fr": "Énergie déchargée",
+        "sv": "Urladdad energi",
+        "pl": "Energia rozładowania"
+      }
+    }
+  },
+  "energy": {
+    "homeBattery": true,
+    "meterPowerImportedCapability": "meter_power.charged",
+    "meterPowerExportedCapability": "meter_power.discharged"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "intro"
+    },
+    {
+      "id": "client_id",
+      "navigation": {
+        "prev": "intro"
+      }
+    },
+    {
+      "id": "login_oauth2",
+      "template": "login_oauth2",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login_oauth2",
+      "template": "login_oauth2"
+    }
+  ]
+}

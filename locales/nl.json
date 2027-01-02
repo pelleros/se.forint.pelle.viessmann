@@ -46,7 +46,7 @@
     },
     "extra_devices": {
       "title": "Optionele extra apparaten",
-      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit (aanvulling), ViCare – warm water (aanvulling) en ViCare – Smart Climate-kamer (aanvulling). Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, spraakassistenten zoals Google Home of Amazon Alexa), warm water voor spraakassistenten, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen."
+      "text": "Naast ViCare vind je bij \"Apparaat toevoegen\" ViCare – verwarmingscircuit (aanvulling), ViCare – warm water (aanvulling) en ViCare – Smart Climate-kamer (aanvulling). Voeg ze alleen toe als je ze nodig hebt: een verwarmingscircuit als eigen thermostaat (andere zone, spraakassistenten zoals Google Home of Amazon Alexa), warm water voor spraakassistenten, of je ViCare Smart Climate-kamers (alleen lezen). Verwarmingscircuits en warm water gebruiken de updates van het ViCare-apparaat en kosten geen extra API-aanroepen; kamers worden elke 15 minuten gelezen, ongeveer 96 aanroepen per dag voor alle kamers samen. Heb je een Viessmann-thuisbatterij (Vitocharge), voeg die dan toe met ViCare – thuisbatterij en de zonnepanelen met ViCare – zonnepanelen (beide alleen lezen)."
     },
     "health": {
       "title": "Status",
@@ -81,6 +81,7 @@
     "client_not_owned": "Viessmann weigert de toegang: je bent ingelogd met een account waar de Client ID niet bij hoort. Sluit dit venster, log uit bij Viessmann in de browser, voeg het apparaat dan opnieuw toe en log in met het account waar de Client ID bij hoort.",
     "no_installations": "Er is geen verwarming gevonden voor dit Viessmann-account. Controleer in de ViCare-app dat je verwarming is ingesteld voor het account waarmee je bent ingelogd.",
     "no_heating_device": "Dit Viessmann-account heeft geen verwarmingsapparaat dat de app kan toevoegen (gevonden: __types__). Een rapport voor de ontwikkelaar helpt om ondersteuning toe te voegen.",
+    "only_battery": "Dit Viessmann-account heeft geen verwarmingsapparaat, maar wel een thuisbatterij. Voeg die toe met ViCare – thuisbatterij, en de zonnepanelen met ViCare – zonnepanelen.",
     "device_name": {
       "heat_pump": "Viessmann warmtepomp",
       "boiler": "Viessmann ketel",
@@ -111,6 +112,7 @@
     "extra": {
       "next": "Volgende",
       "addon": "Dit is een optionele aanvulling op het ViCare-apparaat. Kies ViCare voor je warmtepomp of ketel, ook voor een warmtepomp alleen voor warm water.",
+      "counted_twice": "Heb je je batterij of zonnepanelen al via een andere app in Homey? Voeg ze dan niet ook hier toe: Homey Energy zou ze dubbel tellen.",
       "circuit_name": "Verwarmingscircuit __circuit__",
       "circuit_name_model": "__model__ verwarmingscircuit __circuit__",
       "hot_water_name": "Warm water",
@@ -133,6 +135,20 @@
         "who": "Voeg dit toe voor elke ViCare Smart Climate-kamer die je in Homey wilt zien: temperatuur, luchtvochtigheid en ingestelde temperatuur, alleen lezen (de gratis API van Viessmann kan kamers niet wijzigen).",
         "shared": "Het gebruikt de Viessmann-aanmelding van de app. Bij Viessmann zijn de kamers een eigen apparaat: ze worden elke 15 minuten gelezen, ongeveer 96 API-aanroepen per dag voor alle kamers samen.",
         "none": "Dit Viessmann-account heeft geen ViCare Smart Climate-kamer met een temperatuur."
+      },
+      "battery": {
+        "name": "Thuisbatterij",
+        "title": "Thuisbatterij",
+        "who": "Voeg dit toe als je een Viessmann-thuisbatterij (Vitocharge) hebt en die in Homey en in Homey Energy wilt zien: het laadniveau, of de batterij laadt of ontlaadt, het vermogen en de geladen en ontladen energie. Alleen lezen: Homey kan de batterij niet bedienen.",
+        "shared": "Het gebruikt de Viessmann-aanmelding van de app en werkt ook zonder het ViCare-apparaat. Zonnepanelen die op de batterij zijn aangesloten, zijn een eigen apparaat: ViCare – zonnepanelen.",
+        "none": "Dit Viessmann-account heeft geen thuisbatterij die de app kan toevoegen."
+      },
+      "solarPanels": {
+        "name": "Zonnepanelen",
+        "title": "Zonnepanelen",
+        "who": "Voeg dit toe als je zonnepanelen op een Viessmann-thuisbatterij (Vitocharge) hebt aangesloten en ze in Homey en in Homey Energy wilt zien: het vermogen nu en de opgewekte energie.",
+        "shared": "Het gebruikt de Viessmann-aanmelding van de app en werkt ook zonder het ViCare-apparaat. De batterij is een eigen apparaat: ViCare – thuisbatterij.",
+        "none": "Dit Viessmann-account heeft geen zonnepanelen die de app kan toevoegen. Ze worden gevonden via een Viessmann-thuisbatterij (Vitocharge)."
       }
     }
   },
@@ -156,6 +172,7 @@
     "fault": "De verwarming meldt storing __codes__. De handleiding van je verwarming legt de code uit.",
     "fault_notification": "__device__: de verwarming meldt storing __code__.",
     "frozen": "Viessmann heeft sinds __time__ geen nieuwe waarden gestuurd. Meestal helpt het om de internetmodule van de verwarming opnieuw te starten: haal de stekker van de Vitoconnect een minuut uit het stopcontact, of zet de verwarming uit en weer aan als de module ingebouwd is.",
+    "frozen_battery": "Viessmann heeft sinds __time__ geen nieuwe waarden van de thuisbatterij gestuurd, daarom worden de huidige waarden niet getoond. Controleer in de ViCare-app of het systeem online is.",
     "write_not_applied": "De verwarming heeft de wijziging niet overgenomen: __capability__ is __actual__ in plaats van __wanted__.",
     "write_not_applied_set_point": "De verwarming heeft de wijziging niet overgenomen: de gewenste temperatuur \"__capability__\" is __actual__ in plaats van __wanted__.",
     "restore_failed": "Een tijdelijke wijziging kon niet worden teruggedraaid: __capability__ is __actual__ in plaats van __wanted__.",

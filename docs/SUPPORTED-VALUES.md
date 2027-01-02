@@ -2338,3 +2338,7 @@ Optional extra devices: 1 heating circuit, hot water.
 ## ViCare Smart Climate rooms
 
 Each room is an optional extra device with what the room reports: Room temperature, Humidity, Set point.
+
+## Home battery and solar panels
+
+A Viessmann home battery (Vitocharge) is a device of its own with what it reports: Battery, Battery charging state, Power, Charged energy, Discharged energy. The solar panels connected to it are another: Power, Energy. Homey Energy uses both.

@@ -8,7 +8,7 @@
 
 const {
   capabilitiesFor, optionsFor, pollPaths, responseFor, newPaths, valuesFor, writableCapability, shownFrom,
-  hotWaterModes, hotWaterModeFor, keepsOwnHistory, profileOf,
+  hotWaterModes, hotWaterModeFor, keepsOwnHistory, profileOf, lifeSigns, emptiedWhen,
 } = require('../extraProfiles');
 const { readDeviceMetadata } = require('../deviceMetadata');
 const { PATHS } = require('../config');
@@ -250,6 +250,62 @@ describe('room', () => {
     expect(values.get('measure_temperature')).toEqual({ value: 19, gone: false });
     expect(profileOf('room', { roomId: '0' }).some((capability) => capability.writable)).toBe(false);
     expect(pollPaths('room', { roomId: '3' })).toContain('rooms.3.sensors.temperature');
+  });
+});
+
+describe('home battery and solar panels', () => {
+  const dump = () => JSON.parse(JSON.stringify(findFixtureDevice('pyvicare/Vitocharge03').features));
+  const contextOf = (kind, data) => ({ features: profileOf(kind, {}).flatMap((capability) => capability.paths).filter((path) => data.some((item) => item.feature === path)) });
+  const shown = (kind, rawResponse, options) => {
+    const context = contextOf(kind, rawResponse.data);
+    return Object.fromEntries([...valuesFor(kind, context, responseFor(kind, context, rawResponse), undefined, options)].map(([name, { value }]) => [name, value]));
+  };
+
+  test('values of a discharging battery and of solar panels at night', () => {
+    expect(shown('battery', dump())).toEqual({
+      measure_battery: 84,
+      battery_charging_state: 'discharging',
+      measure_power: -522,
+      'meter_power.charged': 1879.163,
+      'meter_power.discharged': 1801.122,
+    });
+    expect(shown('solarPanels', dump())).toEqual({ measure_power: 0, meter_power: 15510.008 });
+  });
+
+  test('a poll asks for every value, reported or not, and for the sign of life', () => {
+    expect(pollPaths('battery', { features: [] })).toEqual(['ess.stateOfCharge', 'ess.operationState', 'ess.power',
+      'ess.transfer.charge.cumulated', 'ess.transfer.discharge.cumulated', 'pcc.transfer.power.exchange']);
+    expect(pollPaths('solarPanels', { features: [] })).toEqual(['photovoltaic.production.current', 'photovoltaic.production.cumulated', 'pcc.transfer.power.exchange']);
+    for (const kind of ['circuit', 'hotWater', 'room']) expect(pollPaths(kind, { features: [], roomId: '0' }).join()).not.toMatch(/ess\.|photovoltaic|pcc\./);
+  });
+
+  test('frozen values: what it does now is unknown, the meters stay', () => {
+    const frozen = shown('battery', dump(), { frozen: true });
+    expect(frozen).toEqual({
+      measure_battery: undefined, battery_charging_state: undefined, measure_power: undefined, 'meter_power.charged': 1879.163, 'meter_power.discharged': 1801.122,
+    });
+    expect(shown('solarPanels', dump(), { frozen: true })).toEqual({ measure_power: undefined, meter_power: 15510.008 });
+    expect(emptiedWhen('battery', {}, 'unavailable')).toEqual(['battery_charging_state', 'measure_power']);
+    for (const kind of ['circuit', 'hotWater', 'room']) {
+      expect(emptiedWhen(kind, { roomId: '0' }, 'frozen')).toEqual([]);
+      expect(emptiedWhen(kind, { roomId: '0' }, 'unavailable')).toEqual([]);
+    }
+  });
+
+  test('only a response with the sign of life tells whether the values are frozen', () => {
+    const full = dump();
+    expect(lifeSigns('battery', {}, full)?.data.map((item) => item.feature).sort()).toEqual([...pollPaths('battery', {})].sort());
+    const quiet = { data: full.data.filter((item) => item.feature !== 'pcc.transfer.power.exchange') };
+    expect(lifeSigns('battery', {}, quiet)).toBeNull();
+    const disabled = { data: full.data.map((item) => (item.feature === 'pcc.transfer.power.exchange' ? { ...item, isEnabled: false } : item)) };
+    expect(lifeSigns('solarPanels', {}, disabled)).toBeNull();
+    for (const kind of ['circuit', 'hotWater', 'room']) expect(lifeSigns(kind, { roomId: '0' }, full)).toBeNull();
+  });
+
+  test('energy reported later is new, and nothing can be written', () => {
+    const context = { features: ['ess.stateOfCharge'] };
+    expect(newPaths('battery', context, responseFor('battery', context, dump()))).toContain('ess.transfer.charge.cumulated');
+    for (const { name } of profileOf('battery', context)) expect(writableCapability('battery', context, name)).toBeUndefined();
   });
 });
 

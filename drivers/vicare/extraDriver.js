@@ -22,14 +22,14 @@
 
 'use strict';
 
-// The driver of a kind of extra device (heating circuit, hot water, room; see extraProfiles.js),
-// each its own entry in Homey's "Add device", so that adding the ViCare device stays as it is.
-// Pairing: a view that says who needs the device (`intro`), the Client ID when none is saved,
-// the Viessmann login (skipped when the app already has one: the devices share it) and the
-// device list (extraPairing.js), which lists only what the account has. Polling is the ViCare
-// driver's (driver.js), which each device joins. A kind with Flow cards of its own (flowCards.js
-// → EXTRA_FLOW_CARDS: the heating circuit's operating mode and program) has them registered here,
-// with the ViCare driver's handlers (flowHandlers.js).
+// The driver of a kind of extra device (heating circuit, hot water, room, home battery, solar
+// panels; see extraProfiles.js), each its own entry in Homey's "Add device", so that adding the
+// ViCare device stays as it is. Pairing: a view that says who needs the device (`intro`), the
+// Client ID when none is saved, the Viessmann login (skipped when the app already has one: the
+// devices share it) and the device list (extraPairing.js), which lists only what the account has.
+// Polling is the ViCare driver's (driver.js), which each device joins. A kind with Flow cards of
+// its own (flowCards.js → EXTRA_FLOW_CARDS: the heating circuit's operating mode and program) has
+// them registered here, with the ViCare driver's handlers (flowHandlers.js).
 
 const { OAuth2Driver } = require('homey-oauth2app');
 const { translate } = require('../../lib/errorMessages');
@@ -39,13 +39,14 @@ const {
 } = require('./pairSession');
 const { repairDevice } = require('./repairSession');
 const { sourceDevices, deviceList } = require('./extraPairing');
+const { KINDS } = require('./extraProfiles');
 const { POLL_DRIVER } = require('./extraDevice');
 const { EXTRA_FLOW_CARDS } = require('./flowCards');
 const { registerFlowCards, valueTriggerCards } = require('./flowHandlers');
 
 class ExtraDriver extends OAuth2Driver {
 
-  // 'circuit', 'hotWater' or 'room' (extraProfiles.js)
+  // 'circuit', 'hotWater', 'room', 'battery' or 'solarPanels' (extraProfiles.js)
   static KIND = undefined;
 
   /** @returns {import('./extraProfiles').ExtraKind} */
@@ -95,13 +96,16 @@ class ExtraDriver extends OAuth2Driver {
     }
   }
 
-  // The intro view's texts: who needs this device and what it shares with the ViCare device
+  // The intro view's texts: who needs this device and what it shares with the ViCare device. First
+  // that it is an add-on: the heat pump or boiler itself is added as ViCare. The home battery and
+  // the solar panels are none; they say last who should not add them: Homey Energy would count them
+  // twice
   introTexts() {
     const key = `pair.extra.${this.kind}`;
+    const own = [this.t(`${key}.who`), this.t(`${key}.shared`)];
     return {
       title: this.t(`${key}.title`),
-      // First that it is an add-on: the heat pump or boiler itself is added as ViCare
-      paragraphs: [this.t('pair.extra.addon'), this.t(`${key}.who`), this.t(`${key}.shared`)],
+      paragraphs: KINDS[this.kind].addOn ? [this.t('pair.extra.addon'), ...own] : [...own, this.t('pair.extra.counted_twice')],
       next: this.t('pair.extra.next'),
     };
   }

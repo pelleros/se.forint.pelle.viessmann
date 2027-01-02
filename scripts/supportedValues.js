@@ -48,6 +48,11 @@ const VARIANTS = {
   OutdoorUnit: 'outdoor unit',
   SystemController: 'system controller',
 };
+// Homey's own titles of the values that have no title of the app's
+/** @type {Record<string, string>} */
+const HOMEY_TITLES = {
+  measure_battery: 'Battery', battery_charging_state: 'Battery charging state', measure_power: 'Power', meter_power: 'Energy',
+};
 const ORDINALS = ['second', 'third', 'fourth', 'fifth'];
 
 const TYPES = [
@@ -205,6 +210,16 @@ function render(matrix, extraMatrix) {
   if (roomValues.length > 0) {
     lines.push('', '## ViCare Smart Climate rooms', '',
       `Each room is an optional extra device with what the room reports: ${roomValues.join(', ')}.`);
+  }
+
+  // Of a home battery's and its solar panels' values, those with Homey's own title have no options
+  const reported = (/** @type {string} */ kind) => [...new Set(Object.values(extraMatrix.devices)
+    .flatMap((devices) => devices[kind] || [])
+    .flatMap((device) => device.capabilities.map((capability) => device.options?.[capability]?.title?.en || HOMEY_TITLES[capability] || capability)))];
+  if (reported('battery').length > 0) {
+    lines.push('', '## Home battery and solar panels', '',
+      `A Viessmann home battery (Vitocharge) is a device of its own with what it reports: ${reported('battery').join(', ')}. `
+      + `The solar panels connected to it are another: ${reported('solarPanels').join(', ')}. Homey Energy uses both.`);
   }
   return `${lines.join('\n')}\n`;
 }

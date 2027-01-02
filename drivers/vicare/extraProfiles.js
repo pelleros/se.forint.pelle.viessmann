@@ -33,10 +33,13 @@
 //             the hot water can be switched off, and where the device has them the second set
 //             point and the one-time charge that heats to it
 //   room      a room of ViCare Smart Climate, read-only: temperature, humidity and set point
+//   battery   a home battery and
+//   solarPanels  the solar panels connected to it, read-only, for Homey Energy (energyStorage.js)
 // Pure: which capabilities an extra device gets, their options, the values of a poll response,
 // what a write sends and the paths a poll needs. The circuit and hot water devices read the same
 // datapoints as the ViCare device, through its configuration (config/, featureMapper.js); rooms
-// are a Viessmann device of their own (e.g. RoomControl-1) and are read here.
+// and the home battery are Viessmann devices of their own (e.g. RoomControl-1) and are read here.
+// What a kind does differently besides its values is in KINDS.
 
 const { PATHS } = require('./config');
 const { ROOM_SET_POINT_FEATURES, isRoomSetPoint } = require('./config/thermostat');
@@ -47,8 +50,35 @@ const {
 } = require('./featureMapper');
 const { withModeTitles } = require('./capabilitySetup');
 const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require('./heatingCircuit');
+const { ROOM_POLL_INTERVAL, ENERGY_POLL_INTERVAL } = require('./pollPlan');
+const { ENERGY_PATHS, BATTERY, SOLAR_PANELS } = require('./energyStorage');
 
-/** @typedef {'circuit' | 'hotWater' | 'room'} ExtraKind */
+/** @typedef {'circuit' | 'hotWater' | 'room' | 'battery' | 'solarPanels'} ExtraKind */
+
+/**
+ * What a kind does differently besides its values.
+ * @typedef {object} KindTraits
+ * @property {boolean} [addOn] it adds to the ViCare device; the others stand on their own
+ * @property {boolean} [ownSource] its values come from a Viessmann device of its own, which has no
+ *   heating circuit and which no ViCare device shows: they are read here (`reads`, `decode`)
+ * @property {'shared' | 'own'} [history] who keeps the history (Insights) of its temperatures: the
+ *   ViCare device where it shows them too, or always this device; unset without temperatures
+ * @property {number} [pollInterval] its own interval when its Viessmann device is polled for it
+ *   alone, else the automatic one
+ * @property {string} [lifeSign] a feature that changes all the time: when nothing new comes for
+ *   hours although it is reported, the system has stopped sending values (lifeSigns)
+ */
+
+/** @type {Readonly<Record<ExtraKind, Readonly<KindTraits>>>} */
+const KINDS = Object.freeze({
+  circuit: { addOn: true, history: 'shared' },
+  hotWater: { addOn: true, history: 'shared' },
+  room: {
+    addOn: true, ownSource: true, history: 'own', pollInterval: ROOM_POLL_INTERVAL,
+  },
+  battery: { ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, lifeSign: ENERGY_PATHS.GRID_POWER },
+  solarPanels: { ownSource: true, pollInterval: ENERGY_POLL_INTERVAL, lifeSign: ENERGY_PATHS.GRID_POWER },
+});
 
 /**
  * What an extra device knows about its part of the Viessmann device (its store).
@@ -81,10 +111,19 @@ const { resolveCircuitPath, normalizeCircuitFeatures, featureEntries } = require
  *   its value; null when the source already has a fitting value (nothing to send)
  * @property {{ path: string, propertyPath: string }[]} [reads] read directly instead (rooms):
  *   the first path with a value
+ * @property {(feature: (path: string) => any) => any} [decode] worked out instead (home battery,
+ *   solar panels) from the features that are enabled and connected, each asked for by its path;
+ *   null when they give nothing to show
+ * @property {(feature: (path: string) => any) => string | undefined} [unknownName] a name in the
+ *   response that `decode` does not know, for the log
+ * @property {readonly ('frozen' | 'unavailable')[]} [emptiedWhen] a value that only says how it is
+ *   now: shown as unknown once the system has stopped sending values (KindTraits `lifeSign`), or
+ *   once failed polls make the device unavailable
  * @property {(context: ExtraContext) => boolean} [available] an extra condition for having it
  * @property {string[]} [conditionPaths] stored feature paths that `available` reads besides
  *   `paths`: stored when the device is added, never polled
- * @property {(context: ExtraContext) => Record<string, any>} options its capability options
+ * @property {(context: ExtraContext) => Record<string, any>} options its capability options; empty
+ *   for Homey's own
  * @property {boolean} [writable]
  */
 
@@ -112,14 +151,15 @@ const history = (context) => ({ preventInsights: !context.ownHistory });
 /**
  * Whether an extra device keeps the history of its temperatures itself: when no ViCare device of
  * the same Viessmann device shows them, as there is none, or (for a heating circuit) it follows
- * another circuit. Rooms always do: no other device shows them. Pure.
+ * another circuit. Rooms always do: no other device shows them. Only kinds with temperatures have
+ * anything to decide (KINDS `history`). Pure.
  * @param {ExtraKind} kind
  * @param {string | undefined} heatingCircuitId the extra device's circuit
  * @param {{ heatingCircuitId?: unknown }[]} mains the ViCare devices of the same Viessmann device
  * @returns {boolean}
  */
 function keepsOwnHistory(kind, heatingCircuitId, mains) {
-  if (kind === 'room') return true;
+  if (KINDS[kind].history !== 'shared') return true;
   if (kind === 'hotWater') return mains.length === 0;
   return !mains.some((main) => String(main.heatingCircuitId) === String(heatingCircuitId));
 }
@@ -400,6 +440,8 @@ function roomCapabilities(roomId) {
  */
 function profileOf(kind, context) {
   if (kind === 'room') return roomCapabilities(String(context.roomId ?? '0'));
+  if (kind === 'battery') return BATTERY;
+  if (kind === 'solarPanels') return SOLAR_PANELS;
   const profile = CONFIGURED[kind];
   if (!profile) throw new Error(`Unknown kind of extra device: ${kind}`);
   return profile;
@@ -420,7 +462,7 @@ function capabilitiesFor(kind, context) {
 }
 
 /**
- * The options of each capability an extra device gets.
+ * The options of each capability an extra device gets; one with Homey's own options is left out.
  * @param {ExtraKind} kind
  * @param {ExtraContext} context
  * @returns {Record<string, Record<string, any>>}
@@ -429,19 +471,22 @@ function optionsFor(kind, context) {
   const names = capabilitiesFor(kind, context);
   return Object.fromEntries(profileOf(kind, context)
     .filter((capability) => names.includes(capability.name))
-    .map((capability) => [capability.name, capability.options(context)]));
+    .map((capability) => /** @type {const} */ ([capability.name, capability.options(context)]))
+    .filter(([, options]) => Object.keys(options).length > 0));
 }
 
 /**
- * The feature paths a poll needs for an extra device, as the API names them (on its circuit).
+ * The feature paths a poll needs for an extra device, as the API names them (on its circuit), with
+ * its kind's sign of life.
  * @param {ExtraKind} kind
  * @param {ExtraContext} context
  * @returns {string[]}
  */
 function pollPaths(kind, context) {
-  return [...new Set(profileOf(kind, context)
+  const { lifeSign } = KINDS[kind];
+  return [...new Set([...profileOf(kind, context)
     .flatMap((capability) => capability.paths)
-    .map((path) => resolveCircuitPath(path, context.heatingCircuitId)))];
+    .map((path) => resolveCircuitPath(path, context.heatingCircuitId)), ...(lifeSign ? [lifeSign] : [])])];
 }
 
 /**
@@ -456,7 +501,7 @@ function pollPaths(kind, context) {
 function responseFor(kind, context, rawResponse) {
   const paths = new Set(profileOf(kind, context).flatMap((capability) => capability.paths));
   const data = featureEntries(rawResponse?.data);
-  const own = kind === 'room' ? data : normalizeCircuitFeatures({ data }, context.heatingCircuitId).data;
+  const own = KINDS[kind].ownSource ? data : normalizeCircuitFeatures({ data }, context.heatingCircuitId).data;
   const features = own.filter((feature) => paths.has(feature.feature));
   return features.length > 0 ? { data: features } : null;
 }
@@ -479,22 +524,84 @@ function newPaths(kind, context, response) {
 }
 
 /**
+ * The features of a response by their path, only those enabled and connected.
+ * @param {{ data: any[] }} response
+ * @returns {(path: string) => any}
+ */
+function connectedFeatures(response) {
+  const features = new Map(response.data.filter((feature) => isConnected(feature)).map((feature) => [feature.feature, feature]));
+  return (path) => features.get(path);
+}
+
+/**
+ * The features that tell whether an extra device's system still sends values (frozenValues.js):
+ * everything its polls ask for, in a response that holds its kind's sign of life. Null when that
+ * is missing or the kind has none: quiet values alone say nothing (a battery at rest).
+ * @param {ExtraKind} kind
+ * @param {ExtraContext} context
+ * @param {{ data?: unknown }} rawResponse
+ * @returns {{ data: any[] } | null}
+ */
+function lifeSigns(kind, context, rawResponse) {
+  const { lifeSign } = KINDS[kind];
+  if (!lifeSign) return null;
+  const paths = pollPaths(kind, context);
+  const data = featureEntries(rawResponse?.data).filter((feature) => paths.includes(feature.feature));
+  return connectedFeatures({ data })(lifeSign) ? { data } : null;
+}
+
+/**
+ * The names in a response from responseFor that the values they belong to do not know: capability
+ * name → the name reported.
+ * @param {ExtraKind} kind
+ * @param {ExtraContext} context
+ * @param {{ data: any[] }} response
+ * @returns {Map<string, string>}
+ */
+function unknownNames(kind, context, response) {
+  const feature = connectedFeatures(response);
+  return new Map(profileOf(kind, context).flatMap((capability) => {
+    const unknown = capability.unknownName?.(feature);
+    return unknown === undefined ? [] : [/** @type {[string, string]} */([capability.name, unknown])];
+  }));
+}
+
+/**
+ * The capabilities of an extra device that say nothing any more in a situation (`emptiedWhen`).
+ * @param {ExtraKind} kind
+ * @param {ExtraContext} context
+ * @param {'frozen' | 'unavailable'} situation
+ * @returns {string[]}
+ */
+function emptiedWhen(kind, context, situation) {
+  return profileOf(kind, context).filter((capability) => capability.emptiedWhen?.includes(situation)).map((capability) => capability.name);
+}
+
+/**
  * Every value of an extra device in a response from responseFor: capability name → { value,
  * gone }. `value` undefined keeps the last value; `gone` means none of its paths is reported as
  * enabled and connected any more, so the value is cleared. `readings` are the configured
- * capabilities' readings (featureMapper.readValues) for circuit and hot water devices.
+ * capabilities' readings (featureMapper.readValues) for circuit and hot water devices. While the
+ * values are `frozen`, those that only say how it is now are cleared (`emptiedWhen`).
  * @param {ExtraKind} kind
  * @param {ExtraContext} context
  * @param {{ data: any[] }} response
  * @param {Map<string, { value: any, gone: boolean }>} [readings]
+ * @param {{ frozen?: boolean }} [options]
  * @returns {Map<string, { value: any, gone: boolean }>}
  */
-function valuesFor(kind, context, response, readings = new Map()) {
+function valuesFor(kind, context, response, readings = new Map(), { frozen = false } = {}) {
   const reported = new Map(response.data.map((feature) => [feature.feature, feature]));
+  const featureOf = connectedFeatures(response);
   /** @type {Map<string, { value: any, gone: boolean }>} */
   const values = new Map();
   for (const capability of profileOf(kind, context)) {
-    if (capability.reads) {
+    if (frozen && capability.emptiedWhen?.includes('frozen')) {
+      values.set(capability.name, { value: undefined, gone: true });
+    } else if (capability.decode) {
+      const gone = !capability.paths.some((path) => featureOf(path));
+      values.set(capability.name, { value: gone ? undefined : capability.decode(featureOf), gone });
+    } else if (capability.reads) {
       const connected = capability.reads.filter(({ path }) => isConnected(reported.get(path)));
       const value = connected.map(({ path, propertyPath }) => readPropertyValue(reported.get(path)?.properties, propertyPath))
         .find((candidate) => candidate !== undefined && candidate !== null);
@@ -558,6 +665,7 @@ function hotWaterModeFor(value, {
 }
 
 module.exports = {
+  KINDS,
   profileOf,
   capabilitiesFor,
   optionsFor,
@@ -565,6 +673,9 @@ module.exports = {
   responseFor,
   newPaths,
   valuesFor,
+  lifeSigns,
+  unknownNames,
+  emptiedWhen,
   writableCapability,
   shownFrom,
   hotWaterModes,

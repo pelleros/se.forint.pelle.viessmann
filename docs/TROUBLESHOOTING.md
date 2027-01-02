@@ -72,6 +72,25 @@ without the ViCare device. Rooms are a device of their own at Viessmann and are 
 minutes, about 96 calls a day for all rooms together. If the list is empty, the app says why: for
 example, the account has no Smart Climate rooms.
 
+### Home battery and solar panels
+
+If you have a Viessmann home battery (Vitocharge), "Add device" has two devices for it. Both are
+read-only and also work without the *ViCare* device:
+
+- **ViCare – home battery:** the battery's level, whether it charges, discharges or rests, its power
+  (positive while it charges, negative while it discharges), and the energy charged and discharged
+  since it was installed.
+- **ViCare – solar panels:** the power of the solar panels connected to the battery and the energy
+  they have produced.
+
+Homey Energy uses both. If you already have your battery or solar panels in Homey through another
+app, don't add them here too: Homey Energy would count them twice.
+
+They use the Viessmann login the app already has and are read every 5 minutes, about 288 calls a day
+for both together. A value your system starts to report later is added by itself. When Viessmann has
+sent nothing new from the system for 6 hours, the device says so and stops showing its current
+values until new ones arrive; the energy values stay.
+
 ## Common problems
 
 ### The developer portal shows no way to add a client
@@ -426,7 +445,9 @@ sent when the calls left today are needed for the regular updates, or after 20 c
 account within 10 minutes.
 
 The optional heating circuit and hot water devices share these updates and add no calls; Smart
-Climate rooms add about 96 calls a day (see [Optional extra devices](#optional-extra-devices)).
+Climate rooms add about 96 calls a day (see [Optional extra devices](#optional-extra-devices)), a
+home battery with its solar panels about 288 (see
+[Home battery and solar panels](#home-battery-and-solar-panels)).
 
 You can choose a fixed interval per device in its settings (Updates and API calls); each choice
 shows the calls a day it needs, and a choice that would leave too few calls for your account is

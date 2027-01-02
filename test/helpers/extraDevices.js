@@ -1,9 +1,9 @@
 'use strict';
 
-// Extra devices (heating circuit, hot water, room) on the in-memory Homey fake: the ViCare driver
-// that polls, the extra drivers, devices made from the device list entries of a fixture, and an
-// OAuth client that answers from the fixture (filtered like the API) and records commands. Timers
-// are recorded, not run. Use it with
+// Extra devices (heating circuit, hot water, room, home battery, solar panels) on the in-memory
+// Homey fake: the ViCare driver that polls, the extra drivers, devices made from the device list
+// entries of a fixture, and an OAuth client that answers from the fixture (filtered like the API)
+// and records commands. Timers are recorded, not run. Use it with
 //   jest.mock('homey-oauth2app', () => require('<path>/test/helpers/fakeHomeyOAuth2App'));
 
 const fs = require('fs');
@@ -38,6 +38,8 @@ function extraClasses() {
     circuit: { driverId: 'heating-circuit', Driver: require('../../drivers/heating-circuit/driver'), Device: require('../../drivers/heating-circuit/device') },
     hotWater: { driverId: 'hot-water', Driver: require('../../drivers/hot-water/driver'), Device: require('../../drivers/hot-water/device') },
     room: { driverId: 'room', Driver: require('../../drivers/room/driver'), Device: require('../../drivers/room/device') },
+    battery: { driverId: 'home-battery', Driver: require('../../drivers/home-battery/driver'), Device: require('../../drivers/home-battery/device') },
+    solarPanels: { driverId: 'solar-panels', Driver: require('../../drivers/solar-panels/driver'), Device: require('../../drivers/solar-panels/device') },
   };
   /* eslint-enable global-require */
 }
@@ -84,7 +86,7 @@ function extraHomey() {
  * Makes a device of a kind from a device list entry (as Homey does when it is added: with the
  * entry's capabilities and options) and starts it.
  * @param {ReturnType<typeof extraHomey>} setup
- * @param {'circuit' | 'hotWater' | 'room'} kind
+ * @param {'circuit' | 'hotWater' | 'room' | 'battery' | 'solarPanels'} kind
  * @param {any} entry
  * @param {any} client
  * @param {{ sessionId?: string }} [options]
@@ -106,7 +108,7 @@ async function addExtraDevice(setup, kind, entry, client, {
   device.unsetWarning = jest.fn(async () => {});
   for (const capability of entry.capabilities) {
     await device.addCapability(capability);
-    await device.setCapabilityOptions(capability, clone(entry.capabilitiesOptions[capability]));
+    if (entry.capabilitiesOptions[capability]) await device.setCapabilityOptions(capability, clone(entry.capabilitiesOptions[capability]));
   }
   device.addCapability.mockClear();
   device.setCapabilityOptions.mockClear();

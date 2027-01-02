@@ -46,7 +46,7 @@
       },
       "extra_devices": {
         "title": "Optional extra devices",
-        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together."
+        "text": "Besides ViCare, \"Add device\" offers ViCare – heating circuit (add-on), ViCare – hot water (add-on) and ViCare – Smart Climate room (add-on). Add them only if you need them: a heating circuit as a thermostat of its own (another zone, voice assistants such as Google Home or Amazon Alexa), hot water for voice assistants, or your ViCare Smart Climate rooms (read-only). Heating circuits and hot water share the updates of the ViCare device and cost no extra API calls; rooms are read every 15 minutes, about 96 calls a day for all rooms together. If you have a Viessmann home battery (Vitocharge), add it with ViCare – home battery and its solar panels with ViCare – solar panels (both read-only)."
       },
       "health": {
         "title": "Status",
@@ -85,6 +85,7 @@
       "client_not_owned": "Viessmann refuses access: you are logged in with an account that does not own the Client ID. Close this window, log out of Viessmann in the browser, then add the device again and log in with the account that owns the Client ID.",
       "no_installations": "No heating system was found for this Viessmann account. Check in the ViCare app that your heating system is set up for the account you logged in with.",
       "no_heating_device": "This Viessmann account has no heating device the app can add (found: __types__). A report for the developer helps to add support for it.",
+      "only_battery": "This Viessmann account has no heating device, but it has a home battery. Add it with ViCare – home battery, and its solar panels with ViCare – solar panels.",
       "device_name": {
         "heat_pump": "Viessmann heat pump",
         "boiler": "Viessmann boiler",
@@ -115,6 +116,7 @@
       "extra": {
         "next": "Next",
         "addon": "This is an optional add-on to the ViCare device. To add your heat pump or boiler, also a heat pump for hot water only, choose ViCare.",
+        "counted_twice": "Do you already have your battery or solar panels in Homey through another app? Then don't add them here too: Homey Energy would count them twice.",
         "circuit_name": "Heating circuit __circuit__",
         "circuit_name_model": "__model__ heating circuit __circuit__",
         "hot_water_name": "Hot water",
@@ -137,6 +139,20 @@
           "who": "Add this for each ViCare Smart Climate room you want to see in Homey: its temperature, humidity and set point, read-only (Viessmann's free API cannot change rooms).",
           "shared": "It uses the app's Viessmann login. At Viessmann the rooms are a device of their own: they are read every 15 minutes, about 96 API calls a day for all rooms together.",
           "none": "This Viessmann account has no ViCare Smart Climate room with a temperature."
+        },
+        "battery": {
+          "name": "Home battery",
+          "title": "Home battery",
+          "who": "Add this if you have a Viessmann home battery (Vitocharge) and want to see it in Homey and in Homey Energy: its level, whether it charges or discharges, its power, and the energy charged and discharged. Read-only: Homey cannot control the battery.",
+          "shared": "It uses the app's Viessmann login and also works without the ViCare device. Solar panels connected to the battery are a device of their own: ViCare – solar panels.",
+          "none": "This Viessmann account has no home battery the app can add."
+        },
+        "solarPanels": {
+          "name": "Solar panels",
+          "title": "Solar panels",
+          "who": "Add this if you have solar panels connected to a Viessmann home battery (Vitocharge) and want to see them in Homey and in Homey Energy: their power now and the energy they have produced.",
+          "shared": "It uses the app's Viessmann login and also works without the ViCare device. The battery is a device of its own: ViCare – home battery.",
+          "none": "This Viessmann account has no solar panels the app can add. They are found through a Viessmann home battery (Vitocharge)."
         }
       }
     },
@@ -156,6 +172,7 @@
       "fault": "The heating system reports fault __codes__. The manual of your heating system explains the code.",
       "fault_notification": "__device__: the heating system reports fault __code__.",
       "frozen": "Viessmann has sent no new values since __time__. Restarting the internet module of the heating system usually helps: unplug the Vitoconnect for a minute, or switch the heating system off and on again if the module is built in.",
+      "frozen_battery": "Viessmann has sent no new values from the home battery system since __time__, so its current values are not shown. Check in the ViCare app that the system is online.",
       "write_not_applied": "The heating system did not take the change: __capability__ is __actual__ instead of __wanted__.",
       "write_not_applied_set_point": "The heating system did not take the change: the set point \"__capability__\" is __actual__ instead of __wanted__.",
       "restore_failed": "A temporary change could not be undone: __capability__ is __actual__ instead of __wanted__.",

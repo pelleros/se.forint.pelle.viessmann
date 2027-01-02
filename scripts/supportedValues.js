@@ -22,8 +22,8 @@ const OUTPUT = path.join(ROOT, 'docs/SUPPORTED-VALUES.md');
 const MATRIX_DIR = path.join(ROOT, 'drivers/vicare/__tests__');
 const REPOSITORY = 'https://github.com/pelleros/se.forint.pelle.viessmann';
 
-// The maintenance action in the device's settings, not a value
-const NOT_VALUES = new Set(['button.refreshFeatures']);
+// The maintenance actions in the device's settings, not values
+const NOT_VALUES = new Set(['button.refreshFeatures', 'button.sortCapabilities']);
 // Values every device gets that say nothing about the model
 const ALWAYS = new Set(['alarm_problem']);
 

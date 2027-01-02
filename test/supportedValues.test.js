@@ -45,6 +45,12 @@ test('a second system of the same model gets its own name', () => {
   expect(page).toContain('### Vitocal 222 (second system)');
 });
 
+test('only heating systems are listed as models, without the maintenance actions of their settings', () => {
+  const headings = [...page.matchAll(/^### (.+)$/gm)].map((match) => match[1]);
+  for (const heading of headings) expect(heading).not.toMatch(/Vitocharge|Vitoconnect|Vitopure|Room Control|zigbee/);
+  expect(page).not.toMatch(/^- (Sort values|Refresh .*)$/m);
+});
+
 test('the home battery and its solar panels are listed with the titles Homey shows', () => {
   expect(page).toContain('Battery, Battery charging state, Power, Charged energy, Discharged energy.');
   expect(page).toContain('The solar panels connected to it are another: Power, Energy.');

@@ -24,17 +24,22 @@
 
 // Adding extra devices (extraProfiles.js): which Viessmann devices of the account can have them
 // (heating devices and system controllers for heating circuits and hot water, the ViCare Smart
-// Climate device for rooms), and the entries of the device list: one per enabled heating circuit,
-// one for hot water, one per room with a temperature sensor, each with a short name and what the
-// device stores. Pure; extraDriver.js reads the installations and each Viessmann device's
+// Climate device for rooms, the battery system for the home battery and its solar panels), and the
+// entries of the device list: one per enabled heating circuit, one for hot water, one per room with
+// a temperature sensor, one for the battery and one for the solar panels, each with a short name
+// and what the device stores. Pure; extraDriver.js reads the installations and each Viessmann device's
 // features once.
 
-const { modelName, deviceName, SYSTEM_CONTROLLER } = require('./pairSession');
+const {
+  modelName, deviceName, SYSTEM_CONTROLLER, BATTERY_SYSTEM,
+} = require('./pairSession');
 const { readDeviceMetadata } = require('./deviceMetadata');
 const { enabledCircuits, featureEntries, circuitNumber } = require('./heatingCircuit');
 const { isConnected } = require('./featureMapper');
 const { pollingKey } = require('./pollPlan');
-const { profileOf, capabilitiesFor, optionsFor } = require('./extraProfiles');
+const {
+  KINDS, profileOf, capabilitiesFor, optionsFor,
+} = require('./extraProfiles');
 
 /** @typedef {import('./extraProfiles').ExtraKind} ExtraKind */
 /** @typedef {import('./extraProfiles').ExtraContext} ExtraContext */
@@ -42,11 +47,17 @@ const { profileOf, capabilitiesFor, optionsFor } = require('./extraProfiles');
 /** @typedef {{ t: Translate, version: string, withModel?: boolean }} EntryOptions */
 
 // The driver of each kind (frozen once released: devices belong to their driver)
-const EXTRA_DRIVERS = { circuit: 'heating-circuit', hotWater: 'hot-water', room: 'room' };
+const EXTRA_DRIVERS = {
+  circuit: 'heating-circuit', hotWater: 'hot-water', room: 'room', battery: 'home-battery', solarPanels: 'solar-panels',
+};
 // The Viessmann device types each kind is listed for
 /** @type {Record<ExtraKind, readonly string[]>} */
 const SOURCE_TYPES = {
-  circuit: ['heating', SYSTEM_CONTROLLER], hotWater: ['heating', SYSTEM_CONTROLLER], room: ['roomControl'],
+  circuit: ['heating', SYSTEM_CONTROLLER],
+  hotWater: ['heating', SYSTEM_CONTROLLER],
+  room: ['roomControl'],
+  battery: [BATTERY_SYSTEM],
+  solarPanels: [BATTERY_SYSTEM],
 };
 
 // A circuit name that only says which circuit it is (a default name, in any app language)
@@ -64,6 +75,8 @@ function extraDataId(kind, ids, part) {
   const key = pollingKey(ids);
   if (kind === 'circuit') return `${key}-circuit-${part}`;
   if (kind === 'hotWater') return `${key}-hotwater`;
+  if (kind === 'battery') return `${key}-battery`;
+  if (kind === 'solarPanels') return `${key}-solar`;
   return `${key}-room-${part}`;
 }
 
@@ -147,7 +160,8 @@ function entryOf(kind, { gateway, device }, context, { name, part, version }) {
     store: {
       ...ids,
       roles: Array.isArray(device.roles) ? device.roles : [],
-      ...(kind === 'room' ? { roomId } : { heatingCircuitId }),
+      ...(KINDS[kind].ownSource ? {} : { heatingCircuitId }),
+      ...(kind === 'room' ? { roomId } : {}),
       features,
       constraints,
       commandMetadata,
@@ -218,7 +232,29 @@ function roomEntries(source, rawResponse, { t, version }) {
   });
 }
 
-const ENTRIES = { circuit: circuitEntries, hotWater: hotWaterEntries, room: roomEntries };
+/**
+ * The home battery or the solar panels of a battery system: one device, when the system reports
+ * one of its `needed` values (a battery's level or power; any value of the solar panels).
+ * @param {'battery' | 'solarPanels'} kind
+ * @param {string[]} needed
+ * @returns {(source: { gateway: any, device: any }, rawResponse: { data: any[] }, options: EntryOptions) => any[]}
+ */
+function batterySystemEntries(kind, needed) {
+  return (source, rawResponse, { t, version }) => {
+    const connected = featureEntries(rawResponse?.data).filter((feature) => isConnected(feature)).map((feature) => feature.feature);
+    const context = trimmed(kind, { features: connected });
+    if (!capabilitiesFor(kind, context).some((name) => needed.includes(name))) return [];
+    return [entryOf(kind, source, context, { name: t(`pair.extra.${kind}.name`), version })];
+  };
+}
+
+const ENTRIES = {
+  circuit: circuitEntries,
+  hotWater: hotWaterEntries,
+  room: roomEntries,
+  battery: batterySystemEntries('battery', ['measure_battery', 'measure_power']),
+  solarPanels: batterySystemEntries('solarPanels', ['measure_power', 'meter_power']),
+};
 
 /**
  * The entries with unique names: a second one of the same name gets a number (two heating
@@ -252,7 +288,8 @@ function extraEntries(kind, source, rawResponse, options) {
 /**
  * The device list of a kind of extra device: the entries of every Viessmann device read. The
  * names are short; the model is added only when entries come from more than one heating device
- * (rooms never: they have one Smart Climate device), and names that still clash get a number.
+ * (never for rooms or a home battery, which are no heating device), and names that still clash get
+ * a number.
  * @param {ExtraKind} kind
  * @param {{ source: { gateway: any, device: any }, rawResponse: { data: any[] } }[]} reads
  * @param {EntryOptions} options
@@ -262,7 +299,7 @@ function deviceList(kind, reads, options) {
   const listed = reads
     .map((read) => ({ ...read, entries: extraEntries(kind, read.source, read.rawResponse, { ...options, withModel: false }) }))
     .filter(({ entries }) => entries.length > 0);
-  const entries = listed.length > 1 && kind !== 'room'
+  const entries = listed.length > 1 && !KINDS[kind].ownSource
     ? listed.flatMap(({ source, rawResponse }) => extraEntries(kind, source, rawResponse, { ...options, withModel: true }))
     : listed.flatMap((read) => read.entries);
   return withUniqueNames(entries);

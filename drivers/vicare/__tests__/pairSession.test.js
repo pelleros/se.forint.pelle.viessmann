@@ -129,6 +129,10 @@ describe('device names', () => {
     expect(() => checkInstallations({ data: [] }, t)).toThrow('pair.no_installations');
     expect(() => checkInstallations({ data: [{ gateways: [{ devices: [{ deviceType: 'tcu', modelId: 'E3_TCU19_x05' }] }] }] }, t))
       .toThrow('pair.no_heating_device {"types":"tcu E3_TCU19_x05"}');
+    // A home battery without a heating device: the message says where to add it
+    const battery = { deviceType: 'electricityStorage', modelId: 'E3_VitoCharge_06_Lag' };
+    expect(() => checkInstallations({ data: [{ gateways: [{ devices: [{ deviceType: 'tcu' }, battery] }] }] }, t)).toThrow('pair.only_battery');
+    expect(() => checkInstallations({ data: [{ gateways: [{ devices: [battery, { deviceType: 'heating' }] }] }] }, t)).not.toThrow();
     expect(() => checkInstallations({ data: [{ gateways: [{ devices: [{ deviceType: 'heating' }] }] }] }, t)).not.toThrow();
   });
 });

@@ -46,7 +46,7 @@
     },
     "extra_devices": {
       "title": "Appareils supplémentaires facultatifs",
-      "text": "En plus de ViCare, « Ajouter un appareil » propose ViCare – circuit de chauffage (complément), ViCare – eau chaude (complément) et ViCare – pièce Smart Climate (complément). Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, assistants vocaux comme Google Home ou Amazon Alexa), l'eau chaude pour les assistants vocaux, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble."
+      "text": "En plus de ViCare, « Ajouter un appareil » propose ViCare – circuit de chauffage (complément), ViCare – eau chaude (complément) et ViCare – pièce Smart Climate (complément). Ajoutez-les seulement si vous en avez besoin : un circuit de chauffage comme thermostat à part (autre zone, assistants vocaux comme Google Home ou Amazon Alexa), l'eau chaude pour les assistants vocaux, ou vos pièces ViCare Smart Climate (en lecture seule). Les circuits de chauffage et l'eau chaude utilisent les mises à jour de l'appareil ViCare et ne coûtent aucun appel API en plus ; les pièces sont lues toutes les 15 minutes, environ 96 appels par jour pour toutes les pièces ensemble. Si vous avez une batterie domestique Viessmann (Vitocharge), ajoutez-la avec ViCare – batterie domestique et ses panneaux solaires avec ViCare – panneaux solaires (en lecture seule). Sur la même passerelle, batterie et panneaux sont mis à jour en même temps que l'appareil ViCare, et alors les pièces aussi, sans appel en plus ; sinon, ils font leurs propres appels."
     },
     "health": {
       "title": "État",
@@ -81,6 +81,7 @@
     "client_not_owned": "Viessmann refuse l'accès : vous êtes connecté avec un compte auquel le Client ID n'appartient pas. Fermez cette fenêtre, déconnectez-vous de Viessmann dans le navigateur, puis ajoutez à nouveau l'appareil et connectez-vous avec le compte auquel le Client ID appartient.",
     "no_installations": "Aucun chauffage n'a été trouvé pour ce compte Viessmann. Vérifiez dans l'application ViCare que votre chauffage est configuré pour le compte avec lequel vous vous êtes connecté.",
     "no_heating_device": "Ce compte Viessmann n'a aucun appareil de chauffage que l'application peut ajouter (trouvé : __types__). Un rapport pour le développeur aide à en ajouter la prise en charge.",
+    "only_battery": "Ce compte Viessmann n'a aucun appareil de chauffage, mais il a une batterie domestique. Ajoutez-la avec ViCare – batterie domestique, et ses panneaux solaires avec ViCare – panneaux solaires.",
     "device_name": {
       "heat_pump": "Pompe à chaleur Viessmann",
       "boiler": "Chaudière Viessmann",
@@ -111,6 +112,7 @@
     "extra": {
       "next": "Suivant",
       "addon": "Ceci est un complément facultatif à l'appareil ViCare. Pour votre pompe à chaleur ou votre chaudière, y compris une pompe à chaleur pour l'eau chaude seule, choisissez ViCare.",
+      "counted_twice": "Votre batterie ou vos panneaux solaires sont déjà dans Homey par une autre app ? Alors ne les ajoutez pas ici en plus : Homey Energy les compterait deux fois.",
       "circuit_name": "Circuit de chauffage __circuit__",
       "circuit_name_model": "__model__ circuit de chauffage __circuit__",
       "hot_water_name": "Eau chaude",
@@ -131,8 +133,22 @@
       "room": {
         "title": "Pièces ViCare Smart Climate",
         "who": "Ajoutez-le pour chaque pièce ViCare Smart Climate que vous voulez voir dans Homey : température, humidité et consigne, en lecture seule (l'API gratuite de Viessmann ne peut pas modifier les pièces).",
-        "shared": "Il utilise la connexion Viessmann de l'app. Chez Viessmann, les pièces sont un appareil à part : elles sont lues toutes les 15 minutes, environ 96 appels API par jour pour toutes les pièces ensemble.",
+        "shared": "Il utilise la connexion Viessmann de l'app. Chez Viessmann, les pièces sont un appareil à part : elles sont lues toutes les 15 minutes, environ 96 appels API par jour pour toutes les pièces ensemble. Avec une batterie domestique Viessmann sur la même passerelle, elles sont mises à jour en même temps qu'elle, sans appel en plus.",
         "none": "Ce compte Viessmann n'a aucune pièce ViCare Smart Climate avec une température."
+      },
+      "battery": {
+        "name": "Batterie domestique",
+        "title": "Batterie domestique",
+        "who": "Ajoutez-la si vous avez une batterie domestique Viessmann (Vitocharge) et voulez la voir dans Homey et dans Homey Energy : son niveau, si elle se charge ou se décharge, sa puissance, et l'énergie chargée et déchargée. En lecture seule : Homey ne peut pas piloter la batterie.",
+        "shared": "Elle utilise la connexion Viessmann de l'app et fonctionne aussi sans l'appareil ViCare. Elle est mise à jour en même temps qu'un appareil ViCare sur la même passerelle et ne coûte alors aucun appel API en plus ; sinon, elle fait ses propres appels. Les panneaux solaires raccordés à la batterie sont un appareil à part : ViCare – panneaux solaires.",
+        "none": "Ce compte Viessmann n'a aucune batterie domestique que l'app peut ajouter."
+      },
+      "solarPanels": {
+        "name": "Panneaux solaires",
+        "title": "Panneaux solaires",
+        "who": "Ajoutez-les si vous avez des panneaux solaires raccordés à une batterie domestique Viessmann (Vitocharge) et voulez les voir dans Homey et dans Homey Energy : leur puissance actuelle et l'énergie produite.",
+        "shared": "Ils utilisent la connexion Viessmann de l'app et fonctionnent aussi sans l'appareil ViCare. Ils sont mis à jour en même temps qu'un appareil ViCare sur la même passerelle et ne coûtent alors aucun appel API en plus ; sinon, ils font leurs propres appels. La batterie est un appareil à part : ViCare – batterie domestique.",
+        "none": "Ce compte Viessmann n'a aucun panneau solaire que l'app peut ajouter. Ils sont trouvés par une batterie domestique Viessmann (Vitocharge)."
       }
     }
   },
@@ -140,6 +156,7 @@
     "repair": "Échec de l'authentification, ouvrez l'appareil et choisissez Réparer",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; l'app réessaie toutes les heures. Si cela persiste, contactez le support développeurs de Viessmann.",
     "gateway_offline": "La passerelle Viessmann est hors ligne. Vérifiez qu'elle est alimentée et connectée à Internet.",
+    "device_offline": "Viessmann signale que cet appareil est hors ligne. Vérifiez qu'il est alimenté et que l'app ViCare l'affiche comme connecté.",
     "client_not_owned": "Viessmann refuse l'accès : vous êtes connecté avec un compte auquel le Client ID n'appartient pas. Déconnectez-vous d'abord de Viessmann dans le navigateur, puis choisissez Réparer et connectez-vous avec le compte auquel le Client ID appartient.",
     "api_limit": "Limite de l'API Viessmann atteinte, les mises à jour reprennent à __time__.",
     "unreachable": "Homey ne parvient pas à joindre Viessmann. Vérifiez la connexion Internet et, le cas échéant, le filtre DNS ou le bloqueur de publicités de votre réseau.",
@@ -156,6 +173,7 @@
     "fault": "Le chauffage signale le défaut __codes__. La notice de votre chauffage explique le code.",
     "fault_notification": "__device__ : le chauffage signale le défaut __code__.",
     "frozen": "Viessmann n'a envoyé aucune nouvelle valeur depuis __time__. Redémarrer le module internet du chauffage aide généralement : débranchez la Vitoconnect pendant une minute, ou éteignez et rallumez le chauffage si le module est intégré.",
+    "frozen_battery": "Viessmann n'a envoyé aucune nouvelle valeur de la batterie domestique depuis __time__ ; ses valeurs actuelles ne sont donc pas affichées. Vérifiez dans l'application ViCare que le système est en ligne.",
     "write_not_applied": "Le chauffage n'a pas pris en compte la modification : __capability__ vaut __actual__ au lieu de __wanted__.",
     "write_not_applied_set_point": "Le chauffage n'a pas pris en compte la modification : la consigne « __capability__ » vaut __actual__ au lieu de __wanted__.",
     "restore_failed": "Une modification temporaire n'a pas pu être annulée : __capability__ vaut __actual__ au lieu de __wanted__.",

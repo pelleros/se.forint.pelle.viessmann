@@ -76,6 +76,17 @@ not read as the program itself.
 | COP total, heating, hot water (average): long-term averages the heat pump works out itself, which change slowly; a measure of its health over months, not something to control with | COP gesamt, Heizen, Warmwasser (Mittelwert) | COP totaal, verwarming, warm water (gemiddeld) | COP total, chauffage, eau chaude (moyenne) | COP totalt, värme, varmvatten (medel) | COP systemu, dla ogrzewania, dla cwu (średnia) |
 | SPF total, heating, hot water | JAZ gesamt, Heizen, Warmwasser | SPF totaal, verwarming, warm water | SPF total, chauffage, eau chaude | SPF totalt, värme, varmvatten | SPF, dla ogrzewania, dla cwu |
 
+## Home battery and solar panels
+
+| English | Where | de | nl | fr | sv | pl |
+| --- | --- | --- | --- | --- | --- | --- |
+| home battery | names, prose | Hausbatterie | thuisbatterij | batterie domestique | hembatteri | magazyn energii |
+| solar panels (electricity; not the solar collectors) | names, prose | Solarmodule | zonnepanelen | panneaux solaires | solpaneler | panele słoneczne |
+| Charged energy | tile | Geladene Energie | Geladen energie | Énergie chargée | Laddad energi | Energia ładowania |
+| Discharged energy | tile | Entladene Energie | Ontladen energie | Énergie déchargée | Urladdad energi | Energia rozładowania |
+
+The other values of both devices keep Homey's own titles.
+
 ## Homey
 
 | English | de | nl | fr | sv | pl |

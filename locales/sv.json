@@ -46,7 +46,7 @@
     },
     "extra_devices": {
       "title": "Valfria extra enheter",
-      "text": "Utöver ViCare finns under \"Lägg till enhet\" också ViCare – värmekrets (tillägg), ViCare – varmvatten (tillägg) och ViCare – Smart Climate-rum (tillägg). Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, röstassistenter som Google Home eller Amazon Alexa), varmvatten för röstassistenter, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans."
+      "text": "Utöver ViCare finns under \"Lägg till enhet\" också ViCare – värmekrets (tillägg), ViCare – varmvatten (tillägg) och ViCare – Smart Climate-rum (tillägg). Lägg bara till dem om du behöver dem: en värmekrets som egen termostat (annan zon, röstassistenter som Google Home eller Amazon Alexa), varmvatten för röstassistenter, eller dina ViCare Smart Climate-rum (bara läsning). Värmekretsar och varmvatten använder ViCare-enhetens uppdateringar och kostar inga extra API-anrop; rummen läses var 15:e minut, ungefär 96 anrop om dagen för alla rum tillsammans. Har du ett hembatteri från Viessmann (Vitocharge) lägger du till det med ViCare – hembatteri och dess solpaneler med ViCare – solpaneler (båda bara läsning). På samma gateway uppdateras de tillsammans med ViCare-enheten, och då också rummen, utan extra anrop; annars gör de egna anrop."
     },
     "health": {
       "title": "Status",
@@ -81,6 +81,7 @@
     "client_not_owned": "Viessmann nekar åtkomst: du är inloggad med ett konto som inte äger Client ID:t. Stäng det här fönstret, logga ut från Viessmann i webbläsaren, lägg sedan till enheten igen och logga in med kontot som äger Client ID:t.",
     "no_installations": "Inget värmesystem hittades för det här Viessmann-kontot. Kontrollera i ViCare-appen att ditt värmesystem är inställt för kontot du loggade in med.",
     "no_heating_device": "Det här Viessmann-kontot har ingen värmeenhet som appen kan lägga till (hittade: __types__). En rapport till utvecklaren hjälper till att lägga till stöd för den.",
+    "only_battery": "Det här Viessmann-kontot har ingen värmeenhet, men det har ett hembatteri. Lägg till det med ViCare – hembatteri, och dess solpaneler med ViCare – solpaneler.",
     "device_name": {
       "heat_pump": "Viessmann värmepump",
       "boiler": "Viessmann panna",
@@ -111,6 +112,7 @@
     "extra": {
       "next": "Nästa",
       "addon": "Det här är ett valfritt tillägg till ViCare-enheten. För din värmepump eller panna, även en värmepump för bara varmvatten, väljer du ViCare.",
+      "counted_twice": "Har du redan batteriet eller solpanelerna i Homey genom en annan app? Lägg då inte till dem här också: Homey Energy skulle räkna dem två gånger.",
       "circuit_name": "Värmekrets __circuit__",
       "circuit_name_model": "__model__ värmekrets __circuit__",
       "hot_water_name": "Varmvatten",
@@ -131,8 +133,22 @@
       "room": {
         "title": "ViCare Smart Climate-rum",
         "who": "Lägg till den här för varje ViCare Smart Climate-rum du vill se i Homey: temperatur, luftfuktighet och börvärde, bara läsning (Viessmanns kostnadsfria API kan inte ändra rum).",
-        "shared": "Den använder appens Viessmann-inloggning. Rummen är en egen enhet hos Viessmann: de läses var 15:e minut, ungefär 96 API-anrop om dagen för alla rum tillsammans.",
+        "shared": "Den använder appens Viessmann-inloggning. Rummen är en egen enhet hos Viessmann: de läses var 15:e minut, ungefär 96 API-anrop om dagen för alla rum tillsammans. Med ett hembatteri från Viessmann på samma gateway uppdateras de tillsammans med det, utan extra anrop.",
         "none": "Det här Viessmann-kontot har inget ViCare Smart Climate-rum med temperatur."
+      },
+      "battery": {
+        "name": "Hembatteri",
+        "title": "Hembatteri",
+        "who": "Lägg till den här om du har ett hembatteri från Viessmann (Vitocharge) och vill se det i Homey och i Homey Energy: laddningsnivå, om det laddas eller laddas ur, effekt samt laddad och urladdad energi. Bara läsning: Homey kan inte styra batteriet.",
+        "shared": "Den använder appens Viessmann-inloggning och fungerar också utan ViCare-enheten. Den uppdateras tillsammans med en ViCare-enhet på samma gateway och kostar då inga extra API-anrop; annars gör den egna anrop. Solpaneler som är anslutna till batteriet är en egen enhet: ViCare – solpaneler.",
+        "none": "Det här Viessmann-kontot har inget hembatteri som appen kan lägga till."
+      },
+      "solarPanels": {
+        "name": "Solpaneler",
+        "title": "Solpaneler",
+        "who": "Lägg till den här om du har solpaneler anslutna till ett hembatteri från Viessmann (Vitocharge) och vill se dem i Homey och i Homey Energy: effekten just nu och energin de har producerat.",
+        "shared": "Den använder appens Viessmann-inloggning och fungerar också utan ViCare-enheten. Den uppdateras tillsammans med en ViCare-enhet på samma gateway och kostar då inga extra API-anrop; annars gör den egna anrop. Batteriet är en egen enhet: ViCare – hembatteri.",
+        "none": "Det här Viessmann-kontot har inga solpaneler som appen kan lägga till. De hittas genom ett hembatteri från Viessmann (Vitocharge)."
       }
     }
   },
@@ -140,6 +156,7 @@
     "repair": "Inloggningen misslyckades, öppna enheten och välj Reparera",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
+    "device_offline": "Viessmann uppger att den här enheten är offline. Kontrollera att den har ström och att ViCare-appen visar den som ansluten.",
     "client_not_owned": "Viessmann nekar åtkomst: du är inloggad med ett konto som inte äger Client ID:t. Logga först ut från Viessmann i webbläsaren, välj sedan Reparera och logga in med kontot som äger Client ID:t.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",
     "unreachable": "Homey når inte Viessmann. Kontrollera internetanslutningen och eventuella DNS-filter eller annonsblockerare i ditt nätverk.",
@@ -156,6 +173,7 @@
     "fault": "Värmesystemet rapporterar felet __codes__. Värmesystemets manual förklarar koden.",
     "fault_notification": "__device__: värmesystemet rapporterar felet __code__.",
     "frozen": "Viessmann har inte skickat några nya värden sedan __time__. Det brukar hjälpa att starta om värmesystemets internetmodul: dra ur Vitoconnect en minut, eller stäng av och slå på värmesystemet om modulen är inbyggd.",
+    "frozen_battery": "Viessmann har inte skickat några nya värden från hembatteriet sedan __time__, så dess aktuella värden visas inte. Kontrollera i ViCare-appen att systemet är online.",
     "write_not_applied": "Värmesystemet tog inte emot ändringen: __capability__ är __actual__ i stället för __wanted__.",
     "write_not_applied_set_point": "Värmesystemet tog inte emot ändringen: börvärdet ”__capability__” är __actual__ i stället för __wanted__.",
     "restore_failed": "En tillfällig ändring kunde inte återställas: __capability__ är __actual__ i stället för __wanted__.",

@@ -24,9 +24,10 @@
 
 'use strict';
 
-// An extra device (heating circuit, hot water, room; see extraProfiles.js) on Homey. It has no
-// poller of its own: it shares the poll of its Viessmann device with the ViCare device
-// (driver.js → follow), and gets its values from the same response. Writes go through the same
+// An extra device (heating circuit, hot water, room, home battery, solar panels; see
+// extraProfiles.js) on Homey. It has no poller of its own: it shares the poll of its Viessmann
+// device with the ViCare device (driver.js → follow), and gets its values from the same response.
+// Writes go through the same
 // path as the ViCare device's (capabilityWrites.js, commands.js), so the account's write
 // allowance, the command checks and the check that a write took apply alike. A value that
 // equals the current one is not sent (a Matter bridge or voice assistant repeating it). A value
@@ -44,7 +45,7 @@ const { warnWhenOverPlan } = require('./deviceSettings');
 const { markSeen, setAvailabilitySafely } = require('./featureUpdates');
 const { DeviceMonitor } = require('./deviceMonitor');
 const { effectiveRoles, inferRoles } = require('./roles');
-const { pollingKey, ROOM_POLL_INTERVAL } = require('./pollPlan');
+const { pollingKey } = require('./pollPlan');
 const { sameValue } = require('./writeChecks');
 const { isEcho, shownIsCurrent } = require('./echoGuard');
 const { loggedWrite, logUnchanged } = require('./writeLog');
@@ -66,9 +67,26 @@ const JOIN_RETRY_MAX = 30 * 1000;
 /**
  * What an extra device does with a poll beyond its values: only checking that its writes took,
  * not while the values are frozen (told from the whole poll, as on the ViCare device). Faults,
- * values that stopped updating and computed values are shown by the ViCare device.
+ * values that stopped updating and computed values are shown by the ViCare device; a kind with a
+ * sign of life of its own (the home battery, extraProfiles.js → lifeSigns) says itself that its
+ * values stopped updating.
  */
 class ExtraDeviceMonitor extends DeviceMonitor {
+
+  // Only the home battery and its solar panels say so themselves
+  get frozenText() {
+    return 'status.frozen_battery';
+  }
+
+  /**
+   * Whether the values of a kind with a sign of life are frozen, before a poll's values are shown.
+   * @param {{ data: any[] } | null} signs from extraProfiles.js → lifeSigns; null says nothing
+   * @returns {boolean}
+   */
+  checkLifeSigns(signs) {
+    this.problem.frozenSince = signs ? this.frozen.update(signs, Date.now()) : null;
+    return this.problem.frozenSince !== null;
+  }
 
   /**
    * @param {any} response the device's part of the response
@@ -78,7 +96,7 @@ class ExtraDeviceMonitor extends DeviceMonitor {
     const now = Date.now();
     this.health.lastUpdateAt = now;
     const data = Array.isArray(polled?.data) ? polled.data : response.data;
-    const frozen = this.frozen.update({ data }, now) !== null;
+    const frozen = profiles.KINDS[this.device.kind].lifeSign ? this.problem.frozenSince !== null : this.frozen.update({ data }, now) !== null;
     await this.safely('write checks', async () => {
       await this.checkWrites(response, now, { frozen });
       await this.applyProblem();
@@ -110,7 +128,7 @@ class ExtraDeviceMonitor extends DeviceMonitor {
 
 class ExtraDevice extends OAuth2Device {
 
-  // 'circuit', 'hotWater' or 'room' (extraProfiles.js)
+  // 'circuit', 'hotWater', 'room', 'battery' or 'solarPanels' (extraProfiles.js)
   static KIND = undefined;
 
   /** @type {string[]} capabilities with a listener */
@@ -121,6 +139,9 @@ class ExtraDevice extends OAuth2Device {
 
   /** @type {Set<string>} capabilities whose options were set again after Homey refused a value */
   _optionsRetried = new Set();
+
+  /** @type {Set<string>} names in the responses the app does not know, logged once each */
+  _unknownLogged = new Set();
 
   /** @type {boolean} the device keeps the history of its temperatures (decideOwnHistory) */
   _ownHistory = false;
@@ -163,8 +184,10 @@ class ExtraDevice extends OAuth2Device {
 
     // As stored until the device has joined the poll and knows the ViCare devices
     // (settleOwnHistory)
-    this._ownHistory = this.kind === 'room' || this.getStoreValue('ownHistory') === true;
-    this._historyDecided = false;
+    const { history } = profiles.KINDS[this.kind];
+    this._ownHistory = history === 'own' || this.getStoreValue('ownHistory') === true;
+    // Nothing to decide without temperatures
+    this._historyDecided = history === undefined;
     // Every start sets the options again, as the ViCare device does: a capability added while the
     // app ran may not have taken them
     await this.setUpCapabilities({ always: true });
@@ -268,8 +291,9 @@ class ExtraDevice extends OAuth2Device {
     Adds the capabilities the stored features give (never removes one) and sets their options: a
     new capability before it is added too, as on the ViCare device (with Homey's own options a set
     point would be held to 4–35 °C), and every capability on `always` (each start), when Homey
-    gives no options for it, or when they differ. Every step that fails is logged with its
-    capability; one never stops the others.
+    gives no options for it, or when they differ. A value with Homey's own options (the home
+    battery's) gets none. Every step that fails is logged with its capability; one never stops the
+    others.
   */
   async setUpCapabilities({ always = false } = {}) {
     const context = this.extraContext();
@@ -278,7 +302,7 @@ class ExtraDevice extends OAuth2Device {
       const added = !this.hasCapability(name);
       if (added) {
         try {
-          await this.setCapabilityOptions(name, options[name]);
+          if (options[name]) await this.setCapabilityOptions(name, options[name]);
         } catch (error) {
           this.log(`[options] ${name}: options before adding not taken:`, error instanceof Error ? error.message : error);
         }
@@ -290,6 +314,7 @@ class ExtraDevice extends OAuth2Device {
           continue;
         }
       }
+      if (!options[name]) continue;
       const current = capabilityOptionsOf(this, name);
       if (added || always || !current || JSON.stringify(current) !== JSON.stringify(options[name])) await this.applyOptions(name, options[name]);
     }
@@ -406,24 +431,54 @@ class ExtraDevice extends OAuth2Device {
     return profiles.pollPaths(this.kind, this.extraContext());
   }
 
-  // Rooms are read slowly; heating circuits and hot water follow the automatic interval
+  // Rooms and the home battery have an interval of their own; heating circuits and hot water follow
+  // the automatic one
   pollInterval() {
-    return this.kind === 'room' ? ROOM_POLL_INTERVAL : undefined;
+    return profiles.KINDS[this.kind].pollInterval;
   }
 
   // The request when this device polls for its Viessmann device (no ViCare device for it)
   async getFeatures({ useFilter = false, extraPaths = [] } = {}) {
-    const paths = extraPaths.length > 0 ? extraPaths : this.pollPaths();
     return this.oAuth2Client.getFeatures({
       installationId: this._installationId,
       gatewaySerial: this._gatewaySerial,
       deviceId: this._deviceId,
-      filter: useFilter ? [...new Set(paths)].join(',') : undefined,
+      filter: useFilter ? this.featureFilter(extraPaths) : undefined,
     });
+  }
+
+  // What that request asks for: the paths of every extra device that shares the poll
+  featureFilter(extraPaths = []) {
+    const paths = extraPaths.length > 0 ? extraPaths : this.pollPaths();
+    return [...new Set(paths)].join(',');
+  }
+
+  /**
+   * The features of every device on this device's gateway, or only the names in `filter`
+   * (gatewayReader.js).
+   * @param {{ filter?: string }} [request]
+   */
+  async getGatewayFeatures({ filter } = {}) {
+    return this.oAuth2Client.getGatewayFeatures({
+      installationId: this._installationId, gatewaySerial: this._gatewaySerial, filter,
+    });
+  }
+
+  // Whether every followed device on the gateway is read with one request because of this device
+  // (gatewayReader.js)
+  sharesGatewayRead() {
+    return profiles.KINDS[this.kind].gatewayRead === true;
   }
 
   recordPollError(error) {
     this.getMonitor().onPollError(error);
+  }
+
+  // While failed polls make the device unavailable, what it does now is unknown (the home battery's
+  // power), so that Homey Energy does not go on counting the last figure; as on the ViCare device
+  async clearPower() {
+    if (this._uninitialized) return;
+    for (const name of profiles.emptiedWhen(this.kind, this.extraContext(), 'unavailable')) await this.showValue(name, null);
   }
 
   getMonitor() {
@@ -454,13 +509,15 @@ class ExtraDevice extends OAuth2Device {
       await this.followCommandOptions();
       recordFeatures(this, response);
       await this.addNewPaths(response);
+      this.logUnknownNames(response);
 
-      const readings = this.kind === 'room' ? new Map() : this.readCapabilityValues(response);
+      const frozen = this.getMonitor().checkLifeSigns(profiles.lifeSigns(this.kind, this.extraContext(), rawResponse));
+      const readings = profiles.KINDS[this.kind].ownSource ? new Map() : this.readCapabilityValues(response);
       for (const [name, reading] of readings) {
         if (reading.value !== undefined) this._readings.set(name, reading);
         else if (reading.gone) this._readings.delete(name);
       }
-      for (const [name, { value, gone }] of profiles.valuesFor(this.kind, this.extraContext(), response, readings)) {
+      for (const [name, { value, gone }] of profiles.valuesFor(this.kind, this.extraContext(), response, readings, { frozen })) {
         if (!this.hasCapability(name)) continue;
         if (value !== undefined) await this.showValue(name, value);
         else if (gone && this.getCapabilityValue(name) !== null) await this.showValue(name, null);
@@ -489,6 +546,15 @@ class ExtraDevice extends OAuth2Device {
     await this.setStoreValue('commandMetadata', this._commands);
     await this.setUpCapabilities();
     this.registerListeners();
+  }
+
+  // A name the app does not know (a state of the home battery): logged the first time this run
+  logUnknownNames(response) {
+    for (const [name, unknown] of profiles.unknownNames(this.kind, this.extraContext(), response)) {
+      if (this._unknownLogged.has(unknown)) continue;
+      this._unknownLogged.add(unknown);
+      this.log(`Unknown value for ${name}: ${unknown}`);
+    }
   }
 
   // Heat switches hot water back to the mode it had before it was switched off

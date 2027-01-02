@@ -46,7 +46,7 @@
     },
     "extra_devices": {
       "title": "Optionale Zusatzgeräte",
-      "text": "Neben ViCare bietet „Gerät hinzufügen“ ViCare – Heizkreis (Zusatz), ViCare – Warmwasser (Zusatz) und ViCare – Smart Climate Raum (Zusatz). Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Sprachassistenten wie Google Home oder Amazon Alexa), Warmwasser für Sprachassistenten, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen."
+      "text": "Neben ViCare bietet „Gerät hinzufügen“ ViCare – Heizkreis (Zusatz), ViCare – Warmwasser (Zusatz) und ViCare – Smart Climate Raum (Zusatz). Füge sie nur hinzu, wenn du sie brauchst: einen Heizkreis als eigenes Thermostat (andere Zone, Sprachassistenten wie Google Home oder Amazon Alexa), Warmwasser für Sprachassistenten, oder deine ViCare Smart Climate Räume (nur lesend). Heizkreise und Warmwasser nutzen die Aktualisierungen des ViCare-Geräts und kosten keine zusätzlichen API-Aufrufe; Räume werden alle 15 Minuten gelesen, etwa 96 Aufrufe pro Tag für alle Räume zusammen. Wenn du eine Viessmann-Hausbatterie (Vitocharge) hast, füge sie mit ViCare – Hausbatterie hinzu und ihre Solarmodule mit ViCare – Solarmodule (beide nur lesend). Am selben Gateway werden sie zusammen mit dem ViCare-Gerät aktualisiert, und dann auch die Räume, ohne zusätzliche Aufrufe; sonst machen sie eigene Aufrufe."
     },
     "health": {
       "title": "Status",
@@ -81,6 +81,7 @@
     "client_not_owned": "Viessmann verweigert den Zugriff: Du bist mit einem Konto angemeldet, dem die Client ID nicht gehört. Schließe dieses Fenster, melde dich im Browser bei Viessmann ab, füge das Gerät dann erneut hinzu und melde dich mit dem Konto an, dem die Client ID gehört.",
     "no_installations": "Für dieses Viessmann-Konto wurde keine Heizung gefunden. Prüfe in der ViCare-App, dass deine Heizung für das Konto eingerichtet ist, mit dem du dich angemeldet hast.",
     "no_heating_device": "Dieses Viessmann-Konto hat kein Heizgerät, das die App hinzufügen kann (gefunden: __types__). Ein Bericht für den Entwickler hilft, Unterstützung dafür hinzuzufügen.",
+    "only_battery": "Dieses Viessmann-Konto hat kein Heizgerät, aber eine Hausbatterie. Füge sie mit ViCare – Hausbatterie hinzu und ihre Solarmodule mit ViCare – Solarmodule.",
     "device_name": {
       "heat_pump": "Viessmann Wärmepumpe",
       "boiler": "Viessmann Heizkessel",
@@ -111,6 +112,7 @@
     "extra": {
       "next": "Weiter",
       "addon": "Dies ist eine optionale Ergänzung zum ViCare-Gerät. Für deine Wärmepumpe oder deinen Kessel, auch eine reine Warmwasser-Wärmepumpe, wähle ViCare.",
+      "counted_twice": "Hast du deine Batterie oder deine Solarmodule schon über eine andere App in Homey? Dann füge sie hier nicht auch noch hinzu: Homey Energy würde sie doppelt zählen.",
       "circuit_name": "Heizkreis __circuit__",
       "circuit_name_model": "__model__ Heizkreis __circuit__",
       "hot_water_name": "Warmwasser",
@@ -131,8 +133,22 @@
       "room": {
         "title": "ViCare Smart Climate Räume",
         "who": "Füge dies für jeden ViCare Smart Climate Raum hinzu, den du in Homey sehen möchtest: Temperatur, Luftfeuchtigkeit und Sollwert, nur lesend (die kostenlose API von Viessmann kann Räume nicht ändern).",
-        "shared": "Es nutzt die Viessmann-Anmeldung der App. Bei Viessmann sind die Räume ein eigenes Gerät: Sie werden alle 15 Minuten gelesen, etwa 96 API-Aufrufe pro Tag für alle Räume zusammen.",
+        "shared": "Es nutzt die Viessmann-Anmeldung der App. Bei Viessmann sind die Räume ein eigenes Gerät: Sie werden alle 15 Minuten gelesen, etwa 96 API-Aufrufe pro Tag für alle Räume zusammen. Mit einer Viessmann-Hausbatterie am selben Gateway werden sie zusammen mit ihr aktualisiert, ohne zusätzliche Aufrufe.",
         "none": "Dieses Viessmann-Konto hat keinen ViCare Smart Climate Raum mit Temperatur."
+      },
+      "battery": {
+        "name": "Hausbatterie",
+        "title": "Hausbatterie",
+        "who": "Füge dies hinzu, wenn du eine Viessmann-Hausbatterie (Vitocharge) hast und sie in Homey und in Homey Energy sehen möchtest: Ladestand, ob sie lädt oder entlädt, Leistung sowie geladene und entladene Energie. Nur lesend: Homey kann die Batterie nicht steuern.",
+        "shared": "Es nutzt die Viessmann-Anmeldung der App und funktioniert auch ohne das ViCare-Gerät. Es wird zusammen mit einem ViCare-Gerät am selben Gateway aktualisiert und kostet dann keine zusätzlichen API-Aufrufe; sonst macht es eigene Aufrufe. An die Batterie angeschlossene Solarmodule sind ein eigenes Gerät: ViCare – Solarmodule.",
+        "none": "Dieses Viessmann-Konto hat keine Hausbatterie, die die App hinzufügen kann."
+      },
+      "solarPanels": {
+        "name": "Solarmodule",
+        "title": "Solarmodule",
+        "who": "Füge dies hinzu, wenn du Solarmodule an einer Viessmann-Hausbatterie (Vitocharge) hast und sie in Homey und in Homey Energy sehen möchtest: die Leistung jetzt und die erzeugte Energie.",
+        "shared": "Es nutzt die Viessmann-Anmeldung der App und funktioniert auch ohne das ViCare-Gerät. Es wird zusammen mit einem ViCare-Gerät am selben Gateway aktualisiert und kostet dann keine zusätzlichen API-Aufrufe; sonst macht es eigene Aufrufe. Die Batterie ist ein eigenes Gerät: ViCare – Hausbatterie.",
+        "none": "Dieses Viessmann-Konto hat keine Solarmodule, die die App hinzufügen kann. Sie werden über eine Viessmann-Hausbatterie (Vitocharge) gefunden."
       }
     }
   },
@@ -140,6 +156,7 @@
     "repair": "Anmeldung fehlgeschlagen, öffne das Gerät und wähle Reparieren",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; die App versucht es jede Stunde erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
     "gateway_offline": "Das Viessmann-Gateway ist offline. Prüfe, ob es Strom und eine Internetverbindung hat.",
+    "device_offline": "Viessmann meldet, dass dieses Gerät offline ist. Prüfe, ob es Strom hat und ob die ViCare-App es als verbunden anzeigt.",
     "client_not_owned": "Viessmann verweigert den Zugriff: Du bist mit einem Konto angemeldet, dem die Client ID nicht gehört. Melde dich zuerst im Browser bei Viessmann ab, wähle dann Reparieren und melde dich mit dem Konto an, dem die Client ID gehört.",
     "api_limit": "Limit der Viessmann-API erreicht, ab __time__ Uhr wird wieder aktualisiert.",
     "unreachable": "Homey kann Viessmann nicht erreichen. Prüfe die Internetverbindung und, falls vorhanden, den DNS-Filter oder Werbeblocker in deinem Netzwerk.",
@@ -156,6 +173,7 @@
     "fault": "Die Heizung meldet die Störung __codes__. Die Anleitung deiner Heizung erklärt den Code.",
     "fault_notification": "__device__: Die Heizung meldet die Störung __code__.",
     "frozen": "Viessmann hat seit __time__ keine neuen Werte gesendet. Meist hilft ein Neustart des Internetmoduls der Heizung: Zieh den Stecker der Vitoconnect für eine Minute, oder schalte die Heizung aus und wieder ein, wenn das Modul eingebaut ist.",
+    "frozen_battery": "Viessmann hat seit __time__ keine neuen Werte der Hausbatterie gesendet, deshalb werden ihre aktuellen Werte nicht angezeigt. Prüfe in der ViCare-App, ob das System online ist.",
     "write_not_applied": "Die Heizung hat die Änderung nicht übernommen: __capability__ ist __actual__ statt __wanted__.",
     "write_not_applied_set_point": "Die Heizung hat die Änderung nicht übernommen: Der Sollwert „__capability__“ ist __actual__ statt __wanted__.",
     "restore_failed": "Eine vorübergehende Änderung konnte nicht zurückgenommen werden: __capability__ ist __actual__ statt __wanted__.",

@@ -53,7 +53,7 @@ module.exports = {
     // The ViCare devices, and the extra devices that make calls of their own (rooms, or heating
     // circuits and hot water without a ViCare device); the others share a ViCare device's updates
     const polled = [
-      ...driver.getDevices().map((device) => ({ device, interval: driver._calculatePollInterval(device) })),
+      ...driver.getDevices().map((device) => ({ device, interval: driver.updateInterval(device) })),
       ...(driver.sharedPollDevices?.() || []),
     ];
     const devices = polled.map(({ device }) => device);

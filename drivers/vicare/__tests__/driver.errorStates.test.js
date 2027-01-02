@@ -34,6 +34,7 @@ const PACKAGE_NOT_PAID = "Viessmann is refusing access to this account's data. "
 const PACKAGE_NOT_PAID_PAIRING = "Viessmann is refusing access to this account's data. "
   + "This is often a temporary problem at Viessmann; try again later. If it lasts, contact Viessmann's developer support.";
 const GATEWAY_OFFLINE = 'The Viessmann gateway is offline. Check that it has power and an internet connection.';
+const DEVICE_OFFLINE = 'Viessmann reports that this device is offline. Check that it has power and that the ViCare app shows it as connected.';
 const CLIENT_NOT_OWNED = 'Viessmann refuses access: you are logged in with an account that does not own the Client ID. '
   + 'First log out of Viessmann in the browser, then choose Repair and log in with the account that owns the Client ID.';
 const CLIENT_NOT_OWNED_PAIRING = 'Viessmann refuses access: you are logged in with an account that does not own the Client ID. '
@@ -50,6 +51,9 @@ const rateLimited = (retryAfter) => apiError({
 });
 const gatewayOffline = () => apiError({
   status: 400, body: { errorType: 'DEVICE_COMMUNICATION_ERROR', extendedPayload: { reason: 'GATEWAY_OFFLINE' } },
+});
+const deviceOffline = () => apiError({
+  status: 400, body: { errorType: 'DEVICE_COMMUNICATION_ERROR', extendedPayload: { reason: 'DEVICE_OFFLINE' } },
 });
 const clientNotOwned = () => apiError({ status: 403, body: clientNotOwnedBody() });
 
@@ -255,6 +259,47 @@ describe('polling: the gateway is offline', () => {
     await nextPoll();
     expect(device.getAvailable()).toBe(true);
     expect(device.onFeaturesUpdated).toHaveBeenCalled();
+  });
+});
+
+describe('polling: one device is offline', () => {
+  test('the third failed poll says so on every device of it; the log keeps the technical text', async () => {
+    const driver = createDriver();
+    const [device, follower] = [createPolledDevice(), createFollower()];
+    device.getFeatures.mockRejectedValue(deviceOffline());
+    driver._pollTarget(DEVICE_KEY).followers.add(follower);
+
+    const nextPoll = await startPolling(driver, device);
+    await nextPoll();
+    for (const shown of [device, follower]) expect(shown.setUnavailable).not.toHaveBeenCalled();
+    await nextPoll();
+    for (const shown of [device, follower]) expect(shown.setUnavailable.mock.calls).toEqual([[DEVICE_OFFLINE]]);
+    const logged = driver.error.mock.calls.filter(([text]) => /^Error polling device/.test(text)).map(([, error]) => error.message);
+    expect(logged).toHaveLength(3);
+    for (const message of logged) expect(message).toContain('DEVICE_COMMUNICATION_ERROR (DEVICE_OFFLINE)');
+    expect(follower.recordPollError.mock.calls.at(-1)[0].message).toBe(logged[0]);
+
+    device.getFeatures.mockResolvedValue({ data: [] });
+    await nextPoll();
+    expect(device.getAvailable()).toBe(true);
+  });
+
+  test('it waits between polls as after any other error', async () => {
+    const waits = [];
+    for (const error of [deviceOffline(), apiError({ status: 400 })]) {
+      const driver = createDriver();
+      const device = createPolledDevice();
+      device.getFeatures.mockRejectedValue(error);
+      const nextPoll = await startPolling(driver, device);
+      const delays = [lastDelay(driver)];
+      for (let poll = 0; poll < 6; poll++) {
+        await nextPoll();
+        delays.push(lastDelay(driver));
+      }
+      waits.push(delays);
+    }
+    expect(waits[0]).toEqual(waits[1]);
+    expect(waits[0].at(-1)).toBe(30 * MINUTE);
   });
 });
 
@@ -546,6 +591,17 @@ describe('adding a device', () => {
     const error = await driver.onPairListDevices({ oAuth2Client }).catch((caught) => caught);
 
     expect(error.message).toBe(GATEWAY_OFFLINE);
+  });
+
+  // Viessmann's answer says more than the installation list, which reports the device offline too
+  test.each(['nothing', 'the device'])('a device that is offline is explained, with %s offline in the installation list', async (where) => {
+    const driver = createDriver();
+    const oAuth2Client = client({ ...(where === 'the device' ? { installations: offline('device') } : {}), features: () => Promise.reject(deviceOffline()) });
+
+    const error = await driver.onPairListDevices({ oAuth2Client }).catch((caught) => caught);
+
+    expect(error.message).toBe(DEVICE_OFFLINE);
+    expect(error.cause.message).toContain('DEVICE_OFFLINE');
   });
 
   test('an offline status alone does not stop pairing when the features can be read', async () => {

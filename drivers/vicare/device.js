@@ -348,22 +348,27 @@ module.exports = class ViessmannDevice extends OAuth2Device {
 
   /* The Viessmann API */
 
-  async getGatewayFeatures() {
+  // The features of every device on this device's gateway, or only the names in `filter`
+  // (gatewayReader.js)
+  async getGatewayFeatures({ filter } = {}) {
     return this.oAuth2Client.getGatewayFeatures({
-      installationId: this._installationId,
-      gatewaySerial: this._gatewaySerial,
-      deviceId: this._deviceId,
+      installationId: this._installationId, gatewaySerial: this._gatewaySerial, filter,
     });
   }
 
-  // All features, or (`useFilter`) only the paths the app polls, on the device's heating circuit,
-  // and the `extraPaths` of the extra devices that share the poll (driver.js)
+  // What a regular poll asks for: the paths the app polls, on the device's heating circuit, and the
+  // `extraPaths` of the extra devices that share the poll
+  featureFilter(extraPaths = []) {
+    return pollFilter(this._heatingCircuitId, extraPaths);
+  }
+
+  // All features, or (`useFilter`) only what a regular poll asks for (driver.js)
   async getFeatures({ useFilter = false, extraPaths = [] } = {}) {
     return this.oAuth2Client.getFeatures({
       installationId: this._installationId,
       gatewaySerial: this._gatewaySerial,
       deviceId: this._deviceId,
-      filter: useFilter ? pollFilter(this._heatingCircuitId, extraPaths) : undefined,
+      filter: useFilter ? this.featureFilter(extraPaths) : undefined,
     });
   }
 

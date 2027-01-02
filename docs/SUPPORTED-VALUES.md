@@ -14,69 +14,53 @@ The COP values are long-term averages the heat pump works out itself and change 
 
 | Model | Values | Flow cards | Optional extra devices |
 | --- | ---: | ---: | --- |
-| [Vitocal 111-S](#vitocal-111-s) | 39 | 52 | 1 heating circuit, hot water |
-| [Vitocal 151-A](#vitocal-151-a) | 40 | 51 | 1 heating circuit, hot water |
-| [Vitocal 200](#vitocal-200) | 38 | 50 | 1 heating circuit, hot water |
-| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 15 | 16 | – |
-| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 39 | 56 | 1 heating circuit, hot water |
-| [Vitocal 200-S](#vitocal-200-s) | 36 | 50 | 1 heating circuit, hot water |
-| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 35 | 39 | 2 heating circuits |
-| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 40 | 51 | 1 heating circuit, hot water |
-| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 38 | 52 | 1 heating circuit, hot water |
-| [Vitocal 222](#vitocal-222) | 42 | 51 | 1 heating circuit, hot water |
-| [Vitocal 222 (second system)](#vitocal-222-second-system) | 37 | 50 | 1 heating circuit, hot water |
-| [Vitocal 222-S](#vitocal-222-s) | 49 | 56 | 1 heating circuit, hot water |
-| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 38 | 50 | 1 heating circuit, hot water |
-| [Vitocal 250-A](#vitocal-250-a) | 52 | 59 | 1 heating circuit, hot water |
-| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 52 | 56 | 2 heating circuits, hot water |
-| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 53 | 59 | 2 heating circuits, hot water |
-| [Vitocal 252](#vitocal-252) | 42 | 53 | 1 heating circuit, hot water |
-| [Vitocal 252-A](#vitocal-252-a) | 50 | 56 | 1 heating circuit, hot water |
-| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 32 | 32 | hot water |
-| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 44 | 53 | 1 heating circuit, hot water |
-| [Vitocal 333-G](#vitocal-333-g) | 38 | 52 | 1 heating circuit, hot water |
-| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 44 | 51 | 2 heating circuits, hot water |
-| [Vitocaldens 222-F](#vitocaldens-222-f) | 43 | 51 | 1 heating circuit, hot water |
-| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 29 | 40 | 1 heating circuit |
-| [Boiler with solar thermal](#boiler-with-solar-thermal) | 46 | 48 | 1 heating circuit, hot water |
-| [Vitodens 050-W](#vitodens-050-w) | 25 | 33 | 1 heating circuit, hot water |
-| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 25 | 33 | 1 heating circuit, hot water |
-| [Vitodens 100-NA](#vitodens-100-na) | 31 | 25 | hot water |
-| [Vitodens 100-W](#vitodens-100-w) | 26 | 35 | 1 heating circuit, hot water |
-| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 24 | 29 | 1 heating circuit, hot water |
-| [Vitodens 111-W](#vitodens-111-w) | 24 | 27 | 1 heating circuit, hot water |
-| [Vitodens 200 (2016)](#vitodens-200-2016) | 43 | 50 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3)](#vitodens-200-e3) | 46 | 54 | 1 heating circuit, hot water |
-| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 47 | 52 | 1 heating circuit, hot water |
-| [Vitodens 200-W](#vitodens-200-w) | 44 | 52 | 1 heating circuit, hot water |
-| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 40 | 48 | 2 heating circuits, hot water |
-| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 31 | 45 | 1 heating circuit, hot water |
-| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 48 | 55 | 1 heating circuit, hot water |
-| [Vitodens 222-W](#vitodens-222-w) | 44 | 52 | 1 heating circuit, hot water |
-| [Vitodens 300-W](#vitodens-300-w) | 39 | 45 | 2 heating circuits, hot water |
-| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 48 | 57 | 2 heating circuits, hot water |
-| [Vitodens 333-F](#vitodens-333-f) | 37 | 48 | 2 heating circuits, hot water |
-| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 48 | 49 | 1 heating circuit, hot water |
-| [Vitola Uniferral](#vitola-uniferral) | 32 | 45 | 1 heating circuit, hot water |
-| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 32 | 47 | 1 heating circuit, hot water |
-| [Vitovalor PT2](#vitovalor-pt2) | 55 | 54 | 1 heating circuit, hot water |
-| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 56 | 58 | 1 heating circuit, hot water |
-| [Room Control](#room-control) | 2 | 8 | – |
-| [Room Control One](#room-control-one) | 2 | 8 | – |
-| [TCU300 (ethernet)](#tcu300-ethernet) | 2 | 8 | – |
-| [Vitoair Fs300E](#vitoair-fs300e) | 2 | 8 | – |
-| [Vitocharge Evolution08](#vitocharge-evolution08) | 2 | 8 | – |
-| [Vitocharge03](#vitocharge03) | 2 | 8 | – |
-| [Vitocharge05](#vitocharge05) | 2 | 8 | – |
-| [Vitoconnect Opto1](#vitoconnect-opto1) | 2 | 8 | – |
-| [Vitoconnect Opto2](#vitoconnect-opto2) | 2 | 8 | – |
-| [Vitopure 350](#vitopure-350) | 2 | 8 | – |
-| [Vitoset Aqua](#vitoset-aqua) | 2 | 8 | – |
-| [zigbee (zk03838 fht channel)](#zigbee-zk03838-fht-channel) | 2 | 8 | – |
-| [zigbee (zk03838 fht main)](#zigbee-zk03838-fht-main) | 2 | 8 | – |
-| [zigbee (zk03839 cs)](#zigbee-zk03839-cs) | 2 | 8 | – |
-| [zigbee (zk03840 trv)](#zigbee-zk03840-trv) | 2 | 8 | – |
-| [zigbee (zk05390 repeater)](#zigbee-zk05390-repeater) | 2 | 8 | – |
+| [Vitocal 111-S](#vitocal-111-s) | 38 | 52 | 1 heating circuit, hot water |
+| [Vitocal 151-A](#vitocal-151-a) | 39 | 51 | 1 heating circuit, hot water |
+| [Vitocal 200](#vitocal-200) | 37 | 50 | 1 heating circuit, hot water |
+| [Vitocal 200-A (outdoor unit)](#vitocal-200-a-outdoor-unit) | 14 | 16 | – |
+| [Vitocal 200-A (system controller)](#vitocal-200-a-system-controller) | 38 | 56 | 1 heating circuit, hot water |
+| [Vitocal 200-S](#vitocal-200-s) | 35 | 50 | 1 heating circuit, hot water |
+| [Vitocal 200-S (AWB-M-E-AC-201.D10)](#vitocal-200-s-awb-m-e-ac-201d10) | 34 | 39 | 2 heating circuits |
+| [Vitocal 200-S (E8NEV)](#vitocal-200-s-e8nev) | 39 | 51 | 1 heating circuit, hot water |
+| [Vitocal 200-S with Vitovent 300-W](#vitocal-200-s-with-vitovent-300-w) | 37 | 52 | 1 heating circuit, hot water |
+| [Vitocal 222](#vitocal-222) | 41 | 51 | 1 heating circuit, hot water |
+| [Vitocal 222 (second system)](#vitocal-222-second-system) | 36 | 50 | 1 heating circuit, hot water |
+| [Vitocal 222-S](#vitocal-222-s) | 48 | 56 | 1 heating circuit, hot water |
+| [Vitocal 222-S with Vitovent](#vitocal-222-s-with-vitovent) | 37 | 50 | 1 heating circuit, hot water |
+| [Vitocal 250-A](#vitocal-250-a) | 51 | 59 | 1 heating circuit, hot water |
+| [Vitocal 250-A (noise reduction)](#vitocal-250-a-noise-reduction) | 51 | 56 | 2 heating circuits, hot water |
+| [Vitocal 250-A (two heating circuits)](#vitocal-250-a-two-heating-circuits) | 52 | 59 | 2 heating circuits, hot water |
+| [Vitocal 252](#vitocal-252) | 41 | 53 | 1 heating circuit, hot water |
+| [Vitocal 252-A](#vitocal-252-a) | 49 | 56 | 1 heating circuit, hot water |
+| [Vitocal 262-A (T2H-R290)](#vitocal-262-a-t2h-r290) | 31 | 32 | hot water |
+| [Vitocal 300-G (CU401B)](#vitocal-300-g-cu401b) | 43 | 53 | 1 heating circuit, hot water |
+| [Vitocal 333-G](#vitocal-333-g) | 37 | 52 | 1 heating circuit, hot water |
+| [Vitocal 333-G with Vitovent 300-F](#vitocal-333-g-with-vitovent-300-f) | 43 | 51 | 2 heating circuits, hot water |
+| [Vitocaldens 222-F](#vitocaldens-222-f) | 42 | 51 | 1 heating circuit, hot water |
+| [Biomass boiler (Ecotronic)](#biomass-boiler-ecotronic) | 28 | 40 | 1 heating circuit |
+| [Boiler with solar thermal](#boiler-with-solar-thermal) | 45 | 48 | 1 heating circuit, hot water |
+| [Vitodens 050-W](#vitodens-050-w) | 24 | 33 | 1 heating circuit, hot water |
+| [Vitodens 100 (BHC)](#vitodens-100-bhc) | 24 | 33 | 1 heating circuit, hot water |
+| [Vitodens 100-NA](#vitodens-100-na) | 30 | 25 | hot water |
+| [Vitodens 100-W](#vitodens-100-w) | 25 | 35 | 1 heating circuit, hot water |
+| [Vitodens 100-W (B1HC-26)](#vitodens-100-w-b1hc-26) | 23 | 29 | 1 heating circuit, hot water |
+| [Vitodens 111-W](#vitodens-111-w) | 23 | 27 | 1 heating circuit, hot water |
+| [Vitodens 200 (2016)](#vitodens-200-2016) | 42 | 50 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3)](#vitodens-200-e3) | 45 | 54 | 1 heating circuit, hot water |
+| [Vitodens 200 (E3, second system)](#vitodens-200-e3-second-system) | 46 | 52 | 1 heating circuit, hot water |
+| [Vitodens 200-W](#vitodens-200-w) | 43 | 52 | 1 heating circuit, hot water |
+| [Vitodens 200-W (second system)](#vitodens-200-w-second-system) | 39 | 48 | 2 heating circuits, hot water |
+| [Vitodens 200-W (B2HA)](#vitodens-200-w-b2ha) | 30 | 45 | 1 heating circuit, hot water |
+| [Vitodens 200-W (B2HF)](#vitodens-200-w-b2hf) | 47 | 55 | 1 heating circuit, hot water |
+| [Vitodens 222-W](#vitodens-222-w) | 43 | 52 | 1 heating circuit, hot water |
+| [Vitodens 300-W](#vitodens-300-w) | 38 | 45 | 2 heating circuits, hot water |
+| [Vitodens 300-W (B3HF-19)](#vitodens-300-w-b3hf-19) | 47 | 57 | 2 heating circuits, hot water |
+| [Vitodens 333-F](#vitodens-333-f) | 36 | 48 | 2 heating circuits, hot water |
+| [Vitodens 343-F (B3UF)](#vitodens-343-f-b3uf) | 47 | 49 | 1 heating circuit, hot water |
+| [Vitola Uniferral](#vitola-uniferral) | 31 | 45 | 1 heating circuit, hot water |
+| [Vitoladens 300-C (J3RA)](#vitoladens-300-c-j3ra) | 31 | 47 | 1 heating circuit, hot water |
+| [Vitovalor PT2](#vitovalor-pt2) | 54 | 54 | 1 heating circuit, hot water |
+| [Vitovalor PT2 (second system)](#vitovalor-pt2-second-system) | 55 | 58 | 1 heating circuit, hot water |
 
 ## Heat pumps
 
@@ -120,7 +104,6 @@ The COP values are long-term averages the heat pump works out itself and change 
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -167,7 +150,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Volumetric flow.
 
@@ -212,7 +194,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -234,7 +215,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor runtime
 - Compressor starts
 - System pressure
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure.
 
@@ -278,7 +258,6 @@ With the device setting *Diagnostic values*: Compressor inlet temperature, Compr
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -319,7 +298,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -361,7 +339,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total (average)
 - COP heating (average)
 - COP hot water (average)
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
@@ -408,7 +385,6 @@ Optional extra devices: 2 heating circuits.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Volumetric flow.
 
@@ -453,7 +429,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -502,7 +477,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total (average)
 - COP heating (average)
 - COP hot water (average)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor ambient temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
@@ -546,7 +520,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -602,7 +575,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Volumetric flow.
 
@@ -647,7 +619,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -706,7 +677,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
@@ -765,7 +735,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
@@ -825,7 +794,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
@@ -874,7 +842,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Electricity yesterday (Viessmann)
 - Electricity yesterday, heating (Viessmann)
 - Electricity yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Volumetric flow.
 
@@ -931,7 +898,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Compressor inlet temperature, Compressor outlet temperature, Refrigerant low pressure, Volumetric flow.
 
@@ -970,7 +936,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - SPF total
 - SPF heating
 - SPF hot water
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature.
 
@@ -1021,7 +986,6 @@ Optional extra devices: hot water.
 - COP total (average)
 - COP heating (average)
 - COP hot water (average)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
@@ -1066,7 +1030,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Compressor starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Hot water loading pump.
 
@@ -1117,7 +1080,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - COP total (average)
 - COP heating (average)
 - COP hot water (average)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Compressor inlet temperature, Compressor outlet temperature, Compressor runtime load class 1, Compressor runtime load class 2, Compressor runtime load class 3, Compressor runtime load class 4, Compressor runtime load class 5, Heating rod runtime stage 1, Heating rod runtime stage 2, Primary circuit speed, Refrigerant high pressure, Refrigerant low pressure.
 
@@ -1169,7 +1131,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1207,7 +1168,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Heating circulation pump
-- Sort values
 
 Optional extra devices: 1 heating circuit.
 
@@ -1258,7 +1218,6 @@ Optional extra devices: 1 heating circuit.
 - Gas yesterday, hot water (Viessmann)
 - Solar thermal yield today
 - Solar thermal yield yesterday
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1290,7 +1249,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Hot water circulation pump
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1320,7 +1278,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner runtime
 - Burner starts
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1358,7 +1315,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1391,7 +1347,6 @@ Optional extra devices: hot water.
 - Burner starts
 - Hot water circulation pump
 - System pressure
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1422,7 +1377,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1451,7 +1405,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Run time per start yesterday (burner)
 - Burner runtime
 - Burner starts
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1499,7 +1452,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1552,7 +1504,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1604,7 +1555,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1653,7 +1603,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1700,7 +1649,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1738,7 +1686,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1793,7 +1740,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 Optional extra devices: 1 heating circuit, hot water.
 
@@ -1842,7 +1788,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1888,7 +1833,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -1943,7 +1887,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump, Volumetric flow.
 
@@ -1987,7 +1930,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas today, hot water (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -2042,7 +1984,6 @@ Optional extra devices: 2 heating circuits, hot water.
 - Gas yesterday, hot water (Viessmann)
 - Solar thermal yield today
 - Solar thermal yield yesterday
-- Sort values
 
 With the device setting *Diagnostic values*: Volumetric flow.
 
@@ -2081,7 +2022,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -2120,7 +2060,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Burner starts
 - Heating circulation pump
 - Hot water circulation pump
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water loading pump.
 
@@ -2184,7 +2123,6 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Volumetric flow.
 
@@ -2247,94 +2185,15 @@ Optional extra devices: 1 heating circuit, hot water.
 - Gas yesterday (Viessmann)
 - Gas yesterday, heating (Viessmann)
 - Gas yesterday, hot water (Viessmann)
-- Sort values
 
 With the device setting *Diagnostic values*: Hot water top temperature, Secondary heating pump, Volumetric flow.
 
 Optional extra devices: 1 heating circuit, hot water.
 
-## Other heating systems
-
-### Room Control
-
-- Problem
-- Sort values
-
-### Room Control One
-
-- Problem
-- Sort values
-
-### TCU300 (ethernet)
-
-- Problem
-- Sort values
-
-### Vitoair Fs300E
-
-- Problem
-- Sort values
-
-### Vitocharge Evolution08
-
-- Problem
-- Sort values
-
-### Vitocharge03
-
-- Problem
-- Sort values
-
-### Vitocharge05
-
-- Problem
-- Sort values
-
-### Vitoconnect Opto1
-
-- Problem
-- Sort values
-
-### Vitoconnect Opto2
-
-- Problem
-- Sort values
-
-### Vitopure 350
-
-- Problem
-- Sort values
-
-### Vitoset Aqua
-
-- Problem
-- Sort values
-
-### zigbee (zk03838 fht channel)
-
-- Problem
-- Sort values
-
-### zigbee (zk03838 fht main)
-
-- Problem
-- Sort values
-
-### zigbee (zk03839 cs)
-
-- Problem
-- Sort values
-
-### zigbee (zk03840 trv)
-
-- Problem
-- Sort values
-
-### zigbee (zk05390 repeater)
-
-- Problem
-- Sort values
-
 ## ViCare Smart Climate rooms
 
 Each room is an optional extra device with what the room reports: Room temperature, Humidity, Set point.
+
+## Home battery and solar panels
+
+A Viessmann home battery (Vitocharge) is a device of its own with what it reports: Battery, Battery charging state, Power, Charged energy, Discharged energy. The solar panels connected to it are another: Power, Energy. Homey Energy uses both.

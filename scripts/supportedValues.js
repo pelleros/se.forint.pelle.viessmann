@@ -22,8 +22,8 @@ const OUTPUT = path.join(ROOT, 'docs/SUPPORTED-VALUES.md');
 const MATRIX_DIR = path.join(ROOT, 'drivers/vicare/__tests__');
 const REPOSITORY = 'https://github.com/pelleros/se.forint.pelle.viessmann';
 
-// The maintenance action in the device's settings, not a value
-const NOT_VALUES = new Set(['button.refreshFeatures']);
+// The maintenance actions in the device's settings, not values
+const NOT_VALUES = new Set(['button.refreshFeatures', 'button.sortCapabilities']);
 // Values every device gets that say nothing about the model
 const ALWAYS = new Set(['alarm_problem']);
 
@@ -47,6 +47,11 @@ const VARIANTS = {
   NoiseReduction: 'noise reduction',
   OutdoorUnit: 'outdoor unit',
   SystemController: 'system controller',
+};
+// Homey's own titles of the values that have no title of the app's
+/** @type {Record<string, string>} */
+const HOMEY_TITLES = {
+  measure_battery: 'Battery', battery_charging_state: 'Battery charging state', measure_power: 'Power', meter_power: 'Energy',
 };
 const ORDINALS = ['second', 'third', 'fourth', 'fifth'];
 
@@ -205,6 +210,16 @@ function render(matrix, extraMatrix) {
   if (roomValues.length > 0) {
     lines.push('', '## ViCare Smart Climate rooms', '',
       `Each room is an optional extra device with what the room reports: ${roomValues.join(', ')}.`);
+  }
+
+  // Of a home battery's and its solar panels' values, those with Homey's own title have no options
+  const reported = (/** @type {string} */ kind) => [...new Set(Object.values(extraMatrix.devices)
+    .flatMap((devices) => devices[kind] || [])
+    .flatMap((device) => device.capabilities.map((capability) => device.options?.[capability]?.title?.en || HOMEY_TITLES[capability] || capability)))];
+  if (reported('battery').length > 0) {
+    lines.push('', '## Home battery and solar panels', '',
+      `A Viessmann home battery (Vitocharge) is a device of its own with what it reports: ${reported('battery').join(', ')}. `
+      + `The solar panels connected to it are another: ${reported('solarPanels').join(', ')}. Homey Energy uses both.`);
   }
   return `${lines.join('\n')}\n`;
 }

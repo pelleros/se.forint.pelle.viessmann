@@ -1139,6 +1139,8 @@ describe('pairing', () => {
     const offline = pairingClient([{ ...heating, status: 'Offline' }], {});
     offline.getFeatures.mockRejectedValue(new Error('socket hang up'));
     await expect(setup.extra.circuit.onPairListDevices({ oAuth2Client: offline })).rejects.toThrow(/offline/i);
+    offline.getFeatures.mockRejectedValue(apiError({ status: 400, body: { errorType: 'DEVICE_COMMUNICATION_ERROR', extendedPayload: { reason: 'DEVICE_OFFLINE' } } }));
+    await expect(setup.extra.circuit.onPairListDevices({ oAuth2Client: offline })).rejects.toThrow('Viessmann reports that this device is offline.');
   });
 
   test('the first view says who needs the device and that it shares the ViCare device\'s login and data', async () => {

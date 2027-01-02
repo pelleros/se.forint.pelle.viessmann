@@ -1,0 +1,278 @@
+{
+  "accounts": {
+    "a heat pump": {
+      "requests": 721,
+      "sha256": "d4d9ddd0a83a3e8f"
+    },
+    "a heat pump with its circuits, hot water and rooms": {
+      "requests": 818,
+      "sha256": "99d58d5aaf42af8e"
+    },
+    "two ViCare devices on one gateway, with hot water and rooms": {
+      "requests": 819,
+      "sha256": "ebdb58fc12dbd834"
+    },
+    "two ViCare devices with settings of their own": {
+      "requests": 578,
+      "sha256": "b2b022307c28a277"
+    },
+    "circuits, hot water and rooms without a ViCare device": {
+      "requests": 818,
+      "sha256": "7dbff850b13c5c4e"
+    },
+    "rooms alone": {
+      "requests": 97,
+      "sha256": "dfae3ecd2d9b040f"
+    },
+    "two logins": {
+      "requests": 819,
+      "sha256": "8e784547f354c75d"
+    },
+    "a day when much goes wrong": {
+      "requests": 608,
+      "sha256": "177fd236fc600746"
+    }
+  },
+  "fixtures": {
+    "vitocal_222_2024": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "vitocal_222": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "vitodens_200_2016": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "vitodens_200_dh": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "vitodens_200_e3": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "vitovalor_pt2": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Ecotronic": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/RoomControl": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/RoomControlOne": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Solar": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/TCU300_ethernet": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitoairFs300E": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal111S": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal151A": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200A_OutdoorUnit": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200A_SystemController": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200S-with-Vitovent300W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200S": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200S_AWB-M-E-AC-201.D10": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal200S_E8NEV": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal222S-with-Vitovent": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal222S": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal250A": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal250A_NoiseReduction": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal250A_TwoCircuits": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal252": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal252A": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal262A_T2H-R290": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal300G_CU401B": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal333G-with-Vitovent300F": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocal333G": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitocaldens222F": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitoconnectOpto1": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitoconnectOpto2": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens050W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens100NA": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens100W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens100W_B1HC-26": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens111W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens200W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens200W_2": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens200W_B2HA": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens200W_B2HF": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens222W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens300W": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens300W_B3HF-19": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens333F": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens343F_B3UF": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitodens_100_BHC_0421": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitolaUniferral": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitoladens300-C_J3RA": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/Vitopure350": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitosetAqua": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/VitovalorPT2": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/zigbee_zk03838_fht_channel": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/zigbee_zk03838_fht_main": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/zigbee_zk03839_cs": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/zigbee_zk03840_trv": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    },
+    "pyvicare/zigbee_zk05390_repeater": {
+      "requests": 31,
+      "sha256": "54313be53827fc43"
+    }
+  }
+}

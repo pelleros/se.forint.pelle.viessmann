@@ -33,7 +33,8 @@ const CUSTOM_CAPABILITIES_DIR = path.join(__dirname, '../../../.homeycompose/cap
 
 // Homey system capabilities this app builds sub-capabilities on
 // (https://apps-sdk-v3.developer.homey.app/tutorial-device-capabilities.html).
-const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity', 'measure_pressure'];
+const HOMEY_SYSTEM_CAPABILITIES = ['measure_temperature', 'target_temperature', 'thermostat_mode', 'measure_power', 'alarm_problem', 'button', 'measure_humidity', 'measure_pressure',
+  'measure_battery', 'battery_charging_state', 'meter_power'];
 
 // Runtime mapping in flowCards.js per card group of a compose file, per driver: the ViCare
 // driver's, and each extra driver's own (by its kind)
@@ -281,8 +282,15 @@ describe('extra device drivers registry', () => {
   // the temporary changes to restore (boost.js)
   // The 2.0.2 simulation (upgrade202.simulation.test.js) also checks the keys of every device it starts
   const RUNTIME_STORE_KEYS = { 'hot-water': ['lastHotWaterMode', 'ownHistory'], 'heating-circuit': ['ownHistory', 'boostRestores'], room: ['ownHistory'] };
-  // A fixture with each kind: two heating circuits and hot water, rooms
-  const FIXTURES = { circuit: 'pyvicare/Vitocal250A_TwoCircuits', hotWater: 'pyvicare/Vitocal250A_TwoCircuits', room: 'pyvicare/RoomControl' };
+  // A fixture with each kind: two heating circuits and hot water, rooms, a home battery with solar
+  // panels
+  const FIXTURES = {
+    circuit: 'pyvicare/Vitocal250A_TwoCircuits',
+    hotWater: 'pyvicare/Vitocal250A_TwoCircuits',
+    room: 'pyvicare/RoomControl',
+    battery: 'pyvicare/Vitocharge03',
+    solarPanels: 'pyvicare/Vitocharge03',
+  };
   const pairedStore = (kind) => {
     const { features, identity } = findFixtureDevice(FIXTURES[kind]);
     const source = { gateway: { installationId: identity.installationId, serial: identity.gatewaySerial }, device: { id: identity.deviceId } };

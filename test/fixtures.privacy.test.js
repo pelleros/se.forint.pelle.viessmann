@@ -61,6 +61,9 @@ function checkFeature(feature, at, problems) {
     && !/^[0#*X:.-]*$/.test(value) && !FAKE_PATTERNS.hardwareAddress.test(value)) {
     problems.push(`${at}.properties.value.value: ${feature.feature} is not a masked or fake hardware address (${mask(value)})`);
   }
+  for (const serial of [feature.properties?.vinList?.value ?? []].flat()) {
+    if (!FAKE_PATTERNS.serial.test(String(serial))) problems.push(`${at}.properties.vinList.value: not a fake serial (${mask(serial)})`);
+  }
   const name = feature.properties?.name?.value;
   const userNamed = /^(water\.leakDetection\.sensors\.leakage\.\d+\.name|device\.name|photovoltaic\.string\.\d+)$/.test(feature.feature);
   if (userNamed && typeof name === 'string' && name !== '' && !FAKE_PATTERNS.name.test(name)) {

@@ -30,7 +30,9 @@
 // specific messages and what the pairing log says about the account.
 
 const { translate, apiStateMessage } = require('../../lib/errorMessages');
-const { apiErrorState, isAuthenticationFailure, API_STATES } = require('../../lib/apiError');
+const {
+  apiErrorState, isAuthenticationFailure, isDeviceOffline, API_STATES,
+} = require('../../lib/apiError');
 const { collectReport, summarizeReport } = require('../../lib/report');
 const { isVerifiedClientId } = require('../../lib/verifiedClientId');
 
@@ -45,6 +47,8 @@ const CLIENT_ID_PATTERN = /^\S{8,128}$/;
 const SYSTEM_CONTROLLER = 'systemController';
 const OUTDOOR_UNIT = 'outdoorUnit';
 const HEATING_DEVICE_TYPES = Object.freeze(['heating', SYSTEM_CONTROLLER, OUTDOOR_UNIT]);
+// A home battery system: added as ViCare – home battery and ViCare – solar panels (extraPairing.js)
+const BATTERY_SYSTEM = 'electricityStorage';
 
 /** @typedef {(key: string, tags?: Record<string, unknown>) => string} Translate */
 
@@ -89,7 +93,8 @@ function deviceName(device, taken, t) {
 
 /**
  * Throws a specific message when the login works but there is nothing to add: no installation,
- * or no device of a type in HEATING_DEVICE_TYPES (with the types the account has).
+ * or no device of a type in HEATING_DEVICE_TYPES (with the types the account has; an account with
+ * a home battery is told where to add that).
  * @param {any} installations the installations response
  * @param {Translate} t
  */
@@ -98,6 +103,7 @@ function checkInstallations(installations, t) {
   const devices = list.flatMap((installation) => installation?.gateways || []).flatMap((gateway) => gateway?.devices || []);
   if (list.length === 0) throw new Error(t('pair.no_installations'));
   if (!devices.some((device) => HEATING_DEVICE_TYPES.includes(device?.deviceType))) {
+    if (devices.some((device) => device?.deviceType === BATTERY_SYSTEM)) throw new Error(t('pair.only_battery'));
     const types = [...new Set(devices.map((device) => [device?.deviceType, device?.modelId].filter(Boolean).join(' ')))];
     throw new Error(t('pair.no_heating_device', { types: types.join(', ') || '–' }));
   }
@@ -156,7 +162,7 @@ function reportedOffline(gateway, device) {
  * @returns {any}
  */
 function featureReadError(error, gateway, device) {
-  if (!apiErrorState(error) && reportedOffline(gateway, device)) {
+  if (!apiErrorState(error) && !isDeviceOffline(error) && reportedOffline(gateway, device)) {
     return Object.assign(new Error(`Gateway offline: ${error?.message}`, { cause: error }), { apiReason: 'GATEWAY_OFFLINE' });
   }
   return error;
@@ -205,10 +211,11 @@ function hasSavedLogin(homey) {
 }
 
 /**
- * The error to show while adding a device: a translated message for a known API state, or for a
- * login Viessmann did not accept (the saved login of devices added before, or a new one), instead
- * of the API's English text. When the account does not own the Client ID, a saved login is only
- * replaced by Repair of a device that has it, so the message is then the one the devices show.
+ * The error to show while adding a device: a translated message for a known API state, for a device
+ * that is offline, or for a login Viessmann did not accept (the saved login of devices added before,
+ * or a new one), instead of the API's English text. When the account does not own the Client ID, a
+ * saved login is only replaced by Repair of a device that has it, so the message is then the one the
+ * devices show.
  * @param {any} homey
  * @param {any} error
  * @param {number} [now]
@@ -217,7 +224,8 @@ function hasSavedLogin(homey) {
 function pairingError(homey, error, now = Date.now()) {
   const retryAt = Number.isFinite(error?.retryAfterMs) ? now + error.retryAfterMs : undefined;
   const repairFirst = apiErrorState(error) === API_STATES.CLIENT_NOT_OWNED && hasSavedLogin(homey);
-  const message = apiStateMessage(homey, error, { retryAt, pairing: !repairFirst });
+  const message = apiStateMessage(homey, error, { retryAt, pairing: !repairFirst })
+    || (isDeviceOffline(error) ? translate(homey, 'errors.device_offline') : null);
   if (message) return new Error(message, { cause: error });
   if (isAuthenticationFailure(error)) {
     return Object.assign(new Error(translate(homey, 'pair.login_failed'), { cause: error }), {
@@ -388,6 +396,7 @@ class PairSession {
 module.exports = {
   HEATING_DEVICE_TYPES,
   SYSTEM_CONTROLLER,
+  BATTERY_SYSTEM,
   PairSession,
   modelName,
   deviceName,

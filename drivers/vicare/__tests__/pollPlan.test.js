@@ -7,7 +7,7 @@
 const { PATHS } = require('../config');
 const {
   pollInterval, plannedCallsPerDay, sharedPollCallsPerDay, followersInterval, withinPlan, isExtendedPoll, pollFilter, pollingKey,
-  responseIsCurrent, PLANNED_LIMIT, EXTENDED_POLL_SHARE, ROOM_POLL_INTERVAL,
+  responseIsCurrent, energyInterval, callsSavedTogether, PLANNED_LIMIT, EXTENDED_POLL_SHARE, ROOM_POLL_INTERVAL, ENERGY_POLL_INTERVAL,
 } = require('../pollPlan');
 const { POLL_TIMEOUT } = require('../../../lib/DevicePoller');
 
@@ -24,6 +24,16 @@ test('automatic shares 2 minutes per device; a chosen interval is used as it is'
 test('planned calls add up polls and event log reads of a login\'s devices', () => {
   expect(plannedCallsPerDay([{ pollInterval: '5', eventLog: '30' }, { pollInterval: 'auto', eventLog: 'off' }], 3)).toBe(288 + 48 + 240);
   expect(plannedCallsPerDay([], 2)).toBe(0);
+});
+
+test('a home battery: every 5 minutes beside a heating device, otherwise as often as one', () => {
+  expect(energyInterval({ heating: true, batteries: 1 })).toBe(ENERGY_POLL_INTERVAL);
+  expect([1, 2, 3].map((batteries) => energyInterval({ heating: false, batteries }) / MINUTE)).toEqual([2, 4, 5]);
+});
+
+test('devices read with one request cost what the one with the shortest interval does', () => {
+  expect(callsSavedTogether([2 * MINUTE, ENERGY_POLL_INTERVAL, ROOM_POLL_INTERVAL])).toBe(288 + 96);
+  expect(callsSavedTogether([ENERGY_POLL_INTERVAL])).toBe(0);
 });
 
 test('a plan within the limit leaves calls for everything else', () => {

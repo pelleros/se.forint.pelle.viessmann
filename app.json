@@ -4177,6 +4177,98 @@
       ]
     },
     {
+      "id": "home-battery",
+      "name": {
+        "en": "ViCare – home battery",
+        "de": "ViCare – Hausbatterie",
+        "nl": "ViCare – thuisbatterij",
+        "fr": "ViCare – batterie domestique",
+        "sv": "ViCare – hembatteri",
+        "pl": "ViCare – magazyn energii"
+      },
+      "class": "battery",
+      "capabilities": [
+        "measure_battery",
+        "battery_charging_state",
+        "measure_power",
+        "meter_power.charged",
+        "meter_power.discharged"
+      ],
+      "capabilitiesOptions": {
+        "meter_power.charged": {
+          "title": {
+            "en": "Charged energy",
+            "de": "Geladene Energie",
+            "nl": "Geladen energie",
+            "fr": "Énergie chargée",
+            "sv": "Laddad energi",
+            "pl": "Energia ładowania"
+          }
+        },
+        "meter_power.discharged": {
+          "title": {
+            "en": "Discharged energy",
+            "de": "Entladene Energie",
+            "nl": "Ontladen energie",
+            "fr": "Énergie déchargée",
+            "sv": "Urladdad energi",
+            "pl": "Energia rozładowania"
+          }
+        }
+      },
+      "energy": {
+        "homeBattery": true,
+        "meterPowerImportedCapability": "meter_power.charged",
+        "meterPowerExportedCapability": "meter_power.discharged"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/home-battery/assets/images/small.png",
+        "large": "/drivers/home-battery/assets/images/large.png",
+        "xlarge": "/drivers/home-battery/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "intro"
+        },
+        {
+          "id": "client_id",
+          "navigation": {
+            "prev": "intro"
+          }
+        },
+        {
+          "id": "login_oauth2",
+          "template": "login_oauth2",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_oauth2",
+          "template": "login_oauth2"
+        }
+      ]
+    },
+    {
       "id": "hot-water",
       "name": {
         "en": "ViCare – hot water (add-on)",
@@ -4259,6 +4351,72 @@
         "small": "/drivers/room/assets/images/small.png",
         "large": "/drivers/room/assets/images/large.png",
         "xlarge": "/drivers/room/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "intro"
+        },
+        {
+          "id": "client_id",
+          "navigation": {
+            "prev": "intro"
+          }
+        },
+        {
+          "id": "login_oauth2",
+          "template": "login_oauth2",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_oauth2",
+          "template": "login_oauth2"
+        }
+      ]
+    },
+    {
+      "id": "solar-panels",
+      "name": {
+        "en": "ViCare – solar panels",
+        "de": "ViCare – Solarmodule",
+        "nl": "ViCare – zonnepanelen",
+        "fr": "ViCare – panneaux solaires",
+        "sv": "ViCare – solpaneler",
+        "pl": "ViCare – panele słoneczne"
+      },
+      "class": "solarpanel",
+      "capabilities": [
+        "measure_power",
+        "meter_power"
+      ],
+      "capabilitiesOptions": {},
+      "energy": {
+        "meterPowerExportedCapability": "meter_power"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/solar-panels/assets/images/small.png",
+        "large": "/drivers/solar-panels/assets/images/large.png",
+        "xlarge": "/drivers/solar-panels/assets/images/xlarge.png"
       },
       "pair": [
         {

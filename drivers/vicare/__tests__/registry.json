@@ -656,6 +656,18 @@
       "dataId": "<installationId>-<gatewaySerial>-<deviceId>-room-<part>",
       "capabilities": ["measure_temperature", "measure_humidity", "measure_temperature.setPoint"],
       "store": ["installationId", "gatewaySerial", "deviceId", "roles", "roomId", "features", "constraints", "commandMetadata", "version", "ownHistory"]
+    },
+    "home-battery": {
+      "class": "battery",
+      "dataId": "<installationId>-<gatewaySerial>-<deviceId>-battery",
+      "capabilities": ["measure_battery", "battery_charging_state", "measure_power", "meter_power.charged", "meter_power.discharged"],
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "features", "constraints", "commandMetadata", "version"]
+    },
+    "solar-panels": {
+      "class": "solarpanel",
+      "dataId": "<installationId>-<gatewaySerial>-<deviceId>-solar",
+      "capabilities": ["measure_power", "meter_power"],
+      "store": ["installationId", "gatewaySerial", "deviceId", "roles", "features", "constraints", "commandMetadata", "version"]
     }
   }
 }

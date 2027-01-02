@@ -69,7 +69,7 @@ describe('Web API', () => {
       getPollSetting: (key) => (key === 'eventLog' ? '30' : '5'),
       getMonitor: () => ({ health: { lastUpdateAt: 1000, lastError: null } }),
     };
-    const driver = { getDevices: () => [device], plannedCallsPerDay: jest.fn(() => 336), _calculatePollInterval: () => 5 * 60 * 1000 };
+    const driver = { getDevices: () => [device], plannedCallsPerDay: jest.fn(() => 336), updateInterval: () => 5 * 60 * 1000 };
     const homey = { ...fakeHomey(client()), drivers: { getDriver: () => driver } };
     const health = await api.getHealth({ homey });
     expect(health).toEqual({

@@ -12,6 +12,7 @@ const ViessmannDriver = require('../drivers/vicare/driver');
 const ViessmannDevice = require('../drivers/vicare/device');
 const { PATHS } = require('../drivers/vicare/config');
 const { createFixtureClient, applyCommand } = require('../scripts/fixtureTwin/FixtureOAuth2Client');
+const { extraHomey } = require('./helpers/extraDevices');
 const { findFixtureDevice } = require('./helpers/fixtureDevices');
 const matrix = require('../drivers/vicare/__tests__/capabilityMatrix.json');
 
@@ -113,6 +114,16 @@ test('a request for a whole gateway gives every device of it its features, filte
   expect(data.map(({ feature }) => feature)).toEqual(own.data.map(({ feature }) => feature));
   expect(new Set(data.map((feature) => feature.deviceId))).toEqual(new Set([String(deviceId)]));
   await expect(client.getGatewayFeatures({ gatewaySerial: 'another' })).resolves.toEqual({ data: [] });
+});
+
+test.each(['pyvicare/Vitocharge03', 'pyvicare/Vitocharge05', 'pyvicare/VitochargeEvolution08'])('%s is listed as a battery system: one battery and one solar device', async (name) => {
+  const { extra, vicare } = extraHomey();
+  const { client } = fixtureClient(name);
+  for (const [kind, title] of [['battery', 'Home battery'], ['solarPanels', 'Solar panels']]) {
+    expect((await extra[kind].onPairListDevices({ oAuth2Client: client })).map((entry) => entry.name)).toEqual([title]);
+  }
+  // The ViCare driver says which device to choose instead, as with a real battery
+  await expect(vicare.onPairListDevices({ oAuth2Client: client })).rejects.toThrow('ViCare – home battery');
 });
 
 describe.each(['vitocal_222', 'vitodens_200_e3', 'vitovalor_pt2', 'pyvicare/Vitocal250A_TwoCircuits'])('%s', (name) => {

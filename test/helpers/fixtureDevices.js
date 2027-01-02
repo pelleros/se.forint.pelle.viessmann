@@ -58,9 +58,13 @@ function deviceIdentity(featuresDump, installationsDump) {
   };
 }
 
+// The Viessmann device type a PyViCare response is listed with: a Vitocharge is a battery system,
+// any other counts as a heating device
+const deviceTypeOf = (modelId) => (/^Vitocharge/i.test(modelId) ? 'electricityStorage' : 'heating');
+
 /**
- * A minimal installations response with one heating device, for a PyViCare response (which
- * comes without one).
+ * A minimal installations response with one device, for a PyViCare response (which comes without
+ * one).
  * @param {{ installationId: number, gatewaySerial: string, deviceId: string, roles: string[] }} identity
  * @param {string} modelId
  */
@@ -78,7 +82,7 @@ function syntheticInstallations(identity, modelId) {
           id: identity.deviceId,
           gatewaySerial: identity.gatewaySerial,
           modelId,
-          deviceType: 'heating',
+          deviceType: deviceTypeOf(modelId),
           status: 'Online',
           roles: identity.roles,
         }],

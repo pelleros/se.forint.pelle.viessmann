@@ -101,6 +101,10 @@ describe('the features of each device in an answer', () => {
 });
 
 describe('a failed request', () => {
+  test('a device that is offline refuses it', () => {
+    expect(faultOf(apiError({ status: 400, body: { errorType: 'DEVICE_COMMUNICATION_ERROR', extendedPayload: { reason: 'DEVICE_OFFLINE' } } }))).toBe('refused');
+  });
+
   test.each([400, 403, 404, 414, 422])('HTTP %i refuses it', (status) => expect(faultOf(apiError({ status }))).toBe('refused'));
   test.each([408, 500, 502, 503, 504])('HTTP %i says nothing for sure', (status) => expect(faultOf(apiError({ status }))).toBe('unclear'));
   test.each(OTHER_FAILURES)('%s: says nothing for sure', (_, error) => expect(faultOf(error())).toBe('unclear'));

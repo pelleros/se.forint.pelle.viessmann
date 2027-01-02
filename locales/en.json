@@ -160,6 +160,7 @@
       "repair": "Authentication failed, open the device and choose Repair",
       "package_not_paid": "Viessmann is refusing access to this account's data. This is often a temporary problem at Viessmann; the app tries again every hour. If it lasts, contact Viessmann's developer support.",
       "gateway_offline": "The Viessmann gateway is offline. Check that it has power and an internet connection.",
+      "device_offline": "Viessmann reports that this device is offline. Check that it has power and that the ViCare app shows it as connected.",
       "client_not_owned": "Viessmann refuses access: you are logged in with an account that does not own the Client ID. First log out of Viessmann in the browser, then choose Repair and log in with the account that owns the Client ID.",
       "api_limit": "Viessmann API limit reached, updates resume at __time__.",
       "unreachable": "Homey can't reach Viessmann. Check the internet connection and any DNS filter or ad blocker in your network.",

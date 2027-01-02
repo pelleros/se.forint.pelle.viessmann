@@ -156,6 +156,7 @@
     "repair": "Anmeldung fehlgeschlagen, öffne das Gerät und wähle Reparieren",
     "package_not_paid": "Viessmann verweigert den Zugriff auf die Daten dieses Kontos. Das ist oft ein vorübergehendes Problem bei Viessmann; die App versucht es jede Stunde erneut. Hält es an, wende dich an den Entwickler-Support von Viessmann.",
     "gateway_offline": "Das Viessmann-Gateway ist offline. Prüfe, ob es Strom und eine Internetverbindung hat.",
+    "device_offline": "Viessmann meldet, dass dieses Gerät offline ist. Prüfe, ob es Strom hat und ob die ViCare-App es als verbunden anzeigt.",
     "client_not_owned": "Viessmann verweigert den Zugriff: Du bist mit einem Konto angemeldet, dem die Client ID nicht gehört. Melde dich zuerst im Browser bei Viessmann ab, wähle dann Reparieren und melde dich mit dem Konto an, dem die Client ID gehört.",
     "api_limit": "Limit der Viessmann-API erreicht, ab __time__ Uhr wird wieder aktualisiert.",
     "unreachable": "Homey kann Viessmann nicht erreichen. Prüfe die Internetverbindung und, falls vorhanden, den DNS-Filter oder Werbeblocker in deinem Netzwerk.",

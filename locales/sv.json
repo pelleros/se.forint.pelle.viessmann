@@ -156,6 +156,7 @@
     "repair": "Inloggningen misslyckades, öppna enheten och välj Reparera",
     "package_not_paid": "Viessmann nekar åtkomst till det här kontots data. Det är ofta ett tillfälligt problem hos Viessmann; appen försöker igen varje timme. Om det håller i sig, kontakta Viessmanns utvecklarsupport.",
     "gateway_offline": "Viessmann-gatewayen är offline. Kontrollera att den har ström och internetanslutning.",
+    "device_offline": "Viessmann uppger att den här enheten är offline. Kontrollera att den har ström och att ViCare-appen visar den som ansluten.",
     "client_not_owned": "Viessmann nekar åtkomst: du är inloggad med ett konto som inte äger Client ID:t. Logga först ut från Viessmann i webbläsaren, välj sedan Reparera och logga in med kontot som äger Client ID:t.",
     "api_limit": "Viessmanns API-gräns är nådd, uppdateringarna fortsätter kl. __time__.",
     "unreachable": "Homey når inte Viessmann. Kontrollera internetanslutningen och eventuella DNS-filter eller annonsblockerare i ditt nätverk.",

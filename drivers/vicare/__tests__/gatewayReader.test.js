@@ -269,6 +269,7 @@ describe('a heat pump that is offline', () => {
       jest.clearAllTimers();
     }
     expect(messages[1]).toEqual(messages[0]);
+    for (const [message] of messages.flat()) expect(message).toMatch(/^Viessmann reports that this device is offline\./);
   }, LONG);
 });
 

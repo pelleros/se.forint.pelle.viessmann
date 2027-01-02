@@ -156,6 +156,7 @@
     "repair": "Échec de l'authentification, ouvrez l'appareil et choisissez Réparer",
     "package_not_paid": "Viessmann refuse l'accès aux données de ce compte. C'est souvent un problème temporaire chez Viessmann ; l'app réessaie toutes les heures. Si cela persiste, contactez le support développeurs de Viessmann.",
     "gateway_offline": "La passerelle Viessmann est hors ligne. Vérifiez qu'elle est alimentée et connectée à Internet.",
+    "device_offline": "Viessmann signale que cet appareil est hors ligne. Vérifiez qu'il est alimenté et que l'app ViCare l'affiche comme connecté.",
     "client_not_owned": "Viessmann refuse l'accès : vous êtes connecté avec un compte auquel le Client ID n'appartient pas. Déconnectez-vous d'abord de Viessmann dans le navigateur, puis choisissez Réparer et connectez-vous avec le compte auquel le Client ID appartient.",
     "api_limit": "Limite de l'API Viessmann atteinte, les mises à jour reprennent à __time__.",
     "unreachable": "Homey ne parvient pas à joindre Viessmann. Vérifiez la connexion Internet et, le cas échéant, le filtre DNS ou le bloqueur de publicités de votre réseau.",

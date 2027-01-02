@@ -373,6 +373,15 @@ your heating system, for example after a power cut or a Wi-Fi change.
 shows the system as online. The app keeps checking (at most half an hour apart), and the device
 becomes available again by itself.
 
+### "Viessmann reports that this device is offline"
+
+**Cause:** the gateway is online, but Viessmann gets no answer from this device: the heat pump or
+boiler, the ViCare Smart Climate rooms, or the home battery with its solar panels. The app says so
+after three failed updates in a row; other devices on the same gateway keep working.
+
+**Fix:** check that the device has power and that the ViCare app shows it as connected. The app keeps
+trying (at most half an hour apart), and the device becomes available again by itself.
+
 ## Google Home and voice
 
 The [Google Home and voice](GOOGLE-HOME.md) guide explains the two ways to Google Home (Homey's

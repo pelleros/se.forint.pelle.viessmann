@@ -22,11 +22,12 @@ The app requires Homey 13.5 or later since 2.0. Homeys on older versions keep th
 - Support for the newer Vitocal 200-A heat pumps.
 - See today's and yesterday's solar thermal yield, where your system has solar collectors.
 - A clear message when Homey can't reach Viessmann, and quicker updates once it can again.
+- A Viessmann home battery (Vitocharge) and its solar panels as devices of their own, also in Homey Energy.
 
 ## Under consideration
 
 - A dashboard widget.
-- Battery and ventilation values, where your system reports them.
+- Ventilation values, where your system reports them.
 - Hot water heat pumps.
 
 ## How to help

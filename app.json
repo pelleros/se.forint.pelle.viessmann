@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "se.forint.pelle.viessmann",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "compatibility": ">=13.5.0",
   "sdk": 3,
   "platforms": [
@@ -40,7 +40,9 @@
       "Vitoconnect",
       "Vitocaldens",
       "Vitoladens",
-      "oil boiler"
+      "oil boiler",
+      "home battery",
+      "Vitocharge"
     ],
     "de": [
       "Viessmann",
@@ -59,7 +61,9 @@
       "Vitocaldens",
       "Vitoladens",
       "Ölheizung",
-      "Gastherme"
+      "Gastherme",
+      "Hausbatterie",
+      "Vitocharge"
     ],
     "nl": [
       "Viessmann",
@@ -78,7 +82,9 @@
       "Vitocaldens",
       "Vitoladens",
       "olieketel",
-      "hybride warmtepomp"
+      "hybride warmtepomp",
+      "thuisbatterij",
+      "Vitocharge"
     ],
     "fr": [
       "Viessmann",
@@ -97,7 +103,9 @@
       "Vitocaldens",
       "Vitoladens",
       "chaudière fioul",
-      "PAC"
+      "PAC",
+      "batterie domestique",
+      "Vitocharge"
     ],
     "sv": [
       "Viessmann",
@@ -115,7 +123,9 @@
       "Vitoconnect",
       "Vitocaldens",
       "Vitoladens",
-      "oljepanna"
+      "oljepanna",
+      "hembatteri",
+      "Vitocharge"
     ],
     "pl": [
       "Viessmann",
@@ -134,7 +144,9 @@
       "Vitocaldens",
       "Vitoladens",
       "kocioł olejowy",
-      "CWU"
+      "CWU",
+      "magazyn energii",
+      "Vitocharge"
     ]
   },
   "category": [
